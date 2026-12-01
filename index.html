@@ -99,6 +99,8 @@ body.notxt #nav button span{display:none}
 #panel button.ic b{font-size:28px;line-height:36px;height:36px}
 #panel button.ic small{font-size:12px;font-weight:800;white-space:nowrap}
 #panel button.ic small:empty{display:none}
+#panel button.ic .nm{font-size:calc(clamp(11px,1.6vw,17px) - 1px);font-weight:800;line-height:1.1;max-width:92px;text-align:center}
+#panel button.ic .nm:empty{display:none}
 #panel button.back{margin-left:auto;order:999}
 #panel button:disabled{pointer-events:none}
 #panel button{padding:7px 10px;font-size:14px}
@@ -569,7 +571,13 @@ function lineCells(a,b){
 // Oyuncunun yerleştirme isteği (yerel). Geçerliyse komut olarak gönderilir.
 function tryPlace(kind,tx,ty){
   if(kind!=='wall'&&!canPlace(kind,tx,ty)&&!(kind==='gate'&&wallAt(ME,tx,ty))){say('Burada yer yok'); return;}
-  const ids=sel.filter(s=>s.team===ME&&s.kind==='villager'&&!s.dead).map(s=>s.id);
+  let vs=sel.filter(s=>s.team===ME&&s.kind==='villager'&&!s.dead);
+  // Alt menüden gelen toplu seçimde (tüm/boştaki köylüler) yalnızca yere en yakın köylü gider; gerekirse oyuncu başkasını gönderir
+  if(navSel&&vs.length>1&&sel.length===navSel.length&&sel.every((e,i)=>e===navSel[i])){
+    const cx=tx+(DEF[kind].size||1)/2, cy=ty+(DEF[kind].size||1)/2, idle=vs.filter(v=>!v.cmd||v.cmd.type!=='build'), pool=idle.length?idle:vs;
+    vs=[pool.reduce((a,b)=>Math.hypot(a.x-cx,a.y-cy)<=Math.hypot(b.x-cx,b.y-cy)?a:b)];
+  }
+  const ids=vs.map(s=>s.id);
   act({t:'place',kind,tx,ty,ids,ax:wallStart?wallStart.x:0,ay:wallStart?wallStart.y:0});
   if(kind!=='wall') mark(tx+DEF[kind].size/2,ty+DEF[kind].size/2,'#ffd34d');
   placing=null; wallStart=null; buildPanel(true);
@@ -863,6 +871,7 @@ function setGather(v,r){
 function nextSite(v){
   const ok=b=>b&&!b.built&&!b.dead&&b.team===v.team&&!(v.bad&&v.bad[b.id]>now());
   while(v.bq&&v.bq.length){const b=byId(v.bq.shift()); if(ok(b)) return b;}
+  if(!PL[v.team]||PL[v.team].kind!=='ai') return null;      // oyuncunun köylüleri yalnızca gönderildikleri inşaata gider
   let best=null; for(const e of E) if(isB(e)&&ok(e)&&(!best||e.id<best.id)) best=e;
   return best;
 }
@@ -2128,26 +2137,26 @@ const costsOf=l=>(l.match(COSTRE)||[]).join(' ');
 const nameKind=nm=>Object.keys(DEF).find(k=>DEF[k].name===nm);
 function compactLabel(l){
   const lock=/gerekli\)/.test(l)?'🔒 ':'';
-  const S=(n,sub)=>({n,sub}), M=(e,sub)=>({e,sub});
+  const S=(n,sub,nm)=>({n,sub,nm}), M=(e,sub,nm)=>({e,sub,nm});
   let m;
-  if(l==='Seçimi kaldır') return M('✖️','');
-  if(l==='← Geri') return M('↩️','');
-  if(l.startsWith('🚩 Toplanma')) return M('🚩','');
-  if(l==='Noktayı kaldır') return M('🚩','✖');
-  if(l.startsWith('Sat (')) return M('💰',costsOf(l));
-  if(l.startsWith('✖ Sırayı')||l.startsWith('✖ Geliştirmeyi')) return M('🗑️','');
-  if((m=l.match(/^➖ (.+) \((\d+)\)$/))&&nameKind(m[1])) return S(nameKind(m[1]),'➖ '+m[2]);
-  if(l.startsWith('🔧 Onar')) return M('🔧',(l.match(/\((\d+)/)||['',''])[1]);
-  if((m=l.match(/^📤 .*\((\d+)\)/))) return M('📤',m[1]);
-  if((m=l.match(/^👷 Doldur \((\d+)\)/))) return S('villager','＋'+m[1]);
-  if(l.startsWith('🦅 Kartal')) return S('eagle',costsOf(l));
-  if(/binaları$/.test(l)) return S(l.includes('Ekonomi')?'house':l.includes('Askeri')?'barracks':'wall','');
-  if((m=l.match(/^\S+ Çevreye (.+?) kur/))){const k=Object.keys(DEF).find(k=>DEF[k].name.toLowerCase()===m[1]); if(k) return S(k,'🔄 '+costsOf(l));}
+  if(l==='Seçimi kaldır') return M('✖️','','Bırak');
+  if(l==='← Geri') return M('↩️','','Geri');
+  if(l.startsWith('🚩 Toplanma')) return M('🚩','','Toplanma');
+  if(l==='Noktayı kaldır') return M('🚩','✖','Nokta sil');
+  if(l.startsWith('Sat (')) return M('💰',costsOf(l),'Sat');
+  if(l.startsWith('✖ Sırayı')||l.startsWith('✖ Geliştirmeyi')) return M('🗑️','','Temizle');
+  if((m=l.match(/^➖ (.+) \((\d+)\)$/))&&nameKind(m[1])) return S(nameKind(m[1]),'➖ '+m[2],'Çıkar');
+  if(l.startsWith('🔧 Onar')) return M('🔧',(l.match(/\((\d+)/)||['',''])[1],'Onar');
+  if((m=l.match(/^📤 .*\((\d+)\)/))) return M('📤',m[1],'Çıkar');
+  if((m=l.match(/^👷 Doldur \((\d+)\)/))) return S('villager','＋'+m[1],'Doldur');
+  if(l.startsWith('🦅 Kartal')) return S('eagle',costsOf(l),'Kartal');
+  if(/binaları$/.test(l)) return S(l.includes('Ekonomi')?'house':l.includes('Askeri')?'barracks':'wall','',l.split(' ')[1]);
+  if((m=l.match(/^\S+ Çevreye (.+?) kur/))){const k=Object.keys(DEF).find(k=>DEF[k].name.toLowerCase()===m[1]); if(k) return S(k,'🔄 '+costsOf(l),'Çevreye');}
   if((m=l.match(/^\S+ (.+?) kur \d/))&&nameKind(m[1])) return S(nameKind(m[1]),costsOf(l));
-  if((m=l.match(/^⚡ Hızlı (.+?) \d/))&&nameKind(m[1])) return S(nameKind(m[1]),'⚡ '+costsOf(l));
-  if(l.startsWith('👷 Tüm işçiler')) return S('villager','');
-  if(l.startsWith('⚔️ Tüm ordu')) return S('soldier','');
-  if(l.startsWith('🏠 Saklan')) return S('house','👷');
+  if((m=l.match(/^⚡ Hızlı (.+?) \d/))&&nameKind(m[1])) return S(nameKind(m[1]),'⚡ '+costsOf(l),'Hızlı');
+  if(l.startsWith('👷 Tüm işçiler')) return S('villager','','İşçiler');
+  if(l.startsWith('⚔️ Tüm ordu')) return S('soldier','','Ordu');
+  if(l.startsWith('🏠 Saklan')) return S('house','👷','Saklan');
   for(const k of Object.keys(DEF)) if(DEF[k].name&&(l.startsWith((DEF[k].emoji||'🧱')+' '+DEF[k].name+' ')||l===(DEF[k].emoji||'🧱')+' '+DEF[k].name))
     return S(k,lock+costsOf(l)+(k==='wall'?'/1':''));
   return null;
@@ -2165,7 +2174,8 @@ function reconcilePanel(items){
       el._lab=it.label; const c=it.b?compactLabel(it.label):null;
       el.classList.toggle('ic',!!c); el.classList.toggle('back',it.label==='← Geri'); el.title=c?it.label:'';
       if(c&&(c.e||atlasOK&&SPR_N.includes(c.n))){
-        el.innerHTML=''; if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
+        el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; el.appendChild(nm);
+        if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
         if(c.sub){const sm=document.createElement('small'); sm.textContent=c.sub; el.appendChild(sm);}
       } else {const ic=atlasOK&&it.b?labelSpr(it.label):null;
         if(ic){el.innerHTML=''; const im=document.createElement('img'); im.className='bi'; im.src=sprURL(ic.n,ME,30); el.appendChild(im); el.appendChild(document.createTextNode(ic.rest));}
@@ -2649,6 +2659,7 @@ function uiPlayerUpdate(){
   if(!PL[ME]) return; document.documentElement.style.setProperty('--pc',PCOL[ME]);
   document.querySelectorAll('#nav .ni').forEach(b=>{const u=atlasOK&&sprURL(b.dataset.spr,ME,48); if(u&&!b._ok){b._ok=1; b.innerHTML=`<img src="${u}">`;}});
 }
+let navSel=null;
 const navEls=[...document.querySelectorAll('#nav button')];
 const myVill=()=>{const v=E.filter(e=>e.team===ME&&e.kind==='villager'&&!e.dead&&!e.inside); const idle=v.filter(e=>!e.cmd); return idle.length?idle:v;};
 function navGo(k){
@@ -2662,7 +2673,7 @@ function navGo(k){
     const cur=sel.length===1?bs.indexOf(sel[0]):-1; sel=[bs[(cur+1)%bs.length]]; menuTab=null;
   } else {
     const v=myVill(); if(!v.length){say('İşçin yok'); return;}
-    sel=v; menuTab=k==='eco'?'Ekonomi':k==='def'?'Savunma':null;
+    sel=v; navSel=v.slice(); menuTab=k==='eco'?'Ekonomi':k==='def'?'Savunma':null;
   }
   buildPanel(true);
 }
