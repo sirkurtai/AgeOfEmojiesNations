@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.16</div>
+        <div class="hint" id="verTag">Sürüm 1.17</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -376,6 +376,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
     <div class="lbl">Harita</div>
     <select id="gSize" class="sel"><option value="XS">XS – çok küçük (40)</option><option value="S">S – küçük (56)</option><option value="M" selected>M – orta (72)</option><option value="L">L – büyük (96)</option><option value="XL">XL – çok büyük (120)</option><option value="XXL">XXL – dev (144)</option></select>
     <div id="sizeHint" class="hint"></div>
+    <select id="gMap" class="sel"><option value="random">🎲 Rastgele arazi</option><option value="kingdoms">🏰 Krallıklar (dağ cepleri, nehir, orta ada)</option></select>
     <div class="lbl">Oyuncular</div>
     <div id="slots"></div>
     <div class="grp wrap" id="lobBtns"><button id="addAI">+ 🤖 Bilgisayar</button><button id="addOpen">+ ⏳ Boş yer</button><button id="ffa">Herkes tek</button><button id="twoTeams">2 takım</button></div>
@@ -392,7 +393,9 @@ const DIFFS={
   normal:{gather:1,vill:16,army:10,think:1,towers:1,firstAttack:240},
   zor:{gather:1.35,vill:24,army:8,think:0.5,towers:3,firstAttack:150}
 };
-let CFG={diff:'normal',size:'M'};
+let CFG={diff:'normal',size:'M',map:'random'};
+// Arazi: 0 çimen, 1 tepe, 2 dağ (geçilmez), 3 su (geçilmez), 4 köprü (geçilir, bina kurulmaz)
+const BLK=t=>t===2||t===3;
 let MODE='single', ME=0;                     // single: tek cihaz | host: oda kuran | guest: katılan
 const MAXP=8;
 const CPAL=['#3a7bd5','#d54a3a','#2fa84f','#e0b022','#8e5bd6','#e07b22','#1fb5c4','#e05aa8'];
@@ -564,7 +567,65 @@ function makeBases(order){
   const idx=[]; for(let i=0;i<NP;i++) idx.push(Math.round(i*8/NP)%8);
   PBASE=new Array(NP); order.forEach((p,i)=>{const [x,y]=ring[idx[i]]; PBASE[p]={x,y};});
 }
+// --- "Krallıklar" haritası: dağ cepli üsler, ortada hendekle çevrili tepe adası, köprüler, dereler, tepe yaylaları ---
+function genKingdoms(){
+  for(let tries=0;tries<12;tries++){
+    TER=new Uint8Array(N);
+    const cx=MW/2, cy=MH/2, S=Math.min(MW,MH);
+    const set=(x,y,v)=>{x=Math.floor(x); y=Math.floor(y); if(x>=0&&y>=0&&x<MW&&y<MH) TER[y*MW+x]=v;};
+    const get=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH?TER[y*MW+x]:2;
+    const disk=(px,py,r,v,only)=>{for(let y=Math.floor(py-r);y<=py+r;y++) for(let x=Math.floor(px-r);x<=px+r;x++) if(Math.hypot(x+.5-px,y+.5-py)<=r&&(only==null||get(x,y)===only)) set(x,y,v);};
+    // 1) kenarlarda dağ şeridi
+    for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){const e=Math.min(x,y,MW-1-x,MH-1-y); if(e<1||(e<2&&Math.random()<0.45)) set(x,y,2);}
+    // 2) her üssün arkasında at nalı biçiminde dağ (açık tarafı merkeze bakar)
+    const R=clamp(S*0.15,8.5,14);
+    for(const b of BASES()){
+      const th=Math.atan2(cy-b.y,cx-b.x)+Math.PI;
+      for(let a=-2.55;a<=2.55;a+=0.03){const r0=R+Math.sin(a*3+b.x)*0.6;
+        for(let r=r0;r<r0+1.7;r+=0.5) set(b.x+Math.cos(th+a)*r,b.y+Math.sin(th+a)*r,2);}
+    }
+    // 3) tepe yaylaları (üsler arasında, orta halkada)
+    const hillR=Math.max(1.6,S*0.035), ringR=S*0.3;
+    const hills=[];
+    for(let k=0;k<4;k++){const a=(67.5+90*k)*Math.PI/180; hills.push([cx+Math.cos(a)*ringR,cy+Math.sin(a)*ringR]);}
+    if(S>=72) for(let k=0;k<4;k++){const a=(22.5+90*k)*Math.PI/180; hills.push([cx+Math.cos(a)*ringR*1.05,cy+Math.sin(a)*ringR*1.05]);}
+    for(const [hx,hy] of hills){disk(hx,hy,hillR,1,0); disk(hx+rnd(-1,1),hy+rnd(-1,1),hillR*0.8,1,0);}
+    // 4) orta ada: tepe, çevresinde hendek (su), köprüler
+    const Rc=Math.max(3,S*0.075), W=S>=72?3:2;
+    for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){const d=Math.hypot(x+.5-cx,y+.5-cy); if(d<Rc) set(x,y,1); else if(d<Rc+1+W&&d>=Rc+1) set(x,y,3); else if(d<Rc+1) set(x,y,0);}
+    // 5) dereler: hendekten haritanın kenarına (yalnızca orta ve büyük haritalarda)
+    const streams=S>=72?[22.5,112.5,202.5,292.5]:[];
+    const bridgesAt=[];
+    for(const deg of streams){const a=deg*Math.PI/180, L=S*0.75;
+      let w=0;
+      for(let r=Rc+1+W-0.5;r<L;r+=0.4){w+=rnd(-0.12,0.12); const x=cx+Math.cos(a+w*0.25)*r, y=cy+Math.sin(a+w*0.25)*r;
+        if(get(Math.floor(x),Math.floor(y))===2&&r>S*0.42) break;
+        const nx=-Math.sin(a), ny=Math.cos(a); for(let t=-0.9;t<=0.9;t+=0.45) set(x+nx*t,y+ny*t,3);}
+      bridgesAt.push([a,S*0.24],[a,S*0.4]);
+    }
+    // 6) köprüler: hendek üzerinde üslere doğru, derelerde iki yerde
+    const bridge=(a,r0,r1)=>{const nx=-Math.sin(a), ny=Math.cos(a);
+      for(let r=r0;r<=r1;r+=0.3) for(let t=-0.7;t<=0.7;t+=0.35){const x=cx+Math.cos(a)*r+nx*t, y=cy+Math.sin(a)*r+ny*t; if(get(Math.floor(x),Math.floor(y))===3) set(x,y,4);}};
+    const nb=S>=72?8:4;
+    for(let k=0;k<nb;k++) bridge(k*2*Math.PI/nb+(nb===4?Math.PI/4:0),Rc,Rc+2+W);
+    for(const [a,r] of bridgesAt){   // derenin o noktasında dereye dik köprü
+      const x0=cx+Math.cos(a)*r, y0=cy+Math.sin(a)*r;
+      for(let t=-2.2;t<=2.2;t+=0.3) for(let u=-0.6;u<=0.6;u+=0.3){const x=x0+Math.cos(a+Math.PI/2)*t+Math.cos(a)*u, y=y0+Math.sin(a+Math.PI/2)*t+Math.sin(a)*u; if(get(Math.floor(x),Math.floor(y))===3) set(x,y,4);}
+    }
+    // 7) üslerin çevresi açık
+    for(const b of BASES()) for(let y=0;y<MH;y++) for(let x=0;x<MW;x++){const d=Math.hypot(x+.5-b.x,y+.5-b.y), i=y*MW+x; if(d<6.5&&TER[i]!==0) TER[i]=0; else if(d<R-0.6&&TER[i]===2) TER[i]=0;}
+    REACH=new Uint8Array(N);
+    const q=[idxOf(BASES()[0].x,BASES()[0].y)]; REACH[q[0]]=1;
+    for(let h=0;h<q.length;h++){const c=q[h], qx=c%MW, qy=(c-qx)/MW;
+      for(const [dx,dy] of DIRS){const nx=qx+dx, ny=qy+dy; if(nx<0||ny<0||nx>=MW||ny>=MH) continue; const ni=ny*MW+nx; if(REACH[ni]||BLK(TER[ni])) continue; REACH[ni]=1; q.push(ni);}}
+    if(BASES().every(b=>REACH[idxOf(b.x,b.y)])&&REACH[idxOf(cx,cy)]){MAPX={hills,cx,cy,Rc}; return true;}
+  }
+  return false;
+}
+let MAPX=null;
 function genTerrain(){
+  MAPX=null;
+  if(CFG.map==='kingdoms'&&genKingdoms()) return;
   for(let tries=0;tries<40;tries++){
     TER=new Uint8Array(N);
     const area=MW*MH;
@@ -595,10 +656,10 @@ function genTerrain(){
     // Erişilebilirlik: iki üs birbirine ulaşmalı, haritanın büyük kısmı açık olmalı
     REACH=new Uint8Array(N);
     const q=[idxOf(BASES()[0].x,BASES()[0].y)]; REACH[q[0]]=1; let free=0;
-    for(let i=0;i<N;i++) if(TER[i]!==2) free++;
+    for(let i=0;i<N;i++) if(!BLK(TER[i])) free++;
     for(let h=0;h<q.length;h++){
       const c=q[h], cx=c%MW, cy=(c-cx)/MW;
-      for(const [dx,dy] of DIRS){const nx=cx+dx, ny=cy+dy; if(nx<0||ny<0||nx>=MW||ny>=MH) continue; const ni=ny*MW+nx; if(REACH[ni]||TER[ni]===2) continue; REACH[ni]=1; q.push(ni);}
+      for(const [dx,dy] of DIRS){const nx=cx+dx, ny=cy+dy; if(nx<0||ny<0||nx>=MW||ny>=MH) continue; const ni=ny*MW+nx; if(REACH[ni]||BLK(TER[ni])) continue; REACH[ni]=1; q.push(ni);}
     }
     if(BASES().every(b=>REACH[idxOf(b.x,b.y)])&&q.length>free*0.9) return;
   }
@@ -606,7 +667,7 @@ function genTerrain(){
 function putRes(kind,x,y,amt){
   const ok=(x,y)=>{
     if(x<1||y<1||x>=MW-1||y>=MH-1) return false;
-    const i=y*MW+x; if(TER[i]===2||!REACH[i]) return false;
+    const i=y*MW+x; if(TER[i]>=2||!REACH[i]) return false;
     for(const b of BASES()) if(Math.abs(x+.5-b.x)<3.5&&Math.abs(y+.5-b.y)<3.5) return false;
     return !E.some(e=>isRes(e)&&Math.floor(e.x)===x&&Math.floor(e.y)===y);
   };
@@ -633,7 +694,12 @@ function spawnRes(){
     cluster('stone',...at(45,7.5),5,1.1,220);
     cluster('berry',...at(20,12),5,1.2,125);
   }
-  const extra=Math.round(MW*MH/520);
+  if(MAPX){   // Krallıklar: ortada zengin ada, yaylalarda taş, çevrede ağaç
+    const {hills,cx,cy,Rc}=MAPX;
+    cluster('stone',cx,cy,Math.round(Rc*1.4),Rc*0.55,400); cluster('berry',cx,cy,Math.round(Rc*1.6),Rc*0.95,200);
+    for(const [hx,hy] of hills){cluster('stone',hx,hy,4,1.2,260); cluster('tree',hx,hy,9,3.4,120);}
+  }
+  const extra=Math.round(MW*MH/(MAPX?800:520));
   const kinds=['tree','tree','stone','berry'];
   for(let i=0;i<extra;i++){
     let cx,cy,t=0;
@@ -647,7 +713,7 @@ function spawnRes(){
 function canPlace(kind,tx,ty){
   const s=DEF[kind].size;
   if(tx<0||ty<0||tx+s>MW||ty+s>MH) return false;
-  for(let y=ty;y<ty+s;y++) for(let x=tx;x<tx+s;x++) if(TER[y*MW+x]===2) return false;
+  for(let y=ty;y<ty+s;y++) for(let x=tx;x<tx+s;x++) if(TER[y*MW+x]>=2) return false;
   for(const e of E){
     if(e.dead||isUnit(e)||e.kind==='eagle') continue;
     if(hasRect(e)){const es=DEF[e.kind].size; if(tx<e.tx+es&&e.tx<tx+s&&ty<e.ty+es&&e.ty<ty+s) return false;}
@@ -755,7 +821,7 @@ function sell(b){
 // Dağlar ve binalar engel. Kapı yalnızca rakibi durdurur. Ağaçlar, taşlar ve tarlalar geçilebilir.
 function buildBlocked(){
   const base=new Uint8Array(N);
-  for(let i=0;i<N;i++) if(TER[i]===2) base[i]=1;
+  for(let i=0;i<N;i++) if(BLK(TER[i])) base[i]=1;
   const gates=[];
   for(const e of E){
     if(e.dead||!isB(e)) continue;
@@ -1958,6 +2024,20 @@ function drawTile(x,y){
   else if(t===1){
     g.fillStyle=(x+y)%2?'#7d8f46':'#768741'; g.fillRect(sx,sy,TILE+1,TILE+1);
     g.fillStyle='rgba(255,255,255,.08)'; g.beginPath(); g.ellipse(sx+TILE/2,sy+TILE*0.6,TILE*0.42,TILE*0.22,0,Math.PI,0); g.fill();
+  } else if(t===3||t===4){
+    const T=animClock/1000;
+    g.fillStyle=(x+y)%2?'#2f7fc4':'#2c79bb'; g.fillRect(sx,sy,TILE+1,TILE+1);
+    if(AQ()>=1){g.strokeStyle='rgba(255,255,255,.28)'; g.lineWidth=2; for(let k=0;k<2;k++){const yy=sy+TILE*(0.3+0.4*k)+Math.sin(T*1.6+x*0.9+k)*3; g.beginPath(); g.moveTo(sx+4,yy); g.quadraticCurveTo(sx+TILE/2,yy-4,sx+TILE-4,yy); g.stroke();}}
+    // kıyı: komşu kara ise açık kenar
+    const L=(dx,dy)=>{const nx=x+dx, ny=y+dy; return nx>=0&&ny>=0&&nx<MW&&ny<MH&&TER[ny*MW+nx]<2;};
+    g.fillStyle='rgba(210,190,130,.55)'; if(L(0,-1)) g.fillRect(sx,sy,TILE,4); if(L(0,1)) g.fillRect(sx,sy+TILE-4,TILE,4); if(L(-1,0)) g.fillRect(sx,sy,4,TILE); if(L(1,0)) g.fillRect(sx+TILE-4,sy,4,TILE);
+    if(t===4){   // köprü: tahta kalaslar, geçiş yönüne dik
+      const W_=(dx,dy)=>{const nx=x+dx, ny=y+dy; return nx>=0&&ny>=0&&nx<MW&&ny<MH&&TER[ny*MW+nx]===3;};
+      const vert=W_(-1,0)||W_(1,0);   // yanlarda su: yol dikey
+      g.fillStyle='#9a6a38'; g.fillRect(sx,sy,TILE+1,TILE+1); g.strokeStyle='#6b4520'; g.lineWidth=2;
+      for(let k=1;k<4;k++){g.beginPath(); if(vert){g.moveTo(sx,sy+k*TILE/4); g.lineTo(sx+TILE,sy+k*TILE/4);} else {g.moveTo(sx+k*TILE/4,sy); g.lineTo(sx+k*TILE/4,sy+TILE);} g.stroke();}
+      g.fillStyle='#5a3a1a'; if(vert){if(W_(-1,0)) g.fillRect(sx,sy,4,TILE); if(W_(1,0)) g.fillRect(sx+TILE-4,sy,4,TILE);} else {if(W_(0,-1)) g.fillRect(sx,sy,TILE,4); if(W_(0,1)) g.fillRect(sx,sy+TILE-4,TILE,4);}
+    }
   } else {
     g.fillStyle='#6b6660'; g.fillRect(sx,sy,TILE+1,TILE+1);
   }
@@ -2021,7 +2101,7 @@ function drawMini(){
   const W=110, sx=W/MW, sy=W/MH;
   // Arazi ve sis tek bir küçük görüntü olarak (her karede binlerce kare çizmek yerine)
   if(!miniBuf||miniBuf.width!==MW){miniBuf=document.createElement('canvas'); miniBuf.width=MW; miniBuf.height=MH; miniImg=miniBuf.getContext('2d').createImageData(MW,MH); miniPx=new Uint32Array(miniImg.data.buffer);}
-  for(let i=0;i<N;i++) miniPx[i]=!expl[i]?0xff000000:(TER[i]===2?0xff7c848a:TER[i]===1?0xff3f8776:0xff336b3f)-(vis[i]?0:0x00121212);
+  for(let i=0;i<N;i++) miniPx[i]=!expl[i]?0xff000000:(TER[i]===2?0xff7c848a:TER[i]===1?0xff3f8776:TER[i]===3?0xffc47f2f:TER[i]===4?0xff326496:0xff336b3f)-(vis[i]?0:0x00121212);
   miniBuf.getContext('2d').putImageData(miniImg,0,0);
   mg.imageSmoothingEnabled=false; mg.drawImage(miniBuf,0,0,W,W);
   for(const e of E){
@@ -3131,7 +3211,7 @@ $('setBtn').onclick=()=>openSettings();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).style.display='none';});
 $('board').onclick=e=>{if(e.target===$('board')) $('board').style.display='none';};
 applyUI();
-function broadcastLobby(){if(MODE==='host'){LOBBY.size=CFG.size; fixSlots(); for(const tok of GUESTS.keys()) sendTo(tok,{type:'lobby',L:LOBBY});} showLobby();}
+function broadcastLobby(){if(MODE==='host'){LOBBY.size=CFG.size; LOBBY.map=CFG.map; fixSlots(); for(const tok of GUESTS.keys()) sendTo(tok,{type:'lobby',L:LOBBY});} showLobby();}
 const freeCol=(except)=>{for(let c=0;c<CPAL.length;c++) if(!LOBBY.slots.some((s,i)=>i!==except&&s.col===c)) return c; return 0;};
 function fixSlots(){const me=LOBBY.slots.find(x=>x.type==='me'); if(me) me.name=UIO.name||'';
 LOBBY.slots.forEach((s,i)=>{if(s.col==null||LOBBY.slots.some((t,j)=>j<i&&t.col===s.col)) s.col=freeCol(i); if(!s.nat) s.nat='default';});}
@@ -3146,6 +3226,7 @@ function showLobby(){
   if(editable) fixSlots();
   $('lobTitle').textContent=MODE==='single'?'🤖 Tek oyunculu':MODE==='host'?'🏠 Oda':'🌐 Odaya katıldın';
   $('gSize').value=editable?CFG.size:LOBBY.size; $('gSize').disabled=!editable;
+  $('gMap').value=editable?CFG.map:(LOBBY.map||'random'); $('gMap').disabled=!editable;
   const n=LOBBY.slots.filter(s=>s.type!=='open').length;
   $('sizeHint').textContent=`${LOBBY.slots.length} oyuncu için önerilen harita: ${SIZE_HINT[Math.max(2,LOBBY.slots.length)]}`;
   const ae=document.activeElement, keepFocus=ae&&ae.classList&&ae.classList.contains('nameIn'), caret=keepFocus?ae.selectionStart:0;
@@ -3268,6 +3349,7 @@ if(standalone) document.getElementById('fsMenu').style.display='none';
 
 // --- Menü --------------------------------------------------------------------------------
 $('gSize').onchange=()=>{CFG.size=$('gSize').value; broadcastLobby();};
+$('gMap').onchange=()=>{CFG.map=$('gMap').value; broadcastLobby();};
 $('soloBtn').onclick=()=>{MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'normal',team:1,col:1,nat:'default'}]}; lobStatus(''); showLobby();};
 $('hostBtn').onclick=()=>{hostRoom();};
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim(); const s=loadSession(); joinRoom(c,s&&s.code===c?s.tok:null);};

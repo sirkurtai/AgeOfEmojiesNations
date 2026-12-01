@@ -94,3 +94,11 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 ## Geliştirmeler (seviye üst sınırları)
 - Demirci: Silahlar 5 (+%20/seviye → +%100), Zırh 4 (+%25 → +%100), Okçuluk 5 (+1 menzil), Duvar güçlendirme 1 (×2).
 - Teknoloji Kışlası: Mimarlık 4 (toplam %30, %60, %85, %100), Eğitim 4 (+%25 → +%100), Aletler 5 (+%20 → +%100), Sepetler 2 (10 → 20), Bereket 5 (teslim edilen kaynak ×2,5 / ×3,5 / ×4,25 / ×4,75 / ×5).
+
+## 🏰 Krallıklar haritası (Sürüm 1.17)
+Lobide **Harita → 🏰 Krallıklar** seçilir (yalnız kurucu değiştirir).
+- Her oyuncu, açık tarafı merkeze bakan at nalı şeklinde bir **dağ cebinde** başlar.
+- Ortada **hendekle çevrili tepe adası** var: zengin taş ve meyve; adaya **köprülerden** geçilir.
+- Büyük haritalarda (M+) merkezden dışarı akan **dereler** haritayı 4 bölgeye ayırır; her derede 2 köprü.
+- Oyuncular arasında taş ve ağaçlı **tepe yaylaları** var (tepede menzil/görüş avantajı).
+- Su geçilemez ve üstüne bina kurulamaz; köprüler yürünebilir.
