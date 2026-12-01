@@ -83,10 +83,14 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 - Oyun, bütün oyuncular merkezini kurana kadar bekler; sonra 3-2-1-BAŞLA! geri sayımıyla başlar.
 
 ## Kudret Macunu 🍆
-- Macun Kazanı (Ekonomi binaları, 200🪵 150🪨): her oyuncu en fazla 1 tane kurar; 60 sn'de 1🍆 üretir.
+- Kudret Macunu Kazanı (Ekonomi binaları, 200🪵 150🪨): her oyuncu en fazla 1 tane kurar; 60 sn'de 1🍆 üretir.
 - Düşman kazanı yıkamaz, can bitince ele geçirir (%40 canla).
 - Kullanımı: inşaatın altındaki "⚡ HEMEN BİTİR" ve üretimdeki tesisin altındaki 🍆 düğmesi. Bedel: kalan her 20 sn için 1🍆 (en az 1).
 - Depo: merkez ya da kazan seçiliyken 📥 Depola / 📤 Depodan al (5'er). Depo bu cihazda saklanır ve sonraki oyunlarda kullanılır; oyun bitince eldeki macun kendiliğinden depoya gider.
 
 ## Gruplar
 - Birimleri seç, panelde 🔢 Grupla. Gruplar mini haritanın sağ altında 1'den 9'a sıralanır. Numaraya dokun: grubu seç; çift dokun: grubun yanına git.
+
+## Geliştirmeler (seviye üst sınırları)
+- Demirci: Silahlar 5 (+%20/seviye → +%100), Zırh 4 (+%25 → +%100), Okçuluk 5 (+1 menzil), Duvar güçlendirme 1 (×2).
+- Teknoloji Kışlası: Mimarlık 4 (toplam %30, %60, %85, %100), Eğitim 4 (+%25 → +%100), Aletler 5 (+%20 → +%100), Sepetler 2 (10 → 20), Bereket 5 (teslim edilen kaynak ×2,5 / ×3,5 / ×4,25 / ×4,75 / ×5).

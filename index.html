@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.15</div>
+        <div class="hint" id="verTag">Sürüm 1.16</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -412,7 +412,7 @@ let NP=2, ALLY=[0,1], PL=[{kind:'me'},{kind:'ai',diff:'normal'}], defeated=[fals
 const isEnemy=(a,b)=>a>=0&&b>=0&&ALLY[a]!==ALLY[b];
 const allyOf=t=>t<0?ALLY[ME]:ALLY[t];
 const alliances=()=>[...new Set(ALLY.slice(0,NP))];
-const newUP=()=>({atk:0,hp:0,range:0,wall:0,build:0,train:0,gather:0,carry:0});
+const newUP=()=>({atk:0,hp:0,range:0,wall:0,build:0,train:0,gather:0,carry:0,yield:0});
 let cdT=null, cdShown=null, tcPend=[true,false], winner=-1, COMBATS=[[],[],[],[],[],[],[],[]];
 let MW=56, MH=56, N=MW*MH;
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -441,7 +441,7 @@ const DEF={
   archer:{name:'Okçu',emoji:'🏹',hp:40,spd:2.4,range:4.5,atk:6,cd:1.2,t:10,cost:{f:50,w:30},trainIn:'barracks'},
   cavalry:{name:'Atlı',emoji:'🏇',hp:100,spd:4,range:1.3,atk:9,cd:1,t:15,cost:{f:80,w:40},trainIn:'stable'},
   artillery:{name:'Topçu',emoji:'💣',hp:80,spd:1.3,range:5,atk:12,bAtk:30,cd:3,t:20,cost:{f:100,w:80},trainIn:'workshop'},
-  kazan:{name:'Macun Kazanı',emoji:'🍆',size:2,hp:300,buildT:40,cost:{w:200,s:150}},
+  kazan:{name:'Kudret Macunu Kazanı',emoji:'🍆',size:2,hp:300,buildT:40,cost:{w:200,s:150}},
   temple:{name:'İbadethane',emoji:'⛪',size:3,hp:350,buildT:35,cost:{w:150,s:150},req:'barracks'},
   priest:{name:'Rahip',emoji:'🙏',hp:35,spd:1.8,range:4,heal:4,hcd:1,t:22,cost:{f:150,s:60},trainIn:'temple'},
   tree:{emoji:'🌳',hp:1}, berry:{emoji:'🫐',hp:1}, stone:{emoji:'🪨',hp:1}
@@ -457,13 +457,14 @@ const GARR={tc:15,tower:5,house:5};           // içine saklanabilecek işçi sa
 const HOUSE_POP=[5,25,50];                      // ev kademe kapasiteleri
 const HOUSE_UP=[{w:125},{w:1250}];              // 1. kademe: evin 5 katı, 2. kademe: bunun 10 katı
 const RESEARCH={
-  atk:{at:'blacksmith',name:'Silahlar',desc:'saldırı +%20',max:2,cost:l=>({f:150*(l+1),w:100*(l+1)}),t:25},
-  hp:{at:'blacksmith',name:'Zırh',desc:'can +%25',max:2,cost:l=>({f:150*(l+1),s:100*(l+1)}),t:25},
-  range:{at:'blacksmith',name:'Okçuluk',desc:'menzil +1 (okçu, topçu, kule, merkez, ev)',max:3,cost:l=>({w:200*(l+1),f:100*(l+1)}),t:25},
+  atk:{at:'blacksmith',name:'Silahlar',desc:'saldırı +%20',max:5,cost:l=>({f:150*(l+1),w:100*(l+1)}),t:25},
+  hp:{at:'blacksmith',name:'Zırh',desc:'can +%25',max:4,cost:l=>({f:150*(l+1),s:100*(l+1)}),t:25},
+  range:{at:'blacksmith',name:'Okçuluk',desc:'menzil +1 (okçu, topçu, kule, merkez, ev)',max:5,cost:l=>({w:200*(l+1),f:100*(l+1)}),t:25},
   wall:{at:'blacksmith',name:'Duvar güçlendirme',desc:'duvar ve kapı canı ×2',max:1,cost:()=>({s:250}),t:30},
-  build:{at:'techlab',name:'Mimarlık',desc:'inşaat hızı +%30',max:2,cost:l=>({w:200*(l+1),s:50*(l+1)}),t:25},
-  train:{at:'techlab',name:'Eğitim',desc:'köylü ve asker üretim hızı +%25',max:2,cost:l=>({f:200*(l+1),w:100*(l+1)}),t:25},
-  gather:{at:'techlab',name:'Aletler',desc:'toplama hızı +%20',max:2,cost:l=>({f:150*(l+1),w:150*(l+1)}),t:25},
+  build:{at:'techlab',name:'Mimarlık',desc:'inşaat hızı',dsc:l=>'inşaat hızı +%'+[30,30,25,15][l]+' (toplam %'+[30,60,85,100][l]+')',max:4,cost:l=>({w:200*(l+1),s:50*(l+1)}),t:25},
+  train:{at:'techlab',name:'Eğitim',desc:'köylü ve asker üretim hızı +%25',max:4,cost:l=>({f:200*(l+1),w:100*(l+1)}),t:25},
+  gather:{at:'techlab',name:'Aletler',desc:'toplama hızı +%20',max:5,cost:l=>({f:150*(l+1),w:150*(l+1)}),t:25},
+  yield:{at:'techlab',name:'Bereket',desc:'kaynak verimi',dsc:l=>'kaynak verimi +%'+[150,100,75,50,25][l]+' (toplam ×'+YIELDF[l+1]+')',max:5,cost:l=>({f:250*(l+1),w:250*(l+1),s:100*(l+1)}),t:30},
   carry:{at:'techlab',name:'Sepetler',desc:'taşıma kapasitesi +5',max:2,cost:l=>({w:150*(l+1),f:50*(l+1)}),t:20}
 };
 let UP=[newUP(),newUP()];
@@ -514,10 +515,11 @@ const blockedAt=(x,y)=>x<0||y<0||x>=MW||y>=MH||BL[Math.floor(y)*MW+Math.floor(x)
 const blOf=t=>BLS[allyOf(t)];
 const blockedT=(x,y,t)=>x<0||y<0||x>=MW||y>=MH||blOf(t)[Math.floor(y)*MW+Math.floor(x)]===1;
 const ICON={f:'🍞',w:'🪵',s:'🪨',k:'🍆'};
+const YIELDF=[1,2.5,3.5,4.25,4.75,5];               // Bereket: teslim edilen kaynak çarpanı (azalan artışlarla ×5'e kadar)
 // --- Kudret Macunu: kazanda yavaş üretilir, inşaatı/üretimi anında bitirir, oyunlar arası depolanır
 const KAZAN_T=60;                                  // kazan 60 sn'de 1 macun üretir
 const kCost=sec=>Math.max(1,Math.ceil(sec/20));    // kalan her 20 sn için 1 macun (en az 1)
-const siteLeft=b=>(1-b.prog)*DEF[b.kind].buildT/(1+0.3*(UP[b.team]?UP[b.team].build:0));
+const siteLeft=b=>(1-b.prog)*DEF[b.kind].buildT/buildMul(b.team);
 function rushKCost(b){if(!b) return 0; if(!b.built) return kCost(siteLeft(b)); if(b.q&&b.q.length) return kCost(b.q[0].t); return 0;}
 const bankGet=()=>{try{return Math.max(0,parseInt(localStorage.getItem('aoen-bank')||'0',10)||0);}catch(e){return 0;}};
 function bankAdd(n){try{localStorage.setItem('aoen-bank',String(Math.max(0,bankGet()+n)));}catch(e){} hudKey='';}
@@ -691,7 +693,7 @@ function doPlace(T,c){
   const vs=(c.ids||[]).map(byId).filter(v=>v&&v.team===T&&v.kind==='villager');
   const allV=()=>E.filter(v=>v.team===T&&v.kind==='villager'&&!v.dead);
   if(d.req&&!hasBuilt(T,d.req)){tell(T,DEF[d.req].name+' gerekli'); return;}
-  if(kind==='kazan'&&E.some(e=>e.kind==='kazan'&&e.team===T&&!e.dead)){tell(T,'En fazla 1 Macun Kazanı kurabilirsin'); return;}
+  if(kind==='kazan'&&E.some(e=>e.kind==='kazan'&&e.team===T&&!e.dead)){tell(T,'En fazla 1 Kudret Macunu Kazanı kurabilirsin'); return;}
   if(!canPay(T,d.cost)){tell(T,'Kaynak yetersiz'); return;}
   if(kind==='gate'){
     const w=wallAt(T,tx,ty);
@@ -1016,7 +1018,7 @@ function gatherStep(u,c,dt){
     trackProgress(u,rectDist(u,dp));
     const rs=moveTo(u,dp.x,dp.y,dt,DEF[dp.kind].size/2+0.9,'d'+dp.id);
     if(rs==='arrived'||rectDist(u,dp)<=1.2){
-      res[u.team][u.ct]+=u.carry*(PL[u.team]&&PL[u.team].kind==='ai'?DIFFS[PL[u.team].diff].gather:1); u.carry=0; u.deliv=(u.deliv||0)+1;
+      res[u.team][u.ct]+=u.carry*YIELDF[Math.min(5,UP[u.team].yield|0)]*(PL[u.team]&&PL[u.team].kind==='ai'?DIFFS[PL[u.team].diff].gather:1); u.carry=0; u.deliv=(u.deliv||0)+1;
       setState(u,'go');
     }
     return;
@@ -1255,6 +1257,8 @@ function shoot(from,t,dmg){
   FX.push({type:'arrow',x:from.x+rnd(-.5,.5),y:from.y-0.6+rnd(-.3,.3),tx:t.x,ty:t.y,tid:t.id,dmg,src:from.kind,st:from.team,t:0,T:Math.max(0.15,dist(from,t)/spd)});
 }
 const atkMul=t=>t>=0?1+0.2*UP[t].atk:1;
+const BUILDF=[1,1.3,1.6,1.85,2];                     // Mimarlık: %30, %60, %85, %100
+const buildMul=t=>t>=0&&UP[t]?BUILDF[Math.min(4,UP[t].build|0)]:1;
 function queueResearch(b,r){
   const R0=RESEARCH[r], lvl=UP[b.team][r], c=R0.cost(lvl);
   if(R0.at!==b.kind||lvl>=R0.max||researching(b.team,r)||!canPay(b.team,c)) return false;
@@ -1306,7 +1310,7 @@ function update(dt){
     if(!isB(b)||b.dead||b.built) continue;
     let n=0;
     for(const v of E) if(v.kind==='villager'&&v.team===b.team&&!v.dead&&v.cmd&&v.cmd.type==='build'&&v.cmd.id===b.id&&rectDist(v,b)<=1.4) n++;
-    if(n) b.prog=Math.min(1,b.prog+dt/DEF[b.kind].buildT*Math.min(n,3)*(1+0.3*UP[b.team].build));
+    if(n) b.prog=Math.min(1,b.prog+dt/DEF[b.kind].buildT*Math.min(n,3)*buildMul(b.team));
     b.hp=Math.max(1,Math.round(b.maxhp*b.prog));
     if(b.prog>=1){b.built=true; b.hp=b.maxhp; if(!isWall(b)&&!isPlot(b)&&PL[b.team]&&PL[b.team].kind!=='ai') tell(b.team,`${DEF[b.kind].name} tamamlandı`,2000);}
   }
@@ -2429,7 +2433,7 @@ function panelItems(btn,info,btnTail){
         const lvl=UP[ME][r];
         if(lvl>=R0.max){info(`${R0.name}: en üst seviye (${lvl})`); continue;}
         const busy=researching(ME,r);
-        btn(`${R0.name} ${lvl+1}: ${R0.desc} ${costText(R0.cost(lvl))}${busy?' (sırada)':''}`,()=>A({t:'research',r}),!busy&&canPay(ME,R0.cost(lvl)));
+        btn(`${R0.name} ${lvl+1}: ${R0.dsc?R0.dsc(lvl):R0.desc} ${costText(R0.cost(lvl))}${busy?' (sırada)':''}`,()=>A({t:'research',r}),!busy&&canPay(ME,R0.cost(lvl)));
       }
       btnTail('✖ Geliştirmeyi iptal',()=>A({t:'cancelr'}),b.q.length>0);
     }
