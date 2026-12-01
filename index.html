@@ -101,6 +101,15 @@ select.sel{width:auto;min-width:220px;font-size:16px}
 #groups button.on{box-shadow:0 0 0 3px #fff,0 0 12px #ffd34d}
 #groups button small{position:absolute;right:2px;bottom:0;font-size:10px;font-weight:800}
 .hk{font-weight:800}
+button.red2{background:linear-gradient(#ff6b5b,#c62a1d 60%,#a11e14);border-color:#ffb3a8;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #5e0f09}
+button.gold2{background:linear-gradient(#ffd667,#e0a326 55%,#c78a14);border-color:#fff0b0;color:#3a2600;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #7a5208}
+.sbtns button.ask{animation:askp .5s infinite alternate}@keyframes askp{to{filter:brightness(1.3)}}
+.snav{overflow-y:auto}
+#settings .sgame{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:6px}
+#settings .sgame button{display:flex;align-items:center;gap:8px;justify-content:flex-start;font-size:clamp(13px,1.8vw,18px);padding:8px 10px}
+#settings .sgame button:disabled{opacity:.45}
+#settings .snav .sgame button.gold2{background:linear-gradient(#ffd667,#e0a326 55%,#c78a14);border-color:#fff0b0;color:#3a2600;text-shadow:none}
+#settings .snav .sgame button.red2{background:linear-gradient(#ff6b5b,#c62a1d 60%,#a11e14);border-color:#ffb3a8;color:#fff}
 #optVol{margin-left:auto;width:min(260px,45%);accent-color:#f0c255}
 #endOv{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.6);opacity:0;transition:opacity .5s}
 #endOv.on{opacity:1}
@@ -282,6 +291,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
       <button data-tab="ctl">🎮<span>Kontroller</span></button>
       <button data-tab="mp">👥<span>Çok Oyunculu</span></button>
       <button data-tab="acc">👤<span>Hesap</span></button>
+      <div class="sgame"><button id="gRestart" class="gold2">🔄<span>Yeniden Başlat</span></button><button id="gExit" class="red2">🚪<span>Çıkış</span></button></div>
     </div>
     <div class="spane">
       <div class="tab" data-tab="vis">
@@ -355,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.14</div>
+        <div class="hint" id="verTag">Sürüm 1.15</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2771,6 +2781,7 @@ function startGuestGame(o){
   TER=Uint8Array.from(o.TER,c=>+c); REACH=Uint8Array.from(o.REACH,c=>+c);
   tcPend=o.tcPend; defeated=o.def; revealBase(ME); buildBlocked();
   hideMenu(); lastSnapAt=performance.now();
+  if(wasStarted&&o.restart){$('endOv').style.display='none'; endShown=null; cdShown=null; GROUPS=[]; startPlacingTC(); say('🔄 Kurucu oyunu yeniden başlattı. Merkezini kur.',5000); buildPanel(true); return;}
   if(wasStarted){cam.x=keepCam.x; cam.y=keepCam.y; placing=tcPend[ME]?'tc':null; hideBanner(); say('Yeniden bağlandın, oyun devam ediyor',3000); return;}
   started=true;
   if(tcPend[ME]) startPlacingTC(); else {const b=BASES()[ME]; cam.x=b.x*TILE-VW/Z/2; cam.y=b.y*TILE-VH/Z/2; clampCam();}
@@ -2964,6 +2975,29 @@ function groupsRender(){
     box.appendChild(b);
   }
 }
+// Yeniden başlat / çıkış (Ayarlar): ikinci dokunuşla onaylanır
+function askTwice(el,label,ask,fn){
+  if(el._ask&&performance.now()-el._ask<4000){el._ask=0; el.classList.remove('ask'); el.innerHTML=label; fn(); return;}
+  el._ask=performance.now(); el.innerHTML=ask; el.classList.add('ask');
+  setTimeout(()=>{if(el._ask&&performance.now()-el._ask>=3900){el._ask=0; el.classList.remove('ask'); el.innerHTML=label;}},4000);
+}
+function restartGame(){
+  if(MODE==='guest'){say('Oyunu yalnızca odayı kuran yeniden başlatabilir',2500); return;}
+  closeSettings(); $('endOv').style.display='none'; $('endOv').classList.remove('on'); endShown=null; GROUPS=[]; groupsRender();
+  const list=LOBBY.slots.filter(s=>s.type!=='open'); fixSlots();
+  setupPlayers(list.map(s=>({kind:s.type,diff:s.diff,tok:s.tok,team:s.team,col:s.col,nat:s.nat})));
+  ME=list.findIndex(s=>s.type==='me');
+  list.forEach((s,p)=>{if(s.type==='guest'){const g=GUESTS.get(s.tok); if(g) g.p=p;}});
+  init(); started=true; cdShown=null;
+  if(MODE==='host') for(const [tok,g] of GUESTS) if(g.p!=null){sendTo(tok,Object.assign(initMsg(g.p),{restart:true})); sendTo(tok,snapFor(g));}
+  say('🔄 Oyun yeniden başladı. Merkezini kur.',4000); buildPanel(true);
+}
+function exitGame(){
+  if(MODE==='host') try{netSend({type:'msg',text:'🚪 Kurucu oyundan çıktı. Oyun bitti.',ms:1e9});}catch(e){}
+  forgetSession(); setTimeout(()=>location.reload(),MODE==='host'?300:0);
+}
+$('gRestart').onclick=()=>askTwice($('gRestart'),'🔄<span>Yeniden Başlat</span>','❓<span>Emin misin? Tekrar bas</span>',restartGame);
+$('gExit').onclick=()=>askTwice($('gExit'),'🚪<span>Çıkış</span>','❓<span>Emin misin? Tekrar bas</span>',exitGame);
 // Zafer ve yenilgi ekranı
 let endShown=null;
 function showEnd(win){
@@ -3026,9 +3060,10 @@ function zoomBy(f){const cx=cam.x+VW/Z/2, cy=cam.y+VH/Z/2; Z=clamp(Z*f,0.55,1.9)
 // Ayarlar penceresi
 let aqPick=null, aqOpen=null, aqRaf=0;
 const AQN={off:'Kapalı',low:'Düşük',med:'Orta',high:'Yüksek'};
-function setTab(t){document.querySelectorAll('#settings .snav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); document.querySelectorAll('#settings .tab').forEach(d=>d.style.display=d.dataset.tab===t?'':'none'); if(t==='mp') fillMp(); if(t==='acc') fillAcc();}
-document.querySelectorAll('#settings .snav button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function setTab(t){document.querySelectorAll('#settings .snav button[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); document.querySelectorAll('#settings .tab').forEach(d=>d.style.display=d.dataset.tab===t?'':'none'); if(t==='mp') fillMp(); if(t==='acc') fillAcc();}
+document.querySelectorAll('#settings .snav button[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 function openSettings(tab){
+  const rs=$('gRestart'); rs.disabled=MODE==='guest'; rs.title=MODE==='guest'?'Yalnızca odayı kuran yeniden başlatabilir':'';
   aqPick=aqOpen=ANIMQ;
   document.querySelectorAll('#settings input[name=aq]').forEach(r=>{r.checked=r.value===ANIMQ; r.onchange=()=>{aqPick=r.value; if(UIO.live) setAnimQ(aqPick); showPick();};});
   const im=atlasOK?sprURL('villager',ME>=0&&PL[ME]?ME:-1,96):''; document.querySelectorAll('#settings .qi').forEach(x=>{x.src=im; x.style.visibility=im?'':'hidden';});
