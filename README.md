@@ -78,3 +78,15 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 
 ## Hareketli parçalar
 - Mancınık (varsayılan millet) ve top arabası (diğer milletler): gövde + ayrı tekerlek katmanı; tekerlek yalnızca hareket ederken, yola orantılı döner; geri giderken ters. Değirmen (varsayılan millet): pervane ayrı katmanda sürekli döner. Kaynak: `assets/sprites/default/vehicles/`, araç: `tools/parts/mk.py`.
+
+## Başlangıç geri sayımı
+- Oyun, bütün oyuncular merkezini kurana kadar bekler; sonra 3-2-1-BAŞLA! geri sayımıyla başlar.
+
+## Kudret Macunu 🍆
+- Macun Kazanı (Ekonomi binaları, 200🪵 150🪨): her oyuncu en fazla 1 tane kurar; 60 sn'de 1🍆 üretir.
+- Düşman kazanı yıkamaz, can bitince ele geçirir (%40 canla).
+- Kullanımı: inşaatın altındaki "⚡ HEMEN BİTİR" ve üretimdeki tesisin altındaki 🍆 düğmesi. Bedel: kalan her 20 sn için 1🍆 (en az 1).
+- Depo: merkez ya da kazan seçiliyken 📥 Depola / 📤 Depodan al (5'er). Depo bu cihazda saklanır ve sonraki oyunlarda kullanılır; oyun bitince eldeki macun kendiliğinden depoya gider.
+
+## Gruplar
+- Birimleri seç, panelde 🔢 Grupla. Gruplar mini haritanın sağ altında 1'den 9'a sıralanır. Numaraya dokun: grubu seç; çift dokun: grubun yanına git.
