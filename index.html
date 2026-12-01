@@ -87,10 +87,8 @@ select.sel{width:auto;min-width:220px;font-size:16px}
 #menu .lbl{color:#ffe7a6!important;font-weight:800;text-shadow:0 1px 2px #000;margin:0!important}
 #menu .hint{color:#cfdcf5!important;opacity:.85}
 #menu select.sel{background-color:#24406f;border:2px solid #4f74b0;border-radius:12px;min-width:200px}
-#menu .namebox{display:flex;align-items:center;gap:8px;background:rgba(10,20,44,.55);border:2px solid var(--gold);border-radius:14px;padding:4px 10px}
-#menu .namebox span{font-size:22px}
-#nameMenu{flex:1;min-width:0;font-size:19px;font-weight:800;padding:8px 6px;border:none;background:transparent;color:#ffe7a6;outline:none}
-#nameMenu::placeholder{color:#9fb1cf;font-weight:600}
+#menu .slot input.nameIn{flex:1;min-width:0;font-size:16px;font-weight:800;padding:7px 10px;border:2px solid var(--gold);border-radius:10px;background:rgba(10,20,44,.6);color:#ffe7a6;outline:none}
+#menu .slot input.nameIn::placeholder{color:#9fb1cf;font-weight:600}
 #codeIn{border:2px solid #4f74b0!important;background:#10203a!important;border-radius:12px!important}
 #menu #slots .slot{background:linear-gradient(#22345a,#18284a);border:2px solid #3d5684;border-radius:14px}
 #menu #lobBtns button{font-size:14px}
@@ -318,7 +316,6 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
     <div class="mtitle"><span class="crest"><svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 18-17 21C11 41 3 34 3 23z" fill="#2f6fe0" stroke="#f3c552" stroke-width="3"/><text x="20" y="29" text-anchor="middle" font-size="20" fill="#ffe08a">⚜</text></svg></span><h1>Age of Emojies<small>NATIONS</small></h1></div>
     <div class="mcols">
       <div class="mcol">
-        <div class="namebox"><span>👤</span><input id="nameMenu" maxlength="14" placeholder="Oyuncu adın" autocomplete="off" autocapitalize="words"></div>
         <button id="soloBtn" class="big"><b>🤖</b>Tek oyunculu</button>
         <button id="hostBtn" class="big blue"><b>🏠</b>Oda kur <small>(arkadaşlarla)</small></button>
         <button id="resumeBtn" class="big gold" style="display:none"></button>
@@ -2837,9 +2834,6 @@ $('setBtn').onclick=()=>openSettings();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).style.display='none';});
 $('board').onclick=e=>{if(e.target===$('board')) $('board').style.display='none';};
 applyUI();
-// Ana sayfada oyuncu adı: bu cihazda saklanır, lobide ve oyunda (sol üst) görünür
-$('nameMenu').value=UIO.name||'';
-$('nameMenu').oninput=()=>{UIO.name=$('nameMenu').value.replace(/[<>]/g,'').trim().slice(0,14); saveUI(); applyUI(); if($('nameIn')) $('nameIn').value=UIO.name;};
 function broadcastLobby(){if(MODE==='host'){LOBBY.size=CFG.size; fixSlots(); for(const tok of GUESTS.keys()) sendTo(tok,{type:'lobby',L:LOBBY});} showLobby();}
 const freeCol=(except)=>{for(let c=0;c<CPAL.length;c++) if(!LOBBY.slots.some((s,i)=>i!==except&&s.col===c)) return c; return 0;};
 function fixSlots(){const me=LOBBY.slots.find(x=>x.type==='me'); if(me) me.name=UIO.name||'';
@@ -2857,6 +2851,7 @@ function showLobby(){
   $('gSize').value=editable?CFG.size:LOBBY.size; $('gSize').disabled=!editable;
   const n=LOBBY.slots.filter(s=>s.type!=='open').length;
   $('sizeHint').textContent=`${LOBBY.slots.length} oyuncu için önerilen harita: ${SIZE_HINT[Math.max(2,LOBBY.slots.length)]}`;
+  const ae=document.activeElement, keepFocus=ae&&ae.classList&&ae.classList.contains('nameIn'), caret=keepFocus?ae.selectionStart:0;
   const box=$('slots'); box.innerHTML='';
   LOBBY.slots.forEach((s,i)=>{
     const row=document.createElement('div'); row.className='slot';
@@ -2865,6 +2860,12 @@ function showLobby(){
     const name=document.createElement('span'); name.className='sname';
     const mine=(MODE!=='guest'&&s.type==='me')||(MODE==='guest'&&s.tok===MYTOK);
     const offline=s.type==='guest'&&GUESTS.get&&GUESTS.get(s.tok)&&!GUESTS.get(s.tok).online;
+    if(mine){   // kendi satırında adını yaz: bu cihazda saklanır, herkesin lobisinde ve oyunda (sol üst) görünür
+      const inp=document.createElement('input'); inp.className='nameIn'; inp.maxLength=14; inp.placeholder='👤 Adını yaz'; inp.value=UIO.name||''; inp.autocomplete='off';
+      inp.oninput=()=>{UIO.name=inp.value.replace(/[<>]/g,'').trim().slice(0,14); saveUI(); applyUI(); s.name=UIO.name;
+        clearTimeout(window._nmT); window._nmT=setTimeout(()=>{if(MODE==='guest') hostConn&&hostConn.send({type:'pref',name:UIO.name}); else if(MODE==='host') for(const tok of GUESTS.keys()) sendTo(tok,{type:'lobby',L:LOBBY});},400);};
+      top.appendChild(inp); name.style.display='none';
+    }
     name.textContent=s.name&&(s.type==='me'||s.type==='guest')?s.name+(mine?' (sen)':''):mine?'Sen':s.type==='me'?'Kurucu':s.type==='guest'?(offline?'Oyuncu (bağlantı yok)':'Oyuncu'):s.type==='open'?'Boş yer':'Bilgisayar'; top.appendChild(name);
     // Oyuncu türü: bilgisayar zorluğu, boş yer ya da çıkar
     const human=s.type==='me'||s.type==='guest';
@@ -2885,6 +2886,7 @@ function showLobby(){
     row.appendChild(opts);
     box.appendChild(row);
   });
+  if(keepFocus){const ni=box.querySelector('.nameIn'); if(ni){ni.focus(); try{ni.setSelectionRange(caret,caret);}catch(e){}}}
   $('lobBtns').style.display=editable?'':'none';
   $('addOpen').style.display=MODE==='host'?'':'none';
   $('lobStart').style.display=editable?'':'none';
