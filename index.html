@@ -94,6 +94,13 @@ button.gray{background:linear-gradient(#8a98b0,#5d6b85);border-color:#b4c0d4;box
 body.notxt #nav button span{display:none}
 #panel{bottom:calc(var(--nav) + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%);max-width:calc(100vw - 2*var(--rb) - 40px);width:max-content;background:linear-gradient(rgba(29,47,85,.93),rgba(19,33,63,.93))!important;border:2px solid var(--gold);border-radius:16px;padding:6px 8px!important;box-shadow:0 6px 16px rgba(0,0,0,.5);max-height:44vh;overflow-y:auto;z-index:6}
 #panel.empty{display:none}
+#panel button.ic{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;padding:3px 6px 4px!important;line-height:1.05}
+#panel button.ic img.bi{width:36px;height:36px;margin:0;vertical-align:0}
+#panel button.ic b{font-size:28px;line-height:36px;height:36px}
+#panel button.ic small{font-size:12px;font-weight:800;white-space:nowrap}
+#panel button.ic small:empty{display:none}
+#panel button.back{margin-left:auto;order:999}
+#panel button:disabled{pointer-events:none}
 #panel button{padding:7px 10px;font-size:14px}
 #panel .info{color:#ffe7a6!important;text-shadow:0 1px 2px #000;font-weight:700}
 #msg{top:calc(var(--hud,50px) + 6px)!important;padding:0 130px 0 10px!important;z-index:6}
@@ -155,7 +162,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
   #hud{height:32px;font-size:15px;padding:2px 12px!important}#hud img.hi{width:22px;height:22px}
   #badge{width:36px;height:42px}#pname{font-size:14px;padding:3px 12px 3px 16px}
   #zoomBar{gap:6px}.sq{width:34px;height:34px;font-size:19px}
-  #panel{max-height:50vh;padding:4px 6px!important;gap:4px!important;max-width:calc(100vw - 2*var(--rb) - 30px)}#panel button{padding:4px 7px;font-size:12px;border-radius:9px}#panel button img.bi{width:18px;height:18px}#panel .info{font-size:12px}
+  #panel{max-height:50vh;padding:4px 6px!important;gap:4px!important;max-width:calc(100vw - 2*var(--rb) - 30px)}#panel button{padding:4px 7px;font-size:12px;border-radius:9px}#panel button img.bi{width:18px;height:18px}#panel .info{font-size:12px}#panel button.ic{min-width:48px}#panel button.ic img.bi{width:28px;height:28px}#panel button.ic b{font-size:22px;line-height:28px;height:28px}#panel button.ic small{font-size:11px}
   .modal .sbox{height:92vh;padding:34px 10px 10px}.ribbon{top:-18px;padding:2px 26px}.snav button{padding:6px 10px}.snav{gap:5px}
   .qi{height:30px}.sh{margin-bottom:3px;gap:8px}.si{font-size:20px}.stitle{font-size:18px}.ssub{font-size:11px}
   .qcards{gap:6px}.qc{padding:3px 4px}.qn{font-size:15px}.qn i{width:14px;height:14px}.qc small{font-size:10px;line-height:1.15}.qc em{font-size:10px;margin-top:1px}
@@ -189,7 +196,6 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
   <button data-nav="eco"><b>🪙</b><span>Ekonomi</span></button>
   <button data-nav="def"><b class="ni" data-spr="tower">🏯</b><span>Savunma</span></button>
   <button data-nav="res"><b>⚗️</b><span>Araştırma</span></button>
-  <button data-nav="set"><b>⚙️</b><span>Ayarlar</span></button>
 </div>
 <div id="settings" class="modal" style="display:none"><div class="sbox">
   <div class="ribbon"><span>⚙️ <b id="setTitle">Ayarlar</b></span></div>
@@ -2097,7 +2103,11 @@ function buildPanel(force){
   const info=t=>items.push({b:0,label:t});
   const tail=[];   // sonradan beliren düğmeler (sıra iptali vb.) en sona: diğerlerinin yeri kaymasın
   const btnTail=(label,fn,ok=true)=>tail.push({b:1,label,fn,ok});
-  try{ panelItems(btn,info,btnTail); } finally { reconcilePanel(items.concat(tail)); }
+  try{ panelItems(btn,info,btnTail); } finally {
+    const all=items.concat(tail), bi=all.findIndex(x=>x.label==='← Geri');
+    if(bi>=0) all.push(all.splice(bi,1)[0]);          // Geri her zaman en sonda: sağ alt köşe
+    reconcilePanel(all);
+  }
 }
 // Var olan düğmeleri yerinde günceller; yalnızca yapı değişince düğüm ekler/çıkarır
 // Düğme etiketinin başındaki emojiyi özgün görselle değiştir
@@ -2112,6 +2122,36 @@ function labelSpr(l){
   }
   return null;
 }
+// Panel düğmeleri: ad yazısı yerine simge + maliyet. Düğmeye dokununca tam adı ekranda görünür.
+const COSTRE=/\+?\d+\s?(?:🍞|🪵|🪨)/gu;
+const costsOf=l=>(l.match(COSTRE)||[]).join(' ');
+const nameKind=nm=>Object.keys(DEF).find(k=>DEF[k].name===nm);
+function compactLabel(l){
+  const lock=/gerekli\)/.test(l)?'🔒 ':'';
+  const S=(n,sub)=>({n,sub}), M=(e,sub)=>({e,sub});
+  let m;
+  if(l==='Seçimi kaldır') return M('✖️','');
+  if(l==='← Geri') return M('↩️','');
+  if(l.startsWith('🚩 Toplanma')) return M('🚩','');
+  if(l==='Noktayı kaldır') return M('🚩','✖');
+  if(l.startsWith('Sat (')) return M('💰',costsOf(l));
+  if(l.startsWith('✖ Sırayı')||l.startsWith('✖ Geliştirmeyi')) return M('🗑️','');
+  if((m=l.match(/^➖ (.+) \((\d+)\)$/))&&nameKind(m[1])) return S(nameKind(m[1]),'➖ '+m[2]);
+  if(l.startsWith('🔧 Onar')) return M('🔧',(l.match(/\((\d+)/)||['',''])[1]);
+  if((m=l.match(/^📤 .*\((\d+)\)/))) return M('📤',m[1]);
+  if((m=l.match(/^👷 Doldur \((\d+)\)/))) return S('villager','＋'+m[1]);
+  if(l.startsWith('🦅 Kartal')) return S('eagle',costsOf(l));
+  if(/binaları$/.test(l)) return S(l.includes('Ekonomi')?'house':l.includes('Askeri')?'barracks':'wall','');
+  if((m=l.match(/^\S+ Çevreye (.+?) kur/))){const k=Object.keys(DEF).find(k=>DEF[k].name.toLowerCase()===m[1]); if(k) return S(k,'🔄 '+costsOf(l));}
+  if((m=l.match(/^\S+ (.+?) kur \d/))&&nameKind(m[1])) return S(nameKind(m[1]),costsOf(l));
+  if((m=l.match(/^⚡ Hızlı (.+?) \d/))&&nameKind(m[1])) return S(nameKind(m[1]),'⚡ '+costsOf(l));
+  if(l.startsWith('👷 Tüm işçiler')) return S('villager','');
+  if(l.startsWith('⚔️ Tüm ordu')) return S('soldier','');
+  if(l.startsWith('🏠 Saklan')) return S('house','👷');
+  for(const k of Object.keys(DEF)) if(DEF[k].name&&(l.startsWith((DEF[k].emoji||'🧱')+' '+DEF[k].name+' ')||l===(DEF[k].emoji||'🧱')+' '+DEF[k].name))
+    return S(k,lock+costsOf(l)+(k==='wall'?'/1':''));
+  return null;
+}
 function reconcilePanel(items){
   const ch=panel.children;
   for(let i=0;i<items.length;i++){
@@ -2122,9 +2162,14 @@ function reconcilePanel(items){
       if(el) panel.insertBefore(n,el); else panel.appendChild(n); el=n;
     }
     if(el._lab!==it.label){
-      el._lab=it.label; const ic=atlasOK&&it.b?labelSpr(it.label):null;
-      if(ic){el.innerHTML=''; const im=document.createElement('img'); im.className='bi'; im.src=sprURL(ic.n,ME,30); el.appendChild(im); el.appendChild(document.createTextNode(ic.rest));}
-      else el.textContent=it.label;
+      el._lab=it.label; const c=it.b?compactLabel(it.label):null;
+      el.classList.toggle('ic',!!c); el.classList.toggle('back',it.label==='← Geri'); el.title=c?it.label:'';
+      if(c&&(c.e||atlasOK&&SPR_N.includes(c.n))){
+        el.innerHTML=''; if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
+        if(c.sub){const sm=document.createElement('small'); sm.textContent=c.sub; el.appendChild(sm);}
+      } else {const ic=atlasOK&&it.b?labelSpr(it.label):null;
+        if(ic){el.innerHTML=''; const im=document.createElement('img'); im.className='bi'; im.src=sprURL(ic.n,ME,30); el.appendChild(im); el.appendChild(document.createTextNode(ic.rest));}
+        else el.textContent=it.label;}
     }
     if(it.b){if(el.disabled!==!it.ok) el.disabled=!it.ok; el.onclick=it.fn;}
   }
@@ -2132,7 +2177,11 @@ function reconcilePanel(items){
   if(panel.offsetHeight!==lastPanelH){lastPanelH=panel.offsetHeight; clampCam();}
 }
 let panelTouch=false, lastPanelH=0;
-panel.addEventListener('pointerdown',()=>{panelTouch=true;},true);
+panel.addEventListener('pointerdown',e=>{panelTouch=true;
+  // simge düğmesinin adı (kapalı düğmede neden kapalı olduğu da) kısa süre görünür
+  const b=[...panel.children].find(x=>{if(x.tagName!=='BUTTON') return false; const r=x.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
+  if(b&&b.classList.contains('ic')&&b.title) say(b.title,1600);
+},true);
 ['pointerup','pointercancel','pointerleave'].forEach(t=>panel.addEventListener(t,()=>{setTimeout(()=>{panelTouch=false;},60);},true));
 let surrenderAsk=0;
 function panelItems(btn,info,btnTail){
