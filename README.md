@@ -1,8 +1,10 @@
-# Age of Emojies ⚔️
+# Age of Emojies Nations ⚔️
 
-Age of Empires tarzı, emojili, tarayıcıda çalışan 1v1 strateji oyunu. Telefon ve iPad için dokunmatik kontrollerle tasarlandı.
+Age of Emojies'in özgün çizimli sürümü: emojiler yerine Osmanlı temalı özel görseller. Kaftanlar, çatılar ve bayraklar her oyuncunun renginde boyanır. Age of Empires tarzı, tarayıcıda çalışan strateji oyunu. Telefon ve iPad için dokunmatik kontrollerle tasarlandı.
 
-**Oyna:** https://sirkurtai.github.io/AgeOfEmojies/
+**Oyna:** https://sirkurtai.github.io/AgeOfEmojiesNations/
+
+Emojili ilk sürüm ayrı depoda: https://github.com/sirkurtai/AgeOfEmojies
 
 ## Oyun türleri
 - **🤖 Tek oyunculu:** 2–8 oyuncu; bilgisayar rakipleri Kolay, Normal ya da Zor. Takımlar serbestçe seçilir (herkes tek, 1'e 7, 4'e 4...).
@@ -19,3 +21,8 @@ Age of Empires tarzı, emojili, tarayıcıda çalışan 1v1 strateji oyunu. Tele
 - Demirci ve Teknoloji Kışlası geliştirmeleri, ev kademeleri, kartal keşfi, mini harita, dağ ve tepeler
 
 Tek dosya: `index.html`. Kurulum gerekmez.
+
+## Görseller
+- `atlas.webp` (yedeği `atlas.png`): 6×5 ızgara, her biri 192 px. Sıra: köylü, piyade, okçu, atlı, topçu, kartal / merkez, ev, ev 1, ev 2, demirci, teknoloji kışlası / değirmen, kereste fabrikası, taş ocağı, kışla, ahır, atölye / kule, duvar, kapı, tarla, fidanlık, taş madeni / ağaç, çalı, taş, ekmek, odun, dağ.
+- Görseldeki kırmızı tonlar oyun içinde oyuncunun rengine çevrilir (Kırmızı oyuncu orijinal renkleri görür).
+- Görsel yüklenemezse oyun emojilerle çalışmaya devam eder.
