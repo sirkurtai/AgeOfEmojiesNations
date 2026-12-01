@@ -2596,7 +2596,7 @@ async function hostRoom(){
   lobStatus('Oda hazırlanıyor...');
   try{await loadPeer();}catch(e){lobStatus('Bağlantı kütüphanesi yüklenemedi. İnternete bağlı olduğundan emin ol.'); return;}
   const open=()=>{
-    peer=new Peer(ROOM_PREFIX+code);
+    peer=new Peer(ROOM_PREFIX+code,peerOpts());
     peer.on('open',()=>{lobStatus(`Oda kodu: ${code}`); window.ROOMCODE=code;});
     peer.on('disconnected',()=>{setTimeout(()=>{if(peer&&peer.disconnected&&!peer.destroyed) try{peer.reconnect();}catch(e){}},1500);});
     peer.on('error',e=>{if(e.type==='unavailable-id'&&!started){peer.destroy(); hostRoom();} else if(!started) lobStatus(netErr(e));});
@@ -2622,6 +2622,7 @@ function guestHandle(o){
   else if(o.type==='msg') say(o.text,o.ms);
   else if(o.type==='full'){mpStatus(o.why); forgetSession();}
 }
+let joinT=null;
 async function joinRoom(code,tok){
   if(!/^\d{4}$/.test(code)){mpStatus('4 haneli oda kodunu gir'); return;}
   MODE='guest'; ROOM=code; MYTOK=tok||randTok(); saveSession();
@@ -2637,18 +2638,28 @@ function guestConnect(){
     hostConn.send({type:'hello',tok:MYTOK}); return;
   }
   const go=()=>{
+    if(!started) mpStatus(RELAY?'Oda aranıyor (aktarma sunucusuyla)...':'Sunucuya bağlanıldı, oda aranıyor...');
     const conn=peer.connect(ROOM_PREFIX+ROOM,{reliable:true,serialization:'json'});
-    conn.on('open',()=>{hostConn=conn; conn.send({type:'hello',tok:MYTOK});});
+    clearTimeout(joinT);
+    if(!started) joinT=setTimeout(()=>{          // 12 sn içinde açılmazsa: önce aktarma (TURN) ile, sonra hata
+      if(hostConn===conn) return;
+      try{conn.close();}catch(e){} try{peer.destroy();}catch(e){} peer=null;
+      if(!RELAY){RELAY=true; mpStatus('Doğrudan bağlantı kurulamadı, aktarma sunucusuyla deneniyor...'); guestConnect();}
+      else {RELAY=false; mpStatus('Bağlanılamadı. Oda kodunu kontrol et; odayı kuran telefonda oyun açık ve ekranı açık olmalı. Sonra yeniden Katıl\'a bas.');}
+    },12000);
+    conn.on('open',()=>{clearTimeout(joinT); hostConn=conn; conn.send({type:'hello',tok:MYTOK}); if(!started) mpStatus('Bağlandı! Lobi açılıyor...');});
     conn.on('data',guestHandle);
     const gone=()=>{if(hostConn===conn) hostConn=null; if(started&&!over) scheduleReconnect();};
     conn.on('close',gone); conn.on('error',gone);
   };
   if(!peer||peer.destroyed){
-    peer=new Peer();
+    peer=new Peer(peerOpts());
     peer.on('open',go);
+    clearTimeout(joinT);
+    if(!started) joinT=setTimeout(()=>{if(peer&&!peer.open) mpStatus('Bağlantı sunucusuna ulaşılamıyor. İnternet bağlantını kontrol et.');},10000);
     peer.on('disconnected',()=>{if(started&&!over) scheduleReconnect();});
     peer.on('error',e=>{
-      if(e.type==='peer-unavailable'){if(started&&!over){showBanner('Kurucu şu an ulaşılamıyor. Bekleniyor...'); scheduleReconnect();} else mpStatus(netErr(e));}
+      if(e.type==='peer-unavailable'){clearTimeout(joinT); if(started&&!over){showBanner('Kurucu şu an ulaşılamıyor. Bekleniyor...'); scheduleReconnect();} else mpStatus(netErr(e));}
       else if(started&&!over) scheduleReconnect(); else mpStatus(netErr(e));
     });
   } else if(peer.disconnected){try{peer.reconnect(); peer.once('open',go);}catch(e){peer.destroy(); peer=null; scheduleReconnect();}}
@@ -2682,6 +2693,15 @@ function startGuestGame(o){
   say(`${PEMO[ME]} Sen ${PNAME[ME]} oyuncusun. Merkezini kurmak istediğin yere dokun.`,8000); buildPanel(true);
   last=performance.now(); requestAnimationFrame(frame);
 }
+// WebRTC sunucuları: STUN (adres bulma) + TURN (doğrudan bağlantı kurulamazsa veriyi aktaran sunucular).
+// Aynı Wi-Fi'da bile bazı modemler/telefonlar doğrudan bağlantıya izin vermez; o zaman TURN devreye girer.
+const ICE=[
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'},
+  {urls:['turn:freeturn.net:3478','turns:freeturn.tel:5349'],username:'free',credential:'free'}
+];
+let RELAY=false;     // ilk deneme olmazsa yalnızca TURN üzerinden yeniden denenir
+const peerOpts=()=>({config:{iceServers:ICE,iceTransportPolicy:RELAY?'relay':'all'},debug:0});
 // Bağlantı kütüphanesi (PeerJS): sırayla birkaç kaynaktan denenir
 const PEER_URLS=['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1/dist/peerjs.min.js'];
 async function loadPeer(){
