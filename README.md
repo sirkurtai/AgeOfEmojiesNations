@@ -54,3 +54,16 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 - Binalarda baca dumanı ve demirci ateşi; ağaç, çalı ve ekinlerde hafif sallanma.
 - Ana menüde "Animasyonlar": Yüksek, Orta, Düşük, Kapalı.
 - Araçlar: `tools/anim/` (kesme, hizalama, şerit ve manifest üretimi).
+
+## İbadethane ve rahip
+- İbadethane (Askeri binalar, kışla gerekir): 150 odun, 150 taş. Rahip: 150 yiyecek, 60 taş, 22 sn.
+- Rahip dokunmadan, 4 kare uzaktan menzildeki en çok yaralanmış dost birimi saniyede 4 can iyileştirir; boştayken 7 kare içindeki yaralılara yaklaşır. Saldırmaz.
+
+## Yol bulma (engelde sıkışma düzeltmesi)
+- Hedef duvar, dağ ya da bina üstündeyse en yakın boş kareye alınır; diziliş yerleri engelin öbür yanına düşüyorsa hedefle aynı taraftaki boş karelere dağıtılır.
+- Hedefe yol yoksa birlik durmak yerine hedefe en yakın ulaşılabilir noktaya gider.
+
+## Animasyon ekleri
+- 8 yönlü yürüme (K, G, KD, KB, GD, GB ayrı; D ve B aynalı), 8 karelik bekleme, yürüme ve ölüm; süvari dörtnal, koçbaşı yuvarlanma; yeni okçu atış kareleri (olay: 5. kare).
+- Kartal (varsayılan millet dışında): kanat çırpma ve süzülme. Varsayılan milletin merkez ve kışlasında dalgalanan bayrak.
+- Oyun içi ⚙️ Ayarlar penceresi: animasyon kalitesi anında değişir.
