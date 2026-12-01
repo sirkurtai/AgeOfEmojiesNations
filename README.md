@@ -69,8 +69,8 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 - Oyun içi ⚙️ Ayarlar penceresi: animasyon kalitesi anında değişir.
 
 ## Arayüz
-- Tam ekran harita; üstte oyuncu armalı ad, ortada kaynak çubuğu, sağ üstte 🏆 skor, ✉️ mesajlar, ⚙️ ayarlar; altında mini harita ve ＋ － ⛶ düğmeleri.
-- Alt menü: İnşa Et, Birlikler, Ekonomi, Savunma, Araştırma, Ayarlar. Sol altta 💬 hızlı mesaj (çok oyunculuda herkese gider).
+- Oyun alanının üstündeki siyah şeritte oyuncu arması (ve geniş ekranda ad), kaynak çubuğu ve ⚙️ ayarlar; harita bu şeridin altından başlar. Sağda mini harita ve ⛶ tam ekran. Yakınlaştırma iki parmakla.
+- Alt menü: İnşa Et, Birlikler, Ekonomi, Savunma, Araştırma, Ayarlar.
 - Ayarlar: Genel (mini harita, can çubukları, alt menü yazıları), Görsel (animasyon kalitesi, önizleme, oyun sırasında değiştir), Ses, Kontroller, Çok Oyunculu, Hesap (oyuncu adı).
 
 ## Görüş

@@ -72,24 +72,20 @@ button{background:linear-gradient(#3a5a8e,#24406f 55%,#1c3360);border:2px solid 
 button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #0d1a33}
 button.green,#menu .big,#mpBox .big{background:linear-gradient(#5fd35b,#2f9f34 55%,#23852a);border-color:#9be98a;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #145a18,0 4px 8px rgba(0,0,0,.35)}
 button.gray{background:linear-gradient(#8a98b0,#5d6b85);border-color:#b4c0d4;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #2e3747}
-#c{top:0!important;height:100%!important}
 .ui{position:fixed;z-index:6}
-#hud{background:linear-gradient(#24365e,#16264a);border:2px solid #3c5b93;border-radius:24px;left:50%;right:auto;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top));padding:4px 16px!important;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);font-size:17px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px #000;align-items:center;min-height:0;height:36px;box-sizing:border-box}
+#topbar{position:fixed;top:0;left:0;right:0;z-index:6;background:#000;display:flex;align-items:center;gap:8px;padding:calc(4px + env(safe-area-inset-top)) calc(6px + var(--sr)) 4px calc(6px + var(--sl));box-sizing:border-box}
+#hud{position:static!important;flex:1 1 auto;min-width:0;display:flex;justify-content:center;background:linear-gradient(#24365e,#16264a);border:2px solid #3c5b93;border-radius:24px;padding:4px 14px!important;max-width:max-content;margin:0 auto;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);font-size:17px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px #000;align-items:center;min-height:0;height:36px;box-sizing:border-box}
 #hud img.hi{width:26px;height:26px;vertical-align:-7px;margin:0 4px 0 6px}
-#topL{left:calc(6px + var(--sl));top:calc(4px + env(safe-area-inset-top));display:flex;align-items:center;pointer-events:none}
+#topL{display:flex;align-items:center;pointer-events:none;flex:none}
 #badge{width:44px;height:50px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));z-index:1}
 #pname{margin-left:-12px;padding:5px 16px 5px 18px;background:linear-gradient(#27406c,#172a4d);border:2px solid #3c5b93;border-left:none;border-radius:0 18px 18px 0;font-weight:800;font-size:16px;text-shadow:0 1px 2px #000;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rb{width:var(--rb);height:var(--rb);border-radius:50%;padding:0;font-size:calc(var(--rb)*.5);background:radial-gradient(circle at 50% 35%,#2f5498,#152a55 70%);border:3px solid var(--gold);box-shadow:0 0 0 2px #6a4a12,0 4px 8px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.25);position:relative}
-#topR{right:calc(6px + var(--sr));top:calc(4px + env(safe-area-inset-top));display:flex;gap:8px}
-#mailDot{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#e33;border:2px solid #fff;display:none}
-#mini{top:calc(var(--rb) + 14px + env(safe-area-inset-top))!important;right:calc(8px + var(--sr))!important;border:3px solid #cfd6e4!important;border-radius:6px!important;box-shadow:0 0 0 2px #1b2d52,0 4px 10px rgba(0,0,0,.5)}
-#zoomBar{right:calc(14px + var(--sr));top:calc(var(--rb) + 136px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px}
+#topR{display:flex;gap:8px;flex:none}
+#mini{top:calc(var(--hud,50px) + 8px)!important;right:calc(8px + var(--sr))!important;border:3px solid #cfd6e4!important;border-radius:6px!important;box-shadow:0 0 0 2px #1b2d52,0 4px 10px rgba(0,0,0,.5)}
+#zoomBar{right:calc(14px + var(--sr));top:calc(var(--hud,50px) + 130px);display:flex;flex-direction:column;gap:8px}
 .sq{width:40px;height:40px;padding:0;font-size:22px;line-height:1;border-radius:10px;background:linear-gradient(#2c4a80,#172b52);border:2px solid #9fb1cf}
 #fs{position:static!important;padding:0!important;font-size:18px!important}
-#chatBtn{position:fixed;left:calc(8px + var(--sl));bottom:calc((var(--nav) - var(--rb))/2 + 2px + env(safe-area-inset-bottom));z-index:7}
-#chatPop{left:calc(8px + var(--sl));bottom:calc(var(--nav) + 10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;background:rgba(19,33,63,.95);border:2px solid var(--gold);border-radius:12px;padding:8px;z-index:8}
-#chatPop button{padding:8px 12px;font-size:14px;text-align:left}
-#nav{left:0;right:0;bottom:0;display:flex;justify-content:center;gap:clamp(4px,1.2vw,14px);padding:6px calc(var(--rb) + 18px) calc(4px + env(safe-area-inset-bottom));pointer-events:none}
+#nav{left:0;right:0;bottom:0;display:flex;justify-content:center;gap:clamp(4px,1.2vw,14px);padding:6px 10px calc(4px + env(safe-area-inset-bottom));pointer-events:none}
 #nav button{pointer-events:auto;flex:0 1 150px;min-width:0;height:calc(var(--nav) - 10px);padding:2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:14px;background:linear-gradient(#2d4a7e,#1b315c 60%,#152749);border:2px solid #557bbb}
 #nav button b{font-size:calc(var(--nav)*.36);line-height:1.05;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5))}
 #nav button b img{height:calc(var(--nav)*.42);vertical-align:middle}
@@ -100,7 +96,7 @@ body.notxt #nav button span{display:none}
 #panel.empty{display:none}
 #panel button{padding:7px 10px;font-size:14px}
 #panel .info{color:#ffe7a6!important;text-shadow:0 1px 2px #000;font-weight:700}
-#msg{top:calc(48px + env(safe-area-inset-top))!important;padding:0 calc(var(--rb)*3 + 40px)!important;z-index:6}
+#msg{top:calc(var(--hud,50px) + 6px)!important;padding:0 130px 0 10px!important;z-index:6}
 #kill{z-index:7}
 /* pencereler */
 .modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
@@ -158,7 +154,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
   :root{--rb:38px;--nav:58px}
   #hud{height:32px;font-size:15px;padding:2px 12px!important}#hud img.hi{width:22px;height:22px}
   #badge{width:36px;height:42px}#pname{font-size:14px;padding:3px 12px 3px 16px}
-  #zoomBar{top:calc(var(--rb) + 128px + env(safe-area-inset-top));gap:6px}.sq{width:34px;height:34px;font-size:19px}
+  #zoomBar{gap:6px}.sq{width:34px;height:34px;font-size:19px}
   #panel{max-height:50vh;padding:4px 6px!important;gap:4px!important;max-width:calc(100vw - 2*var(--rb) - 30px)}#panel button{padding:4px 7px;font-size:12px;border-radius:9px}#panel button img.bi{width:18px;height:18px}#panel .info{font-size:12px}
   .modal .sbox{height:92vh;padding:34px 10px 10px}.ribbon{top:-18px;padding:2px 26px}.snav button{padding:6px 10px}.snav{gap:5px}
   .qi{height:30px}.sh{margin-bottom:3px;gap:8px}.si{font-size:20px}.stitle{font-size:18px}.ssub{font-size:11px}
@@ -169,14 +165,11 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
   .snav button{font-size:14px;padding:5px 8px}.xbtn{width:40px;height:40px;font-size:18px;right:-10px;top:-10px}
 }
 @media (max-width:600px){
-  #nav{padding-left:6px;padding-right:6px}#chatBtn{bottom:calc(var(--nav) + 8px + env(safe-area-inset-bottom))}
+  #nav{padding-left:6px;padding-right:6px}
   .snav{width:auto}.snav button span{display:none}.qcards{grid-template-columns:repeat(2,1fr)}
-  #hud{top:calc(56px + env(safe-area-inset-top));font-size:14px}#hud img.hi{width:20px;height:20px;margin-left:3px}
-  #msg{top:calc(98px + env(safe-area-inset-top))!important;padding:0 130px 0 10px!important}
-  #mini{top:calc(var(--rb) + 58px + env(safe-area-inset-top))!important}
-  #zoomBar{top:calc(var(--rb) + 180px + env(safe-area-inset-top))}
-  #chatBtn{bottom:auto;top:calc(102px + env(safe-area-inset-top))}#chatPop{bottom:auto;top:calc(150px + env(safe-area-inset-top))}
-  #hud{left:calc(6px + var(--sl));transform:none}
+  #hud{font-size:14px}
+  #pname{display:none}#badge{width:32px;height:38px}#topbar{gap:5px}.rb{--rb:36px}
+  #hud{padding:3px 8px!important;height:30px}#hud img.hi{width:18px;height:18px;margin:0 2px 0 4px}
   #panel{max-width:calc(100vw - 12px)}
 }
 </style>
@@ -184,15 +177,12 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
 <body>
 <canvas id="c"></canvas>
 <canvas id="mini" width="110" height="110"></canvas>
-<div id="hud"></div>
 <div id="msg"></div>
 <div id="panel"></div>
 <button id="kill">💀 Öldür</button>
-<div id="topL" class="ui gx"><div id="badge"><svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 18-17 21C11 41 3 34 3 23z" fill="var(--pc,#2f6fe0)" stroke="#f3c552" stroke-width="3"/><text x="20" y="29" text-anchor="middle" font-size="20" fill="#ffe08a">⚜</text></svg></div><span id="pname">Oyuncu1</span></div>
-<div id="topR" class="ui gx"><button class="rb" id="trophyBtn" title="Skor">🏆</button><button class="rb" id="mailBtn" title="Mesajlar">✉️<i id="mailDot"></i></button><button class="rb" id="setBtn" title="Ayarlar">⚙️</button></div>
-<div id="zoomBar" class="ui gx"><button class="sq" id="zIn">＋</button><button class="sq" id="zOut">－</button><button class="sq" id="fs">⛶</button></div>
-<button id="chatBtn" class="rb ui gx" title="Hızlı mesaj">💬</button>
-<div id="chatPop" class="ui" style="display:none"></div>
+<div id="topbar"><div id="topL" class="gx"><div id="badge"><svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 18-17 21C11 41 3 34 3 23z" fill="var(--pc,#2f6fe0)" stroke="#f3c552" stroke-width="3"/><text x="20" y="29" text-anchor="middle" font-size="20" fill="#ffe08a">⚜</text></svg></div><span id="pname">Oyuncu1</span></div>
+<div id="hud"></div><div id="topR" class="gx"><button class="rb" id="setBtn" title="Ayarlar">⚙️</button></div></div>
+<div id="zoomBar" class="ui gx"><button class="sq" id="fs">⛶</button></div>
 <div id="nav" class="ui gx">
   <button data-nav="build"><b>🔨</b><span>İnşa Et</span></button>
   <button data-nav="army"><b class="ni" data-spr="soldier">⚔️</b><span>Birlikler</span></button>
@@ -386,7 +376,7 @@ let Z=1;                                       // yakınlaştırma (iki parmakla
 function resize(){
   const d=window.devicePixelRatio||1, vv=window.visualViewport;
   if(vv&&Math.abs(vv.scale-1)>0.01) unzoom();
-  document.documentElement.style.setProperty('--hud',hudEl.offsetHeight+'px');
+  document.documentElement.style.setProperty('--hud',document.getElementById('topbar').offsetHeight+'px');
   const r=cv.getBoundingClientRect();
   VW=Math.max(1,Math.round(r.width)); VH=Math.max(1,Math.round(r.height));
   cv.width=Math.round(VW*d); cv.height=Math.round(VH*d); g.setTransform(d,0,0,d,0,0);
@@ -431,7 +421,7 @@ function mk(o){const d=DEF[o.kind]; o.maxhp=d.hp*(o.team>=0&&UP[o.team]&&(o.kind
 function say(t,ms=2500){msgEl.textContent=t; msgT=performance.now()+ms; logMsg(t);}
 // Mesaj kutusu (✉️): oyundaki bildirimlerin son 40 tanesi
 const MLOG=[]; let mailSeen=0;
-function logMsg(t){if(!t||!started||t===(MLOG[0]&&MLOG[0].t)) return; MLOG.unshift({t,at:gt}); if(MLOG.length>40) MLOG.pop(); const d=document.getElementById('mailDot'); if(d) d.style.display=MLOG.length>mailSeen?'block':'none';}
+function logMsg(t){if(!t||!started||t===(MLOG[0]&&MLOG[0].t)) return; MLOG.unshift({t,at:gt}); if(MLOG.length>40) MLOG.pop(); }
 // w: kazanan takım (ALLY değeri)
 function endGame(w){over=true; winner=w; sel=[]; placing=null; say(w===ALLY[ME]?'Kazandın! 🏆':'Kaybettin...',1e9); if(MODE==='host') sendSnaps(true);}
 // Oyuncu yenildi (merkezi yıkıldı ya da pes etti): tüm birim ve binaları kaldırılır
@@ -1908,7 +1898,7 @@ function drawMini(){
   }
   mg.strokeStyle='#fff'; mg.lineWidth=1; mg.strokeRect(cam.x/TILE*sx,cam.y/TILE*sy,VW/Z/TILE*sx,VH/Z/TILE*sy);
 }
-function clampCam(){const nv=document.getElementById('nav'), w=VW/Z, h=VH/Z, pb=((panel.offsetHeight||0)+(nv?nv.offsetHeight:0))/Z, pt=50/Z; cam.x=clamp(cam.x,0,Math.max(0,MW*TILE-w)); cam.y=clamp(cam.y,-pt,Math.max(0,MH*TILE-h+pb));}
+function clampCam(){const nv=document.getElementById('nav'), w=VW/Z, h=VH/Z, pb=((panel.offsetHeight||0)+(nv?nv.offsetHeight:0))/Z, pt=0; cam.x=clamp(cam.x,0,Math.max(0,MW*TILE-w)); cam.y=clamp(cam.y,-pt,Math.max(0,MH*TILE-h+pb));}
 mini.addEventListener('pointerdown',e=>{
   e.stopPropagation();
   const r=mini.getBoundingClientRect();
@@ -2603,7 +2593,7 @@ const UIO=(()=>{try{return Object.assign({mini:true,hp:false,navTxt:true,live:tr
 function saveUI(){try{localStorage.setItem('aoen-ui',JSON.stringify(UIO));}catch(e){}}
 function applyUI(){
   $('mini').style.display=UIO.mini?'':'none'; document.body.classList.toggle('notxt',!UIO.navTxt);
-  $('zoomBar').style.top=UIO.mini?'':(innerWidth<=600?'calc(var(--rb) + 58px + env(safe-area-inset-top))':'calc(var(--rb) + 14px + env(safe-area-inset-top))');
+  $('zoomBar').style.top=UIO.mini?'':'calc(var(--hud,50px) + 8px)';
   $('pname').textContent=UIO.name||'Oyuncu1';
 }
 function uiPlayerUpdate(){
@@ -2641,7 +2631,6 @@ function navUpdate(){
 }
 // Yakınlaştırma düğmeleri: ekran ortası sabit kalır
 function zoomBy(f){const cx=cam.x+VW/Z/2, cy=cam.y+VH/Z/2; Z=clamp(Z*f,0.55,1.9); cam.x=cx-VW/Z/2; cam.y=cy-VH/Z/2; clampCam();}
-$('zIn').onclick=()=>zoomBy(1.2); $('zOut').onclick=()=>zoomBy(1/1.2);
 // Ayarlar penceresi
 let aqPick=null, aqOpen=null, aqRaf=0;
 const AQN={off:'Kapalı',low:'Düşük',med:'Orta',high:'Yüksek'};
@@ -2696,25 +2685,15 @@ function openBoard(kind){
     B.innerHTML='<table><tr><th></th><th>Oyuncu</th><th>Takım</th><th>Birlik</th><th>Bina</th><th>Durum</th></tr>'+PL.map((p,i)=>{const mine=!isEnemy(ME,i);
       return `<tr><td><span class="dot" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${PCOL[i]};border:2px solid #fff"></span></td><td>${i===ME?(UIO.name||'Sen'):p.kind==='ai'?'Bilgisayar':'Oyuncu'} <small>${NATNAME[p.nat]||''}</small></td><td>${ALLY[i]+1}</td><td>${mine?cnt(i,isUnit):'?'}</td><td>${mine?cnt(i,e=>isB(e)&&!isWall(e)):'?'}</td><td>${defeated[i]?'☠️':'⚔️'}</td></tr>`;}).join('')+'</table><p style="opacity:.7;font-size:13px">Düşman sayıları sis yüzünden gizli.</p>';
   } else {
-    $('boardTitle').textContent='✉️ Mesajlar'; mailSeen=MLOG.length; $('mailDot').style.display='none';
+    $('boardTitle').textContent='✉️ Mesajlar'; mailSeen=MLOG.length; 
     const fmt=t=>{const m=Math.floor(t/60), s_=Math.floor(t%60); return m+':'+String(s_).padStart(2,'0');};
     B.innerHTML='<div class="log">'+(MLOG.length?MLOG.map(m=>`<div><small>${fmt(m.at)}</small>${m.t.replace(/</g,'&lt;')}</div>`).join(''):'<div>Henüz mesaj yok.</div>')+'</div>';
   }
   $('board').style.display='flex';
 }
-$('setBtn').onclick=()=>openSettings(); $('trophyBtn').onclick=()=>openBoard('score'); $('mailBtn').onclick=()=>openBoard('mail');
+$('setBtn').onclick=()=>openSettings();
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).style.display='none';});
 $('board').onclick=e=>{if(e.target===$('board')) $('board').style.display='none';};
-// Hızlı sohbet (💬): çok oyunculuda herkese gider
-const CHAT=['⚔️ Saldır!','🛡️ Yardım edin!','👍 Tamam','⏳ Bekleyin','🏰 Üsse dönün','🙂 İyi oyun'];
-$('chatPop').innerHTML=CHAT.map(t=>`<button>${t}</button>`).join('');
-$('chatBtn').onclick=()=>{const c=$('chatPop'); c.style.display=c.style.display==='none'?'flex':'none';};
-$('chatPop').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('chatPop').style.display='none'; sendChat(b.textContent);});
-function sendChat(t){
-  const line=`${PEMO[ME]} ${UIO.name||PNAME[ME]}: ${t}`;
-  if(MODE==='guest') netSend({type:'chat',text:t,name:UIO.name||''});
-  else {say(line,4000); if(MODE==='host') netSend({type:'msg',text:line,ms:4000});}
-}
 applyUI();
 function broadcastLobby(){if(MODE==='host'){LOBBY.size=CFG.size; for(const tok of GUESTS.keys()) sendTo(tok,{type:'lobby',L:LOBBY});} showLobby();}
 const freeCol=(except)=>{for(let c=0;c<CPAL.length;c++) if(!LOBBY.slots.some((s,i)=>i!==except&&s.col===c)) return c; return 0;};
@@ -2798,7 +2777,7 @@ function frame(t){
   if(!over&&!bannerOn&&performance.now()>msgT) msgEl.textContent='';
   animTick(); draw(); hudUpdate();
   if(t-panelT>120){buildPanel(false); killUpdate(); navUpdate(); uiPlayerUpdate(); panelT=t;}
-  if(t-sizeT>500){sizeT=t; const r=cv.getBoundingClientRect(); if(Math.round(r.width)!==VW||Math.round(r.height)!==VH||hudEl.offsetHeight+'px'!==document.documentElement.style.getPropertyValue('--hud')) resize();}
+  if(t-sizeT>500){sizeT=t; const r=cv.getBoundingClientRect(); if(Math.round(r.width)!==VW||Math.round(r.height)!==VH||document.getElementById('topbar').offsetHeight+'px'!==document.documentElement.style.getPropertyValue('--hud')) resize();}
   if(t-miniT>(COMBATS[ALLY[ME]].length?120:400)){drawMini(); miniT=t;}
   requestAnimationFrame(frame);
 }
