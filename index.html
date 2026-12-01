@@ -100,6 +100,20 @@ select.sel{width:auto;min-width:220px;font-size:16px}
   .mcol{gap:7px}.mcol.card{padding:6px;gap:6px}
 }
 @media (max-width:560px){.mcols{flex-direction:column}#menu .mtitle{padding:3px 18px 3px 8px}}
+/* Ana sayfa görseli: logo ve köy sahnesi görselin kendisinde; pano altında (dik) ya da yanında (yatay) */
+#menu{background:#3c7a3a!important}
+#menu:before{content:'';position:fixed;inset:-40px;z-index:-2;background:url(menu-bg.webp) center/cover no-repeat;filter:blur(18px) brightness(.75)}
+#menuArt{position:fixed;inset:0;z-index:-1;background:url(menu-bg.webp) top center/cover no-repeat}
+#mainMenu .mtitle{display:none}
+#mainMenu>.hint{display:none}
+#menu .screen{background:linear-gradient(rgba(36,56,95,.84),rgba(24,42,76,.88))}
+#menu #mainMenu{margin-top:calc(max(100vw / 941, 100vh / 1672) * 420)!important;padding-top:16px!important}
+#menu #lobby{margin-top:34px!important}
+@media (orientation:landscape){
+  #menuArt{right:auto;width:calc(100vh * 941 / 1672);background-size:contain;background-position:left top;box-shadow:8px 0 24px rgba(0,0,0,.45)}
+  #menu{padding-left:calc(100vh * 941 / 1672 + 12px)!important}
+  #menu #mainMenu{margin-top:auto!important}
+}
 /* ====== Tema: lacivert paneller, altın çerçeve, kabartma düğmeler ====== */
 :root{--gold:#f0c255;--gold2:#b9862a;--navy:#1b2d52;--navy2:#13213f;--blue:#2f8cff;--rb:44px;--nav:72px;--topH:56px;--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right)}
 button{background:linear-gradient(#3a5a8e,#24406f 55%,#1c3360);border:2px solid #4f74b0;border-radius:12px;color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #0d1a33,0 4px 8px rgba(0,0,0,.35)}
@@ -295,7 +309,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
   <div class="ribbon"><span id="boardTitle">🏆 Skor</span></div><button class="xbtn" data-close="board">✖</button>
   <div id="boardBody" class="bbody"></div>
 </div></div>
-<div id="menu"><canvas id="menuBg"></canvas>
+<div id="menu"><div id="menuArt"></div>
   <div id="mainMenu" class="screen">
     <div class="mtitle"><span class="crest"><svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 18-17 21C11 41 3 34 3 23z" fill="#2f6fe0" stroke="#f3c552" stroke-width="3"/><text x="20" y="29" text-anchor="middle" font-size="20" fill="#ffe08a">⚜</text></svg></span><h1>Age of Emojies<small>NATIONS</small></h1></div>
     <div class="mcols">
@@ -2688,7 +2702,7 @@ const lobStatus=t=>{$('lobStatus').textContent=t;};
 const SIZE_HINT={2:'M',3:'M',4:'L',5:'L',6:'XL',7:'XL',8:'XXL'};
 // Ana sayfa arka planı: oyunun kendi görselleriyle küçük bir köy sahnesi
 function drawMenuBg(){
-  const c=$('menuBg'); if(!c||$('menu').style.display==='none') return;
+  const c=$('menuBg'); if(!c||true||$('menu').style.display==='none') return;
   const d=Math.min(2,window.devicePixelRatio||1), W=innerWidth, H=innerHeight; c.width=W*d; c.height=H*d;
   const x=c.getContext('2d'); x.scale(d,d);
   const T=48, cols=Math.ceil(W/T)+1, rows=Math.ceil(H/T)+1;
