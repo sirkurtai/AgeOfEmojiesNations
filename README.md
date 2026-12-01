@@ -33,3 +33,14 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 - `atlas-<millet>.webp` (yedeği `.png`): 6×6 ızgara, her biri 192 px. Sıra: köylü, piyade, okçu, atlı, topçu, kartal / merkez, ev, ev 1, ev 2, demirci, teknoloji kışlası / değirmen, kereste fabrikası, taş ocağı, kışla, ahır, atölye / kule, duvar, kapı, tarla, fidanlık, taş madeni / ağaç, çalı, taş, ekmek, odun, dağ / oduncu, madenci, çiftçi (yalnızca varsayılan set).
 - Bir sette eksik olan görseller benzer bir setten tamamlanır (ör. Mısır için tablodaki 12 görsel dışındakiler Osmanlı setinden).
 - Görsel yüklenemezse oyun emojilerle çalışmaya devam eder.
+
+## Surlar (otomatik bağlantı)
+- Her duvar karosu doğu (1), batı (2), güney (4) ve kuzey (8) komşusuna bakar; 4 bitlik maskeye göre `walls/wall_0000.png` … `wall_1111.png` parçalarından biri çizilir. Maske yalnızca bir duvar ya da kapı eklenince, yıkılınca veya satılınca o karo ve dört komşusu için yeniden hesaplanır.
+- Kapılar komşu surlara göre yönünü kendisi seçer: doğu/batıda sur varsa yatay, yalnızca kuzey/güneyde varsa dikey. Görseller: `gate_horizontal_open/closed`, `gate_vertical_open/closed`.
+- Kapı, sahibinin ya da müttefiklerinin birimi yaklaşınca açık görünür. Kapıyı seçip "🔒 Kapıyı kilitle" denince kimse geçemez; kilit açıkken dostlar geçer, düşman geçemez.
+- Parçalar `tools/walls_gen.py` ile üretilir (aynı 3B geometri, dünya koordinatına hizalı taş dokusu, referanstaki mavi arma). Arma oyuncunun rengine boyanır.
+- Surlar birimlerle birlikte derinliğe göre (ön kenarı) sıralanır: surun arkasındaki birim surun arkasında kalır.
+
+## Seçim
+- Birime çift dokun: aynı türden tüm birimler seçilir.
+- Boş yere çift dokun ve parmağını kaldırmadan sürükle: çizilen kutudaki tüm birimlerin seçilir.
