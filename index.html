@@ -88,6 +88,12 @@ select.sel{width:auto;min-width:220px;font-size:16px}
 #menu .lbl{color:#ffe7a6!important;font-weight:800;text-shadow:0 1px 2px #000;margin:0!important}
 #menu .hint{color:#cfdcf5!important;opacity:.85}
 #menu select.sel{background-color:#24406f;border:2px solid #4f74b0;border-radius:12px;min-width:200px}
+#optVol{margin-left:auto;width:min(260px,45%);accent-color:#f0c255}
+#endOv{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.6);opacity:0;transition:opacity .5s}
+#endOv.on{opacity:1}
+#endOv img{max-width:min(92vw,900px);max-height:68vh;border-radius:22px;border:3px solid var(--gold);box-shadow:0 0 0 3px #6a4a12,0 18px 50px rgba(0,0,0,.7);transform:scale(.6);transition:transform .6s cubic-bezier(.2,1.6,.4,1)}
+#endOv.on img{transform:scale(1)}
+#endOv .eb{display:flex;gap:12px}#endOv .eb button{font-size:18px;padding:10px 22px}
 #menu .slot input.nameIn{flex:1;min-width:0;font-size:16px;font-weight:800;padding:7px 10px;border:2px solid var(--gold);border-radius:10px;background:rgba(10,20,44,.6);color:#ffe7a6;outline:none}
 #menu .slot input.nameIn::placeholder{color:#9fb1cf;font-weight:600}
 #codeIn{border:2px solid #4f74b0!important;background:#10203a!important;border-radius:12px!important}
@@ -282,7 +288,11 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <div class="opt">🌐 Dil<b>Türkçe</b></div>
       </div>
       <div class="tab" data-tab="snd" style="display:none">
-        <div class="sh"><span class="si">🔊</span><div><div class="stitle">Ses</div><div class="ssub">Bu sürümde oyunun sesi yok. Ses efektleri eklendiğinde ayarları burada olacak.</div></div></div>
+        <div class="sh"><span class="si">🔊</span><div><div class="stitle">Ses</div><div class="ssub">Savaş ve iş sesleri, Türkçe sesli bildirimler.</div></div></div>
+        <label class="opt">🔔 Ses efektleri<input type="checkbox" id="optSfx"><i class="tg"></i></label>
+        <label class="opt">🗣️ Sesli bildirimler (Türkçe)<input type="checkbox" id="optVoice"><i class="tg"></i></label>
+        <div class="opt">🔊 Ses seviyesi<input type="range" id="optVol" min="0" max="100" step="5"></div>
+        <div class="opt" style="justify-content:center;gap:10px"><button id="sndTest" class="green">▶ Dene</button></div>
       </div>
       <div class="tab" data-tab="ctl" style="display:none">
         <div class="sh"><span class="si">🎮</span><div><div class="stitle">Kontroller</div><div class="ssub">Dokunmatik ekran hareketleri.</div></div></div>
@@ -308,6 +318,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
     </div>
   </div>
 </div></div>
+<div id="endOv" style="display:none"><img id="endImg" alt=""><div class="eb"><button id="endWatch" class="gray">👁️ İzlemeye devam</button><button id="endMenu" class="green">🏠 Ana menü</button></div></div>
 <div id="board" class="modal" style="display:none"><div class="sbox small">
   <div class="ribbon"><span id="boardTitle">🏆 Skor</span></div><button class="xbtn" data-close="board">✖</button>
   <div id="boardBody" class="bbody"></div>
@@ -329,7 +340,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.12</div>
+        <div class="hint" id="verTag">Sürüm 1.13</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -484,7 +495,7 @@ function rectDist(u,b){const s=DEF[b.kind].size; const dx=Math.max(b.tx-u.x,0,u.
 function rangeOf(u){return DEF[u.kind].range+(RANGED.includes(u.kind)?(TER[idxOf(u.x,u.y)]===1?1:0)+(u.team>=0&&UP[u.team]?UP[u.team].range:0):0);}
 
 function mk(o){const d=DEF[o.kind]; o.maxhp=d.hp*(o.team>=0&&UP[o.team]&&(o.kind==='villager'||o.kind==='priest'||MIL.includes(o.kind))?1+0.25*UP[o.team].hp:1)*(o.team>=0&&UP[o.team]&&(o.kind==='wall'||o.kind==='gate')&&UP[o.team].wall?2:1); o.hp=(o.hp!==undefined)?o.hp:d.hp; o.q=o.q||[]; o.cmd=null; o.dead=false; o.carry=0; o.ct='f'; o.cd=0; o.id=nid++; E.push(o); IDX.set(o.id,o); if(isWall(o)) wallAdd(o); return o;}
-function say(t,ms=2500){msgEl.textContent=t; msgT=performance.now()+ms; logMsg(t);}
+function say(t,ms=2500){msgEl.textContent=t; msgT=performance.now()+ms; logMsg(t); if(started&&SPEAK.test(t)) speak(t);}
 // Mesaj kutusu (✉️): oyundaki bildirimlerin son 40 tanesi
 const MLOG=[]; let mailSeen=0;
 function logMsg(t){if(!t||!started||t===(MLOG[0]&&MLOG[0].t)) return; MLOG.unshift({t,at:gt}); if(MLOG.length>40) MLOG.pop(); }
@@ -1023,6 +1034,7 @@ function fire(u,t){
   }
 }
 function updFX(dt){
+  if(MODE!=='guest') sfxFX(FX,false);
   for(const f of FX){
     f.t+=dt;
     if(f.type==='arrow'||f.type==='ball'){
@@ -1141,6 +1153,7 @@ function spawnPos(b){
 function spawnUnit(b,k){
   const sp=spawnPos(b);
   const nu=mk({kind:k,team:b.team,x:sp.x+rnd(-.2,.2),y:sp.y+rnd(-.2,.2)});
+  if(PL[b.team]&&PL[b.team].kind!=='ai') tell(b.team,`${DEF[k].name} hazır`,1800);
   if(b.rally){
     b.rc=(b.rc||0)+1; const a=b.rc*2.4, rr=0.45*Math.sqrt(b.rc%16);
     let x=b.rally.x+Math.cos(a)*rr, y=b.rally.y+Math.sin(a)*rr;
@@ -1253,7 +1266,7 @@ function update(dt){
     for(const v of E) if(v.kind==='villager'&&v.team===b.team&&!v.dead&&v.cmd&&v.cmd.type==='build'&&v.cmd.id===b.id&&rectDist(v,b)<=1.4) n++;
     if(n) b.prog=Math.min(1,b.prog+dt/DEF[b.kind].buildT*Math.min(n,3)*(1+0.3*UP[b.team].build));
     b.hp=Math.max(1,Math.round(b.maxhp*b.prog));
-    if(b.prog>=1){b.built=true; b.hp=b.maxhp;}
+    if(b.prog>=1){b.built=true; b.hp=b.maxhp; if(!isWall(b)&&!isPlot(b)&&PL[b.team]&&PL[b.team].kind!=='ai') tell(b.team,`${DEF[b.kind].name} tamamlandı`,2000);}
   }
   for(const b of E.slice()){
     if(!isB(b)||b.dead||!b.built) continue;
@@ -1603,7 +1616,7 @@ const DIR8=['E','SE','S','SW','W','NW','N','NE'];
 function drawAnimUnit(e,sn,sx,by,size){
   const U=unitAnims(natOf(e.team),sn); if(!U) return false;
   const civ=U.civ;
-  const {st,t}=animState(e);
+  const {st,t}=animState(e); workSfx(e,st,sn);
   const key={idle:'idle',walk:'walk',run:'run',attack:'attack',gather:'gather',build:'build',repair:'repair',heal:'work'}[st];
   let a=U.anims[key]||U.anims[st==='run'?'walk':'idle']||U.anims.idle;
   // 8 yön: yürürken hareket açısına göre K/G/çapraz sayfası; doğu ve batı (aynalı) ana sayfa
@@ -1657,7 +1670,7 @@ function drawVehicle(e,V,x0,y0,size,flip){
 }
 // Sayfası olmayan milletler için yedek: durağan görsele hafif hareketler (yürüme sallantısı, saldırı hamlesi, iş, geri tepme)
 function drawProcUnit(e,sn,sx,by,size){
-  const {st,t}=animState(e), q=AQ();
+  const {st,t}=animState(e), q=AQ(); workSfx(e,st,sn);
   const nominal=DEF[e.kind].spd||2;
   e._ph=(e._ph||0)+animDt*8*(st==='walk'||st==='run'?Math.max(0.5,Math.min(1.7,(e._spd||nominal)/nominal)):1);
   g.save(); g.translate(sx,by);
@@ -2245,7 +2258,7 @@ function reconcilePanel(items){
   if(panel.offsetHeight!==lastPanelH){lastPanelH=panel.offsetHeight; clampCam();}
 }
 let panelTouch=false, lastPanelH=0;
-panel.addEventListener('pointerdown',e=>{panelTouch=true;
+panel.addEventListener('pointerdown',e=>{panelTouch=true; audioUnlock(); sfx('click');
   // simge düğmesinin adı (kapalı düğmede neden kapalı olduğu da) kısa süre görünür
   const b=[...panel.children].find(x=>{if(x.tagName!=='BUTTON') return false; const r=x.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
   if(b&&b.classList.contains('ic')&&b.title) say(b.title,1600);
@@ -2532,6 +2545,7 @@ function applySnap(s){
   sel=sel.filter(e=>IDX.get(e.id)===e);
   if(settingRally&&IDX.get(settingRally.id)!==settingRally) settingRally=null;
   FX=s.FX.map(([type,x,y,tx,ty,t,T,ang])=>({type,x,y,tx,ty,t,T,ang})).concat(FX.filter(f=>f.type==='mark'));
+  sfxFX(FX,true);
   if(!tcPend[ME]&&placing==='tc') placing=null;
   buildBlocked();
   if(s.over&&!over) endGame(s.winner);
@@ -2749,8 +2763,94 @@ function drawMenuBg(){
 addEventListener('resize',()=>setTimeout(drawMenuBg,50));
 (function waitBg(){if(ATLS.default&&ATLS.default.ok) drawMenuBg(); else setTimeout(waitBg,150);})();
 function hideMenu(){$('menu').style.display='none'; $('fs').style.display=standalone?'none':'';}
+// --- Ses: efektler Web Audio ile üretilir (dosya yok), bildirimler telefonun Türkçe sesiyle okunur ---------
+let AC=null, MASTER=null, NOISE=null;
+function audioUnlock(){
+  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)(); MASTER=AC.createGain(); MASTER.gain.value=UIO.vol/100; MASTER.connect(AC.destination);
+    const n=AC.sampleRate; NOISE=AC.createBuffer(1,n,n); const d=NOISE.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1;}catch(e){AC=null;}}
+  if(AC&&AC.state==='suspended') AC.resume();
+}
+addEventListener('pointerdown',audioUnlock,{passive:true}); addEventListener('touchend',audioUnlock,{passive:true});
+function tone(type,f0,f1,dur,vol,at=0){
+  const t=AC.currentTime+at, o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); if(f1) o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.008); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(MASTER); o.start(t); o.stop(t+dur+0.02);
+}
+function noise(dur,vol,ftype,f0,f1,q=1,at=0){
+  const t=AC.currentTime+at, s_=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(); s_.buffer=NOISE; s_.playbackRate.value=0.8+Math.random()*0.4;
+  f.type=ftype; f.Q.value=q; f.frequency.setValueAtTime(f0,t); if(f1) f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.006); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  s_.connect(f); f.connect(g); g.connect(MASTER); s_.start(t,Math.random()*0.5); s_.stop(t+dur+0.02);
+}
+const SND={
+  arrow:()=>{noise(0.18,0.35,'bandpass',3200,900,2); tone('triangle',900,500,0.06,0.08);},
+  ball:()=>{tone('sine',110,40,0.35,0.6); noise(0.25,0.35,'lowpass',900,200);},
+  boom:()=>{noise(0.6,0.8,'lowpass',1400,90); tone('sine',70,35,0.5,0.6);},
+  slash:()=>{const f=1500+Math.random()*500; tone('square',f,f*0.92,0.12,0.07); tone('triangle',f*1.47,f*1.3,0.18,0.08); noise(0.05,0.3,'highpass',3000);},
+  die:()=>{tone('sawtooth',260,110,0.28,0.09); noise(0.15,0.15,'lowpass',600,200);},
+  heal:()=>{tone('sine',880,0,0.25,0.12); tone('sine',1320,0,0.3,0.1,0.08); tone('sine',1760,0,0.35,0.07,0.16);},
+  chop:()=>{noise(0.07,0.5,'bandpass',1100,500,1.5); tone('sine',180,90,0.08,0.35);},
+  pick:()=>{tone('triangle',2400,2200,0.09,0.12); noise(0.04,0.35,'highpass',2500);},
+  hammer:()=>{tone('triangle',700,600,0.06,0.18); noise(0.04,0.4,'bandpass',1800,1200,2);},
+  farm:()=>{noise(0.14,0.18,'highpass',2500,4000);},
+  click:()=>{tone('triangle',1200,900,0.03,0.08);},
+  ready:()=>{tone('sine',660,0,0.12,0.15); tone('sine',990,0,0.18,0.13,0.1);},
+  win:()=>{[523,659,784,1047].forEach((f,i)=>tone('triangle',f,0,i===3?0.9:0.25,0.2,i*0.18)); [523,784].forEach(f=>tone('sine',f,0,1.2,0.08,0.72));},
+  lose:()=>{[392,349,311,262].forEach((f,i)=>tone('triangle',f,f*0.98,i===3?1.1:0.32,0.18,i*0.3)); tone('sine',65,55,1.6,0.25,0.9);}
+};
+const sLast={}; let sWin=0, sCnt=0;
+function sfx(k,force){
+  if(!UIO.sfx||!AC||AC.state!=='running'||!SND[k]) return;
+  const t=performance.now(); if(!force){if(t-(sLast[k]||0)<70) return; if(t-sWin>1000){sWin=t; sCnt=0;} if(++sCnt>14) return;}
+  sLast[k]=t; try{SND[k]();}catch(e){}
+}
+// Ekranda ve sisin dışında olan olaylar duyulur
+const onScreen=(x,y)=>x*TILE>cam.x-TILE&&x*TILE<cam.x+VW/Z+TILE&&y*TILE>cam.y-TILE&&y*TILE<cam.y+VH/Z+TILE&&vis&&vis[idxOf(x,y)];
+function sfxFX(list,fresh){
+  if(!UIO.sfx||!AC) return;
+  for(const f of list){
+    if(fresh?f.t>0.19:f._s) continue; f._s=1;
+    const k=f.type==='arrow'?'arrow':f.type==='ball'?'ball':f.type==='boom'?'boom':f.type==='slash'?'slash':f.type==='die'?'die':f.type==='heal'?'heal':null;
+    if(k&&onScreen(f.type==='boom'||f.type==='slash'?f.x:f.x,f.y)) sfx(k);
+  }
+}
+// İş sesleri: ekrandaki çalışan köylülerden, belli aralıklarla
+function workSfx(e,st,sn){
+  if(!UIO.sfx||!AC||(st!=='gather'&&st!=='build'&&st!=='repair')) return;
+  const t=performance.now(); if(t<(e._ws||0)) return; e._ws=t+800+Math.random()*500;
+  if(!onScreen(e.x,e.y)) return;
+  sfx(st!=='gather'?'hammer':sn==='v_wood'?'chop':sn==='v_stone'?'pick':'farm');
+}
+// Sesli bildirimler: yalnızca önemli mesajlar
+const SPEAK=/hazır|tamamlandı|yetersiz|Saldırı altında|Merkez kuruldu|yenildi|pes etti|kademeye|geliştirildi|Kartal/;
+let lastSpk='', lastSpkT=0, TRV=null;
+function speak(t,force){
+  if(!UIO.voice||!window.speechSynthesis) return;
+  t=t.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/\(.*?\)/g,'').replace(/Mini haritadaki.*$/,'').trim(); if(!t) return;
+  const now_=performance.now(); if(!force&&(t===lastSpk&&now_-lastSpkT<6000)) return; lastSpk=t; lastSpkT=now_;
+  try{
+    if(speechSynthesis.speaking&&!force&&speechSynthesis.pending) return;
+    if(!TRV){const vs=speechSynthesis.getVoices(); TRV=vs.find(v=>/^tr/i.test(v.lang))||null;}
+    const u=new SpeechSynthesisUtterance(t); u.lang='tr-TR'; if(TRV) u.voice=TRV; u.rate=1.05; u.volume=Math.min(1,UIO.vol/70);
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>{TRV=null;};
+// Zafer ve yenilgi ekranı
+let endShown=null;
+function showEnd(win){
+  if(endShown===(win?'w':'l')) return; endShown=win?'w':'l';
+  const o=$('endOv'); $('endImg').src=win?'victory.webp':'defeat.webp'; o.style.display='flex'; requestAnimationFrame(()=>o.classList.add('on'));
+  sfx(win?'win':'lose',true); speak(win?'Zafer! Kazandın.':'Yenildin.',true);
+}
+function endCheck(){
+  if(!started) return;
+  if(over&&winner>=0) showEnd(winner===ALLY[ME]); else if(defeated[ME]&&!endShown) showEnd(false);
+}
+$('endWatch').onclick=()=>{const o=$('endOv'); o.classList.remove('on'); setTimeout(()=>{o.style.display='none';},400);};
+$('endMenu').onclick=()=>{forgetSession(); location.reload();};
 // --- Arayüz: üst çubuk, alt menü, yakınlaştırma, ayarlar, skor, mesajlar, hızlı sohbet -----------------
-const UIO=(()=>{try{return Object.assign({mini:true,hp:false,navTxt:true,live:true,name:''},JSON.parse(localStorage.getItem('aoen-ui')||'{}'));}catch(e){return {mini:true,hp:false,navTxt:true,live:true,name:''};}})();
+const UIO=(()=>{try{return Object.assign({mini:true,hp:false,navTxt:true,live:true,name:'',sfx:true,voice:true,vol:70},JSON.parse(localStorage.getItem('aoen-ui')||'{}'));}catch(e){return {mini:true,hp:false,navTxt:true,live:true,name:'',sfx:true,voice:true,vol:70};}})();
 function saveUI(){try{localStorage.setItem('aoen-ui',JSON.stringify(UIO));}catch(e){}}
 function applyUI(){
   $('mini').style.display=UIO.mini?'':'none'; document.body.classList.toggle('notxt',!UIO.navTxt);
@@ -2802,6 +2902,7 @@ function openSettings(tab){
   aqPick=aqOpen=ANIMQ;
   document.querySelectorAll('#settings input[name=aq]').forEach(r=>{r.checked=r.value===ANIMQ; r.onchange=()=>{aqPick=r.value; if(UIO.live) setAnimQ(aqPick); showPick();};});
   const im=atlasOK?sprURL('villager',ME>=0&&PL[ME]?ME:-1,96):''; document.querySelectorAll('#settings .qi').forEach(x=>{x.src=im; x.style.visibility=im?'':'hidden';});
+  $('optSfx').checked=UIO.sfx; $('optVoice').checked=UIO.voice; $('optVol').value=UIO.vol;
   $('liveT').checked=UIO.live; $('optMini').checked=UIO.mini; $('optHp').checked=UIO.hp; $('optNavTxt').checked=UIO.navTxt; $('nameIn').value=UIO.name;
   $('settings').style.display='flex'; setTab(tab||'vis'); showPick(); cancelAnimationFrame(aqRaf); aqRaf=requestAnimationFrame(aqPreview); navUpdate();
 }
@@ -2810,6 +2911,10 @@ function closeSettings(){$('settings').style.display='none'; cancelAnimationFram
 function setAnimQ(q){ANIMQ=q; try{localStorage.setItem('aoen-anim',q);}catch(e){} if($('animQ')) $('animQ').value=q;}
 $('liveT').onchange=()=>{UIO.live=$('liveT').checked; saveUI(); if(UIO.live) setAnimQ(aqPick); showPick();};
 $('optMini').onchange=()=>{UIO.mini=$('optMini').checked; saveUI(); applyUI();};
+$('optSfx').onchange=()=>{UIO.sfx=$('optSfx').checked; saveUI();};
+$('optVoice').onchange=()=>{UIO.voice=$('optVoice').checked; saveUI(); if(!UIO.voice) try{speechSynthesis.cancel();}catch(e){}};
+$('optVol').oninput=()=>{UIO.vol=+$('optVol').value; saveUI(); if(AC&&MASTER) MASTER.gain.value=UIO.vol/100;};
+$('sndTest').onclick=()=>{audioUnlock(); sfx('slash'); setTimeout(()=>sfx('arrow'),250); setTimeout(()=>sfx('boom'),550); setTimeout(()=>speak('Ses deneniyor. Köylü hazır.',true),900);};
 $('optHp').onchange=()=>{UIO.hp=$('optHp').checked; saveUI();};
 $('optNavTxt').onchange=()=>{UIO.navTxt=$('optNavTxt').checked; saveUI(); applyUI();};
 $('nameIn').oninput=()=>{UIO.name=$('nameIn').value.trim().slice(0,14); saveUI(); applyUI();};
@@ -2947,7 +3052,7 @@ function frame(t){
   checkAlerts();
   if(!over&&!bannerOn&&performance.now()>msgT) msgEl.textContent='';
   animTick(); draw(); hudUpdate();
-  if(t-panelT>120){buildPanel(false); killUpdate(); navUpdate(); uiPlayerUpdate(); panelT=t;}
+  if(t-panelT>120){buildPanel(false); killUpdate(); navUpdate(); uiPlayerUpdate(); endCheck(); panelT=t;}
   if(t-sizeT>500){sizeT=t; const r=cv.getBoundingClientRect(); if(Math.round(r.width)!==VW||Math.round(r.height)!==VH||document.getElementById('topbar').offsetHeight+'px'!==document.documentElement.style.getPropertyValue('--hud')) resize();}
   if(t-miniT>(COMBATS[ALLY[ME]].length?120:400)){drawMini(); miniT=t;}
   requestAnimationFrame(frame);
