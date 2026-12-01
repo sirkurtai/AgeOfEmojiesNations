@@ -22,7 +22,14 @@ Emojili ilk sürüm ayrı depoda: https://github.com/sirkurtai/AgeOfEmojies
 
 Tek dosya: `index.html`. Kurulum gerekmez.
 
+## Milletler ve renkler
+- Lobide her oyuncu kendi **rengini** ve **milletini** açılır menülerden seçer. Bir renk yalnızca bir oyuncuda olabilir; millet serbesttir (iki oyuncu aynı milleti seçebilir).
+- Milletler: Varsayılan, Osmanlı, İngiliz, Fransız, Yunan, Alman, İspanyol, Arap, Mısır.
+- Varsayılan setin mavi kısımları oyuncunun rengine boyanır. Milletler kendi bayrak ve renkleriyle görünür; oyuncu rengi birimlerin altındaki halkada, bina zemininde ve mini haritada görünür.
+- Varsayılan sette köylü işine göre değişir: oduncu, madenci, çiftçi.
+- Harita boyutu, oyuncu türü (bilgisayar zorluğu, boş yer, çıkar), takım, renk ve millet seçimleri açılır menüdür.
+
 ## Görseller
-- `atlas.webp` (yedeği `atlas.png`): 6×5 ızgara, her biri 192 px. Sıra: köylü, piyade, okçu, atlı, topçu, kartal / merkez, ev, ev 1, ev 2, demirci, teknoloji kışlası / değirmen, kereste fabrikası, taş ocağı, kışla, ahır, atölye / kule, duvar, kapı, tarla, fidanlık, taş madeni / ağaç, çalı, taş, ekmek, odun, dağ.
-- Görseldeki kırmızı tonlar oyun içinde oyuncunun rengine çevrilir (Kırmızı oyuncu orijinal renkleri görür).
+- `atlas-<millet>.webp` (yedeği `.png`): 6×6 ızgara, her biri 192 px. Sıra: köylü, piyade, okçu, atlı, topçu, kartal / merkez, ev, ev 1, ev 2, demirci, teknoloji kışlası / değirmen, kereste fabrikası, taş ocağı, kışla, ahır, atölye / kule, duvar, kapı, tarla, fidanlık, taş madeni / ağaç, çalı, taş, ekmek, odun, dağ / oduncu, madenci, çiftçi (yalnızca varsayılan set).
+- Bir sette eksik olan görseller benzer bir setten tamamlanır (ör. Mısır için tablodaki 12 görsel dışındakiler Osmanlı setinden).
 - Görsel yüklenemezse oyun emojilerle çalışmaya devam eder.
