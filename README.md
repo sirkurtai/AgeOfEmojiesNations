@@ -67,3 +67,14 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 - 8 yönlü yürüme (K, G, KD, KB, GD, GB ayrı; D ve B aynalı), 8 karelik bekleme, yürüme ve ölüm; süvari dörtnal, koçbaşı yuvarlanma; yeni okçu atış kareleri (olay: 5. kare).
 - Kartal (varsayılan millet dışında): kanat çırpma ve süzülme. Varsayılan milletin merkez ve kışlasında dalgalanan bayrak.
 - Oyun içi ⚙️ Ayarlar penceresi: animasyon kalitesi anında değişir.
+
+## Arayüz
+- Tam ekran harita; üstte oyuncu armalı ad, ortada kaynak çubuğu, sağ üstte 🏆 skor, ✉️ mesajlar, ⚙️ ayarlar; altında mini harita ve ＋ － ⛶ düğmeleri.
+- Alt menü: İnşa Et, Birlikler, Ekonomi, Savunma, Araştırma, Ayarlar. Sol altta 💬 hızlı mesaj (çok oyunculuda herkese gider).
+- Ayarlar: Genel (mini harita, can çubukları, alt menü yazıları), Görsel (animasyon kalitesi, önizleme, oyun sırasında değiştir), Ses, Kontroller, Çok Oyunculu, Hesap (oyuncu adı).
+
+## Görüş
+- Menzilli saldırı birimlerinde görüş = saldırı menzili (okçu, topçu, kule; geliştirme ve tepe bonusu dahil). Birlik kendi görüşü dışındaki hedefe saldırı başlatmaz. Yakın dövüşçüler, işçi, rahip, kartal ve diğer binalar eski görüşünü korur.
+
+## Hareketli parçalar
+- Mancınık (varsayılan millet) ve top arabası (diğer milletler): gövde + ayrı tekerlek katmanı; tekerlek yalnızca hareket ederken, yola orantılı döner; geri giderken ters. Değirmen (varsayılan millet): pervane ayrı katmanda sürekli döner. Kaynak: `assets/sprites/default/vehicles/`, araç: `tools/parts/mk.py`.

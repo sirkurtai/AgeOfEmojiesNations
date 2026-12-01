@@ -2015,7 +2015,8 @@
  },
  "notes": [
   "farmer: 8. kare hatalı (çiftçinin elinde çekiç var), kullanılmadı",
-  "8 yön: doğu kareleri; batı aynalama; K, G, KD, KB, GD, GB ayrı yürüme sayfaları (walk.dirs). Mancınıkta yalnızca K/G, koçbaşında yalnızca G temiz ayrılabildi."
+  "8 yön: doğu kareleri; batı aynalama; K, G, KD, KB, GD, GB ayrı yürüme sayfaları (walk.dirs). Mancınıkta yalnızca K/G, koçbaşında yalnızca G temiz ayrılabildi.",
+  "Araçlar: gövde ve tekerlek ayrı katman (default/vehicles). Tekerlek yüzü 4 perçin + bağlantı çizgisiyle; 8 kare = 90° (4 katlı simetri). Değirmen pervanesi ayrı katmanda sürekli döner (varsayılan millet)."
  ],
  "fps": {
   "idle": 4,
@@ -2225,5 +2226,130 @@
    "tint": "blue"
   }
  },
- "format": "webp (kaynak PNG dosyaları aynı klasörde)"
+ "format": "webp (kaynak PNG dosyaları aynı klasörde)",
+ "vehicles": {
+  "catapult": {
+   "body": "default/vehicles/catapult_body.webp",
+   "wheel": "default/vehicles/catapult_wheel.webp",
+   "w": 358,
+   "h": 291,
+   "wheelW": 97,
+   "wheelH": 94,
+   "hubX": 52.4,
+   "hubY": 44.7,
+   "radius": 41.6,
+   "frames": 8,
+   "step": 11.25,
+   "hubs": [
+    [
+     146,
+     205,
+     1
+    ],
+    [
+     312,
+     209,
+     1
+    ],
+    [
+     54,
+     228,
+     0
+    ],
+    [
+     220,
+     240,
+     0
+    ]
+   ]
+  },
+  "cannon": {
+   "body": "default/vehicles/cannon_body.webp",
+   "wheel": "default/vehicles/cannon_wheel.webp",
+   "w": 337,
+   "h": 231,
+   "wheelW": 89,
+   "wheelH": 86,
+   "hubX": 46.4,
+   "hubY": 41.4,
+   "radius": 37.5,
+   "frames": 8,
+   "step": 11.25,
+   "hubs": [
+    [
+     146,
+     152,
+     1
+    ],
+    [
+     293,
+     158,
+     1
+    ],
+    [
+     48,
+     172,
+     0
+    ],
+    [
+     184,
+     185,
+     0
+    ]
+   ]
+  },
+  "ram": {
+   "body": "default/vehicles/ram_body.webp",
+   "wheel": "default/vehicles/ram_wheel.webp",
+   "w": 368,
+   "h": 243,
+   "wheelW": 89,
+   "wheelH": 86,
+   "hubX": 46.9,
+   "hubY": 41.8,
+   "radius": 36.7,
+   "frames": 8,
+   "step": 11.25,
+   "hubs": [
+    [
+     174,
+     167,
+     1
+    ],
+    [
+     324,
+     168,
+     1
+    ],
+    [
+     48,
+     186,
+     0
+    ],
+    [
+     188,
+     197,
+     0
+    ]
+   ]
+  },
+  "mill": {
+   "prop": "default/vehicles/mill_prop.webp",
+   "pw": 156,
+   "ph": 175,
+   "hubX": 87.2,
+   "hubY": 89.4,
+   "bodyW": 323,
+   "bodyH": 287,
+   "hub": [
+    255,
+    52
+   ],
+   "hubF": [
+    0.7895,
+    0.2724
+   ],
+   "sizeF": 0.483
+  }
+ }
 }
