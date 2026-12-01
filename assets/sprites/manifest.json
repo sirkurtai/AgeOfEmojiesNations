@@ -1,0 +1,1204 @@
+{
+ "version": 1,
+ "civs": {
+  "default": {
+   "tint": "blue",
+   "units": {
+    "builder": {
+     "unit": "villager",
+     "refHeight": 120,
+     "staticHeight": 0.9948,
+     "anims": {
+      "idle": {
+       "file": "default/builder/idle.png",
+       "frameWidth": 198,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 99,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "work": {
+       "file": "default/builder/work.png",
+       "frameWidth": 198,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 99,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [
+        5
+       ]
+      },
+      "walk": {
+       "file": "default/builder/idle.png",
+       "frameWidth": 198,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 99,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "gather": {
+       "file": "default/builder/work.png",
+       "frameWidth": 198,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 99,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [
+        5
+       ]
+      },
+      "build": {
+       "file": "default/builder/work.png",
+       "frameWidth": 198,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 99,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [
+        5
+       ]
+      },
+      "repair": {
+       "file": "default/builder/work.png",
+       "frameWidth": 198,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 99,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [
+        5
+       ]
+      },
+      "attack": {
+       "file": "default/builder/work.png",
+       "frameWidth": 198,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 99,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [
+        5
+       ]
+      },
+      "death": {
+       "file": "default/builder/idle.png",
+       "frameWidth": 198,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 99,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "swordsman": {
+     "unit": "soldier",
+     "refHeight": 118,
+     "staticHeight": 0.9948,
+     "anims": {
+      "idle": {
+       "file": "default/swordsman/idle.png",
+       "frameWidth": 160,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 80,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "attack": {
+       "file": "default/swordsman/attack.png",
+       "frameWidth": 160,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 80,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "walk": {
+       "file": "default/swordsman/idle.png",
+       "frameWidth": 160,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 80,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "death": {
+       "file": "default/swordsman/idle.png",
+       "frameWidth": 160,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 80,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "archer": {
+     "unit": "archer",
+     "refHeight": 97,
+     "staticHeight": 0.9062,
+     "anims": {
+      "idle": {
+       "file": "default/archer/idle.png",
+       "frameWidth": 264,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 132,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "attack": {
+       "file": "default/archer/attack.png",
+       "frameWidth": 264,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 132,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "walk": {
+       "file": "default/archer/idle.png",
+       "frameWidth": 264,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 132,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "death": {
+       "file": "default/archer/idle.png",
+       "frameWidth": 264,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 132,
+       "anchorY": 120,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "spearman": {
+     "unit": null,
+     "refHeight": 117,
+     "staticHeight": null,
+     "anims": {
+      "idle": {
+       "file": "default/spearman/idle.png",
+       "frameWidth": 238,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 119,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "attack": {
+       "file": "default/spearman/attack.png",
+       "frameWidth": 238,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 119,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": [
+        5
+       ]
+      },
+      "walk": {
+       "file": "default/spearman/idle.png",
+       "frameWidth": 238,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 119,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "death": {
+       "file": "default/spearman/idle.png",
+       "frameWidth": 238,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 119,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "cavalry": {
+     "unit": "cavalry",
+     "refHeight": 119,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "file": "default/cavalry/idle.png",
+       "frameWidth": 164,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 82,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "run": {
+       "file": "default/cavalry/run.png",
+       "frameWidth": 164,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 12,
+       "loop": true,
+       "anchorX": 82,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "walk": {
+       "file": "default/cavalry/run.png",
+       "frameWidth": 164,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 82,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "attack": {
+       "file": "default/cavalry/run.png",
+       "frameWidth": 164,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 82,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "lunge"
+      },
+      "death": {
+       "file": "default/cavalry/idle.png",
+       "frameWidth": 164,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 82,
+       "anchorY": 119,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "scout": {
+     "unit": "eagle",
+     "refHeight": 118,
+     "staticHeight": 0.9948,
+     "anims": {
+      "idle": {
+       "file": "default/scout/look.png",
+       "frameWidth": 166,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 6,
+       "loop": true,
+       "anchorX": 83,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "walk": {
+       "file": "default/scout/walk.png",
+       "frameWidth": 166,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 83,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "attack": {
+       "file": "default/scout/look.png",
+       "frameWidth": 166,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 83,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "lunge"
+      },
+      "death": {
+       "file": "default/scout/look.png",
+       "frameWidth": 166,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 83,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "lumberjack": {
+     "unit": "v_wood",
+     "refHeight": 115,
+     "staticHeight": 0.8854,
+     "anims": {
+      "idle": {
+       "file": "default/lumberjack/idle.png",
+       "frameWidth": 190,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 95,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "work": {
+       "file": "default/lumberjack/work.png",
+       "frameWidth": 190,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 95,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "walk": {
+       "file": "default/lumberjack/idle.png",
+       "frameWidth": 190,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 95,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "gather": {
+       "file": "default/lumberjack/work.png",
+       "frameWidth": 190,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 95,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "build": {
+       "file": "default/lumberjack/work.png",
+       "frameWidth": 190,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 95,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "repair": {
+       "file": "default/lumberjack/work.png",
+       "frameWidth": 190,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 95,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "attack": {
+       "file": "default/lumberjack/work.png",
+       "frameWidth": 190,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 95,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "death": {
+       "file": "default/lumberjack/idle.png",
+       "frameWidth": 190,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 95,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "miner": {
+     "unit": "v_stone",
+     "refHeight": 112,
+     "staticHeight": 0.9948,
+     "anims": {
+      "idle": {
+       "file": "default/miner/idle.png",
+       "frameWidth": 206,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 103,
+       "anchorY": 116,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "work": {
+       "file": "default/miner/work.png",
+       "frameWidth": 206,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 103,
+       "anchorY": 116,
+       "direction": "E",
+       "eventFrames": [
+        3
+       ]
+      },
+      "walk": {
+       "file": "default/miner/idle.png",
+       "frameWidth": 206,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 103,
+       "anchorY": 116,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "gather": {
+       "file": "default/miner/work.png",
+       "frameWidth": 206,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 103,
+       "anchorY": 116,
+       "direction": "E",
+       "eventFrames": [
+        3
+       ]
+      },
+      "build": {
+       "file": "default/miner/work.png",
+       "frameWidth": 206,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 103,
+       "anchorY": 116,
+       "direction": "E",
+       "eventFrames": [
+        3
+       ]
+      },
+      "repair": {
+       "file": "default/miner/work.png",
+       "frameWidth": 206,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 103,
+       "anchorY": 116,
+       "direction": "E",
+       "eventFrames": [
+        3
+       ]
+      },
+      "attack": {
+       "file": "default/miner/work.png",
+       "frameWidth": 206,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 103,
+       "anchorY": 116,
+       "direction": "E",
+       "eventFrames": [
+        3
+       ]
+      },
+      "death": {
+       "file": "default/miner/idle.png",
+       "frameWidth": 206,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 103,
+       "anchorY": 116,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "farmer": {
+     "unit": "v_food",
+     "refHeight": 115,
+     "staticHeight": 0.9375,
+     "anims": {
+      "idle": {
+       "file": "default/farmer/idle.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "work": {
+       "file": "default/farmer/work.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "walk": {
+       "file": "default/farmer/idle.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "gather": {
+       "file": "default/farmer/work.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "build": {
+       "file": "default/farmer/work.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "repair": {
+       "file": "default/farmer/work.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "attack": {
+       "file": "default/farmer/work.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [
+        4
+       ]
+      },
+      "death": {
+       "file": "default/farmer/idle.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "priest": {
+     "unit": null,
+     "refHeight": 123,
+     "staticHeight": null,
+     "anims": {
+      "idle": {
+       "file": "default/priest/idle.png",
+       "frameWidth": 100,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "work": {
+       "file": "default/priest/work.png",
+       "frameWidth": 100,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 6,
+       "loop": true,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "walk": {
+       "file": "default/priest/idle.png",
+       "frameWidth": 100,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "gather": {
+       "file": "default/priest/work.png",
+       "frameWidth": 100,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 6,
+       "loop": true,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "build": {
+       "file": "default/priest/work.png",
+       "frameWidth": 100,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 6,
+       "loop": true,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "repair": {
+       "file": "default/priest/work.png",
+       "frameWidth": 100,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 6,
+       "loop": true,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "attack": {
+       "file": "default/priest/work.png",
+       "frameWidth": 100,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "death": {
+       "file": "default/priest/idle.png",
+       "frameWidth": 100,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "catapult": {
+     "unit": "artillery",
+     "refHeight": 97,
+     "staticHeight": 0.8802,
+     "anims": {
+      "idle": {
+       "file": "default/catapult/idle.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "attack": {
+       "file": "default/catapult/attack.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [
+        6
+       ]
+      },
+      "walk": {
+       "file": "default/catapult/idle.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": true,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "bob"
+      },
+      "death": {
+       "file": "default/catapult/idle.png",
+       "frameWidth": 188,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 94,
+       "anchorY": 121,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    },
+    "ram": {
+     "unit": null,
+     "refHeight": 92,
+     "staticHeight": null,
+     "anims": {
+      "idle": {
+       "file": "default/ram/idle.png",
+       "frameWidth": 200,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 4,
+       "loop": true,
+       "anchorX": 100,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "breathe"
+      },
+      "walk": {
+       "file": "default/ram/walk.png",
+       "frameWidth": 200,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": true,
+       "anchorX": 100,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "run": {
+       "file": "default/ram/walk.png",
+       "frameWidth": 200,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 12,
+       "loop": true,
+       "anchorX": 100,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": []
+      },
+      "attack": {
+       "file": "default/ram/walk.png",
+       "frameWidth": 200,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "fps": 10,
+       "loop": false,
+       "anchorX": 100,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "lunge"
+      },
+      "death": {
+       "file": "default/ram/idle.png",
+       "frameWidth": 200,
+       "frameHeight": 128,
+       "frameCount": 1,
+       "fps": 8,
+       "loop": false,
+       "anchorX": 100,
+       "anchorY": 118,
+       "direction": "E",
+       "eventFrames": [],
+       "proc": "fall"
+      }
+     }
+    }
+   }
+  }
+ },
+ "notes": [
+  "farmer: 8. kare hatalı (çiftçinin elinde çekiç var), kullanılmadı",
+  "Referans sayfasında her karakter tek yöne (doğu) bakıyor; batı yönü yatay aynalamayla çiziliyor. Kuzey, güney ve çapraz yönler için ayrı kare yok.",
+  "Yürüme kareleri referansta yok (süvari ve koçbaşı hariç); yürüme, bekleme karesine uygulanan sallantıyla (proc: bob) gösteriliyor.",
+  "Ölüm kareleri yok; ölüm, durağan görselin devrilip solmasıyla (proc: fall) gösteriliyor."
+ ],
+ "fps": {
+  "idle": 4,
+  "walk": 8,
+  "run": 12,
+  "attack": 10,
+  "work": 8,
+  "death": 8,
+  "wheel": 10,
+  "wing": 12
+ },
+ "buildings": {
+  "default": {
+   "house": {
+    "smoke": [
+     0.672,
+     0.12
+    ]
+   },
+   "blacksmith": {
+    "smoke": [
+     0.833,
+     0.078
+    ],
+    "fire": [
+     0.648,
+     0.788
+    ]
+   }
+  },
+  "ottoman": {
+   "house": {
+    "smoke": [
+     0.698,
+     0.234
+    ]
+   },
+   "blacksmith": {
+    "smoke": [
+     0.667,
+     0.156
+    ],
+    "fire": [
+     0.509,
+     0.736
+    ]
+   },
+   "workshop": {
+    "smoke": [
+     0.448,
+     0.208
+    ]
+   }
+  },
+  "english": {
+   "house": {
+    "smoke": [
+     0.724,
+     0.099
+    ]
+   },
+   "house1": {
+    "smoke": [
+     0.724,
+     0.099
+    ]
+   },
+   "house2": {
+    "smoke": [
+     0.724,
+     0.099
+    ]
+   },
+   "blacksmith": {
+    "smoke": [
+     0.625,
+     0.078
+    ],
+    "fire": [
+     0.65,
+     0.684
+    ]
+   }
+  },
+  "french": {
+   "house": {
+    "smoke": [
+     0.646,
+     0.182
+    ]
+   },
+   "blacksmith": {
+    "fire": [
+     0.699,
+     0.757
+    ]
+   }
+  },
+  "greek": {
+   "blacksmith": {
+    "fire": [
+     0.571,
+     0.718
+    ]
+   }
+  },
+  "german": {
+   "house": {
+    "smoke": [
+     0.604,
+     0.161
+    ]
+   },
+   "blacksmith": {
+    "smoke": [
+     0.661,
+     0.135
+    ],
+    "fire": [
+     0.484,
+     0.739
+    ]
+   },
+   "workshop": {
+    "smoke": [
+     0.339,
+     0.307
+    ]
+   }
+  },
+  "spanish": {
+   "house": {
+    "smoke": [
+     0.839,
+     0.13
+    ]
+   },
+   "blacksmith": {
+    "smoke": [
+     0.591,
+     0.146
+    ],
+    "fire": [
+     0.489,
+     0.698
+    ]
+   },
+   "workshop": {
+    "smoke": [
+     0.406,
+     0.219
+    ]
+   }
+  },
+  "arab": {
+   "blacksmith": {
+    "fire": [
+     0.584,
+     0.688
+    ]
+   }
+  },
+  "egypt": {
+   "blacksmith": {
+    "smoke": [
+     0.667,
+     0.156
+    ],
+    "fire": [
+     0.509,
+     0.736
+    ]
+   },
+   "workshop": {
+    "fire": [
+     0.69,
+     0.733
+    ]
+   }
+  }
+ }
+}

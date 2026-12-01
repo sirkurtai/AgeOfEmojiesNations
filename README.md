@@ -44,3 +44,13 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 ## Seçim
 - Birime çift dokun: aynı türden tüm birimler seçilir.
 - Boş yere çift dokun ve parmağını kaldırmadan sürükle: çizilen kutudaki tüm birimlerin seçilir.
+
+## Animasyonlar
+- `assets/sprites/<millet>/<karakter>/<durum>.png` yatay kare şeritleri, `assets/sprites/manifest.json` her şerit için frameWidth, frameHeight, frameCount, fps, loop, anchorX, anchorY, direction, eventFrames bilgisini tutar. Oyuncu rengi çalışma anında boyanır; aynı şerit bellekte bir kez yüklenir.
+- Varsayılan millet: köylü (çekiç), oduncu, madenci, çiftçi, kılıçlı, okçu, süvari, gözcü (kartal birimi), mancınık (topçu) referans sayfasındaki 8 kareyle oynar; mızraklı, rahip ve koçbaşı da hazır (oyunda karşılıkları yok).
+- Durumlar oyundan otomatik çıkar: bekleme, yürüme/koşma (gerçek hıza bağlı), saldırı, toplama, inşaat, onarım, ölüm. Duran birim yürümez; işçi yalnızca gerçekten çalışırken çalışma animasyonu oynatır.
+- Saldırıda hasar, animasyonun vuruş karesinde verilir (okun bırakıldığı, taşın fırlatıldığı an). Saldırı hızı, hasar ve menzil değişmedi; her saldırı tek hasar verir.
+- Kare şeridi olmayan milletlerde durağan görsele yürüme sallantısı, saldırı hamlesi, iş hareketi, topta geri tepme, namlu alevi ve duman uygulanır.
+- Binalarda baca dumanı ve demirci ateşi; ağaç, çalı ve ekinlerde hafif sallanma.
+- Ana menüde "Animasyonlar": Yüksek, Orta, Düşük, Kapalı.
+- Araçlar: `tools/anim/` (kesme, hizalama, şerit ve manifest üretimi).
