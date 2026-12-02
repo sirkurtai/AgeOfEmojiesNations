@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.28</div>
+        <div class="hint" id="verTag">Sürüm 1.29</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -782,9 +782,7 @@ function startBuild(team,kind,tx,ty,builder){
 }
 function lineCells(a,b){
   const out=[]; let x=a.x, y=a.y; const dx=Math.abs(b.x-x), dy=-Math.abs(b.y-y), sx=x<b.x?1:-1, sy=y<b.y?1:-1; let err=dx+dy;
-  // 4 komşulu çizgi: çapraz adımda araya bir parça eklenir, böylece sur kesintisiz (köşeden köşeye boşluk kalmaz)
-  for(let k=0;k<400;k++){out.push({x,y}); if(x===b.x&&y===b.y) break; const e2=2*err, mx=e2>=dy, my=e2<=dx;
-    if(mx&&my){err+=dy; x+=sx; out.push({x,y}); err+=dx; y+=sy;} else {if(mx){err+=dy; x+=sx;} if(my){err+=dx; y+=sy;}}}
+  for(let k=0;k<200;k++){out.push({x,y}); if(x===b.x&&y===b.y) break; const e2=2*err; if(e2>=dy){err+=dy; x+=sx;} if(e2<=dx){err+=dx; y+=sy;}}
   return out;
 }
 // Oyuncunun yerleştirme isteği (yerel). Geçerliyse komut olarak gönderilir.
@@ -1678,6 +1676,24 @@ const WIMG={}; let wallsOK=false;
 // Osmanlı 2. seviye (Duvar güçlendirme) sur parçaları
 let wallsO2=0; for(let m=0;m<17;m++){const k=m<16?'wall_'+m.toString(2).padStart(4,'0'):'tower', im=new Image(); im.onload=()=>{wallsO2++;}; im.src='walls/ottoman2/'+k+'.png'; WIMG['o2_'+k]=im;}
 const WB={}, WC={};
+// Çapraz komşular: [dx,dy] listesi (arada dik sur parçası varsa çapraz çizilmez; o zaman köşe parçası bağlar)
+function wallDiag(e){
+  const out=[], isW=(x,y)=>{const o=wAt(x,y); return o&&o.kind==='wall'&&!o.dead&&o.team===e.team;};
+  for(const [dx,dy] of [[1,-1],[-1,-1],[1,1],[-1,1]]) if(isW(e.tx+dx,e.ty+dy)&&!isW(e.tx+dx,e.ty)&&!isW(e.tx,e.ty+dy)) out.push([dx,dy]);
+  return out;
+}
+// Yatay düz sur parçasının sütunlarını kaydırarak çapraz yarım parça üretir (merkezden ortak köşeye)
+function drawDiagHalf(e,o2,sx,sy,WH,OY,pw){
+  const base=(o2?'o2_':'')+'wall_0011', src=wallCanvas(base,e.team,pw,WH), k=base+'|dg'+sx+sy+'|'+(PL[e.team]?PL[e.team].col:0)+'|'+pw;
+  let c=WC[k];
+  if(!c){
+    const d=src.width/pw, half=Math.round(TILE*d/2), cx=Math.round((0.5-WALL_OX)/WALL_W*src.width);
+    c=document.createElement('canvas'); c.width=src.width; c.height=src.height+half; const x=c.getContext('2d');
+    for(let i=0;i<=half+1;i++){const col=cx+sx*i; if(col<0||col>=src.width) continue; x.drawImage(src,col,0,1,src.height,col,(sy<0?half:0)+sy*i,1,src.height);}
+    WC[k]=c;
+  }
+  g.drawImage(c,SX(e.tx+WALL_OX),SY(e.ty+OY)-(sy<0?TILE/2:0),pw,WH*TILE+TILE/2);
+}
 function wallCanvas(piece,team,pw,WH=WALL_H){
   const ci=team>=0&&PL[team]?PL[team].col:0, k=piece+'|'+ci+'|'+pw; let c=WC[k]; if(c) return c;
   let base=WB[piece+'|'+ci];
@@ -1721,9 +1737,15 @@ function gateOpen(gt_){
 function drawWall(e){
   let piece=e.kind==='gate'?`gate_${e.gv?'vertical':'horizontal'}_${gateOpen(e)?'open':'closed'}`:'wall_'+(e.wm|0).toString(2).padStart(4,'0');
   if(e.kind==='wall'&&wallsO2===17&&e.maxhp>=DEF.wall.hp*1.9&&natOf(e.team)==='ottoman') piece='o2_'+piece;   // güçlendirilmiş Osmanlı suru
-  const o2=piece.startsWith('o2_'), WH=o2?WALL2_H:WALL_H, pw=WALL_W*TILE, c=wallCanvas(piece,e.team,pw,WH);
+  const o2=piece.startsWith('o2_'), WH=o2?WALL2_H:WALL_H, OY=o2?WALL2_OY:WALL_OY, pw=WALL_W*TILE;
   g.globalAlpha=e.built?1:0.5;
-  g.drawImage(c,SX(e.tx+WALL_OX),SY(e.ty+(o2?WALL2_OY:WALL_OY)),pw,WH*TILE);
+  // çapraz sur: köşeden değen komşuya yatay surun aynısı eğik olarak uzanır (arada dik bağlantı yoksa)
+  const dg=e.kind==='wall'?wallDiag(e):[];
+  const straightDiag=dg.length===2&&dg[0][0]===-dg[1][0]&&dg[0][1]===-dg[1][1]&&!(e.wm|0);
+  const ups=dg.filter(d=>d[1]<0), downs=dg.filter(d=>d[1]>0);
+  for(const [sx,sy] of ups) drawDiagHalf(e,o2,sx,sy,WH,OY,pw);
+  if(!straightDiag) g.drawImage(wallCanvas(piece,e.team,pw,WH),SX(e.tx+WALL_OX),SY(e.ty+OY),pw,WH*TILE);
+  for(const [sx,sy] of downs) drawDiagHalf(e,o2,sx,sy,WH,OY,pw);
   if(o2&&(e.wm&8)){                    // dikey sur yatay surun üst hizasında yükselir; kuzeydeki kule onun arkasında kalmasın diye kule yeniden çizilir
     const n=wAt(e.tx,e.ty-1);
     if(n&&n.kind==='wall'&&n.wm!==12&&n.wm!==3){g.globalAlpha=n.built?1:0.5; g.drawImage(wallCanvas('o2_tower',n.team,pw,WH),SX(n.tx+WALL_OX),SY(n.ty+WALL2_OY),pw,WH*TILE);}
