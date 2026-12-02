@@ -116,3 +116,6 @@ Osmanlı milletinin 16 bina görseli kullanıcının verdiği yeni resimlerle de
 
 ## 🏯 Osmanlı 2. seviye surlar (Sürüm 1.21)
 Osmanlı oyuncusu Demircide **Duvar güçlendirme** araştırmasını yaptığında surları (mevcut ve yeni) kubbeli kuleler ve sancaklı yeni görünüme geçer. Parçalar `tools/walls_o2/gen.py` ile kullanıcının verdiği resimden üretilir (`walls/ottoman2/`). Kapılar şimdilik ortak görünümdedir.
+
+## Osmanlı tesis taban alanları (Sürüm 1.25)
+Osmanlı'nın geniş görselli 3x3 tesisleri (Merkez, Demirci, Teknoloji Kışlası, Kışla, Ahır, Atölye) **3 genişlik × 2 derinlik** taban alanına sahiptir; görseller bu alana tam oturur, binalar iç içe geçmez. Diğer milletler 3x3 kalır. (`FP_WIDE`, `fpOf`, varlıklarda `sw/sh`.)

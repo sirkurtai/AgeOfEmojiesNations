@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.23</div>
+        <div class="hint" id="verTag">Sürüm 1.25</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -505,6 +505,10 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const isMil=e=>MIL.includes(e.kind);
 const isUnit=e=>e.kind==='villager'||e.kind==='priest'||isMil(e);
 const hasRect=e=>!!DEF[e.kind].size;
+// Taban alanı: Osmanlı'nın geniş görselli 3x3 tesisleri 3 genişlik x 2 derinlik (binalar iç içe geçmesin)
+const FP_WIDE={ottoman:{tc:1,blacksmith:1,techlab:1,barracks:1,stable:1,workshop:1}};
+function fpOf(kind,T){const s=DEF[kind].size||1, w=FP_WIDE[natOf(T)]; return [s,(s===3&&w&&w[kind])?2:s];}
+const SWo=e=>e.sw||DEF[e.kind].size||1, SHo=e=>e.sh||DEF[e.kind].size||1;
 const PLOTS=['farm','nursery','mine'];
 const PLOT_OF={mill:'farm',lumber:'nursery',quarry:'mine'};
 const isPlot=e=>PLOTS.includes(e.kind);
@@ -530,10 +534,10 @@ function bankAdd(n){try{localStorage.setItem('aoen-bank',String(Math.max(0,bankG
 const costText=c=>Object.entries(c).map(([k,v])=>`${v}${ICON[k]}`).join(' ');
 const halfCost=k=>Object.fromEntries(Object.entries(DEF[k].cost).map(([a,v])=>[a,Math.floor(v/2)]));
 const radiusOf=k=>(k==='villager'||k==='priest'?0.32:k==='cavalry'?0.42:0.38)*TILE;
-function rectDist(u,b){const s=DEF[b.kind].size; const dx=Math.max(b.tx-u.x,0,u.x-(b.tx+s)), dy=Math.max(b.ty-u.y,0,u.y-(b.ty+s)); return Math.hypot(dx,dy);}
+function rectDist(u,b){const sw=SWo(b), sh=SHo(b); const dx=Math.max(b.tx-u.x,0,u.x-(b.tx+sw)), dy=Math.max(b.ty-u.y,0,u.y-(b.ty+sh)); return Math.hypot(dx,dy);}
 function rangeOf(u){return DEF[u.kind].range+(RANGED.includes(u.kind)?(TER[idxOf(u.x,u.y)]===1?1:0)+(u.team>=0&&UP[u.team]?UP[u.team].range:0):0);}
 
-function mk(o){const d=DEF[o.kind]; o.maxhp=d.hp*(o.team>=0&&UP[o.team]&&(o.kind==='villager'||o.kind==='priest'||MIL.includes(o.kind))?1+0.25*UP[o.team].hp:1)*(o.team>=0&&UP[o.team]&&(o.kind==='wall'||o.kind==='gate')&&UP[o.team].wall?2:1); o.hp=(o.hp!==undefined)?o.hp:d.hp; o.q=o.q||[]; o.cmd=null; o.dead=false; o.carry=0; o.ct='f'; o.cd=0; o.id=nid++; E.push(o); IDX.set(o.id,o); if(isWall(o)) wallAdd(o); return o;}
+function mk(o){const d=DEF[o.kind]; if(d.size&&o.sw==null){[o.sw,o.sh]=fpOf(o.kind,o.team);} o.maxhp=d.hp*(o.team>=0&&UP[o.team]&&(o.kind==='villager'||o.kind==='priest'||MIL.includes(o.kind))?1+0.25*UP[o.team].hp:1)*(o.team>=0&&UP[o.team]&&(o.kind==='wall'||o.kind==='gate')&&UP[o.team].wall?2:1); o.hp=(o.hp!==undefined)?o.hp:d.hp; o.q=o.q||[]; o.cmd=null; o.dead=false; o.carry=0; o.ct='f'; o.cd=0; o.id=nid++; E.push(o); IDX.set(o.id,o); if(isWall(o)) wallAdd(o); return o;}
 function say(t,ms=2500){msgEl.textContent=t; msgT=performance.now()+ms; logMsg(t); if(started&&SPEAK.test(t)) speak(t);}
 // Mesaj kutusu (✉️): oyundaki bildirimlerin son 40 tanesi
 const MLOG=[]; let mailSeen=0;
@@ -753,25 +757,25 @@ function spawnRes(){
     else cluster('berry',cx,cy,5,1.2,125);
   }
 }
-function canPlace(kind,tx,ty){
-  const s=DEF[kind].size;
-  if(tx<0||ty<0||tx+s>MW||ty+s>MH) return false;
-  for(let y=ty;y<ty+s;y++) for(let x=tx;x<tx+s;x++) if(TER[y*MW+x]>=2) return false;
+function canPlace(kind,tx,ty,T=ME){
+  const [s,sh]=fpOf(kind,T);
+  if(tx<0||ty<0||tx+s>MW||ty+sh>MH) return false;
+  for(let y=ty;y<ty+sh;y++) for(let x=tx;x<tx+s;x++) if(TER[y*MW+x]>=2) return false;
   for(const e of E){
     if(e.dead||isUnit(e)||e.kind==='eagle') continue;
-    if(hasRect(e)){const es=DEF[e.kind].size; if(tx<e.tx+es&&e.tx<tx+s&&ty<e.ty+es&&e.ty<ty+s) return false;}
-    else {const ex=Math.floor(e.x), ey=Math.floor(e.y); if(ex>=tx&&ex<tx+s&&ey>=ty&&ey<ty+s) return false;}
+    if(hasRect(e)){const ew=SWo(e), eh=SHo(e); if(tx<e.tx+ew&&e.tx<tx+s&&ty<e.ty+eh&&e.ty<ty+sh) return false;}
+    else {const ex=Math.floor(e.x), ey=Math.floor(e.y); if(ex>=tx&&ex<tx+s&&ey>=ty&&ey<ty+sh) return false;}
   }
   return true;
 }
 function startBuild(team,kind,tx,ty,builder){
-  const s=DEF[kind].size;
+  const [s,sh]=fpOf(kind,team);
   if(PLOTS.includes(kind)){
     const f=mk({kind,team,tx,ty,x:tx+s/2,y:ty+s/2,amt:DEF[kind].amt});
     if(builder) setGather(builder,f);
     return f;
   }
-  const b=mk({kind,team,tx,ty,x:tx+s/2,y:ty+s/2,built:false,prog:0,born:gt});
+  const b=mk({kind,team,tx,ty,x:tx+s/2,y:ty+sh/2,built:false,prog:0,born:gt});
   b.hp=5;
   if(builder){builder.cmd={type:'build',id:b.id}; builder.path=null;}
   return b;
@@ -787,12 +791,12 @@ function tryPlace(kind,tx,ty){
   let vs=sel.filter(s=>s.team===ME&&s.kind==='villager'&&!s.dead);
   // Alt menüden gelen toplu seçimde (tüm/boştaki köylüler) yalnızca yere en yakın köylü gider; gerekirse oyuncu başkasını gönderir
   if(navSel&&vs.length>1&&sel.length===navSel.length&&sel.every((e,i)=>e===navSel[i])){
-    const cx=tx+(DEF[kind].size||1)/2, cy=ty+(DEF[kind].size||1)/2, idle=vs.filter(v=>!v.cmd||v.cmd.type!=='build'), pool=idle.length?idle:vs;
+    const [fw,fh]=fpOf(kind,ME), cx=tx+fw/2, cy=ty+fh/2, idle=vs.filter(v=>!v.cmd||v.cmd.type!=='build'), pool=idle.length?idle:vs;
     vs=[pool.reduce((a,b)=>Math.hypot(a.x-cx,a.y-cy)<=Math.hypot(b.x-cx,b.y-cy)?a:b)];
   }
   const ids=vs.map(s=>s.id);
   act({t:'place',kind,tx,ty,ids,ax:wallStart?wallStart.x:0,ay:wallStart?wallStart.y:0});
-  if(kind!=='wall') mark(tx+DEF[kind].size/2,ty+DEF[kind].size/2,'#ffd34d');
+  if(kind!=='wall'){const [fw,fh]=fpOf(kind,ME); mark(tx+fw/2,ty+fh/2,'#ffd34d');}
   placing=null; wallStart=null; buildPanel(true);
 }
 // Yerleştirmenin oyundaki uygulanışı (kurucu ya da tek oyunculu tarafta)
@@ -824,7 +828,7 @@ function doPlace(T,c){
     for(const v of pool) giveBuild(v,first);
     tell(T,`${n} duvar parçası inşa ediliyor`+(n<cells.length?' (taş yetmedi)':'')); return;
   }
-  if(!canPlace(kind,tx,ty)){tell(T,'Burada yer yok'); return;}
+  if(!canPlace(kind,tx,ty,T)){tell(T,'Burada yer yok'); return;}
   const pool=vs.length?vs:allV().filter(v=>!(PLOTS.includes(kind)&&(onPlot(v)||(v.cmd&&v.cmd.type==='build'))));
   const best=nearestTo({x:tx+.5,y:ty+.5},pool);
   if(!best){tell(T,'Köylü yok'); return;}
@@ -869,8 +873,8 @@ function buildBlocked(){
   for(const e of E){
     if(e.dead||!isB(e)) continue;
     if(e.kind==='gate'&&e.built){gates.push(e); continue;}
-    const s=DEF[e.kind].size;
-    for(let y=e.ty;y<e.ty+s;y++) for(let x=e.tx;x<e.tx+s;x++) if(x>=0&&y>=0&&x<MW&&y<MH) base[y*MW+x]=1;
+    const s=SWo(e), sh=SHo(e);
+    for(let y=e.ty;y<e.ty+sh;y++) for(let x=e.tx;x<e.tx+s;x++) if(x>=0&&y>=0&&x<MW&&y<MH) base[y*MW+x]=1;
   }
   for(let a=0;a<MAXP;a++) BLS[a]=base;
   if(gates.length) for(const a of alliances()){
@@ -1125,7 +1129,7 @@ function gatherStep(u,c,dt){
     const dp=nearestDrop(u,u.ct);
     if(!dp) return;
     trackProgress(u,rectDist(u,dp));
-    const rs=moveTo(u,dp.x,dp.y,dt,DEF[dp.kind].size/2+0.9,'d'+dp.id);
+    const rs=moveTo(u,dp.x,dp.y,dt,Math.max(SWo(dp),SHo(dp))/2+0.9,'d'+dp.id);
     if(rs==='arrived'||rectDist(u,dp)<=1.2){
       res[u.team][u.ct]+=u.carry*YIELDF[Math.min(5,UP[u.team].yield|0)]*(PL[u.team]&&PL[u.team].kind==='ai'?DIFFS[PL[u.team].diff].gather:1); u.carry=0; u.deliv=(u.deliv||0)+1;
       setState(u,'go');
@@ -1251,7 +1255,7 @@ function updUnit(u,dt){
     const t=byId(c.id); if(!t){u.cmd=null; return;}
     const reach=hasRect(t)?rectDist(u,t):dist(u,t)-0.3;
     if(reach>rangeOf(u)||reach>sightOf(u)||!meleeLOS(u,t)){   // kendi görüşünde olmayan hedefe saldırı başlamaz
-      const sz=hasRect(t)?DEF[t.kind].size/2:0.3;
+      const sz=hasRect(t)?Math.max(SWo(t),SHo(t))/2:0.3;
       const r=moveTo(u,t.x,t.y,dt,isMelee(u)&&!hasRect(t)?0.5:Math.max(sz+0.6,sz+rangeOf(u)-0.3),'a'+t.id);
       if(r==='nopath'){
         // Yol duvarla kapalıysa en yakın duvarı ya da kapıyı yık
@@ -1266,20 +1270,20 @@ function updUnit(u,dt){
   }
   if(c.type==='build'){
     const s=byId(c.id); if(!s||s.built){u.cmd=null; return;}
-    if(rectDist(u,s)>1.2){const r=moveTo(u,s.x,s.y,dt,DEF[s.kind].size/2+0.9,'b'+s.id); if(r==='nopath'){(u.bad=u.bad||{})[s.id]=now()+15000; u.cmd=null;}}
+    if(rectDist(u,s)>1.2){const r=moveTo(u,s.x,s.y,dt,Math.max(SWo(s),SHo(s))/2+0.9,'b'+s.id); if(r==='nopath'){(u.bad=u.bad||{})[s.id]=now()+15000; u.cmd=null;}}
     return;
   }
   if(c.type==='garrison'){
     const b=byId(c.id);
     if(!b||!b.built||(b.garr||[]).length>=GARR[b.kind]){u.cmd=null; return;}
     if(rectDist(u,b)<=1.3){enterGarrison(u,b); return;}
-    const r=moveTo(u,b.x,b.y,dt,DEF[b.kind].size/2+0.9,'g'+b.id); if(r==='nopath') u.cmd=null;
+    const r=moveTo(u,b.x,b.y,dt,Math.max(SWo(b),SHo(b))/2+0.9,'g'+b.id); if(r==='nopath') u.cmd=null;
     return;
   }
   if(c.type==='repair'){
     const s=byId(c.id);
     if(!s||!s.built||s.hp>=s.maxhp){u.cmd=null; return;}
-    if(rectDist(u,s)>1.2){const r=moveTo(u,s.x,s.y,dt,DEF[s.kind].size/2+0.9,'p'+s.id); if(r==='nopath') u.cmd=null; return;}
+    if(rectDist(u,s)>1.2){const r=moveTo(u,s.x,s.y,dt,Math.max(SWo(s),SHo(s))/2+0.9,'p'+s.id); if(r==='nopath') u.cmd=null; return;}
     const rate=s.maxhp/Math.max(8,(DEF[s.kind].buildT||20)*1.5);          // işçi başına can/sn
     const dh=Math.min(rate*dt,s.maxhp-s.hp), base=DEF[s.kind].cost||{w:200,s:100}, cost={};
     for(const [k,v] of Object.entries(base)) cost[k]=v*0.5*dh/s.maxhp;      // tam onarım = maliyetin yarısı
@@ -1293,14 +1297,14 @@ function updUnit(u,dt){
 
 function spawnPos(b){
   BL=blOf(b.team);
-  const s=DEF[b.kind].size, tgt=b.rally||{x:b.x,y:b.ty+s+1};
+  const s=SWo(b), sh=SHo(b), tgt=b.rally||{x:b.x,y:b.ty+sh+1};
   let best=null,bd=1e9;
-  for(let y=b.ty-1;y<=b.ty+s;y++) for(let x=b.tx-1;x<=b.tx+s;x++){
-    if(x>=b.tx&&x<b.tx+s&&y>=b.ty&&y<b.ty+s) continue;
+  for(let y=b.ty-1;y<=b.ty+sh;y++) for(let x=b.tx-1;x<=b.tx+s;x++){
+    if(x>=b.tx&&x<b.tx+s&&y>=b.ty&&y<b.ty+sh) continue;
     if(blockedAt(x+.5,y+.5)) continue;
     const d=Math.hypot(x+.5-tgt.x,y+.5-tgt.y); if(d<bd){bd=d; best={x:x+.5,y:y+.5};}
   }
-  return best||{x:b.x,y:b.ty+s+0.5};
+  return best||{x:b.x,y:b.ty+sh+0.5};
 }
 
 function spawnUnit(b,k){
@@ -1325,17 +1329,17 @@ function rush(b,k){
 }
 // Teslim binasının bitişiğindeki boş yerlere kaynak yettiği kadar tarla/fidanlık/maden kur
 function autoPlots(b){
-  const pk=PLOT_OF[b.kind], s=DEF[b.kind].size;
+  const pk=PLOT_OF[b.kind], s=SWo(b), sh=SHo(b);
   const spots=[];
-  for(let y=b.ty-2;y<=b.ty+s;y++) for(let x=b.tx-2;x<=b.tx+s;x++) spots.push({x,y,d:Math.hypot(x+1-b.x,y+1-b.y)});
+  for(let y=b.ty-2;y<=b.ty+sh;y++) for(let x=b.tx-2;x<=b.tx+s;x++) spots.push({x,y,d:Math.hypot(x+1-b.x,y+1-b.y)});
   spots.sort((a,c)=>a.d-c.d);
   let n=0;
   for(const p of spots){
     if(!canPay(b.team,DEF[pk].cost)) break;
-    if(!canPlace(pk,p.x,p.y)||!REACH[p.y*MW+p.x]) continue;
+    if(!canPlace(pk,p.x,p.y,b.team)||!REACH[p.y*MW+p.x]) continue;
     pay(b.team,DEF[pk].cost); startBuild(b.team,pk,p.x,p.y,null); n++;
   }
-  const more=spots.some(p=>canPlace(pk,p.x,p.y));
+  const more=spots.some(p=>canPlace(pk,p.x,p.y,b.team));
   tell(b.team,n?`${n} ${DEF[pk].name.toLowerCase()} kuruldu`+(more?' (kaynak yetmedi)':'')+'. İşçi göndermek için Doldur':(more?'Kaynak yetersiz':'Binanın çevresinde boş yer yok'));
 }
 // İşçiler binaya saklanır: haritadan çıkarılır, bina içinden ok atarlar
@@ -1462,13 +1466,13 @@ function update(dt){
 // --- Yapay zeka ------------------------------------------------------------------
 function findSpot(kind,cx,cy,r0=3,team=1){
   BL=blOf(team);
-  const bx=Math.floor(cx), by=Math.floor(cy), s=DEF[kind].size;
+  const bx=Math.floor(cx), by=Math.floor(cy), [s,sh]=fpOf(kind,team);
   for(let r=r0;r<=16;r++) for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){
     if(Math.max(Math.abs(dx),Math.abs(dy))!==r) continue;
     const x=bx+dx, y=by+dy;
-    if(!canPlace(kind,x,y)) continue;
+    if(!canPlace(kind,x,y,team)) continue;
     let ok=true;
-    if(!PLOTS.includes(kind)) for(const e of E) if(isB(e)&&!e.dead){const es=DEF[e.kind].size; if(x-1<e.tx+es&&e.tx<x+s+1&&y-1<e.ty+es&&e.ty<y+s+1){ok=false;break;}}
+    if(!PLOTS.includes(kind)) for(const e of E) if(isB(e)&&!e.dead){const ew=SWo(e), eh=SHo(e); if(x-1<e.tx+ew&&e.tx<x+s+1&&y-1<e.ty+eh&&e.ty<y+sh+1){ok=false;break;}}
     if(ok&&!REACH[y*MW+x]) ok=false;
     if(ok) return {tx:x,ty:y};
   }
@@ -1945,7 +1949,7 @@ function drawEnt(e){
     return;
   }
   if(isB(e)){
-    const d=DEF[e.kind], s=d.size, px=SX(e.tx), py=SY(e.ty), w=s*TILE;
+    const d=DEF[e.kind], s=d.size, px=SX(e.tx), py=SY(e.ty), w=s*TILE, hh=SHo(e)*TILE;
     if(isWall(e)&&wallsOK){
       drawWall(e);
     } else if(e.kind==='wall'&&atlasOK){
@@ -1961,8 +1965,8 @@ function drawEnt(e){
       g.fillStyle=col; g.fillRect(px+1,py+1,w-2,4);
       g.globalAlpha=1;
     } else {
-      g.globalAlpha=atlasOK?(e.built?0.28:0.18):(e.built?0.45:0.25); g.fillStyle=col; g.fillRect(px+3,py+3,w-6,w-6);
-      g.globalAlpha=1; g.strokeStyle=col; g.lineWidth=3; g.strokeRect(px+3,py+3,w-6,w-6);
+      g.globalAlpha=atlasOK?(e.built?0.28:0.18):(e.built?0.45:0.25); g.fillStyle=col; g.fillRect(px+3,py+3,w-6,hh-6);
+      g.globalAlpha=1; g.strokeStyle=col; g.lineWidth=3; g.strokeRect(px+3,py+3,w-6,hh-6);
       if(e.kind==='kazan'){
         g.globalAlpha=e.built?1:0.5; const cx=px+w/2, cy=py+w*0.62, T_=animClock/1000;
         const gr=g.createRadialGradient(cx,cy,2,cx,cy,w*0.48); gr.addColorStop(0,'rgba(190,90,255,.55)'); gr.addColorStop(1,'rgba(120,40,200,0)'); g.fillStyle=gr; g.beginPath(); g.arc(cx,cy,w*0.48,0,7); g.fill();
@@ -1973,26 +1977,26 @@ function drawEnt(e){
         drawEmo('🍆',cx+w*0.2,cy-w*0.3,w*0.3); g.globalAlpha=1;
         if(!e.built) drawEmo('🏗️',px+w/2,py+w/2,Math.min(36,w*0.4));
       } else if(atlasOK){
-        g.globalAlpha=e.built?1:0.5; drawSpr(BSPR(e),e.team,px+w/2,py+w-2,w*(s>1?1.08:1.25)); g.globalAlpha=1;
-        drawBuildingFx(e,px,py,w,natOf(e.team));
-        if(!e.built) drawEmo('🏗️',px+w/2,py+w/2,Math.min(36,w*0.4));
+        g.globalAlpha=e.built?1:0.5; drawSpr(BSPR(e),e.team,px+w/2,py+hh-2,w*(s>1?1.08:1.25)); g.globalAlpha=1;
+        drawBuildingFx(e,px,py+hh-w,w,natOf(e.team));
+        if(!e.built) drawEmo('🏗️',px+w/2,py+hh/2,Math.min(36,w*0.4));
       } else {
       g.globalAlpha=e.built?1:0.6; drawEmo(e.built?(e.kind==='house'&&e.up?'🏘️':d.emoji):'🏗️',px+w/2,py+w/2-(s>1?4:0),w*(s>1?0.55:0.7)); g.globalAlpha=1;
       if(e.kind==='house'&&e.up) drawEmo('⭐'.repeat(e.up),px+w-14*e.up,py+12,13);
       }
     }
     if(!e.built){
-      g.fillStyle='#222'; g.fillRect(px+4,py+w-9,w-8,5);
-      g.fillStyle='#ffd34d'; g.fillRect(px+4,py+w-9,(w-8)*e.prog,5);
+      g.fillStyle='#222'; g.fillRect(px+4,py+hh-9,w-8,5);
+      g.fillStyle='#ffd34d'; g.fillRect(px+4,py+hh-9,(w-8)*e.prog,5);
     } else if(e.q.length){
       const it=e.q[0], f=1-it.t/it.T;
-      g.fillStyle='#222'; g.fillRect(px+6,py+w-11,w-12,6);
-      g.fillStyle='#4fd1ff'; g.fillRect(px+6,py+w-11,(w-12)*f,6);
+      g.fillStyle='#222'; g.fillRect(px+6,py+hh-11,w-12,6);
+      g.fillStyle='#4fd1ff'; g.fillRect(px+6,py+hh-11,(w-12)*f,6);
       g.fillStyle='rgba(0,0,0,.6)'; g.fillRect(px+w-34,py+6,28,18);
       g.fillStyle='#fff'; g.font='bold 13px sans-serif'; g.textAlign='center'; g.textBaseline='middle';
       g.fillText('×'+e.q.length,px+w-20,py+15);
     }
-    if(isSel){g.strokeStyle='#ffd34d'; g.lineWidth=3; g.strokeRect(px+1,py+1,w-2,w-2);}
+    if(isSel){g.strokeStyle='#ffd34d'; g.lineWidth=3; g.strokeRect(px+1,py+1,w-2,hh-2);}
     if(gcount(e)&&(ALLY[e.team]===ALLY[ME]||vis[idxOf(e.x,e.y)])){
       g.fillStyle='rgba(0,0,0,.65)'; g.fillRect(px+4,py+6,38,18);
       g.fillStyle='#fff'; g.font='bold 12px sans-serif'; g.textAlign='left'; g.textBaseline='middle'; g.fillText('👷'+gcount(e),px+6,py+15); g.textAlign='center';
@@ -2138,14 +2142,14 @@ function drawWorld(){
     g.beginPath(); g.arc(SX(b0.x),SY(b0.y),TC_ZONE*TILE,0,Math.PI*2); g.stroke(); g.setLineDash([]);
     if(tcSpot){
       g.globalAlpha=.55; g.fillStyle=validTC(ME,tcSpot)?'#2ecc71':'#e74c3c';
-      g.fillRect(SX(tcSpot.tx),SY(tcSpot.ty),3*TILE,3*TILE); g.globalAlpha=1;
-      if(!drawSpr('tc',ME,SX(tcSpot.tx+1.5),SY(tcSpot.ty+3)-2,3*TILE*1.08)) drawEmo('🏰',SX(tcSpot.tx+1.5),SY(tcSpot.ty+1.5),70);
+      const th=fpOf('tc',ME)[1]; g.fillRect(SX(tcSpot.tx),SY(tcSpot.ty),3*TILE,th*TILE); g.globalAlpha=1;
+      if(!drawSpr('tc',ME,SX(tcSpot.tx+1.5),SY(tcSpot.ty+th)-2,3*TILE*1.08)) drawEmo('🏰',SX(tcSpot.tx+1.5),SY(tcSpot.ty+th/2),70);
     }
   } else if(placing&&ghost){
-    const s=DEF[placing].size, tx=ghost.tx, ty=ghost.ty;
+    const s=DEF[placing].size, sh=fpOf(placing,ME)[1], tx=ghost.tx, ty=ghost.ty;
     g.globalAlpha=.55; g.fillStyle=placeOK(placing,tx,ty)?'#2ecc71':'#e74c3c';
-    g.fillRect(SX(tx),SY(ty),s*TILE,s*TILE); g.globalAlpha=1;
-    g.globalAlpha=.8; if(!drawSpr(placing,ME,SX(tx+s/2),SY(ty+s)-2,s*TILE*(s>1?1.08:1.25))) drawEmo(DEF[placing].emoji,SX(tx+s/2),SY(ty+s/2),s*TILE*0.5); g.globalAlpha=1;
+    g.fillRect(SX(tx),SY(ty),s*TILE,sh*TILE); g.globalAlpha=1;
+    g.globalAlpha=.8; if(!drawSpr(placing,ME,SX(tx+s/2),SY(ty+sh)-2,s*TILE*(s>1?1.08:1.25))) drawEmo(DEF[placing].emoji,SX(tx+s/2),SY(ty+s/2),s*TILE*0.5); g.globalAlpha=1;
   }
 }
 let miniT=0, miniBuf=null, miniImg=null, miniPx=null;
@@ -2160,8 +2164,7 @@ function drawMini(){
     if(!expl[idxOf(e.x,e.y)]) continue;
     if(isEnemy(ME,e.team)&&!vis[idxOf(e.x,e.y)]&&!isB(e)) continue;
     mg.fillStyle=e.team>=0?PCOL[e.team]:e.kind==='tree'?'#1d4d1d':e.kind==='stone'?'#cfcfcf':'#b56be0';
-    const s=hasRect(e)?DEF[e.kind].size:1;
-    if(hasRect(e)) mg.fillRect(e.tx*sx,e.ty*sy,s*sx,s*sy); else mg.fillRect(e.x*sx-1,e.y*sy-1,isUnit(e)?3:2,isUnit(e)?3:2);
+    if(hasRect(e)) mg.fillRect(e.tx*sx,e.ty*sy,SWo(e)*sx,SHo(e)*sy); else mg.fillRect(e.x*sx-1,e.y*sy-1,isUnit(e)?3:2,isUnit(e)?3:2);
   }
   const pulse=(performance.now()%800)/800;
   for(const c of COMBATS[ALLY[ME]]){
@@ -2193,8 +2196,8 @@ function entityAt(wx,wy){
   for(const e of E){
     if(e.dead||!isB(e)) continue;
     if(isEnemy(ME,e.team)&&!vis[idxOf(e.x,e.y)]) continue;
-    const s=DEF[e.kind].size;
-    if(wx>=e.tx&&wx<e.tx+s&&wy>=e.ty&&wy<e.ty+s) return e;
+    const s=SWo(e), sh=SHo(e);
+    if(wx>=e.tx&&wx<e.tx+s&&wy>=e.ty&&wy<e.ty+sh) return e;
   }
   bd=TOL;
   for(const e of E){
@@ -2209,7 +2212,7 @@ function entityAt(wx,wy){
 function mark(x,y,col){FX.push({type:'mark',x,y,col,t:0,T:0.9});}
 const idsOf=a=>a.map(u=>u.id);
 let ghost=null;                                // yerleştirme önizlemesi
-const anchor=(kind,wx,wy)=>{const s=DEF[kind].size; return {tx:Math.round(wx-s/2),ty:Math.round(wy-s/2)};};
+const anchor=(kind,wx,wy)=>{const [s,sh]=fpOf(kind,ME); return {tx:Math.round(wx-s/2),ty:Math.round(wy-sh/2)};};
 const placeOK=(kind,tx,ty)=>canPlace(kind,tx,ty)||(kind==='gate'&&!!wallAt(ME,tx,ty));
 function click(sx,sy){
   const wx=(sx/Z+cam.x)/TILE, wy=(sy/Z+cam.y)/TILE;
@@ -2643,7 +2646,7 @@ function init(){
   tcPend=PL.map(p=>p.kind!=='ai');
   for(let p=0;p<NP;p++){
     const b=BASES()[p], dx=MW/2-b.x, dy=MH/2-b.y, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L;
-    if(PL[p].kind==='ai') mk({kind:'tc',team:p,tx:Math.round(b.x-1.5),ty:Math.round(b.y-1.5),x:Math.round(b.x-1.5)+1.5,y:Math.round(b.y-1.5)+1.5,built:true,prog:1});
+    if(PL[p].kind==='ai'){const th=fpOf('tc',p)[1], tx=Math.round(b.x-1.5), ty=Math.round(b.y-th/2); mk({kind:'tc',team:p,tx,ty,x:tx+1.5,y:ty+th/2,built:true,prog:1});}
     for(let i=0;i<3;i++) mk({kind:'villager',team:p,x:b.x+ux*3+(-uy)*(i-1)*1.2,y:b.y+uy*3+ux*(i-1)*1.2});
   }
   spawnRes();
@@ -2652,9 +2655,9 @@ function init(){
   startPlacingTC();
   fogUpdate();
 }
-function validTC(T,sp){const b0=BASES()[T]; return !!sp&&canPlace('tc',sp.tx,sp.ty)&&!!REACH[(sp.ty+1)*MW+sp.tx+1]&&Math.hypot(sp.tx+1.5-b0.x,sp.ty+1.5-b0.y)<=TC_ZONE;}
+function validTC(T,sp){const b0=BASES()[T], th=fpOf('tc',T)[1]; return !!sp&&canPlace('tc',sp.tx,sp.ty,T)&&!!REACH[(sp.ty+1)*MW+sp.tx+1]&&Math.hypot(sp.tx+1.5-b0.x,sp.ty+th/2-b0.y)<=TC_ZONE;}
 function deployTC(T,tx,ty){
-  mk({kind:'tc',team:T,tx,ty,x:tx+1.5,y:ty+1.5,built:true,prog:1});
+  mk({kind:'tc',team:T,tx,ty,x:tx+1.5,y:ty+fpOf('tc',T)[1]/2,built:true,prog:1});
   tcPend[T]=false; buildBlocked();
   for(const v of E) if(v.team===T&&v.kind==='villager'){v.cmd=null; v.path=null;}
   tell(T,'Merkez kuruldu! İşçiler çalışmaya başlıyor.');
@@ -3073,10 +3076,10 @@ function rushUpdate(){
   const b=sel.length===1?sel[0]:null;
   const ok=b&&started&&!over&&b.team===ME&&isB(b)&&!b.dead&&!isPlot(b)&&(!b.built||(b.q&&b.q.length&&PROD.concat(['blacksmith','techlab']).includes(b.kind)));
   if(!ok){if(rushBtn.style.display!=='none') rushBtn.style.display='none'; return;}
-  const c=rushKCost(b), sz=DEF[b.kind].size||1, r=cv.getBoundingClientRect();
+  const c=rushKCost(b), sz=SWo(b), szh=SHo(b), r=cv.getBoundingClientRect();
   const t=b.built?`🍆 ${c}`:`⚡ HEMEN BİTİR 🍆${c}`; if(rushBtn.textContent!==t) rushBtn.textContent=t;
   rushBtn.classList.toggle('eg',b.built); rushBtn.classList.toggle('no',(res[ME].k|0)<c);
-  const X=r.left+((b.tx+sz/2)*TILE-cam.x)*Z*r.width/VW, Y=r.top+((b.ty+sz)*TILE-cam.y)*Z*r.height/VH;
+  const X=r.left+((b.tx+sz/2)*TILE-cam.x)*Z*r.width/VW, Y=r.top+((b.ty+szh)*TILE-cam.y)*Z*r.height/VH;
   const lim=Math.min(r.bottom,panel.children.length?panel.getBoundingClientRect().top:1e9,$('nav').getBoundingClientRect().top)-40;
   if(X<r.left+20||X>r.right-20||Y<r.top+10||Y-sz*TILE*Z>lim){rushBtn.style.display='none'; return;}      // bina ekranda değilse gizli
   const Yc=Math.min(Y,lim);                                   // panel binanın altını örtüyorsa panelin hemen üstünde
