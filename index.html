@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.23</div>
+        <div class="hint" id="verTag">Sürüm 1.24</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1877,12 +1877,12 @@ function drawBuildingFx(e,px,py,w,civ){
   const q=AQ(); if(!MAN||!MAN.buildings) return;
   if(e.kind==='mill'&&civ==='default'&&MAN.vehicles&&MAN.vehicles.mill){     // pervane ayrı katmanda sürekli döner
     const M=MAN.vehicles.mill, im=sheetImg(M.prop);
-    if(im.ok){const S=w*(DEF[e.kind].size>1?1.08:1.25), ox=px+w/2-S/2, oy=py+w-2-S, sc=S*M.sizeF/M.pw;
+    if(im.ok){const S=w*(DEF[e.kind].size>1?1.08:1.25)*bScale(e), ox=px+w/2-S/2, oy=py+w-2-S, sc=S*M.sizeF/M.pw;
       g.save(); g.globalAlpha=e.built?1:0.5; g.translate(ox+M.hubF[0]*S,oy+M.hubF[1]*S);
       if(e.built&&q>=1) g.rotate(animClock/1000*1.6+e.id); g.scale(sc,sc); g.drawImage(im,-M.hubX,-M.hubY); g.restore();}
   }
   const B=MAN.buildings[civ]&&MAN.buildings[civ][BSPR(e)]; if(!B) return;
-  const S=w*(DEF[e.kind].size>1?1.08:1.25), ox=px+w/2-S/2, oy=py+w-2-S, T=animClock/1000, ph=(e.id*0.37)%1;
+  const S=w*(DEF[e.kind].size>1?1.08:1.25)*bScale(e), ox=px+w/2-S/2, oy=py+w-2-S, T=animClock/1000, ph=(e.id*0.37)%1;
   if(B.flag&&MAN.fx&&MAN.fx.flag){                  // dalgalanan bayrak (kapalıyken ilk kare); oyuncu rengine boyanır
     const F=MAN.fx.flag, L=B.flag[2]*S, sc=L/(F.poleBottom-F.poleTop), h=F.frameHeight*sc;
     const c=sheetCanvas(F,'default',e.team,h);
@@ -1904,6 +1904,9 @@ function drawBuildingFx(e,px,py,w,civ){
 const swayOf=(e)=>AQ()>=2?Math.sin(animClock/900+e.id*1.7)*0.035:0;
 // Ağaç, çalı ve ekinler: alt noktası sabit, üstü hafifçe sallanır
 function swayed(e,ax,ay,fn){const k=swayOf(e); if(!k) return fn(); g.save(); g.translate(ax,ay); g.transform(1,0,k,1,0,0); g.translate(-ax,-ay); const r=fn(); g.restore(); return r;}
+// Millete özel bina çizim büyütmesi: geniş (izometrik) görseller kare taban alanında küçük kalmasın; taban alanı/çarpışma değişmez
+const NSCALE={ottoman:{tc:1.55,blacksmith:1.32,techlab:1.32,barracks:1.32,stable:1.32,workshop:1.32,mill:1.3,lumber:1.3,quarry:1.22,mine:1.22,house:1.15,house1:1.15,house2:1.15,farm:1.15,nursery:1.15,tower:1.05}};
+const bScale=e=>{const t=NSCALE[natOf(e.team)]; return (t&&t[BSPR(e)])||1;};
 const BSPR=e=>e.kind==='house'?(e.up===2?'house2':e.up===1?'house1':'house'):e.kind;
 const SX=x=>x*TILE-cam.x, SY=y=>y*TILE-cam.y;
 const TCOL=t=>PCOL[t]||'#888';
@@ -1921,8 +1924,8 @@ function drawEnt(e){
     g.strokeStyle=C[1]; g.lineWidth=2;
     for(let i=1;i<5;i++){g.beginPath(); g.moveTo(px+4,py+i*w/5); g.lineTo(px+w-4,py+i*w/5); g.stroke();}
     g.strokeStyle=col; g.strokeRect(px+2,py+2,w-4,w-4);
-    const full=e.amt>120;
-    if(!(e.kind==='mine'?drawSpr(e.kind,e.team,px+w/2,py+w-3,full?w*0.95:w*0.7):swayed(e,px+w/2,py+w-3,()=>drawSpr(e.kind,e.team,px+w/2,py+w-3,full?w*0.95:w*0.7)))){
+    const full=e.amt>120, pz=(full?w*0.95:w*0.7)*bScale(e);
+    if(!(e.kind==='mine'?drawSpr(e.kind,e.team,px+w/2,py+w-3,pz):swayed(e,px+w/2,py+w-3,()=>drawSpr(e.kind,e.team,px+w/2,py+w-3,pz)))){
       const ic=e.kind==='farm'?(full?'🌾':'🌱'):e.kind==='nursery'?(full?'🌲':'🌱'):'🪨';
       drawEmo(ic,px+w/2,py+w/2,30);
       if(e.kind==='mine') drawEmo('⛏️',px+w-14,py+14,16);
@@ -1973,7 +1976,7 @@ function drawEnt(e){
         drawEmo('🍆',cx+w*0.2,cy-w*0.3,w*0.3); g.globalAlpha=1;
         if(!e.built) drawEmo('🏗️',px+w/2,py+w/2,Math.min(36,w*0.4));
       } else if(atlasOK){
-        g.globalAlpha=e.built?1:0.5; drawSpr(BSPR(e),e.team,px+w/2,py+w-2,w*(s>1?1.08:1.25)); g.globalAlpha=1;
+        g.globalAlpha=e.built?1:0.5; drawSpr(BSPR(e),e.team,px+w/2,py+w-2,w*(s>1?1.08:1.25)*bScale(e)); g.globalAlpha=1;
         drawBuildingFx(e,px,py,w,natOf(e.team));
         if(!e.built) drawEmo('🏗️',px+w/2,py+w/2,Math.min(36,w*0.4));
       } else {
@@ -2139,13 +2142,13 @@ function drawWorld(){
     if(tcSpot){
       g.globalAlpha=.55; g.fillStyle=validTC(ME,tcSpot)?'#2ecc71':'#e74c3c';
       g.fillRect(SX(tcSpot.tx),SY(tcSpot.ty),3*TILE,3*TILE); g.globalAlpha=1;
-      if(!drawSpr('tc',ME,SX(tcSpot.tx+1.5),SY(tcSpot.ty+3)-2,3*TILE*1.08)) drawEmo('🏰',SX(tcSpot.tx+1.5),SY(tcSpot.ty+1.5),70);
+      if(!drawSpr('tc',ME,SX(tcSpot.tx+1.5),SY(tcSpot.ty+3)-2,3*TILE*1.08*bScale({team:ME,kind:'tc'}))) drawEmo('🏰',SX(tcSpot.tx+1.5),SY(tcSpot.ty+1.5),70);
     }
   } else if(placing&&ghost){
     const s=DEF[placing].size, tx=ghost.tx, ty=ghost.ty;
     g.globalAlpha=.55; g.fillStyle=placeOK(placing,tx,ty)?'#2ecc71':'#e74c3c';
     g.fillRect(SX(tx),SY(ty),s*TILE,s*TILE); g.globalAlpha=1;
-    g.globalAlpha=.8; if(!drawSpr(placing,ME,SX(tx+s/2),SY(ty+s)-2,s*TILE*(s>1?1.08:1.25))) drawEmo(DEF[placing].emoji,SX(tx+s/2),SY(ty+s/2),s*TILE*0.5); g.globalAlpha=1;
+    g.globalAlpha=.8; if(!drawSpr(placing,ME,SX(tx+s/2),SY(ty+s)-2,s*TILE*(s>1?1.08:1.25)*bScale({team:ME,kind:placing}))) drawEmo(DEF[placing].emoji,SX(tx+s/2),SY(ty+s/2),s*TILE*0.5); g.globalAlpha=1;
   }
 }
 let miniT=0, miniBuf=null, miniImg=null, miniPx=null;
