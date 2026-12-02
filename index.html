@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.29</div>
+        <div class="hint" id="verTag">Sürüm 1.31</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -508,6 +508,9 @@ const hasRect=e=>!!DEF[e.kind].size;
 // Taban alanı: Osmanlı'nın geniş görselli 3x3 tesisleri (Merkez hariç) 3 genişlik x 2 derinlik (binalar iç içe geçmesin)
 const FP_WIDE={ottoman:{blacksmith:1,techlab:1,barracks:1,stable:1,workshop:1}};
 function fpOf(kind,T){const s=DEF[kind].size||1, w=FP_WIDE[natOf(T)]; return [s,(s===3&&w&&w[kind])?2:s];}
+// 3x2 tabanlı binalar: görsel 3x2 alanın dışına taşmayacak boyutta çizilir (atlas içerik yükseklikleri, px/192)
+const CONTH={ottoman:{blacksmith:166,techlab:167,barracks:135,stable:145,workshop:121}};
+function bSize(kind,T,w,hh,def){const s=DEF[kind].size||1; if(hh>=w-1) return def; const ch=(CONTH[natOf(T)]||{})[kind]||180; return Math.min(w*0.98,hh*192/ch);}
 const SWo=e=>e.sw||DEF[e.kind].size||1, SHo=e=>e.sh||DEF[e.kind].size||1;
 const PLOTS=['farm','nursery','mine'];
 const PLOT_OF={mill:'farm',lumber:'nursery',quarry:'mine'};
@@ -777,7 +780,7 @@ function startBuild(team,kind,tx,ty,builder){
   }
   const b=mk({kind,team,tx,ty,x:tx+s/2,y:ty+sh/2,built:false,prog:0,born:gt});
   b.hp=5;
-  if(builder){builder.cmd={type:'build',id:b.id}; builder.path=null;}
+  if(builder) setBuild(builder,b);
   return b;
 }
 function lineCells(a,b){
@@ -824,8 +827,9 @@ function doPlace(T,c){
     if(!n){tell(T,cells.length?'Taş yetersiz':'Burada duvar için yer yok'); return;}
     let first=null;
     for(let i=0;i<n;i++){pay(T,d.cost); const b=startBuild(T,'wall',cells[i].x,cells[i].y,null); if(!first) first=b;}
-    const pool=vs.length?vs:[nearestTo(first,allV())].filter(Boolean);
-    for(const v of pool) giveBuild(v,first);
+    const pool=vs.length?vs:[nearestTo(first,allV())].filter(Boolean), all=[];
+    for(let i=0;i<n;i++){const w=wAt(cells[i].x,cells[i].y); if(w&&!w.built) all.push(w.id);}
+    for(const v of pool){giveBuild(v,first); v.bq=(v.bq||[]).concat(all.filter(id=>id!==first.id&&!(v.bq||[]).includes(id)));}   // tüm sur dizisi bitene kadar
     tell(T,`${n} duvar parçası inşa ediliyor`+(n<cells.length?' (taş yetmedi)':'')); return;
   }
   if(!canPlace(kind,tx,ty,T)){tell(T,'Burada yer yok'); return;}
@@ -935,6 +939,8 @@ function step(u,tx,ty,dt,stop){
   return false;
 }
 // Dönüş: 'moving' | 'arrived' | 'nopath'
+// Dikdörtgen binaya yürü: hedef binanın en yakın kenar noktası (3x2 gibi kare olmayan tabanlarda da kenara kadar gelir)
+function goRect(u,b,dt,key){const px=clamp(u.x,b.tx,b.tx+SWo(b)), py=clamp(u.y,b.ty,b.ty+SHo(b)); return moveTo(u,px,py,dt,0.85,key);}
 function moveTo(u,tx,ty,dt,stop,key){
   if(blockedAt(u.x,u.y)) ejectUnit(u);
   if(Math.hypot(tx-u.x,ty-u.y)<=stop+ARR){u.path=null; return 'arrived';}
@@ -1094,10 +1100,23 @@ function nextSite(v){
   return best;
 }
 // İnşaat ataması: köylü başka bir inşaattaysa yeni iş sırasına eklenir
+// İnşaata gönderilen işçi kaynaktan alındıysa, iş bitince o kaynak bölgesine döner
+function noteRet(v){const c=v.cmd; if(c&&c.type==='gather'){const r=c.id!=null?byId(c.id):null; v.ret={cat:c.kind||(r&&catOf(r)),x:r?r.x:v.x,y:r?r.y:v.y,id:r?r.id:null};}}
+function setBuild(v,b){noteRet(v); v.cmd={type:'build',id:b.id}; v.path=null;}
+function afterBuild(u){
+  u.cmd=null; u.path=null;
+  const nx=nextSite(u); if(nx){u.cmd={type:'build',id:nx.id}; return;}
+  // aynı takımın yakındaki yarım kalmış inşaatı (ör. sur dizisinin sonraki parçası)
+  let best=null,bd=6; for(const e of E) if(isB(e)&&!e.dead&&!e.built&&e.team===u.team&&!(u.bad&&u.bad[e.id]>now())){const d=rectDist(u,e); if(d<bd){bd=d;best=e;}}
+  if(best){u.cmd={type:'build',id:best.id}; return;}
+  const rt=u.ret; u.ret=null;
+  if(rt&&rt.cat){let r=rt.id!=null?byId(rt.id):null; if(!r||r.dead||r.amt<=0){r=null; let bd2=8; for(const e of E){if(e.dead||!isRes(e)||e.amt<=0||catOf(e)!==rt.cat||(isPlot(e)&&e.team!==u.team)) continue; const d=Math.hypot(e.x-rt.x,e.y-rt.y); if(d<bd2){bd2=d;r=e;}}}
+    if(r) setGather(u,r);}
+}
 function giveBuild(v,b){
   const cur=v.cmd&&v.cmd.type==='build'?byId(v.cmd.id):null;
   if(cur&&!cur.built&&cur!==b){(v.bq=v.bq||[]).includes(b.id)||v.bq.push(b.id); return;}
-  v.cmd={type:'build',id:b.id}; v.path=null;
+  setBuild(v,b);
 }
 const NEAR_RES=4;                               // oyuncunun işçileri yalnızca bu kadar yakındaki kaynağa kendiliğinden gider
 const isHumanT=T=>!PL[T]||PL[T].kind!=='ai';
@@ -1148,7 +1167,7 @@ function gatherStep(u,c,dt){
     const dp=nearestDrop(u,u.ct);
     if(!dp) return;
     trackProgress(u,rectDist(u,dp));
-    const rs=moveTo(u,dp.x,dp.y,dt,Math.max(SWo(dp),SHo(dp))/2+0.9,'d'+dp.id);
+    const rs=goRect(u,dp,dt,'d'+dp.id);
     if(rs==='arrived'||rectDist(u,dp)<=1.2){
       res[u.team][u.ct]+=u.carry*YIELDF[Math.min(5,UP[u.team].yield|0)]*(PL[u.team]&&PL[u.team].kind==='ai'?DIFFS[PL[u.team].diff].gather:1); u.carry=0; u.deliv=(u.deliv||0)+1;
       setState(u,'go');
@@ -1288,21 +1307,23 @@ function updUnit(u,dt){
     return;
   }
   if(c.type==='build'){
-    const s=byId(c.id); if(!s||s.built){u.cmd=null; return;}
-    if(rectDist(u,s)>1.2){const r=moveTo(u,s.x,s.y,dt,Math.max(SWo(s),SHo(s))/2+0.9,'b'+s.id); if(r==='nopath'){(u.bad=u.bad||{})[s.id]=now()+15000; u.cmd=null;}}
+    const s=byId(c.id); if(!s||s.built||s.dead){afterBuild(u); return;}
+    if(rectDist(u,s)>1.2){const r=goRect(u,s,dt,'b'+s.id);
+      if(r==='nopath'){c.np=(c.np|0)+1; u.path=null; if(c.np>=6){(u.bad=u.bad||{})[s.id]=now()+15000; afterBuild(u);}}   // birkaç kez dener, hemen bırakmaz
+      else c.np=0;}
     return;
   }
   if(c.type==='garrison'){
     const b=byId(c.id);
     if(!b||!b.built||(b.garr||[]).length>=GARR[b.kind]){u.cmd=null; return;}
     if(rectDist(u,b)<=1.3){enterGarrison(u,b); return;}
-    const r=moveTo(u,b.x,b.y,dt,Math.max(SWo(b),SHo(b))/2+0.9,'g'+b.id); if(r==='nopath') u.cmd=null;
+    const r=goRect(u,b,dt,'g'+b.id); if(r==='nopath') u.cmd=null;
     return;
   }
   if(c.type==='repair'){
     const s=byId(c.id);
     if(!s||!s.built||s.hp>=s.maxhp){u.cmd=null; return;}
-    if(rectDist(u,s)>1.2){const r=moveTo(u,s.x,s.y,dt,Math.max(SWo(s),SHo(s))/2+0.9,'p'+s.id); if(r==='nopath') u.cmd=null; return;}
+    if(rectDist(u,s)>1.2){const r=goRect(u,s,dt,'p'+s.id); if(r==='nopath') u.cmd=null; return;}
     const rate=s.maxhp/Math.max(8,(DEF[s.kind].buildT||20)*1.5);          // işçi başına can/sn
     const dh=Math.min(rate*dt,s.maxhp-s.hp), base=DEF[s.kind].cost||{w:200,s:100}, cost={};
     for(const [k,v] of Object.entries(base)) cost[k]=v*0.5*dh/s.maxhp;      // tam onarım = maliyetin yarısı
@@ -1436,7 +1457,7 @@ function update(dt){
     const vs=E.filter(v=>v.kind==='villager'&&v.team===T&&!v.dead);
     if(vs.some(v=>v.cmd&&v.cmd.type==='build')) continue;
     const w=nearestTo(first,vs.filter(v=>(!v.cmd||v.cmd.type==='gather')&&!(v.bad&&v.bad[first.id]>now())));
-    if(w){w.cmd={type:'build',id:first.id}; w.path=null;}
+    if(w) setBuild(w,first);
   }
   for(const b of E){
     if(!isB(b)||b.dead||b.built) continue;
@@ -1668,13 +1689,14 @@ function drawSpr(n,team,cx,by,px,flip){
 function sprURL(n,team,px){const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
 // --- Surlar: otomatik bağlantılı duvar ve kapı parçaları (walls/*.png) -----------------------------
 // Bit değerleri: doğu 1, batı 2, güney 4, kuzey 8. Maske yalnızca komşuluk değişince hesaplanır.
-const WALL_OX=-0.22, WALL_OY=-0.80, WALL_W=1.30, WALL_H=1.88;   // parça tuvalinin karoya göre konumu (karo birimi)
-const WALL2_OY=-182/128, WALL2_H=320/128;   // Osmanlı 2. seviye parçaların tuvali (daha yüksek)
-const WALL_PIECES=[...Array(16).keys()].map(m=>'wall_'+m.toString(2).padStart(4,'0')).concat(['gate_horizontal_open','gate_horizontal_closed','gate_vertical_open','gate_vertical_closed']);
+const WALL_OX=-0.22, WALL_OY=-182/128, WALL_W=1.30, WALL_H=320/128;   // parça tuvalinin karoya göre konumu (karo birimi)
+const WALL2_OY=WALL_OY, WALL2_H=WALL_H;   // Osmanlı 2. seviye parçaları aynı tuvalde
+const GATE_OX=-1, GATE_W=3;               // yatay kapı tuvali 3 karo genişliğinde (kuleli kapı komşu surların üstüne biner)
+const WALL_PIECES=[...Array(16).keys()].map(m=>'wall_'+m.toString(2).padStart(4,'0')).concat(['gate_horizontal_open','gate_horizontal_closed','gate_vertical_open','gate_vertical_closed','tower']);
 const WIMG={}; let wallsOK=false;
 (function(){let n=0; for(const k of WALL_PIECES){const im=new Image(); im.onload=()=>{if(++n===WALL_PIECES.length) wallsOK=true;}; im.src='walls/'+k+'.png'; WIMG[k]=im;}})();
 // Osmanlı 2. seviye (Duvar güçlendirme) sur parçaları
-let wallsO2=0; for(let m=0;m<17;m++){const k=m<16?'wall_'+m.toString(2).padStart(4,'0'):'tower', im=new Image(); im.onload=()=>{wallsO2++;}; im.src='walls/ottoman2/'+k+'.png'; WIMG['o2_'+k]=im;}
+let wallsO2=0; for(let m=0;m<19;m++){const k=m<16?'wall_'+m.toString(2).padStart(4,'0'):['tower','gate_horizontal_open','gate_horizontal_closed'][m-16], im=new Image(); im.onload=()=>{wallsO2++;}; im.src='walls/ottoman2/'+k+'.png'; WIMG['o2_'+k]=im;}
 const WB={}, WC={};
 // Çapraz komşular: [dx,dy] listesi (arada dik sur parçası varsa çapraz çizilmez; o zaman köşe parçası bağlar)
 function wallDiag(e){
@@ -1694,7 +1716,7 @@ function drawDiagHalf(e,o2,sx,sy,WH,OY,pw){
   }
   g.drawImage(c,SX(e.tx+WALL_OX),SY(e.ty+OY)-(sy<0?TILE/2:0),pw,WH*TILE+TILE/2);
 }
-function wallCanvas(piece,team,pw,WH=WALL_H){
+function wallCanvas(piece,team,pw,WH=WALL_H,GW=WALL_W){
   const ci=team>=0&&PL[team]?PL[team].col:0, k=piece+'|'+ci+'|'+pw; let c=WC[k]; if(c) return c;
   let base=WB[piece+'|'+ci];
   if(!base){
@@ -1703,7 +1725,7 @@ function wallCanvas(piece,team,pw,WH=WALL_H){
     WB[piece+'|'+ci]=base;
   }
   const d=Math.min(3,window.devicePixelRatio||1);
-  c=document.createElement('canvas'); c.width=Math.round(pw*d); c.height=Math.round(pw*d*WH/WALL_W);
+  c=document.createElement('canvas'); c.width=Math.round(pw*d); c.height=Math.round(pw*d*WH/GW);
   const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(base,0,0,c.width,c.height);
   return WC[k]=c;
 }
@@ -1736,7 +1758,7 @@ function gateOpen(gt_){
 }
 function drawWall(e){
   let piece=e.kind==='gate'?`gate_${e.gv?'vertical':'horizontal'}_${gateOpen(e)?'open':'closed'}`:'wall_'+(e.wm|0).toString(2).padStart(4,'0');
-  if(e.kind==='wall'&&wallsO2===17&&e.maxhp>=DEF.wall.hp*1.9&&natOf(e.team)==='ottoman') piece='o2_'+piece;   // güçlendirilmiş Osmanlı suru
+  if((e.kind==='wall'||(e.kind==='gate'&&!e.gv))&&wallsO2===19&&e.maxhp>=DEF[e.kind].hp*1.9&&natOf(e.team)==='ottoman') piece='o2_'+piece;   // güçlendirilmiş Osmanlı suru
   const o2=piece.startsWith('o2_'), WH=o2?WALL2_H:WALL_H, OY=o2?WALL2_OY:WALL_OY, pw=WALL_W*TILE;
   g.globalAlpha=e.built?1:0.5;
   // çapraz sur: köşeden değen komşuya yatay surun aynısı eğik olarak uzanır (arada dik bağlantı yoksa)
@@ -1744,11 +1766,13 @@ function drawWall(e){
   const straightDiag=dg.length===2&&dg[0][0]===-dg[1][0]&&dg[0][1]===-dg[1][1]&&!(e.wm|0);
   const ups=dg.filter(d=>d[1]<0), downs=dg.filter(d=>d[1]>0);
   for(const [sx,sy] of ups) drawDiagHalf(e,o2,sx,sy,WH,OY,pw);
-  if(!straightDiag) g.drawImage(wallCanvas(piece,e.team,pw,WH),SX(e.tx+WALL_OX),SY(e.ty+OY),pw,WH*TILE);
+  const gh=e.kind==='gate'&&!e.gv;
+  if(gh) g.drawImage(wallCanvas(piece,e.team,GATE_W*TILE,WH,GATE_W),SX(e.tx+GATE_OX),SY(e.ty+OY),GATE_W*TILE,WH*TILE);
+  else if(!straightDiag) g.drawImage(wallCanvas(piece,e.team,pw,WH),SX(e.tx+WALL_OX),SY(e.ty+OY),pw,WH*TILE);
   for(const [sx,sy] of downs) drawDiagHalf(e,o2,sx,sy,WH,OY,pw);
-  if(o2&&(e.wm&8)){                    // dikey sur yatay surun üst hizasında yükselir; kuzeydeki kule onun arkasında kalmasın diye kule yeniden çizilir
+  if(e.kind==='wall'&&(e.wm&8)){                    // dikey sur yatay surun üst hizasında yükselir; kuzeydeki kule onun arkasında kalmasın diye kule yeniden çizilir
     const n=wAt(e.tx,e.ty-1);
-    if(n&&n.kind==='wall'&&n.wm!==12&&n.wm!==3){g.globalAlpha=n.built?1:0.5; g.drawImage(wallCanvas('o2_tower',n.team,pw,WH),SX(n.tx+WALL_OX),SY(n.ty+WALL2_OY),pw,WH*TILE);}
+    if(n&&n.kind==='wall'&&n.wm!==12&&n.wm!==3){g.globalAlpha=n.built?1:0.5; g.drawImage(wallCanvas((o2?'o2_':'')+'tower',n.team,pw,WH),SX(n.tx+WALL_OX),SY(n.ty+WALL2_OY),pw,WH*TILE);}
   }
   g.globalAlpha=1;
   if(e.kind==='gate'&&e.lock&&e.built) drawEmo('🔒',SX(e.tx+0.5),SY(e.ty+0.05),16);
@@ -2021,7 +2045,7 @@ function drawEnt(e){
         drawEmo('🍆',cx+w*0.2,cy-w*0.3,w*0.3); g.globalAlpha=1;
         if(!e.built) drawEmo('🏗️',px+w/2,py+w/2,Math.min(36,w*0.4));
       } else if(atlasOK){
-        g.globalAlpha=e.built?1:0.5; drawSpr(BSPR(e),e.team,px+w/2,py+hh-2,w*(s>1?1.08:1.25)); g.globalAlpha=1;
+        g.globalAlpha=e.built?1:0.5; drawSpr(BSPR(e),e.team,px+w/2,py+hh-2,bSize(e.kind,e.team,w,hh,w*(s>1?1.08:1.25))); g.globalAlpha=1;
         drawBuildingFx(e,px,py+hh-w,w,natOf(e.team));
         if(!e.built) drawEmo('🏗️',px+w/2,py+hh/2,Math.min(36,w*0.4));
       } else {
@@ -2160,7 +2184,7 @@ function drawWorld(){
   for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) drawTile(x,y);
   for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38);}
   const ord=e=>isPlot(e)?0:isB(e)&&!(isWall(e)&&wallsOK)?1:2;
-  const ky=e=>isWall(e)&&wallsOK?e.ty+0.98:e.y;           // sur: karonun ön kenarı; birim: ayak noktası
+  const ky=e=>isWall(e)&&wallsOK?e.ty+(e.kind==='gate'?0.99:0.98):e.y;           // sur: karonun ön kenarı; birim: ayak noktası
   for(const e of E.slice().sort((a,b)=>ord(a)-ord(b)||ky(a)-ky(b)||a.x-b.x)){
     if(e.kind==='eagle') continue;
     if(isEnemy(ME,e.team)&&!vis[idxOf(e.x,e.y)]&&!(isB(e)&&expl[idxOf(e.x,e.y)])) continue;
@@ -2198,7 +2222,7 @@ function drawWorld(){
     const s=DEF[placing].size, sh=fpOf(placing,ME)[1], tx=ghost.tx, ty=ghost.ty;
     g.globalAlpha=.55; g.fillStyle=placeOK(placing,tx,ty)?'#2ecc71':'#e74c3c';
     g.fillRect(SX(tx),SY(ty),s*TILE,sh*TILE); g.globalAlpha=1;
-    g.globalAlpha=.8; if(!drawSpr(placing,ME,SX(tx+s/2),SY(ty+sh)-2,s*TILE*(s>1?1.08:1.25))) drawEmo(DEF[placing].emoji,SX(tx+s/2),SY(ty+s/2),s*TILE*0.5); g.globalAlpha=1;
+    g.globalAlpha=.8; if(!drawSpr(placing,ME,SX(tx+s/2),SY(ty+sh)-2,bSize(placing,ME,s*TILE,sh*TILE,s*TILE*(s>1?1.08:1.25)))) drawEmo(DEF[placing].emoji,SX(tx+s/2),SY(ty+s/2),s*TILE*0.5); g.globalAlpha=1;
   }
 }
 let miniT=0, miniBuf=null, miniImg=null, miniPx=null;
@@ -2375,7 +2399,7 @@ function exec(T,c){
     case 'move': {const us=U(c.ids).filter(isUnit); if(us.length) groupMove(us,c.x,c.y); break;}
     case 'attack': {const t=byId(c.tid); if(!t||!isEnemy(T,t.team)) break; U(c.ids).filter(u=>isMil(u)&&(!isWall(t)||u.kind==='artillery')).forEach(s=>{s.cmd={type:'attack',id:t.id}; s.path=null; s.npU=0;}); break;}
     case 'gather': {const r=byId(c.rid); if(r&&isRes(r)&&(!isPlot(r)||r.team===T)) U(c.ids).filter(v=>v.kind==='villager').forEach(v=>setGather(v,r)); break;}
-    case 'build': if(b&&!b.built) U(c.ids).filter(v=>v.kind==='villager').forEach(v=>{v.cmd={type:'build',id:b.id}; v.path=null;}); break;
+    case 'build': if(b&&!b.built) U(c.ids).filter(v=>v.kind==='villager').forEach(v=>setBuild(v,b)); break;
     case 'help': {
       if(!b||b.built) break;
       const w=nearestTo(b,E.filter(e=>e.team===T&&e.kind==='villager'&&!e.dead&&!(e.cmd&&e.cmd.type==='build'&&e.cmd.id===b.id)));

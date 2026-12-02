@@ -1979,34 +1979,34 @@
    "units": {
     "eagle": {
      "unit": "eagle",
-     "refHeight": 124,
+     "refHeight": 150,
      "staticHeight": 0.75,
      "anims": {
       "walk": {
        "file": "shared/eagle/flap.webp",
-       "frameWidth": 117,
-       "frameHeight": 124,
-       "frameCount": 12,
-       "fps": 12,
+       "frameWidth": 168,
+       "frameHeight": 150,
+       "frameCount": 8,
+       "fps": 10,
        "loop": true,
-       "anchorX": 57,
-       "anchorY": 60,
+       "anchorX": 84,
+       "anchorY": 75,
        "direction": "E",
        "eventFrames": [],
-       "refHeight": 124
+       "refHeight": 150
       },
       "idle": {
-       "file": "shared/eagle/glide.webp",
-       "frameWidth": 124,
-       "frameHeight": 77,
+       "file": "shared/eagle/flap.webp",
+       "frameWidth": 168,
+       "frameHeight": 150,
        "frameCount": 8,
-       "fps": 8,
+       "fps": 5,
        "loop": true,
-       "anchorX": 57,
-       "anchorY": 40,
+       "anchorX": 84,
+       "anchorY": 75,
        "direction": "E",
        "eventFrames": [],
-       "refHeight": 77
+       "refHeight": 150
       }
      }
     }
