@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.21</div>
+        <div class="hint" id="verTag">Sürüm 1.22</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1646,13 +1646,14 @@ function sprURL(n,team,px){const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; 
 // --- Surlar: otomatik bağlantılı duvar ve kapı parçaları (walls/*.png) -----------------------------
 // Bit değerleri: doğu 1, batı 2, güney 4, kuzey 8. Maske yalnızca komşuluk değişince hesaplanır.
 const WALL_OX=-0.22, WALL_OY=-0.80, WALL_W=1.30, WALL_H=1.88;   // parça tuvalinin karoya göre konumu (karo birimi)
+const WALL2_OY=-182/128, WALL2_H=320/128;   // Osmanlı 2. seviye parçaların tuvali (daha yüksek)
 const WALL_PIECES=[...Array(16).keys()].map(m=>'wall_'+m.toString(2).padStart(4,'0')).concat(['gate_horizontal_open','gate_horizontal_closed','gate_vertical_open','gate_vertical_closed']);
 const WIMG={}; let wallsOK=false;
 (function(){let n=0; for(const k of WALL_PIECES){const im=new Image(); im.onload=()=>{if(++n===WALL_PIECES.length) wallsOK=true;}; im.src='walls/'+k+'.png'; WIMG[k]=im;}})();
 // Osmanlı 2. seviye (Duvar güçlendirme) sur parçaları
 let wallsO2=0; for(let m=0;m<16;m++){const k='wall_'+m.toString(2).padStart(4,'0'), im=new Image(); im.onload=()=>{wallsO2++;}; im.src='walls/ottoman2/'+k+'.png'; WIMG['o2_'+k]=im;}
 const WB={}, WC={};
-function wallCanvas(piece,team,pw){
+function wallCanvas(piece,team,pw,WH=WALL_H){
   const ci=team>=0&&PL[team]?PL[team].col:0, k=piece+'|'+ci+'|'+pw; let c=WC[k]; if(c) return c;
   let base=WB[piece+'|'+ci];
   if(!base){
@@ -1661,7 +1662,7 @@ function wallCanvas(piece,team,pw){
     WB[piece+'|'+ci]=base;
   }
   const d=Math.min(3,window.devicePixelRatio||1);
-  c=document.createElement('canvas'); c.width=Math.round(pw*d); c.height=Math.round(pw*d*WALL_H/WALL_W);
+  c=document.createElement('canvas'); c.width=Math.round(pw*d); c.height=Math.round(pw*d*WH/WALL_W);
   const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(base,0,0,c.width,c.height);
   return WC[k]=c;
 }
@@ -1695,9 +1696,9 @@ function gateOpen(gt_){
 function drawWall(e){
   let piece=e.kind==='gate'?`gate_${e.gv?'vertical':'horizontal'}_${gateOpen(e)?'open':'closed'}`:'wall_'+(e.wm|0).toString(2).padStart(4,'0');
   if(e.kind==='wall'&&wallsO2===16&&e.maxhp>=DEF.wall.hp*1.9&&natOf(e.team)==='ottoman') piece='o2_'+piece;   // güçlendirilmiş Osmanlı suru
-  const pw=WALL_W*TILE, c=wallCanvas(piece,e.team,pw);
+  const o2=piece.startsWith('o2_'), WH=o2?WALL2_H:WALL_H, pw=WALL_W*TILE, c=wallCanvas(piece,e.team,pw,WH);
   g.globalAlpha=e.built?1:0.5;
-  g.drawImage(c,SX(e.tx+WALL_OX),SY(e.ty+WALL_OY),pw,WALL_H*TILE);
+  g.drawImage(c,SX(e.tx+WALL_OX),SY(e.ty+(o2?WALL2_OY:WALL_OY)),pw,WH*TILE);
   g.globalAlpha=1;
   if(e.kind==='gate'&&e.lock&&e.built) drawEmo('🔒',SX(e.tx+0.5),SY(e.ty+0.05),16);
 }
