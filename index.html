@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.20</div>
+        <div class="hint" id="verTag">Sürüm 1.21</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1649,6 +1649,8 @@ const WALL_OX=-0.22, WALL_OY=-0.80, WALL_W=1.30, WALL_H=1.88;   // parça tuvali
 const WALL_PIECES=[...Array(16).keys()].map(m=>'wall_'+m.toString(2).padStart(4,'0')).concat(['gate_horizontal_open','gate_horizontal_closed','gate_vertical_open','gate_vertical_closed']);
 const WIMG={}; let wallsOK=false;
 (function(){let n=0; for(const k of WALL_PIECES){const im=new Image(); im.onload=()=>{if(++n===WALL_PIECES.length) wallsOK=true;}; im.src='walls/'+k+'.png'; WIMG[k]=im;}})();
+// Osmanlı 2. seviye (Duvar güçlendirme) sur parçaları
+let wallsO2=0; for(let m=0;m<16;m++){const k='wall_'+m.toString(2).padStart(4,'0'), im=new Image(); im.onload=()=>{wallsO2++;}; im.src='walls/ottoman2/'+k+'.png'; WIMG['o2_'+k]=im;}
 const WB={}, WC={};
 function wallCanvas(piece,team,pw){
   const ci=team>=0&&PL[team]?PL[team].col:0, k=piece+'|'+ci+'|'+pw; let c=WC[k]; if(c) return c;
@@ -1691,7 +1693,8 @@ function gateOpen(gt_){
   return false;
 }
 function drawWall(e){
-  const piece=e.kind==='gate'?`gate_${e.gv?'vertical':'horizontal'}_${gateOpen(e)?'open':'closed'}`:'wall_'+(e.wm|0).toString(2).padStart(4,'0');
+  let piece=e.kind==='gate'?`gate_${e.gv?'vertical':'horizontal'}_${gateOpen(e)?'open':'closed'}`:'wall_'+(e.wm|0).toString(2).padStart(4,'0');
+  if(e.kind==='wall'&&wallsO2===16&&e.maxhp>=DEF.wall.hp*1.9&&natOf(e.team)==='ottoman') piece='o2_'+piece;   // güçlendirilmiş Osmanlı suru
   const pw=WALL_W*TILE, c=wallCanvas(piece,e.team,pw);
   g.globalAlpha=e.built?1:0.5;
   g.drawImage(c,SX(e.tx+WALL_OX),SY(e.ty+WALL_OY),pw,WALL_H*TILE);

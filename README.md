@@ -113,3 +113,6 @@ Lobide **Harita → 🌸 Çiçek** seçilir. Harita seçilen boyutun 2 katıdır
 
 ## 🇹🇷 Osmanlı binaları (Sürüm 1.20)
 Osmanlı milletinin 16 bina görseli kullanıcının verdiği yeni resimlerle değiştirildi (atlas-ottoman.webp/png): Merkez, Teknoloji Kışlası, Kereste Fabrikası, Değirmen ve Demirci tek tek gönderilen büyük resimlerden; diğerleri toplu resimden ayıklandı. Ev, Demirci ve Değirmen bacasından duman, Demirci ocağında ateş efekti var.
+
+## 🏯 Osmanlı 2. seviye surlar (Sürüm 1.21)
+Osmanlı oyuncusu Demircide **Duvar güçlendirme** araştırmasını yaptığında surları (mevcut ve yeni) kubbeli kuleler ve sancaklı yeni görünüme geçer. Parçalar `tools/walls_o2/gen.py` ile kullanıcının verdiği resimden üretilir (`walls/ottoman2/`). Kapılar şimdilik ortak görünümdedir.
