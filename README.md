@@ -97,6 +97,7 @@ Tek dosya: `index.html`. Kurulum gerekmez.
 
 ## 🏰 Krallıklar haritası (Sürüm 1.17)
 Lobide **Harita → 🏰 Krallıklar** seçilir (yalnız kurucu değiştirir).
+- Krallıklar haritası seçilen boyutun **2 katı** kenar uzunluğundadır (XS→80, M→144, XXL→288).
 - Her oyuncu, açık tarafı merkeze bakan at nalı şeklinde bir **dağ cebinde** başlar.
 - Ortada **hendekle çevrili tepe adası** var: zengin taş ve meyve; adaya **köprülerden** geçilir.
 - Büyük haritalarda (M+) merkezden dışarı akan **dereler** haritayı 4 bölgeye ayırır; her derede 2 köprü.
