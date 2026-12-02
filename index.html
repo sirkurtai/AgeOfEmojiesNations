@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.32</div>
+        <div class="hint" id="verTag">Sürüm 1.33</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1691,7 +1691,7 @@ function sprURL(n,team,px){const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; 
 // Bit değerleri: doğu 1, batı 2, güney 4, kuzey 8. Maske yalnızca komşuluk değişince hesaplanır.
 const WALL_OX=-0.22, WALL_OY=-182/128, WALL_W=1.30, WALL_H=320/128;   // parça tuvalinin karoya göre konumu (karo birimi)
 const WALL2_OY=WALL_OY, WALL2_H=WALL_H;   // Osmanlı 2. seviye parçaları aynı tuvalde
-const GATE_OX=-1, GATE_W=3;               // yatay kapı tuvali 3 karo genişliğinde (kuleli kapı komşu surların üstüne biner)
+const GATE_OX=WALL_OX, GATE_W=WALL_W;     // yatay kapı: sur parçasıyla aynı tuval (surun devamı)
 const WALL_PIECES=[...Array(16).keys()].map(m=>'wall_'+m.toString(2).padStart(4,'0')).concat(['gate_horizontal_open','gate_horizontal_closed','gate_vertical_open','gate_vertical_closed','tower']);
 const WIMG={}; let wallsOK=false;
 (function(){let n=0; for(const k of WALL_PIECES){const im=new Image(); im.onload=()=>{if(++n===WALL_PIECES.length) wallsOK=true;}; im.src='walls/'+k+'.png'; WIMG[k]=im;}})();

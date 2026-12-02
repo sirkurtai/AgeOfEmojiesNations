@@ -21,6 +21,7 @@ def period(prof,lo,hi):
     return best[1]
 def trim(im):
     bb=im.getchannel('A').point(lambda v:255 if v>20 else 0).getbbox(); return im.crop(bb)
+ARCH={'l1':(172,367,160),'ot':(262,448,140)}
 def build(tag,out,motif,tower_w,gold,gscale=1.0):
     os.makedirs(out,exist_ok=True)
     F=deshear(Image.open(os.path.join(D,tag+'_wall.png')).convert('RGBA')); H,Wd=F.shape[:2]
@@ -60,10 +61,21 @@ def build(tag,out,motif,tower_w,gold,gscale=1.0):
         elif m!=0b0011: c.alpha_composite(T,(CX-T.width//2,BOT-T.height+2))
         c.save(os.path.join(out,'wall_'+format(m,'04b')+'.png'),optimize=True)
     t=Image.new('RGBA',(CW,CH)); t.alpha_composite(T,(CX-T.width//2,BOT-T.height+2)); t.save(os.path.join(out,'tower.png'),optimize=True)
+    # kapı: aynı sur parçasının ortasına kapı görselinin kemer+kapı kısmı yerleştirilir (surun devamı gibi)
+    ax0,ax1,ay0=ARCH[tag]; bodyH=BH-round(band*sc)
     for st in ('open','closed'):
-        G=Image.fromarray(deshear(Image.open(os.path.join(D,f'{tag}_gate_{st}.png')).convert('RGBA')))   # eğikliği düzelt, surla aynı ölçek
-        gs=sc*gscale; G=G.resize((round(G.width*gs),round(G.height*gs)),Image.LANCZOS); gw=G.width
-        c=Image.new('RGBA',(384,CH)); c.alpha_composite(G,(192-gw//2,BOT-G.height+2)); c.save(os.path.join(out,f'gate_horizontal_{st}.png'),optimize=True)
+        G=deshear(Image.open(os.path.join(D,f'{tag}_gate_{st}.png')).convert('RGBA'))
+        A=Image.fromarray(G[ay0:,ax0:ax1]); A=trim(A) if st=='closed' else A
+        k=bodyH*0.9/A.height; A=A.resize((round(A.width*k),round(A.height*k)),Image.LANCZOS)
+        al=np.array(A); fe=6
+        for x in range(fe): al[:,x,3]=(al[:,x,3]*(x+1)/(fe+1)).astype(np.uint8); al[:,-1-x,3]=(al[:,-1-x,3]*(x+1)/(fe+1)).astype(np.uint8)
+        A=Image.fromarray(al)
+        c=Image.new('RGBA',(CW,CH)); c.alpha_composite(U,(28,BOT-BH))
+        if st=='open':        # açık kapıda kemerin içi boş: alttaki sur gövdesini de oradan sil
+            m=np.array(c); hole=np.array(A)[...,3]<10; yy=BOT-A.height; xx=CX-A.width//2
+            sub=m[yy:yy+A.height, xx:xx+A.width]; core=np.zeros_like(hole); core[:, fe:-fe]=True
+            sub[hole&core]=0; c=Image.fromarray(m)
+        c.alpha_composite(A,(CX-A.width//2,BOT-A.height)); c.save(os.path.join(out,f'gate_horizontal_{st}.png'),optimize=True)
     print(tag,'mazgal',mp,'karo',TW,'duvar yük',BH,'kule',T.size)
 build('l1',W,190,112,False)
 build('ot',os.path.join(W,'ottoman2'),244,108,True,1.15)
