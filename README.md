@@ -103,3 +103,10 @@ Lobide **Harita → 🏰 Krallıklar** seçilir (yalnız kurucu değiştirir).
 - Büyük haritalarda (M+) merkezden dışarı akan **dereler** haritayı 4 bölgeye ayırır; her derede 2 köprü.
 - Oyuncular arasında taş ve ağaçlı **tepe yaylaları** var (tepede menzil/görüş avantajı).
 - Su geçilemez ve üstüne bina kurulamaz; köprüler yürünebilir.
+
+## 🌸 Çiçek haritası (Sürüm 1.19)
+Lobide **Harita → 🌸 Çiçek** seçilir. Harita seçilen boyutun 2 katıdır.
+- Dairesel harita; çevrede dağlarla çevrili **8 taç yaprağı yayla**, her birinin merkeze bakan dar bir **kapısı** var. Boş kalan yapraklar zengin kaynak alanıdır.
+- Yapraklardan merkeze uzanan **8 ana yol** ve bir **çevre yolu** (yolda birimler %20 hızlı, yola bina kurulmaz).
+- Yolların arasındaki dilimlerde taşlı **tepe yaylaları**.
+- Ortada **hendekle çevrili tepe adası** (zengin taş/meyve), 8 köprü.
