@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.25</div>
+        <div class="hint" id="verTag">Sürüm 1.26</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -505,8 +505,8 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const isMil=e=>MIL.includes(e.kind);
 const isUnit=e=>e.kind==='villager'||e.kind==='priest'||isMil(e);
 const hasRect=e=>!!DEF[e.kind].size;
-// Taban alanı: Osmanlı'nın geniş görselli 3x3 tesisleri 3 genişlik x 2 derinlik (binalar iç içe geçmesin)
-const FP_WIDE={ottoman:{tc:1,blacksmith:1,techlab:1,barracks:1,stable:1,workshop:1}};
+// Taban alanı: Osmanlı'nın geniş görselli 3x3 tesisleri (Merkez hariç) 3 genişlik x 2 derinlik (binalar iç içe geçmesin)
+const FP_WIDE={ottoman:{blacksmith:1,techlab:1,barracks:1,stable:1,workshop:1}};
 function fpOf(kind,T){const s=DEF[kind].size||1, w=FP_WIDE[natOf(T)]; return [s,(s===3&&w&&w[kind])?2:s];}
 const SWo=e=>e.sw||DEF[e.kind].size||1, SHo=e=>e.sh||DEF[e.kind].size||1;
 const PLOTS=['farm','nursery','mine'];
@@ -1099,11 +1099,30 @@ function giveBuild(v,b){
   if(cur&&!cur.built&&cur!==b){(v.bq=v.bq||[]).includes(b.id)||v.bq.push(b.id); return;}
   v.cmd={type:'build',id:b.id}; v.path=null;
 }
+const NEAR_RES=4;                               // oyuncunun işçileri yalnızca bu kadar yakındaki kaynağa kendiliğinden gider
+const isHumanT=T=>!PL[T]||PL[T].kind!=='ai';
 function assignIdle(v){
+  if(isHumanT(v.team)&&v.nscan>gt) return; v.nscan=gt+1;     // oyuncu işçileri saniyede bir bakar
   const site=nextSite(v);
   if(site){v.cmd={type:'build',id:site.id}; v.path=null; return;}
-  const r=balancedRes(v);
+  const r=isHumanT(v.team)?(pickRes(v,v.ct||null,true,NEAR_RES)||pickRes(v,null,true,NEAR_RES)):balancedRes(v);
   if(r) setGather(v,r);
+}
+// "Kaynak ara": seçilen türün keşfedilmiş en yakın kaynağına git (yoksa keşfedilmemişe)
+function seekRes(v,cat){
+  const ex=EXPL[ALLY[v.team]], t=now(); let best=null,bd=1e9;
+  for(const pass of [true,false]){
+    for(const e of E){
+      if(e.dead||!isRes(e)||e.amt<=0||catOf(e)!==cat) continue;
+      if(isPlot(e)&&e.team!==v.team) continue;
+      if(v.bad&&v.bad[e.id]>t) continue;
+      if(pass&&!ex[idxOf(e.x,e.y)]) continue;
+      if((occ.get(e.id)||0)>=(isPlot(e)?1:MAX_PER_RES)) continue;
+      const d=dist(v,e); if(d<bd){bd=d;best=e;}
+    }
+    if(best) break;
+  }
+  return best||pickRes(v,cat,false);
 }
 
 // --- İşçi döngüsü: go (kaynağa yürü) -> work (topla) -> back (en yakın teslim binası) -> go
@@ -1115,9 +1134,9 @@ function gatherStep(u,c,dt){
   let r=c.id!=null?byId(c.id):null;
   if(u.carry>=CARRY+5*UP[u.team].carry||(u.carry>0&&(!r||r.amt<=0))) setState(u,'back');
   if(u.st!=='back'&&(!r||r.amt<=0)){
-    r=findRes(u,c.kind);
-    if(!r){u.cmd=null; return;}
-    c.id=r.id; c.kind=catOf(r); setState(u,'go');
+    r=isHumanT(u.team)?(pickRes(u,c.kind,true,NEAR_RES)||pickRes(u,c.kind,false,NEAR_RES)):findRes(u,c.kind);
+    if(!r){if(u.carry>0) setState(u,'back'); else {u.cmd=null; return;}}
+    else {c.id=r.id; c.kind=catOf(r); setState(u,'go');}
   }
   if(t-u.prog>15000){
     if(u.st==='go'&&r){(u.bad=u.bad||{})[r.id]=t+20000; c.id=null;}
@@ -1965,8 +1984,9 @@ function drawEnt(e){
       g.fillStyle=col; g.fillRect(px+1,py+1,w-2,4);
       g.globalAlpha=1;
     } else {
-      g.globalAlpha=atlasOK?(e.built?0.28:0.18):(e.built?0.45:0.25); g.fillStyle=col; g.fillRect(px+3,py+3,w-6,hh-6);
-      g.globalAlpha=1; g.strokeStyle=col; g.lineWidth=3; g.strokeRect(px+3,py+3,w-6,hh-6);
+      if(atlasOK){g.fillStyle='rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(px+w/2,py+hh*0.72,w*0.46,hh*0.3,0,0,7); g.fill();     // kare kutu yok: yumuşak gölge + sahip rengi şerit
+        g.globalAlpha=e.built?0.85:0.5; g.fillStyle=col; g.fillRect(px+w*0.3,py+hh-4,w*0.4,3); g.globalAlpha=1;}
+      else {g.globalAlpha=e.built?0.45:0.25; g.fillStyle=col; g.fillRect(px+3,py+3,w-6,hh-6); g.globalAlpha=1; g.strokeStyle=col; g.lineWidth=3; g.strokeRect(px+3,py+3,w-6,hh-6);}
       if(e.kind==='kazan'){
         g.globalAlpha=e.built?1:0.5; const cx=px+w/2, cy=py+w*0.62, T_=animClock/1000;
         const gr=g.createRadialGradient(cx,cy,2,cx,cy,w*0.48); gr.addColorStop(0,'rgba(190,90,255,.55)'); gr.addColorStop(1,'rgba(120,40,200,0)'); g.fillStyle=gr; g.beginPath(); g.arc(cx,cy,w*0.48,0,7); g.fill();
@@ -2073,12 +2093,17 @@ function drawRally(){
     drawEmo('🚩',rx+6,ry-10,22);
   }
 }
+// Kesintisiz çim: kare deseni yok; yumuşak geçişli renk dalgası + seyrek ot öbekleri
+const GRASSC=[]; for(let i=0;i<16;i++){const k=i/15; GRASSC.push(`rgb(${Math.round(68+8*k)},${Math.round(116+10*k)},${Math.round(54+6*k)})`);}
+const gnoise=(x,y)=>0.5+0.25*Math.sin(x*0.37+y*0.21)+0.15*Math.sin(x*0.13-y*0.29+1.7)+0.1*Math.sin((x+y)*0.71);
+const ghash=(x,y)=>(((x*73856093)^(y*19349663))>>>0)%1000/1000;
 function drawTile(x,y){
   const sx=x*TILE-cam.x, sy=y*TILE-cam.y, t=TER[y*MW+x];
-  if(t===0){g.fillStyle=(x+y)%2?'#4a7d3c':'#457636'; g.fillRect(sx,sy,TILE+1,TILE+1);}
+  if(t===0){g.fillStyle=GRASSC[Math.max(0,Math.min(15,Math.round(gnoise(x,y)*15)))]; g.fillRect(sx,sy,TILE+1,TILE+1);
+    const h=ghash(x,y); if(h<0.35&&AQ()>=1){g.strokeStyle='rgba(40,80,30,.35)'; g.lineWidth=1.5; const ox=sx+TILE*(0.2+h*1.6), oy=sy+TILE*(0.3+ghash(y,x)*0.5); g.beginPath(); g.moveTo(ox,oy); g.lineTo(ox-2,oy-5); g.moveTo(ox,oy); g.lineTo(ox+1,oy-6); g.moveTo(ox,oy); g.lineTo(ox+3,oy-4); g.stroke();}}
   else if(t===5){g.fillStyle=(x+y)%2?'#b08a55':'#a9834f'; g.fillRect(sx,sy,TILE+1,TILE+1); g.fillStyle='rgba(90,60,30,.18)'; g.fillRect(sx+TILE*0.2,sy+TILE*0.35,4,3); g.fillRect(sx+TILE*0.65,sy+TILE*0.7,3,3);}
   else if(t===1){
-    g.fillStyle=(x+y)%2?'#7d8f46':'#768741'; g.fillRect(sx,sy,TILE+1,TILE+1);
+    g.fillStyle=gnoise(x,y)>0.5?'#7b8d45':'#788a43'; g.fillRect(sx,sy,TILE+1,TILE+1);
     g.fillStyle='rgba(255,255,255,.08)'; g.beginPath(); g.ellipse(sx+TILE/2,sy+TILE*0.6,TILE*0.42,TILE*0.22,0,Math.PI,0); g.fill();
   } else if(t===3||t===4){
     const T=animClock/1000;
@@ -2371,6 +2396,7 @@ function exec(T,c){
       tell(T,vs.length?`🔧 ${vs.length} işçi onarıma gidiyor`:'Uygun işçi yok'); break;
     }
     case 'kill': U(c.ids).filter(isUnit).forEach(u=>{u.dead=true;}); break;
+    case 'seek': {let n=0; for(const v of U(c.ids).filter(v=>v.kind==='villager'&&!v.inside)){const rr=seekRes(v,c.cat); if(rr){if(v.carry>0&&v.ct!==c.cat) v.carry=0; setGather(v,rr); n++;}} if(!n) tell(T,'Bu kaynaktan bulunamadı'); break;}
     case 'surrender': defeat(T,'surrender'); break;
   }
 }
@@ -2397,7 +2423,7 @@ let LBL=null;
 function labelSpr(l){
   if(!LBL){LBL=[]; for(const k of Object.keys(DEF)) if(DEF[k].emoji&&SPR_N.includes(k)){
       LBL.push([DEF[k].emoji+' '+DEF[k].name+' ',k,DEF[k].name+' ']); LBL.push(['⚡ Hızlı '+DEF[k].name+' ',k,'⚡ Hızlı '+DEF[k].name+' ']);}
-    LBL.push(['🏠 Ekonomi',  'house','Ekonomi'],['⚔️ Askeri','barracks','Askeri'],['🏯 ','wall',''],['🦅 Kartal','eagle','Kartal'],['👷 Tüm işçiler','villager','Tüm işçiler'],['👷 Doldur','villager','Doldur'],['⚔️ Tüm ordu','soldier','Tüm ordu'],['🏠 Saklan','house','Saklan']);
+    LBL.push(['🏠 Ekonomi',  'house','Ekonomi'],['⚔️ Askeri','barracks','Askeri'],['🏯 ','wall',''],['🦅 Kartal','eagle','Kartal'],['👷 Boştaki işçiler','villager','Boştaki işçiler'],['👷 Doldur','villager','Doldur'],['⚔️ Tüm ordu','soldier','Tüm ordu'],['🏠 Saklan','house','Saklan']);
     LBL.sort((a,b)=>b[0].length-a[0].length);}
   for(const [p,n,r] of LBL) if(l.startsWith(p)){
     return {n,rest:' '+(p.startsWith('⚡')?l:r+l.slice(p.length))};
@@ -2430,7 +2456,8 @@ function compactLabel(l){
   if((m=l.match(/^\S+ Çevreye (.+?) kur/))){const k=Object.keys(DEF).find(k=>DEF[k].name.toLowerCase()===m[1]); if(k) return S(k,'🔄 '+costsOf(l),'Çevreye');}
   if((m=l.match(/^\S+ (.+?) kur \d/))&&nameKind(m[1])) return S(nameKind(m[1]),costsOf(l));
   if((m=l.match(/^⚡ Hızlı (.+?) \d/))&&nameKind(m[1])) return S(nameKind(m[1]),'⚡ '+costsOf(l),'Hızlı');
-  if(l.startsWith('👷 Tüm işçiler')) return S('villager','','İşçiler');
+  if(l.startsWith('👷 Boştaki işçiler')) return S('villager','💤','Boştakiler');
+  if((m=l.match(/^\S+ (Yiyecek|Odun|Taş) ara$/))) return S({Yiyecek:'i_food',Odun:'i_wood','Taş':'stone'}[m[1]],'🔍',m[1]+' ara');
   if(l.startsWith('⚔️ Tüm ordu')) return S('soldier','','Ordu');
   if(l.startsWith('🏠 Saklan')) return S('house','👷','Saklan');
   for(const k of Object.keys(DEF)) if(DEF[k].name&&(l.startsWith((DEF[k].emoji||'🧱')+' '+DEF[k].name+' ')||l===(DEF[k].emoji||'🧱')+' '+DEF[k].name))
@@ -2497,7 +2524,10 @@ function panelItems(btn,info,btnTail){
     btn('İptal',cancelP); return;
   }
   const vs=sel.filter(s=>s.team===ME&&s.kind==='villager');
-  if(vs.length&&!menuTab) btn('🏠 Saklan',()=>act({t:'garrison',ids:idsOf(vs)}));
+  if(vs.length&&!menuTab){
+    for(const [cat,lb] of [['f','🍓 Yiyecek ara'],['w','🌲 Odun ara'],['s','🪨 Taş ara']]) btn(lb,()=>{act({t:'seek',ids:idsOf(vs),cat}); say(`${vs.length>1?vs.length+' işçi':'İşçi'} en yakın ${lb.split(' ')[1].toLowerCase()} kaynağına gidiyor`,1500);});
+    btn('🏠 Saklan',()=>act({t:'garrison',ids:idsOf(vs)}));
+  }
   if(vs.length){
     if(!menuTab){
       for(const tab of Object.keys(BUILD_MENU)) btn(`${tab==='Ekonomi'?'🏠':tab==='Askeri'?'⚔️':'🏯'} ${tab} binaları`,()=>{menuTab=tab; buildPanel(true);});
@@ -2589,7 +2619,7 @@ function panelItems(btn,info,btnTail){
   }
   if(sel.some(e=>e.team===ME&&isUnit(e)&&!e.dead)) btn('🔢 Grupla',makeGroup);
   if(!sel.length) return;          // seçim yokken: alt menü (İnşa Et, Birlikler…) yeterli
-  btn('👷 Tüm işçiler',()=>{sel=E.filter(e=>e.team===ME&&e.kind==='villager'&&!e.dead); menuTab=null; buildPanel(true);});
+  btn('👷 Boştaki işçiler',()=>{const v=E.filter(e=>e.team===ME&&e.kind==='villager'&&!e.dead&&!e.inside&&!e.cmd); if(!v.length){say('Boşta işçi yok'); return;} sel=v; menuTab=null; buildPanel(true);});
   btn('⚔️ Tüm ordu',()=>{sel=E.filter(e=>e.team===ME&&(isMil(e)||e.kind==='priest')&&!e.dead); buildPanel(true);});
   const myUnits=sel.filter(s=>s.team===ME&&isUnit(s)&&!s.dead);
   if(sel.length) btn('Seçimi kaldır',()=>{sel=[]; menuTab=null; buildPanel(true);});
