@@ -110,3 +110,6 @@ Lobide **Harita → 🌸 Çiçek** seçilir. Harita seçilen boyutun 2 katıdır
 - Yapraklardan merkeze uzanan **8 ana yol** ve bir **çevre yolu** (yolda birimler %20 hızlı, yola bina kurulmaz).
 - Yolların arasındaki dilimlerde taşlı **tepe yaylaları**.
 - Ortada **hendekle çevrili tepe adası** (zengin taş/meyve), 8 köprü.
+
+## 🇹🇷 Osmanlı binaları (Sürüm 1.20)
+Osmanlı milletinin 16 bina görseli kullanıcının verdiği yeni resimlerle değiştirildi (atlas-ottoman.webp/png): Merkez, Teknoloji Kışlası, Kereste Fabrikası, Değirmen ve Demirci tek tek gönderilen büyük resimlerden; diğerleri toplu resimden ayıklandı. Ev, Demirci ve Değirmen bacasından duman, Demirci ocağında ateş efekti var.
