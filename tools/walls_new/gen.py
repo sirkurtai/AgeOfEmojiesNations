@@ -21,7 +21,7 @@ def period(prof,lo,hi):
     return best[1]
 def trim(im):
     bb=im.getchannel('A').point(lambda v:255 if v>20 else 0).getbbox(); return im.crop(bb)
-def build(tag,out,motif,tower_w,gold,gw=250):
+def build(tag,out,motif,tower_w,gold,gscale=1.0):
     os.makedirs(out,exist_ok=True)
     F=deshear(Image.open(os.path.join(D,tag+'_wall.png')).convert('RGBA')); H,Wd=F.shape[:2]
     al=F[...,3]>40; top=np.array([np.where(al[:,x])[0].min() if al[:,x].any() else H for x in range(Wd)],float)
@@ -61,11 +61,12 @@ def build(tag,out,motif,tower_w,gold,gw=250):
         c.save(os.path.join(out,'wall_'+format(m,'04b')+'.png'),optimize=True)
     t=Image.new('RGBA',(CW,CH)); t.alpha_composite(T,(CX-T.width//2,BOT-T.height+2)); t.save(os.path.join(out,'tower.png'),optimize=True)
     for st in ('open','closed'):
-        G=trim(Image.open(os.path.join(D,f'{tag}_gate_{st}.png')).convert('RGBA')); G=G.resize((gw,round(G.height*gw/G.width)),Image.LANCZOS)
+        G=Image.fromarray(deshear(Image.open(os.path.join(D,f'{tag}_gate_{st}.png')).convert('RGBA')))   # eğikliği düzelt, surla aynı ölçek
+        gs=sc*gscale; G=G.resize((round(G.width*gs),round(G.height*gs)),Image.LANCZOS); gw=G.width
         c=Image.new('RGBA',(384,CH)); c.alpha_composite(G,(192-gw//2,BOT-G.height+2)); c.save(os.path.join(out,f'gate_horizontal_{st}.png'),optimize=True)
     print(tag,'mazgal',mp,'karo',TW,'duvar yük',BH,'kule',T.size)
 build('l1',W,190,112,False)
-build('ot',os.path.join(W,'ottoman2'),244,108,True,320)
+build('ot',os.path.join(W,'ottoman2'),244,108,True,1.15)
 # eski dikey kapılar (yalnız 1. seviye) yeni tuvale taşınır
 for st in ('open','closed'):
     p=os.path.join(W,f'gate_vertical_{st}.png'); im=Image.open(p).convert('RGBA')
