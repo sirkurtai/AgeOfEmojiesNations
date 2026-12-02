@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.27</div>
+        <div class="hint" id="verTag">Sürüm 1.28</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -782,7 +782,9 @@ function startBuild(team,kind,tx,ty,builder){
 }
 function lineCells(a,b){
   const out=[]; let x=a.x, y=a.y; const dx=Math.abs(b.x-x), dy=-Math.abs(b.y-y), sx=x<b.x?1:-1, sy=y<b.y?1:-1; let err=dx+dy;
-  for(let k=0;k<200;k++){out.push({x,y}); if(x===b.x&&y===b.y) break; const e2=2*err; if(e2>=dy){err+=dy; x+=sx;} if(e2<=dx){err+=dx; y+=sy;}}
+  // 4 komşulu çizgi: çapraz adımda araya bir parça eklenir, böylece sur kesintisiz (köşeden köşeye boşluk kalmaz)
+  for(let k=0;k<400;k++){out.push({x,y}); if(x===b.x&&y===b.y) break; const e2=2*err, mx=e2>=dy, my=e2<=dx;
+    if(mx&&my){err+=dy; x+=sx; out.push({x,y}); err+=dx; y+=sy;} else {if(mx){err+=dy; x+=sx;} if(my){err+=dx; y+=sy;}}}
   return out;
 }
 // Oyuncunun yerleştirme isteği (yerel). Geçerliyse komut olarak gönderilir.
