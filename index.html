@@ -260,6 +260,15 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
   #hud{padding:3px 8px!important;height:30px}#hud img.hi{width:18px;height:18px;margin:0 2px 0 4px}
   #panel{max-width:calc(100vw - 12px)}
 }
+#tut{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);z-index:40;width:min(470px,86vw);background:rgba(20,32,64,.94);border:2px solid #f3c552;border-radius:12px;padding:6px 12px;color:#fff;font:600 13px/1.35 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#tut .th{display:flex;justify-content:space-between;align-items:center;color:#f3c552;font-size:13px;margin-bottom:4px}
+#tut .th button{background:none;border:0;color:#fff;font-size:16px;padding:2px 6px}
+#tut .tb{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+#tut .tb button{background:#2f6fe0;color:#fff;border:2px solid #f3c552;border-radius:9px;padding:3px 12px;font:700 13px system-ui}
+#tut .tb button:disabled{opacity:.35}
+#tut .ok{color:#7dff8a}
+.tutGlow{animation:tutG 1s infinite alternate;outline:3px solid #ffd34d!important;outline-offset:2px}
+@keyframes tutG{from{box-shadow:0 0 0 0 rgba(255,211,77,.9)}to{box-shadow:0 0 18px 6px rgba(255,211,77,.9)}}
 </style>
 </head>
 <body>
@@ -273,6 +282,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
 <div id="zoomBar" class="ui gx"><button class="sq" id="fs">⛶</button><div id="groups"></div></div>
 <div id="cdOv" style="display:none"><b id="cdNum"></b><span id="cdTxt"></span></div>
 <button id="rushBtn" style="display:none"></button>
+<div id="tut" style="display:none"><div class="th"><span id="tutN"></span><button id="tutX" title="Eğitimi kapat">✖</button></div><div id="tutT"></div><div class="tb"><button id="tutPrev">◀</button><button id="tutNext">Devam ▶</button></div></div>
 <div id="nav" class="ui gx">
   <button data-nav="build"><b>🔨</b><span>İnşa Et</span></button>
   <button data-nav="army"><b class="ni" data-spr="soldier">⚔️</b><span>Birlikler</span></button>
@@ -355,6 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
     <div class="mcols">
       <div class="mcol">
         <button id="soloBtn" class="big"><b>🤖</b>Tek oyunculu</button>
+        <button id="tutBtn" class="big"><b>🎓</b>Eğitim <small>(yeni başlayanlar)</small></button>
         <button id="hostBtn" class="big blue"><b>🏠</b>Oda kur <small>(arkadaşlarla)</small></button>
         <button id="resumeBtn" class="big gold" style="display:none"></button>
       </div>
@@ -366,7 +377,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.37</div>
+        <div class="hint" id="verTag">Sürüm 1.38</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3552,9 +3563,9 @@ function frame(t){
     if(started&&tcPend.some(x=>x)) cdT=null;                  // herkes merkezini kurana kadar oyun bekler
     else if(started&&cdT===null) cdT=3.0;                     // sonra 3'ten geri sayım
     if(cdT!==null&&cdT>0) cdT-=dt;
-    else if(cdT!==null||!started) {gt+=dt; update(dt); for(let p=0;p<NP;p++) if(PL[p].kind==='ai') ai(dt,p);}
+    else if(cdT!==null||!started) {gt+=dt; update(dt); for(let p=0;p<NP;p++) if(PL[p].kind==='ai'&&!(TUT&&TUT.on)) ai(dt,p);}
   } else for(const f of FX) f.t+=dt;
-  cdUpdate();
+  cdUpdate(); if(TUT&&TUT.on) tutTick();
   if(MODE==='host'&&t-lastSnap>SNAP_MS){sendSnaps(); lastSnap=t;}
   if(placing==='tc'&&!tcPend[ME]){placing=null; tcSpot=null; buildPanel(true);}
   if(t-fogT>60){fogUpdate(); fogT=t;}
@@ -3606,6 +3617,56 @@ if(standalone) document.getElementById('fsMenu').style.display='none';
 // --- Menü --------------------------------------------------------------------------------
 $('gSize').onchange=()=>{CFG.size=$('gSize').value; broadcastLobby();};
 $('gMap').onchange=()=>{CFG.map=$('gMap').value; broadcastLobby();};
+// --- Eğitim: adım adım rehber (tek oyunculu, bilgisayar rakip uyur) ---------------------------------
+let TUT=null;
+const myV=()=>E.filter(e=>e.team===ME&&e.kind==='villager'&&!e.dead);
+const myB=(k,built)=>E.some(e=>e.team===ME&&e.kind===k&&!e.dead&&(!built||e.built));
+const TSTEPS=[
+  {t:'👋 Hoş geldin! Bu eğitimde oyunun temellerini adım adım öğreneceksin. Rakip bilgisayar eğitim boyunca saldırmaz. Hazırsan <b>Devam</b>a bas.'},
+  {t:'🏰 Önce <b>Merkez</b>ini kur: kesik çizgili dairenin içinde bir yere dokun, sonra alttaki <b>"Merkezi burada kur"</b> düğmesine bas.', glow:'#panel button', done:()=>!tcPend[ME]},
+  {t:'🗺️ Haritayı <b>tek parmakla sürükleyerek</b> kaydırabilir, <b>iki parmakla</b> yakınlaştırıp uzaklaştırabilirsin. Sağ üstteki küçük haritaya dokunursan oraya gidersin. Denedikten sonra <b>Devam</b>.'},
+  {t:'👷 Bir <b>köylüye dokun</b> ve onu seç. (Köylüleri Merkezin yanında görürsün; alttaki <b>Ekonomi → Boştakiler</b> düğmesi de boştaki köylüleri seçer.)', done:()=>sel.some(e=>e.kind==='villager')},
+  {t:'🍓 Köylü seçiliyken bir <b>meyve çalısına</b> dokun ya da alttaki <b>"Yiyecek ara"</b> düğmesine bas. Köylü yiyecek toplayıp Merkeze taşır.', glow:'#panel button[title*="Yiyecek"]', done:()=>myV().some(v=>v.cmd&&v.cmd.type==='gather'&&v.cmd.kind==='f')},
+  {t:'🌲 Şimdi başka bir köylüyü seç ve <b>"Odun ara"</b> ile ağaca gönder. Odun ve taş bina kurmak için gerekir.', glow:'#panel button[title*="Odun"]', done:()=>myV().some(v=>v.cmd&&v.cmd.type==='gather'&&v.cmd.kind==='w')},
+  {t:'🏠 Nüfusu artırmak için <b>Ev</b> kur: bir köylü seçiliyken alttan <b>İnşa Et</b>e, sonra <b>Ev</b>e bas; haritada yere dokun ve onayla.', glow:'#nav [data-nav="build"]', done:()=>myB('house')},
+  {t:'👶 Yeni köylü üret: <b>Merkeze dokun</b>, açılan menüden <b>Köylü</b> düğmesine bas. Ne kadar çok köylü, o kadar hızlı ekonomi!', start:()=>{TUT.v0=myV().length;}, done:()=>myV().length>TUT.v0||E.some(e=>e.team===ME&&e.kind==='tc'&&e.q.length)},
+  {t:'⚔️ Asker üretmek için <b>Kışla</b> gerekir. Bir köylüyle <b>İnşa Et → Kışla</b> kur ve bitmesini bekle.', glow:'#nav [data-nav="build"]', done:()=>myB('barracks',true)},
+  {t:'🗡️ <b>Kışlaya dokun</b> ve bir <b>Piyade</b> ya da <b>Okçu</b> üret.', done:()=>E.some(e=>e.team===ME&&isMil(e)&&!e.dead)},
+  {t:'🚩 Kırmızı düşman askerleri sınırına geldi! Alttan <b>Birlikler → Ordu</b> ile askerlerini seç, sonra <b>düşmana dokun</b>. Askerler saldırır.', glow:'#nav [data-nav="army"]', start:()=>tutRaid(), done:()=>TUT.raid&&TUT.raid.every(id=>{const e=byId(id); return !e||e.dead;})},
+  {t:'⚗️ Son olarak <b>Araştırma</b> menüsünden bir geliştirme başlat (örneğin Teknoloji Kışlası ya da Demircide). Geliştirmeler kalıcı güç verir.', glow:'#nav [data-nav="res"]', done:()=>E.some(e=>e.team===ME&&!e.dead&&e.q.some(x=>x.r))||Object.values(UP[ME]||{}).some(v=>v>0)},
+  {t:'🎉 <b>Tebrikler, eğitimi bitirdin!</b> Rakibin artık uyanacak. Amacın: rakibin <b>Merkezini ve tüm birimlerini</b> yok etmek. Ayarlar ⚙️ menüsünden istediğin zaman çıkabilirsin.', last:true},
+];
+function tutRaid(){
+  const tc=E.find(e=>e.team===ME&&e.kind==='tc'); if(!tc) return;
+  const en=PL.findIndex((p,i)=>i!==ME&&ALLY[i]!==ALLY[ME]); if(en<0) return;
+  const ids=[]; for(let k=0;k<2;k++){for(let r=8;r<16;r++){const a=k*1.3+r*0.4, x=tc.x+Math.cos(a)*r, y=tc.y+Math.sin(a)*r; if(x>1&&y>1&&x<MW-1&&y<MH-1&&!blockedAt(x,y)){const u=mk({kind:'soldier',team:en,x,y}); u.hp=u.maxhp=35; ids.push(u.id); break;}}}
+  TUT.raid=ids; for(const id of ids){const u=byId(id); for(let j=0;j<N;j++) if(Math.hypot(j%MW-u.x,Math.floor(j/MW)-u.y)<3) EXPL[ALLY[ME]][j]=1;}
+}
+function tutShow(){
+  const st=TSTEPS[TUT.i]; $('tut').style.display='block';
+  $('tutN').textContent=`🎓 Eğitim ${TUT.i+1}/${TSTEPS.length}`; $('tutT').innerHTML=st.t;
+  $('tutPrev').disabled=TUT.i===0; $('tutNext').textContent=st.last?'Bitir ✔':'Devam ▶';
+  $('tutNext').disabled=!!st.done&&!TUT.ok; if(st.start&&!TUT.started){TUT.started=true; st.start();}
+}
+function tutGo(d){TUT.i=Math.max(0,Math.min(TSTEPS.length-1,TUT.i+d)); TUT.ok=false; TUT.started=false; document.querySelectorAll('.tutGlow').forEach(e=>e.classList.remove('tutGlow')); tutShow();}
+function tutEnd(){TUT.on=false; $('tut').style.display='none'; document.querySelectorAll('.tutGlow').forEach(e=>e.classList.remove('tutGlow')); say('Eğitim bitti. Rakip artık oynuyor, iyi şanslar!',4000);}
+function tutTick(){
+  if((TUT.tk=(TUT.tk||0)+1)%15) return;               // ~4 kez/sn
+  const st=TSTEPS[TUT.i];
+  if(st.done&&!TUT.ok&&st.done()){TUT.ok=true; try{sfx('ready');}catch(e){} $('tutT').innerHTML=st.t+'<div class="ok">✔ Harika! Sıradaki adıma geçiliyor…</div>'; $('tutNext').disabled=false; setTimeout(()=>{if(TUT.on&&TSTEPS[TUT.i]===st) tutGo(1);},1400);}
+  document.querySelectorAll('.tutGlow').forEach(e=>e.classList.remove('tutGlow'));
+  if(st.glow&&!TUT.ok) document.querySelectorAll(st.glow).forEach((e,i)=>{if(i<3||st.glow.includes('[')) e.classList.add('tutGlow');});
+}
+$('tutNext').onclick=()=>{if(TSTEPS[TUT.i].last) tutEnd(); else tutGo(1);};
+$('tutPrev').onclick=()=>tutGo(-1);
+$('tutX').onclick=()=>tutEnd();
+$('tutBtn').onclick=()=>{
+  MODE='single'; ME=0; CFG.size='XS'; CFG.map='random'; CFG.diff='kolay';
+  LOBBY={size:'XS',slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'kolay',team:1,col:1,nat:'default'}]};
+  TUT={on:true,i:0,ok:false}; startFromLobby();
+  res[ME].f=Math.max(res[ME].f,400); res[ME].w=Math.max(res[ME].w,500); res[ME].s=Math.max(res[ME].s,200);
+  tutShow();
+};
 $('soloBtn').onclick=()=>{MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'normal',team:1,col:1,nat:'default'}]}; lobStatus(''); showLobby();};
 $('hostBtn').onclick=()=>{hostRoom();};
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim(); const s=loadSession(); joinRoom(c,s&&s.code===c?s.tok:null);};
