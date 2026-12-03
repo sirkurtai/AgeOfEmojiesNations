@@ -123,3 +123,8 @@ Osmanlı'nın geniş görselli 3x3 tesisleri (Merkez, Demirci, Teknoloji Kışla
 ## 🔷 Baklava (izometrik) görünüm (Sürüm 1.37)
 Harita, binalar, tesisler ve surlar baklava dilimi ızgarada çizilir (Ayarlar → Genel → "Baklava (izometrik) görünüm" ile kapatılabilir; `?iso=0`).
 Oyun mantığı (yol bulma, çarpışma, ağ) kare ızgarada kalır; yalnızca çizim ve dokunma dönüşümü değişir (`PX/PY`, `s2w`, `camTo`, `isoT`, `bT`, `drawWallIso`).
+
+## Araştırmalar binalarda (Sürüm 1.39)
+Demirci ve Teknoloji Kışlası kaldırıldı. Araştırmalar ilgili binada, üretimi durdurmayan ayrı bir sırada yürür:
+Merkez (Alet, Sepet, Eğitim, Mimari), Kışla (Kılıç, Kalkan → piyade), Okmeydanı (Ok, Zırh, Menzil → okçu), Ahır (Mızrak, Zırh → atlı), Tophane (Barut, Zırh → topçu), Kule (Sur), Değirmen/Kereste/Taş ocağı (Bereket: kendi kaynağı).
+Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretilir.
