@@ -49,6 +49,10 @@ def build(tag,out,cfg):
             pass
         piece=Vu.crop((0,y_from-top,vw,y_to-top)); c.alpha_composite(piece,(CX-vw//2,y_from))
     vt=TY-EL; vm=TY-EL+64; vb=TY-EL+128
+    D=cfg.get('hd',0)
+    if D:                                  # yatay sur kalınlığı: arkaya yürüyüş yolu bandı (dikey yolun döndürülmüşü)
+        band=Vu.rotate(90,expand=True).resize((128,D),Image.LANCZOS)
+        U2=Image.new('RGBA',(128,BH+D-cfg['hov'])); U2.alpha_composite(band,(0,0)); U2.alpha_composite(U,(0,D-cfg['hov'])); U=U2; BH=U.height
     def piece(m,tower=True):
         c=Image.new('RGBA',(CW,CH)); E,Wm,Sb,N=m&1,m>>1&1,m>>2&1,m>>3&1
         if N: V(c,vt,vm if not Sb else vb)
@@ -81,7 +85,10 @@ def build(tag,out,cfg):
         sc=BH*cfg['dgh']/hh; im=Image.fromarray(b).resize((round(b.shape[1]*sc),round(b.shape[0]*sc)),Image.LANCZOS); b=arr(im)
         t=topprof(b); Wd=b.shape[1]; pp=period(t[int(Wd*.1):int(Wd*.9)],15,90)
         n=max(1,round(128/pp)); w=n*pp; cx0=Wd//2
-        b=b[:,cx0-w//2:cx0-w//2+w]; b=np.array(Image.fromarray(b).resize((128,b.shape[0]),Image.LANCZOS))
+        ov=max(8,pp//3); b=b[:,cx0-w//2:cx0-w//2+w+ov].astype(float)
+        for i in range(ov):                 # uçları üst üste karıştır: şerit kendi kendine dikişsiz eklenir
+            t=(i+.5)/ov; b[:,i]=b[:,i]*t+b[:,w+i]*(1-t)
+        b=b[:,:w].astype(np.uint8); b=np.array(Image.fromarray(b).resize((128,b.shape[0]),Image.LANCZOS))
         al=b[...,3]>60; cols=[np.where(al[:,x])[0] for x in range(40,88)]; th=np.median([c.max()-c.min() for c in cols if len(c)])
         b=np.array(Image.fromarray(b).resize((128,round(b.shape[0]*BH*cfg['dgh']/th)),Image.LANCZOS))   # dikey kalınlık = yatay sur yüksekliği
         b=shear(b,target)
@@ -89,5 +96,5 @@ def build(tag,out,cfg):
         bp=botprof(b); ybase=bp[64]                                # karo ortasındaki taban
         c=Image.new('RGBA',(136,400)); c.alpha_composite(Image.fromarray(b),(4,300-ybase)); c.save(os.path.join(out,name+'.png'),optimize=True)
     print(tag,'p',p,'BH',BH,'EL',EL,'tower',T.size,'Vq',q,'n',n)
-build('A',W,{'el':0.78,'tw':118,'vw':96,'vy0':0.10,'gvw':1.0,'dgh':1.0})
-build('B',os.path.join(W,'ottoman2'),{'el':0.78,'tw':118,'vw':96,'vy0':0.10,'gvw':1.0,'dgh':1.0})
+build('A',W,{'hd':34,'hov':30,'el':0.78,'tw':118,'vw':96,'vy0':0.10,'gvw':1.0,'dgh':1.0})
+build('B',os.path.join(W,'ottoman2'),{'hd':52,'hov':14,'el':0.78,'tw':118,'vw':96,'vy0':0.10,'gvw':1.0,'dgh':1.0})

@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.34</div>
+        <div class="hint" id="verTag">Sürüm 1.35</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -789,7 +789,10 @@ function lineCells(a,b){
   return out;
 }
 // Oyuncunun yerleştirme isteği (yerel). Geçerliyse komut olarak gönderilir.
+// Kapı yalnızca düz (yatay/dikey) sura konabilir: yanında en az bir dik bağlı duvar olmalı
+function gateStraight(T,tx,ty){const w=(x,y)=>{const o=wAt(x,y); return o&&!o.dead&&o.team===T&&isWall(o);}; return w(tx-1,ty)||w(tx+1,ty)||w(tx,ty-1)||w(tx,ty+1);}
 function tryPlace(kind,tx,ty){
+  if(kind==='gate'&&!gateStraight(ME,tx,ty)){say('Kapı yalnızca düz (yatay ya da dikey) sura konabilir'); return;}
   if(kind!=='wall'&&!canPlace(kind,tx,ty)&&!(kind==='gate'&&wallAt(ME,tx,ty))){say('Burada yer yok'); return;}
   let vs=sel.filter(s=>s.team===ME&&s.kind==='villager'&&!s.dead);
   // Alt menüden gelen toplu seçimde (tüm/boştaki köylüler) yalnızca yere en yakın köylü gider; gerekirse oyuncu başkasını gönderir
@@ -1700,7 +1703,7 @@ let wallsO2=0; for(const k of WALL_PIECES){const im=new Image(); im.onload=()=>{
 const WB={}, WC={};
 // Çapraz komşular: [dx,dy] listesi (arada dik sur parçası varsa çapraz çizilmez; o zaman köşe parçası bağlar)
 function wallDiag(e){
-  const out=[], isW=(x,y)=>{const o=wAt(x,y); return o&&o.kind==='wall'&&!o.dead&&o.team===e.team;};
+  const out=[], isW=(x,y)=>{const o=wAt(x,y); return o&&isWall(o)&&!o.dead&&o.team===e.team;};
   for(const [dx,dy] of [[1,-1],[-1,-1],[1,1],[-1,1]]) if(isW(e.tx+dx,e.ty+dy)&&!isW(e.tx+dx,e.ty)&&!isW(e.tx,e.ty+dy)) out.push([dx,dy]);
   return out;
 }
@@ -1790,12 +1793,12 @@ function drawWall(e){
   const o2=piece.startsWith('o2_'), WH=o2?WALL2_H:WALL_H, OY=o2?WALL2_OY:WALL_OY, pw=WALL_W*TILE;
   g.globalAlpha=e.built?1:0.5;
   // çapraz sur: köşeden değen komşuya yatay surun aynısı eğik olarak uzanır (arada dik bağlantı yoksa)
-  const dg=e.kind==='wall'?wallDiag(e):[];
+  const dg=(e.kind==='wall'||!gateStraight(e.team,e.tx,e.ty))?wallDiag(e):[];
   if(e.kind==='wall'&&dg.length&&[1,2,4,8].includes(e.wm|0)) piece+='_nt';       // tek dik komşu + çapraz: kule yok, sur dönerek devam eder
-  const straightDiag=dg.length===2&&dg[0][0]===-dg[1][0]&&dg[0][1]===-dg[1][1]&&!(e.wm|0);
-  const ups=dg.filter(d=>d[1]<0), downs=dg.filter(d=>d[1]>0);
+  const straightDiag=(dg.length===2&&dg[0][0]===-dg[1][0]&&dg[0][1]===-dg[1][1]&&!(e.wm|0))||(e.kind==='gate'&&dg.length>0);
+  const ups=straightDiag?dg.filter(d=>d[1]<0):dg, downs=straightDiag?dg.filter(d=>d[1]>0):[];   // kuleli parçada çapraz kollar kulenin arkasında kalır
   for(const [sx,sy] of ups) drawDiagHalf(e,o2,sx,sy,WH,OY,pw);
-  const gh=e.kind==='gate'&&!e.gv;
+  const gh=e.kind==='gate'&&!e.gv&&!straightDiag;
   if(gh) g.drawImage(wallCanvas(piece,e.team,GATE_W*TILE,WH,GATE_W),SX(e.tx+GATE_OX),SY(e.ty+OY),GATE_W*TILE,WH*TILE);
   else if(!straightDiag) g.drawImage(wallCanvas(piece,e.team,pw,WH),SX(e.tx+WALL_OX),SY(e.ty+OY),pw,WH*TILE);
   for(const [sx,sy] of downs) drawDiagHalf(e,o2,sx,sy,WH,OY,pw);
@@ -2311,7 +2314,7 @@ function mark(x,y,col){FX.push({type:'mark',x,y,col,t:0,T:0.9});}
 const idsOf=a=>a.map(u=>u.id);
 let ghost=null;                                // yerleştirme önizlemesi
 const anchor=(kind,wx,wy)=>{const [s,sh]=fpOf(kind,ME); return {tx:Math.round(wx-s/2),ty:Math.round(wy-sh/2)};};
-const placeOK=(kind,tx,ty)=>canPlace(kind,tx,ty)||(kind==='gate'&&!!wallAt(ME,tx,ty));
+const placeOK=(kind,tx,ty)=>(kind!=='gate'||gateStraight(ME,tx,ty))&&(canPlace(kind,tx,ty)||(kind==='gate'&&!!wallAt(ME,tx,ty)));
 function click(sx,sy){
   const wx=(sx/Z+cam.x)/TILE, wy=(sy/Z+cam.y)/TILE;
   BL=blOf(ME);
