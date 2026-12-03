@@ -365,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.35</div>
+        <div class="hint" id="verTag">Sürüm 1.36</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2015,18 +2015,17 @@ function drawEnt(e){
   const col=TCOL(e.team), isSel=sel.includes(e);
   if(isPlot(e)){
     const px=SX(e.tx), py=SY(e.ty), w=2*TILE;
-    const C={farm:['#7a5a2e','#5e4320'],nursery:['#3d5a25','#2c4219'],mine:['#77716a','#55504a']}[e.kind];
-    g.fillStyle=C[0]; g.fillRect(px+2,py+2,w-4,w-4);
-    g.strokeStyle=C[1]; g.lineWidth=2;
-    for(let i=1;i<5;i++){g.beginPath(); g.moveTo(px+4,py+i*w/5); g.lineTo(px+w-4,py+i*w/5); g.stroke();}
-    g.strokeStyle=col; g.strokeRect(px+2,py+2,w-4,w-4);
-    const full=e.amt>120;
-    if(!(e.kind==='mine'?drawSpr(e.kind,e.team,px+w/2,py+w-3,full?w*0.95:w*0.7):swayed(e,px+w/2,py+w-3,()=>drawSpr(e.kind,e.team,px+w/2,py+w-3,full?w*0.95:w*0.7)))){
+    const full=e.amt>120;   // görsel varsa: yalnız tesis (kare zemin/çerçeve yok)
+    if(atlasOK){g.fillStyle='rgba(0,0,0,.14)'; g.beginPath(); g.ellipse(px+w/2,py+w*0.72,w*0.44,w*0.26,0,0,7); g.fill();}
+    const ok=e.kind==='mine'?drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98):swayed(e,px+w/2,py+w-3,()=>drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98));
+    if(!ok){
+      const C={farm:['#7a5a2e','#5e4320'],nursery:['#3d5a25','#2c4219'],mine:['#77716a','#55504a']}[e.kind];
+      g.fillStyle=C[0]; g.fillRect(px+2,py+2,w-4,w-4); g.strokeStyle=col; g.lineWidth=2; g.strokeRect(px+2,py+2,w-4,w-4);
       const ic=e.kind==='farm'?(full?'🌾':'🌱'):e.kind==='nursery'?(full?'🌲':'🌱'):'🪨';
       drawEmo(ic,px+w/2,py+w/2,30);
       if(e.kind==='mine') drawEmo('⛏️',px+w-14,py+14,16);
-    }
-    g.fillStyle='#222'; g.fillRect(px+6,py+w-9,w-12,4); g.fillStyle='#e8c35a'; g.fillRect(px+6,py+w-9,(w-12)*e.amt/DEF[e.kind].amt,4);
+    } else {g.globalAlpha=0.85; g.fillStyle=col; g.fillRect(px+w*0.3,py+w-4,w*0.4,3); g.globalAlpha=1;}
+    g.fillStyle='rgba(0,0,0,.55)'; g.fillRect(px+w*0.2,py+w-10,w*0.6,4); g.fillStyle='#e8c35a'; g.fillRect(px+w*0.2,py+w-10,w*0.6*e.amt/DEF[e.kind].amt,4);
     if(isSel){g.strokeStyle='#ffd34d'; g.lineWidth=3; g.strokeRect(px+1,py+1,w-2,w-2);}
     return;
   }
