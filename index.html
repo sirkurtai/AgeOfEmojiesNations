@@ -307,7 +307,6 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
       </div>
       <div class="tab" data-tab="gen" style="display:none">
         <div class="sh"><span class="si">⚙️</span><div><div class="stitle">Genel</div><div class="ssub">Ekran düzeni ve görünüm.</div></div></div>
-        <label class="opt">🔷 Baklava (izometrik) görünüm<input type="checkbox" id="optIso"><i class="tg"></i></label>
         <label class="opt">🗺️ Mini harita<input type="checkbox" id="optMini"><i class="tg"></i></label>
         <label class="opt">❤️ Can çubuklarını her zaman göster<input type="checkbox" id="optHp"><i class="tg"></i></label>
         <label class="opt">🏷️ Alt menü yazıları<input type="checkbox" id="optNavTxt"><i class="tg"></i></label>
@@ -366,7 +365,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.37</div>
+        <div class="hint" id="verTag">Sürüm 1.36</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1209,7 +1208,7 @@ function noteCombat(t){
 }
 // Ekranda görünmeyen bir yerde saldırı altındaysan uyar
 function checkAlerts(){
-  for(const c of COMBATS[ALLY[ME]]) if(c.mine&&gt-c.t<1&&gt-alertT>15&&(PX(c.x,c.y)<0||PX(c.x,c.y)>VW/Z||PY(c.x,c.y)<0||PY(c.x,c.y)>VH/Z)){alertT=gt; say('⚔️ Saldırı altındasın! Mini haritadaki kırmızı noktaya dokun.',4000);}
+  for(const c of COMBATS[ALLY[ME]]) if(c.mine&&gt-c.t<1&&gt-alertT>15&&(c.x*TILE<cam.x||c.x*TILE>cam.x+VW/Z||c.y*TILE<cam.y||c.y*TILE>cam.y+VH/Z)){alertT=gt; say('⚔️ Saldırı altındasın! Mini haritadaki kırmızı noktaya dokun.',4000);}
 }
 function hit(t,dmg,src,st){
   if(isWall(t)&&src!=='artillery') return; noteCombat(t);
@@ -1806,58 +1805,6 @@ function drawWall(e){
   g.globalAlpha=1;
   if(e.kind==='gate'&&e.lock&&e.built) drawEmo('🔒',SX(e.tx+0.5),SY(e.ty+0.05),16);
 }
-// --- Baklava görünümde surlar: yatay sur gövdesi her yöne eğilerek (izometrik ön yüz) uzanır, kavşak/uçta kule ---
-// Parça tuvali 166x320 birim: karo x 28..156, taban y=308. Ölçek: 1 birim = IW/128 px (IW = baklava genişliği).
-const WISO={};
-function wallPieceName(e,base){
-  const o2=(e.kind==='wall'||e.kind==='gate')&&wallsO2===WALL_PIECES.length&&e.maxhp>=DEF[e.kind].hp*1.9&&natOf(e.team)==='ottoman';
-  return (o2?'o2_':'')+base;
-}
-function isoStrip(e,base,hx,hy,full){        // merkezden (hx,hy) ekran yönünde yarım (full: tam) şerit; yatay gövdeden kaydırılarak
-  const IW=2*IK*TILE, sc=IW/128, name=wallPieceName(e,base), d=Math.min(3,window.devicePixelRatio||1);
-  const key=name+'|'+(e.team>=0&&PL[e.team]?PL[e.team].col+natOf(e.team):'')+'|'+hx.toFixed(2)+','+hy.toFixed(2)+'|'+(full?1:0)+'|'+TILE;
-  let c=WISO[key];
-  if(!c){
-    const S=wallCanvas(name,e.team,166*sc,320/128,166/128), u=S.width/166;      // u: kaynak px / birim
-    const Wd=Math.max(1,Math.round(Math.abs(hx)*d)), H=S.height, sh=Math.abs(hy)*d;
-    c=document.createElement('canvas'); c.width=Wd; c.height=Math.ceil(H+sh)+2; const x=c.getContext('2d');
-    const half=full?128:64, cx0=(full?28:92)*u, step=half*u/Wd;
-    for(let i=0;i<Wd;i++){
-      const src=hx>0||full?cx0+i*step:92*u-(i+1)*step, dst=hx>0||full?i:Wd-1-i;
-      const t=i/Wd, yo=(hy>=0?t*sh:(1-t)*sh);
-      x.drawImage(S,Math.max(0,Math.floor(src)),0,Math.max(1,Math.ceil(step)),H,dst,yo,1,H);
-    }
-    c._base=308*u/d; c._dy=hy<0?Math.abs(hy):0; WISO[key]=c;
-  }
-  return c;
-}
-function drawWallIso(e){
-  const IW=2*IK*TILE, sc=IW/128, cx=PX(e.tx+.5,e.ty+.5), cy=PY(e.tx+.5,e.ty+.5);
-  const W=(x,y)=>{const o=wAt(x,y); return o&&!o.dead&&o.team===e.team&&isWall(o)?o:null;};
-  const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1],[1,1],[-1,-1]].filter(([dx,dy])=>W(e.tx+dx,e.ty+dy)&&(dx===0||dy===0||(!W(e.tx+dx,e.ty)&&!W(e.tx,e.ty+dy))));
-  g.globalAlpha=e.built?1:0.5;
-  const seg=(dx,dy)=>{const hx=(PX(e.tx+.5+dx,e.ty+.5+dy)-cx)/2, hy=(PY(e.tx+.5+dx,e.ty+.5+dy)-cy)/2;
-    if(Math.abs(hx)<1){   // ekranda dikey: yürüyüş yolu (üstten), duvar yüksekliğinde
-      const S=wallCanvas(wallPieceName(e,'wall_1100'),e.team,166*sc,320/128,166/128), u=S.width/166, EL=92;
-      const r0=(182-EL)+(hy<0?0:64), hh=Math.abs(hy);
-      g.drawImage(S,28*u,r0*u,128*u,64*u,cx-64*sc,cy-EL*sc+(hy<0?-hh:0),128*sc,hh); return;}
-    const c=isoStrip(e,'wall_0011',hx,hy,false); g.drawImage(c,hx>0?cx:cx+hx,cy-c._base-c._dy,Math.abs(hx),c.height/(c.width/Math.abs(hx)));};
-  const straight=dirs.length===2&&dirs[0][0]===-dirs[1][0]&&dirs[0][1]===-dirs[1][1];
-  if(e.kind==='gate'&&straight&&(dirs[0][0]===0||dirs[0][1]===0)){            // kapı: tam şerit olarak eğilir
-    const [dx,dy]=dirs[0][0]>0||dirs[0][1]<0?dirs[0]:dirs[1];
-    const hx=(PX(e.tx+.5+dx,e.ty+.5+dy)-cx), hy=(PY(e.tx+.5+dx,e.ty+.5+dy)-cy);
-    const c=isoStrip(e,`gate_horizontal_${gateOpen(e)?'open':'closed'}`,hx,hy,true);
-    g.drawImage(c,cx-Math.abs(hx)/2,cy-c._base-Math.abs(hy)/2,Math.abs(hx),c.height/(c.width/Math.abs(hx)));
-    g.globalAlpha=1; if(e.lock&&e.built) drawEmo('🔒',cx,cy-IW*0.45,16); return;
-  }
-  const up=dirs.filter(([dx,dy])=>PY(e.tx+dx,e.ty+dy)<PY(e.tx,e.ty)), mid=dirs.filter(([dx,dy])=>PY(e.tx+dx,e.ty+dy)===PY(e.tx,e.ty)), dn=dirs.filter(([dx,dy])=>PY(e.tx+dx,e.ty+dy)>PY(e.tx,e.ty));
-  for(const [dx,dy] of up) seg(dx,dy);
-  for(const [dx,dy] of mid) seg(dx,dy);
-  if(!straight){const T=wallCanvas(wallPieceName(e,'tower'),e.team,166*sc*0.7,320/128,166/128), u=T.width/166; g.drawImage(T,0,0,T.width,T.height,cx-92*sc*0.7,cy-308*sc*0.7+4,166*sc*0.7,320*sc*0.7);}
-  for(const [dx,dy] of dn) seg(dx,dy);
-  g.globalAlpha=1;
-  if(e.kind==='gate'&&e.lock&&e.built) drawEmo('🔒',cx,cy-IW*0.45,16);
-}
 // --- Hareketli birimler: sprite sheet animasyonları (assets/sprites/manifest.json) -------------------
 // Görsel katmanda çalışır: oyun mantığına, ağ verisine ve kayıta yük getirmez. Tek bir saat (performance.now) kullanılır,
 // birim başına zamanlayıcı yoktur; her birimin küçük bir faz kayması vardır (ordular aynı karede donmaz).
@@ -2058,15 +2005,6 @@ const swayOf=(e)=>AQ()>=2?Math.sin(animClock/900+e.id*1.7)*0.035:0;
 function swayed(e,ax,ay,fn){const k=swayOf(e); if(!k) return fn(); g.save(); g.translate(ax,ay); g.transform(1,0,k,1,0,0); g.translate(-ax,-ay); const r=fn(); g.restore(); return r;}
 const BSPR=e=>e.kind==='house'?(e.up===2?'house2':e.up===1?'house1':'house'):e.kind;
 const SX=x=>x*TILE-cam.x, SY=y=>y*TILE-cam.y;
-// --- İzometrik (baklava) görünüm: oyun mantığı kare ızgarada kalır, yalnızca çizim ve dokunma dönüştürülür ---
-let ISO=true; const IK=0.8;                          // karo ekranda 2*IK*TILE genişlik, IK*TILE yükseklikte baklava
-const WXs=(x,y)=>ISO?(x-y)*TILE*IK:x*TILE, WYs=(x,y)=>ISO?(x+y)*TILE*IK/2:y*TILE;   // dünya → ekran (kamera hariç)
-const PX=(x,y)=>WXs(x,y)-cam.x, PY=(x,y)=>WYs(x,y)-cam.y;
-function s2w(sx,sy){const X=sx/Z+cam.x, Y=sy/Z+cam.y; if(!ISO) return {x:X/TILE,y:Y/TILE}; const a=X/(TILE*IK), b=Y/(TILE*IK/2); return {x:(a+b)/2,y:(b-a)/2};}
-function camTo(x,y){cam.x=WXs(x,y)-VW/Z/2; cam.y=WYs(x,y)-VH/Z/2; clampCam();}
-function isoT(){g.save(); g.transform(IK,IK/2,-IK,IK/2,-cam.x+IK*(cam.x-cam.y),-cam.y+IK/2*(cam.x+cam.y));}   // düz (SX/SY) çizimi baklavaya çevirir
-function atPt(x,y){g.save(); g.translate(PX(x,y)-SX(x),PY(x,y)-SY(y));}                             // bir noktaya bağlı dik çizim
-function bT(tx,ty,s,sh){const f=IK*(s+sh)/s; g.save(); g.translate(PX(tx+s/2,ty+sh/2),PY(tx+s,ty+sh)); g.scale(f,f); g.translate(-SX(tx+s/2),-SY(ty+sh));}   // bina: taban baklavasına oturur
 const TCOL=t=>PCOL[t]||'#888';
 function hpbar(e,x,y,w){
   if(e.hp>=e.maxhp&&!(UIO.hp&&isUnit(e))) return;
@@ -2074,12 +2012,6 @@ function hpbar(e,x,y,w){
   g.fillStyle='#2ecc71'; g.fillRect(x,y,w*Math.max(0,e.hp/e.maxhp),4);
 }
 function drawEnt(e){
-  if(!ISO) return drawEnt0(e);
-  if(isWall(e)&&wallsOK) return drawWallIso(e);
-  if(isPlot(e)||isB(e)){const s=isPlot(e)?2:SWo(e), sh=isPlot(e)?2:SHo(e); bT(e.tx,e.ty,s,sh); try{drawEnt0(e);}finally{g.restore();} return;}
-  atPt(e.x,e.y); try{drawEnt0(e);}finally{g.restore();}
-}
-function drawEnt0(e){
   const col=TCOL(e.team), isSel=sel.includes(e);
   if(isPlot(e)){
     const px=SX(e.tx), py=SY(e.ty), w=2*TILE;
@@ -2187,22 +2119,15 @@ function drawEnt0(e){
 }
 function drawFX(){
   for(const f of FX){
-    if(!ISO){fx1(f); continue;}
-    const p=Math.min(1,f.t/f.T), rx=f.type==='heal'?f.tx:(f.type==='arrow'||f.type==='ball')?f.x+(f.tx-f.x)*p:f.x, ry=f.type==='heal'?f.ty:(f.type==='arrow'||f.type==='ball')?f.y+(f.ty-f.y)*p:f.y;
-    atPt(rx,ry); try{fx1(f);}finally{g.restore();}
-  }
-}
-function fx1(f){
-  {
     const p=Math.min(1,f.t/f.T);
     if(f.type==='heal'){
-      if(!vis[idxOf(f.tx,f.ty)]) return;
+      if(!vis[idxOf(f.tx,f.ty)]) continue;
       const x=SX(f.tx), y=SY(f.ty)-p*18;
       g.globalAlpha=1-p; g.fillStyle='#7dff8a'; g.font='bold 15px sans-serif'; g.textAlign='center'; g.fillText('✚',x,y); g.fillText('+',x+9,y+6);
       if(p<0.5){g.strokeStyle='rgba(140,255,150,.55)'; g.lineWidth=2; g.beginPath(); g.moveTo(SX(f.x),SY(f.y)-10); g.lineTo(SX(f.tx),SY(f.ty)-8); g.stroke();}
-      g.globalAlpha=1; return;
+      g.globalAlpha=1; continue;
     }
-    if(f.type==='die'){if(AQ()>=2&&(!isEnemy(ME,Math.floor(f.ang%16))||vis[idxOf(f.x,f.y)])) drawDeath(f); return;}
+    if(f.type==='die'){if(AQ()>=2&&(!isEnemy(ME,Math.floor(f.ang%16))||vis[idxOf(f.x,f.y)])) drawDeath(f); continue;}
     if(f.type==='arrow'){
       const x=SX(f.x+(f.tx-f.x)*p), y=SY(f.y+(f.ty-f.y)*p)-Math.sin(Math.PI*p)*14;
       const ang=Math.atan2(f.ty-f.y,f.tx-f.x);
@@ -2237,7 +2162,7 @@ function fx1(f){
 function drawRally(){
   for(const b of sel){
     if(!b||b.dead||!isB(b)||!b.rally) continue;
-    const sx=PX(b.x,b.y), sy=PY(b.x,b.y), rx=PX(b.rally.x,b.rally.y), ry=PY(b.rally.x,b.rally.y);
+    const sx=SX(b.x), sy=SY(b.y), rx=SX(b.rally.x), ry=SY(b.rally.y);
     g.strokeStyle='rgba(255,255,255,.7)'; g.lineWidth=2; g.setLineDash([6,6]);
     g.beginPath(); g.moveTo(sx,sy); g.lineTo(rx,ry); g.stroke(); g.setLineDash([]);
     drawEmo('🚩',rx+6,ry-10,22);
@@ -2248,7 +2173,7 @@ const GRASSC=[]; for(let i=0;i<16;i++){const k=i/15; GRASSC.push(`rgb(${Math.rou
 const gnoise=(x,y)=>0.5+0.25*Math.sin(x*0.37+y*0.21)+0.15*Math.sin(x*0.13-y*0.29+1.7)+0.1*Math.sin((x+y)*0.71);
 const ghash=(x,y)=>(((x*73856093)^(y*19349663))>>>0)%1000/1000;
 function drawTile(x,y){
-  const sx=SX(x), sy=SY(y), t=TER[y*MW+x];
+  const sx=x*TILE-cam.x, sy=y*TILE-cam.y, t=TER[y*MW+x];
   if(t===0){g.fillStyle=GRASSC[Math.max(0,Math.min(15,Math.round(gnoise(x,y)*15)))]; g.fillRect(sx,sy,TILE+1,TILE+1);
     const h=ghash(x,y); if(h<0.35&&AQ()>=1){g.strokeStyle='rgba(40,80,30,.35)'; g.lineWidth=1.5; const ox=sx+TILE*(0.2+h*1.6), oy=sy+TILE*(0.3+ghash(y,x)*0.5); g.beginPath(); g.moveTo(ox,oy); g.lineTo(ox-2,oy-5); g.moveTo(ox,oy); g.lineTo(ox+1,oy-6); g.moveTo(ox,oy); g.lineTo(ox+3,oy-4); g.stroke();}}
   else if(t===5){g.fillStyle=(x+y)%2?'#b08a55':'#a9834f'; g.fillRect(sx,sy,TILE+1,TILE+1); g.fillStyle='rgba(90,60,30,.18)'; g.fillRect(sx+TILE*0.2,sy+TILE*0.35,4,3); g.fillRect(sx+TILE*0.65,sy+TILE*0.7,3,3);}
@@ -2281,67 +2206,50 @@ function draw(){
 }
 function drawWorld(){
   g.fillStyle='#000'; g.fillRect(0,0,VW,VH);
-  let x0,x1,y0,y1;
-  if(ISO){const c=[s2w(0,0),s2w(VW*Z,0),s2w(0,VH*Z),s2w(VW*Z,VH*Z)];
-    x0=Math.max(0,Math.floor(Math.min(...c.map(q=>q.x)))-2); x1=Math.min(MW-1,Math.ceil(Math.max(...c.map(q=>q.x)))+1);
-    y0=Math.max(0,Math.floor(Math.min(...c.map(q=>q.y)))-2); y1=Math.min(MH-1,Math.ceil(Math.max(...c.map(q=>q.y)))+1);}
-  else {x0=Math.max(0,Math.floor(cam.x/TILE)); x1=Math.min(MW-1,Math.floor((cam.x+VW)/TILE)); y0=Math.max(0,Math.floor(cam.y/TILE)); y1=Math.min(MH-1,Math.floor((cam.y+VH)/TILE));}
-  const inIso=(x,y)=>{const sx=PX(x,y), sy=PY(x,y); return sx>-TILE*2&&sx<VW+TILE*2&&sy>-TILE*2&&sy<VH+TILE*4;};
-  if(ISO) isoT();
-  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(!ISO||inIso(x+.5,y+.5)) drawTile(x,y);
-  if(ISO) g.restore();
-  if(!ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38);}
+  const x0=Math.max(0,Math.floor(cam.x/TILE)), x1=Math.min(MW-1,Math.floor((cam.x+VW)/TILE));
+  const y0=Math.max(0,Math.floor(cam.y/TILE)), y1=Math.min(MH-1,Math.floor((cam.y+VH)/TILE));
+  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) drawTile(x,y);
+  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38);}
   const ord=e=>isPlot(e)?0:isB(e)&&!(isWall(e)&&wallsOK)?1:2;
-  const ky=e=>ISO?(e.mt?e.x+e.y+0.5:hasRect(e)?e.tx+e.ty+(SWo(e)+SHo(e))/2:e.x+e.y):isWall(e)&&wallsOK?e.ty+(e.kind==='gate'?0.99:0.98):e.y;           // sur: karonun ön kenarı; birim: ayak noktası; baklavada x+y
-  const LST=E.slice();
-  if(ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2&&expl[y*MW+x]&&inIso(x+.5,y+.5)) LST.push({mt:true,x:x+.5,y:y+.5});
-  for(const e of LST.sort((a,b)=>(ISO?0:ord(a)-ord(b))||ky(a)-ky(b)||a.x-b.x)){
-    if(e.mt){const cx=PX(e.x,e.y), by=PY(e.x+.5,e.y+.5); if(!drawSpr('mountain',-1,cx,by+2,TILE*IK*2.1)) drawEmo('⛰️',cx,by-TILE*0.5,38); continue;}
+  const ky=e=>isWall(e)&&wallsOK?e.ty+(e.kind==='gate'?0.99:0.98):e.y;           // sur: karonun ön kenarı; birim: ayak noktası
+  for(const e of E.slice().sort((a,b)=>ord(a)-ord(b)||ky(a)-ky(b)||a.x-b.x)){
     if(e.kind==='eagle') continue;
     if(isEnemy(ME,e.team)&&!vis[idxOf(e.x,e.y)]&&!(isB(e)&&expl[idxOf(e.x,e.y)])) continue;
     if(e.team===-1&&!expl[idxOf(e.x,e.y)]) continue;
-    if(ISO){if(!inIso(e.x,e.y)) continue;}
-    else if(e.x*TILE<cam.x-150||e.x*TILE>cam.x+VW+150||e.y*TILE<cam.y-150||e.y*TILE>cam.y+VH+150) continue;
+    if(e.x*TILE<cam.x-150||e.x*TILE>cam.x+VW+150||e.y*TILE<cam.y-150||e.y*TILE>cam.y+VH+150) continue;
     drawEnt(e);
   }
   drawFX();
-  if(ISO) isoT();
   for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){
     const i=y*MW+x;
-    if(!expl[i]){g.fillStyle='#000'; g.fillRect(SX(x),SY(y),TILE+1,TILE+1);}
-    else if(!vis[i]){g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(SX(x),SY(y),TILE+1,TILE+1);}
+    if(!expl[i]){g.fillStyle='#000'; g.fillRect(x*TILE-cam.x,y*TILE-cam.y,TILE+1,TILE+1);}
+    else if(!vis[i]){g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(x*TILE-cam.x,y*TILE-cam.y,TILE+1,TILE+1);}
   }
-  if(ISO) g.restore();
   drawRally();
   for(const e of E) if(e.kind==='eagle'&&(!isEnemy(ME,e.team)||vis[idxOf(e.x,e.y)])){
-    const sx=PX(e.x,e.y), sy=PY(e.x,e.y);
+    const sx=SX(e.x), sy=SY(e.y);
     g.fillStyle='rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(sx+10,sy+26,14,5,0,0,Math.PI*2); g.fill();
     if(!drawSpr('eagle',e.team,sx,sy+24,54,e.dir<0)){g.save(); g.translate(sx,sy); if(e.dir>0) g.scale(-1,1); drawEmo('🦅',0,0,34); g.restore();}
   }
   if(placing==='wall'){
     const cells=wallStart?(ghost?lineCells(wallStart,{x:ghost.tx,y:ghost.ty}):[wallStart]):[];
-    g.globalAlpha=.55; if(ISO) isoT();
+    g.globalAlpha=.55;
     for(const c of cells){g.fillStyle=canPlace('wall',c.x,c.y)?'#bdbdbd':'#e74c3c'; g.fillRect(SX(c.x),SY(c.y),TILE,TILE);}
-    if(ISO) g.restore(); g.globalAlpha=1;
+    g.globalAlpha=1;
   } else if(placing==='tc'){
     const b0=BASES()[ME];
-    if(ISO) isoT();
     g.strokeStyle='rgba(255,255,255,.8)'; g.lineWidth=2; g.setLineDash([8,8]);
     g.beginPath(); g.arc(SX(b0.x),SY(b0.y),TC_ZONE*TILE,0,Math.PI*2); g.stroke(); g.setLineDash([]);
-    const th=fpOf('tc',ME)[1];
-    if(tcSpot){g.globalAlpha=.55; g.fillStyle=validTC(ME,tcSpot)?'#2ecc71':'#e74c3c'; g.fillRect(SX(tcSpot.tx),SY(tcSpot.ty),3*TILE,th*TILE); g.globalAlpha=1;}
-    if(ISO) g.restore();
     if(tcSpot){
-      if(ISO) bT(tcSpot.tx,tcSpot.ty,3,th);
+      g.globalAlpha=.55; g.fillStyle=validTC(ME,tcSpot)?'#2ecc71':'#e74c3c';
+      const th=fpOf('tc',ME)[1]; g.fillRect(SX(tcSpot.tx),SY(tcSpot.ty),3*TILE,th*TILE); g.globalAlpha=1;
       if(!drawSpr('tc',ME,SX(tcSpot.tx+1.5),SY(tcSpot.ty+th)-2,3*TILE*1.08)) drawEmo('🏰',SX(tcSpot.tx+1.5),SY(tcSpot.ty+th/2),70);
-      if(ISO) g.restore();
     }
   } else if(placing&&ghost){
     const s=DEF[placing].size, sh=fpOf(placing,ME)[1], tx=ghost.tx, ty=ghost.ty;
     g.globalAlpha=.55; g.fillStyle=placeOK(placing,tx,ty)?'#2ecc71':'#e74c3c';
-    if(ISO) isoT(); g.fillRect(SX(tx),SY(ty),s*TILE,sh*TILE); if(ISO) g.restore(); g.globalAlpha=1;
-    if(ISO) bT(tx,ty,s,sh);
-    g.globalAlpha=.8; if(!drawSpr(placing,ME,SX(tx+s/2),SY(ty+sh)-2,bSize(placing,ME,s*TILE,sh*TILE,s*TILE*(s>1?1.08:1.25)))) drawEmo(DEF[placing].emoji,SX(tx+s/2),SY(ty+s/2),s*TILE*0.5); g.globalAlpha=1; if(ISO) g.restore();
+    g.fillRect(SX(tx),SY(ty),s*TILE,sh*TILE); g.globalAlpha=1;
+    g.globalAlpha=.8; if(!drawSpr(placing,ME,SX(tx+s/2),SY(ty+sh)-2,bSize(placing,ME,s*TILE,sh*TILE,s*TILE*(s>1?1.08:1.25)))) drawEmo(DEF[placing].emoji,SX(tx+s/2),SY(ty+s/2),s*TILE*0.5); g.globalAlpha=1;
   }
 }
 let miniT=0, miniBuf=null, miniImg=null, miniPx=null;
@@ -2365,17 +2273,13 @@ function drawMini(){
     mg.fillStyle='rgba(255,40,40,.9)'; mg.beginPath(); mg.arc(x,y,r,0,Math.PI*2); mg.fill();
     mg.strokeStyle=`rgba(255,80,80,${1-pulse})`; mg.lineWidth=2; mg.beginPath(); mg.arc(x,y,r+3+pulse*8,0,Math.PI*2); mg.stroke();
   }
-  mg.strokeStyle='#fff'; mg.lineWidth=1;
-  if(ISO){const c=[s2w(0,0),s2w(VW,0),s2w(VW,VH),s2w(0,VH)]; mg.beginPath(); c.forEach((q,i)=>i?mg.lineTo(q.x*sx,q.y*sy):mg.moveTo(q.x*sx,q.y*sy)); mg.closePath(); mg.stroke();}
-  else mg.strokeRect(cam.x/TILE*sx,cam.y/TILE*sy,VW/Z/TILE*sx,VH/Z/TILE*sy);
+  mg.strokeStyle='#fff'; mg.lineWidth=1; mg.strokeRect(cam.x/TILE*sx,cam.y/TILE*sy,VW/Z/TILE*sx,VH/Z/TILE*sy);
 }
-function clampCam(){const nv=document.getElementById('nav'), w=VW/Z, h=VH/Z, pb=((panel.offsetHeight||0)+(nv?nv.offsetHeight:0))/Z, pt=0;
-  if(ISO){const x0=-MH*TILE*IK-w/2, x1=MW*TILE*IK-w/2, y1=(MW+MH)*TILE*IK/2-h+pb; cam.x=clamp(cam.x,x0,x1); cam.y=clamp(cam.y,-h/2,Math.max(-h/2,y1+h/2)); return;}
-  cam.x=clamp(cam.x,0,Math.max(0,MW*TILE-w)); cam.y=clamp(cam.y,-pt,Math.max(0,MH*TILE-h+pb));}
+function clampCam(){const nv=document.getElementById('nav'), w=VW/Z, h=VH/Z, pb=((panel.offsetHeight||0)+(nv?nv.offsetHeight:0))/Z, pt=0; cam.x=clamp(cam.x,0,Math.max(0,MW*TILE-w)); cam.y=clamp(cam.y,-pt,Math.max(0,MH*TILE-h+pb));}
 mini.addEventListener('pointerdown',e=>{
   e.stopPropagation();
   const r=mini.getBoundingClientRect();
-  camTo((e.clientX-r.left)/r.width*MW,(e.clientY-r.top)/r.height*MH);
+  cam.x=(e.clientX-r.left)/r.width*MW*TILE-VW/Z/2; cam.y=(e.clientY-r.top)/r.height*MH*TILE-VH/Z/2; clampCam();
 });
 
 // --- Giriş ----------------------------------------------------------------------------
@@ -2411,7 +2315,7 @@ let ghost=null;                                // yerleştirme önizlemesi
 const anchor=(kind,wx,wy)=>{const [s,sh]=fpOf(kind,ME); return {tx:Math.round(wx-s/2),ty:Math.round(wy-sh/2)};};
 const placeOK=(kind,tx,ty)=>(kind!=='gate'||gateStraight(ME,tx,ty))&&(canPlace(kind,tx,ty)||(kind==='gate'&&!!wallAt(ME,tx,ty)));
 function click(sx,sy){
-  const W_=s2w(sx,sy), wx=W_.x, wy=W_.y;
+  const wx=(sx/Z+cam.x)/TILE, wy=(sy/Z+cam.y)/TILE;
   BL=blOf(ME);
   if(settingRally){
     if(blockedAt(wx,wy)){say('Toplanma noktası engel üstünde olamaz'); return;}
@@ -2457,7 +2361,7 @@ function click(sx,sy){
 let down=null, panning=false, pinch=null, lastGround=null, boxSel=null;   // boxSel: boşluğa çift dokunup sürükleyerek seçim
 const ptrs=new Map();
 const pt=e=>{const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*VW/r.width, y:(e.clientY-r.top)*VH/r.height};};
-const setHover=p=>{const w=s2w(p.x,p.y); hover.x=w.x; hover.y=w.y;};
+const setHover=p=>{hover.x=(p.x/Z+cam.x)/TILE; hover.y=(p.y/Z+cam.y)/TILE;};
 cv.addEventListener('pointerdown',e=>{
   const p=pt(e); ptrs.set(e.pointerId,p);
   if(ptrs.size===2){
@@ -2467,7 +2371,7 @@ cv.addEventListener('pointerdown',e=>{
   down={x:p.x,y:p.y,cx:cam.x,cy:cam.y,t:performance.now()}; panning=false; setHover(p);
   // Boşluğa ikinci kez hızlıca dokunuldu: parmak kalkmadan sürüklenirse seçim kutusu
   const lg=lastGround; lastGround=null;
-  if(lg&&started&&!over&&!placing&&!settingRally&&down.t-lg.t<450&&Math.hypot(p.x-lg.x,p.y-lg.y)<45&&!entityAt(s2w(p.x,p.y).x,s2w(p.x,p.y).y))
+  if(lg&&started&&!over&&!placing&&!settingRally&&down.t-lg.t<450&&Math.hypot(p.x-lg.x,p.y-lg.y)<45&&!entityAt((p.x/Z+cam.x)/TILE,(p.y/Z+cam.y)/TILE))
     boxSel={x0:p.x,y0:p.y,x1:p.x,y1:p.y,on:false};
 });
 cv.addEventListener('pointermove',e=>{
@@ -2498,8 +2402,9 @@ const endPtr=e=>{
 cv.addEventListener('pointerup',endPtr);
 // Kutu içindeki kendi birimlerini seç (askerler ve köylüler)
 function selectBox(b){
-  const X0=Math.min(b.x0,b.x1)/Z-8, X1=Math.max(b.x0,b.x1)/Z+8, Y0=Math.min(b.y0,b.y1)/Z-8, Y1=Math.max(b.y0,b.y1)/Z+8;   // ekran kutusu (baklavada da doğru)
-  sel=E.filter(e=>{if(!(e.team===ME&&isUnit(e)&&!e.dead&&!e.inside&&e.kind!=='eagle')) return false; const x=PX(e.x,e.y), y=PY(e.x,e.y); return x>=X0&&x<=X1&&y>=Y0&&y<=Y1;});
+  const ax=(Math.min(b.x0,b.x1)/Z+cam.x)/TILE, bx=(Math.max(b.x0,b.x1)/Z+cam.x)/TILE;
+  const ay=(Math.min(b.y0,b.y1)/Z+cam.y)/TILE, by=(Math.max(b.y0,b.y1)/Z+cam.y)/TILE, m=0.25;
+  sel=E.filter(e=>e.team===ME&&isUnit(e)&&!e.dead&&!e.inside&&e.kind!=='eagle'&&e.x>=ax-m&&e.x<=bx+m&&e.y>=ay-m&&e.y<=by+m);
   menuTab=null; lastTap=null;
   say(sel.length?`${sel.length} birim seçildi`:'Kutuda birim yok',1500); buildPanel(true);
 }
@@ -2829,7 +2734,7 @@ function resetState(){
 function revealBase(T){const b=BASES()[T], X=EXPL[ALLY[T]]; for(let y=0;y<MH;y++) for(let x=0;x<MW;x++) if(Math.hypot(x+.5-b.x,y+.5-b.y)<=TC_ZONE+3) X[y*MW+x]=1;}
 function startPlacingTC(){
   tcSpot=null; ghost=null; placing='tc';
-  const b=BASES()[ME]; camTo(b.x,b.y);
+  const b=BASES()[ME]; cam.x=b.x*TILE-VW/Z/2; cam.y=b.y*TILE-VH/Z/2; clampCam();
 }
 // Oyuncular: PL[p]={kind:'me'|'ai'|'guest', diff, tok}; ALLY[p]: takım
 function setupPlayers(list){
@@ -3123,7 +3028,7 @@ function startGuestGame(o){
   if(wasStarted&&o.restart){$('endOv').style.display='none'; endShown=null; cdShown=null; GROUPS=[]; startPlacingTC(); say('🔄 Kurucu oyunu yeniden başlattı. Merkezini kur.',5000); buildPanel(true); return;}
   if(wasStarted){cam.x=keepCam.x; cam.y=keepCam.y; placing=tcPend[ME]?'tc':null; hideBanner(); say('Yeniden bağlandın, oyun devam ediyor',3000); return;}
   started=true;
-  if(tcPend[ME]) startPlacingTC(); else {const b=BASES()[ME]; camTo(b.x,b.y);}
+  if(tcPend[ME]) startPlacingTC(); else {const b=BASES()[ME]; cam.x=b.x*TILE-VW/Z/2; cam.y=b.y*TILE-VH/Z/2; clampCam();}
   say(`${PEMO[ME]} Sen ${PNAME[ME]} oyuncusun. Merkezini kurmak istediğin yere dokun.`,8000); buildPanel(true);
   last=performance.now(); requestAnimationFrame(frame);
 }
@@ -3222,7 +3127,7 @@ function sfx(k,force){
   sLast[k]=t; try{SND[k]();}catch(e){}
 }
 // Ekranda ve sisin dışında olan olaylar duyulur
-const onScreen=(x,y)=>PX(x,y)>-TILE&&PX(x,y)<VW/Z+TILE&&PY(x,y)>-TILE&&PY(x,y)<VH/Z+TILE&&vis&&vis[idxOf(x,y)];
+const onScreen=(x,y)=>x*TILE>cam.x-TILE&&x*TILE<cam.x+VW/Z+TILE&&y*TILE>cam.y-TILE&&y*TILE<cam.y+VH/Z+TILE&&vis&&vis[idxOf(x,y)];
 function sfxFX(list,fresh){
   if(!UIO.sfx||!AC) return;
   for(const f of list){
@@ -3279,7 +3184,7 @@ function rushUpdate(){
   const c=rushKCost(b), sz=SWo(b), szh=SHo(b), r=cv.getBoundingClientRect();
   const t=b.built?`🍆 ${c}`:`⚡ HEMEN BİTİR 🍆${c}`; if(rushBtn.textContent!==t) rushBtn.textContent=t;
   rushBtn.classList.toggle('eg',b.built); rushBtn.classList.toggle('no',(res[ME].k|0)<c);
-  const X=r.left+PX(b.tx+sz/2,b.ty+szh/2)*Z*r.width/VW, Y=r.top+PY(b.tx+sz,b.ty+szh)*Z*r.height/VH;
+  const X=r.left+((b.tx+sz/2)*TILE-cam.x)*Z*r.width/VW, Y=r.top+((b.ty+szh)*TILE-cam.y)*Z*r.height/VH;
   const lim=Math.min(r.bottom,panel.children.length?panel.getBoundingClientRect().top:1e9,$('nav').getBoundingClientRect().top)-40;
   if(X<r.left+20||X>r.right-20||Y<r.top+10||Y-sz*TILE*Z>lim){rushBtn.style.display='none'; return;}      // bina ekranda değilse gizli
   const Yc=Math.min(Y,lim);                                   // panel binanın altını örtüyorsa panelin hemen üstünde
@@ -3308,7 +3213,7 @@ function groupsRender(){
     b.onclick=()=>{
       const us=groupUnits(g); if(!us.length) return; const t=performance.now();
       sel=us; menuTab=null; placing=null; buildPanel(true);
-      if(gTap.n===g.n&&t-gTap.t<400){const cx=us.reduce((a,u)=>a+u.x,0)/us.length, cy=us.reduce((a,u)=>a+u.y,0)/us.length; camTo(cx,cy);}
+      if(gTap.n===g.n&&t-gTap.t<400){const cx=us.reduce((a,u)=>a+u.x,0)/us.length, cy=us.reduce((a,u)=>a+u.y,0)/us.length; cam.x=cx*TILE-VW/Z/2; cam.y=cy*TILE-VH/Z/2; clampCam();}
       gTap={n:g.n,t};
     };
     box.appendChild(b);
@@ -3415,7 +3320,6 @@ function closeSettings(){$('settings').style.display='none'; cancelAnimationFram
 function setAnimQ(q){ANIMQ=q; try{localStorage.setItem('aoen-anim',q);}catch(e){} if($('animQ')) $('animQ').value=q;}
 $('liveT').onchange=()=>{UIO.live=$('liveT').checked; saveUI(); if(UIO.live) setAnimQ(aqPick); showPick();};
 $('optMini').onchange=()=>{UIO.mini=$('optMini').checked; saveUI(); applyUI();};
-ISO=UIO.iso!==false&&!/[?&]iso=0/.test(location.search); $('optIso').checked=ISO; $('optIso').onchange=()=>{const c=s2w(VW/2,VH/2); ISO=UIO.iso=$('optIso').checked; saveUI(); camTo(c.x,c.y);};
 $('optSfx').onchange=()=>{UIO.sfx=$('optSfx').checked; saveUI();};
 $('optVoice').onchange=()=>{UIO.voice=$('optVoice').checked; saveUI(); if(!UIO.voice) try{speechSynthesis.cancel();}catch(e){}};
 $('optVol').oninput=()=>{UIO.vol=+$('optVol').value; saveUI(); if(AC&&MASTER) MASTER.gain.value=UIO.vol/100;};

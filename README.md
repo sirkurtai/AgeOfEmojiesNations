@@ -119,7 +119,3 @@ Osmanlı oyuncusu Demircide **Duvar güçlendirme** araştırmasını yaptığı
 
 ## Osmanlı tesis taban alanları (Sürüm 1.25)
 Osmanlı'nın geniş görselli 3x3 tesisleri (Merkez, Demirci, Teknoloji Kışlası, Kışla, Ahır, Atölye) **3 genişlik × 2 derinlik** taban alanına sahiptir; görseller bu alana tam oturur, binalar iç içe geçmez. Diğer milletler 3x3 kalır. (`FP_WIDE`, `fpOf`, varlıklarda `sw/sh`.)
-
-## 🔷 Baklava (izometrik) görünüm (Sürüm 1.37)
-Harita, binalar, tesisler ve surlar baklava dilimi ızgarada çizilir (Ayarlar → Genel → "Baklava (izometrik) görünüm" ile kapatılabilir; `?iso=0`).
-Oyun mantığı (yol bulma, çarpışma, ağ) kare ızgarada kalır; yalnızca çizim ve dokunma dönüşümü değişir (`PX/PY`, `s2w`, `camTo`, `isoT`, `bT`, `drawWallIso`).
