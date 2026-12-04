@@ -377,7 +377,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.40</div>
+        <div class="hint" id="verTag">Sürüm 1.41</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1743,7 +1743,11 @@ function drawSpr(n,team,cx,by,px,flip){
   else g.drawImage(c,cx-px/2,by-px,px,px);
   return true;
 }
-function sprURL(n,team,px){const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
+// Millete özel tek görselli birimler (sağa bakar)
+const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
+for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
+const ximg=(team,k)=>{const im=XIMG[natOf(team)+'|'+k]; return im&&im.complete&&im.naturalWidth?im:null;};
+function sprURL(n,team,px){{const xi=ximg(team,n); if(xi) return xi.src;}const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
 // --- Surlar: otomatik bağlantılı duvar ve kapı parçaları (walls/*.png) -----------------------------
 // Bit değerleri: doğu 1, batı 2, güney 4, kuzey 8. Maske yalnızca komşuluk değişince hesaplanır.
 const WALL_OX=-0.22, WALL_OY=-182/128, WALL_W=1.30, WALL_H=320/128;   // parça tuvalinin karoya göre konumu (karo birimi)
@@ -2226,18 +2230,25 @@ function drawEnt0(e){
     if(AQ()===0){if(e._lx!==undefined){const dx=e.x-e._lx; if(dx>0.004) e._fl=false; else if(dx<-0.004) e._fl=true;} e._lx=e.x;}
     g.fillStyle=col; g.globalAlpha=0.9; g.beginPath(); g.ellipse(sx,sy+r*0.75,r*0.95,r*0.42,0,0,Math.PI*2); g.fill();
     g.globalAlpha=1; g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=1; g.stroke();
+    const xi=ximg(e.team,e.kind);
+    if(xi){                                                  // tek görsel: yürürken hafif zıplama, yöne göre aynalama
+      if(e._lx2!==undefined){const dx=e.x-e._lx2; if(dx>0.003) e._xf=false; else if(dx<-0.003) e._xf=true;} const mv=e._lx2!==undefined&&Math.hypot(e.x-e._lx2,e.y-(e._ly2||e.y))>0.002; e._lx2=e.x; e._ly2=e.y;
+      const H=r*(e.kind==='horsearcher'?3.3:3.0), W=H*xi.naturalWidth/xi.naturalHeight, bob=mv?Math.abs(Math.sin(performance.now()/110+e.id))*r*0.18:0, by=sy+r*0.95-bob;
+      g.save(); g.translate(sx,by); if(e._xf) g.scale(-1,1); g.drawImage(xi,-W/2,-H,W,H); g.restore();
+    } else {
     let sn=e.kind==='horsearcher'?'cavalry':e.kind==='shaman'?'priest':e.kind;
     if(sn==='villager'&&natOf(e.team)==='default'){const c=e.cmd, t=e.carry>0?e.ct:(c&&c.type==='gather'?c.kind:null); if(t) sn=t==='w'?'v_wood':t==='s'?'v_stone':'v_food';}
     const size=r*(e.kind==='cavalry'||e.kind==='horsearcher'||e.kind==='artillery'?3.0:2.8);
     if(AQ()===0) drawSpr(sn,e.team,sx,sy+r*1.0,size,!!e._fl);
     else if(!drawAnimUnit(e,sn,sx,sy+r*1.0,size)) drawProcUnit(e,sn,sx,sy+r*1.0,size);
+    }
   } else {
   g.fillStyle=col; g.globalAlpha=0.85; g.beginPath(); g.arc(sx,sy,r,0,Math.PI*2); g.fill(); g.globalAlpha=1;
   drawEmo(DEF[e.kind].emoji,sx,sy,r*1.8);
   }
   if(e.carry>0) drawEmo(ICON[e.ct],sx+r*0.8,sy-r*0.8,13);
-  if(atlasOK&&e.kind==='horsearcher') drawEmo('🏹',sx+r*0.95,sy-r*0.2,14);
-  if(atlasOK&&e.kind==='shaman'){g.globalAlpha=0.35; g.fillStyle='#8e44ad'; g.beginPath(); g.arc(sx,sy-r*0.6,r*1.1,0,7); g.fill(); g.globalAlpha=1; drawEmo('🧿',sx+r*0.9,sy-r*0.9,13);}
+  if(atlasOK&&e.kind==='horsearcher'&&!ximg(e.team,e.kind)) drawEmo('🏹',sx+r*0.95,sy-r*0.2,14);
+  if(atlasOK&&e.kind==='shaman'&&!ximg(e.team,e.kind)){g.globalAlpha=0.35; g.fillStyle='#8e44ad'; g.beginPath(); g.arc(sx,sy-r*0.6,r*1.1,0,7); g.fill(); g.globalAlpha=1; drawEmo('🧿',sx+r*0.9,sy-r*0.9,13);}
   if(e.wkn>0){const a=0.25+0.08*e.wkn; g.strokeStyle=`rgba(155,60,220,${a+0.3})`; g.lineWidth=2; g.beginPath(); g.ellipse(sx,sy+r*0.7,r*1.15,r*0.5,0,0,7); g.stroke(); drawEmo('🌀',sx-r*0.95,sy-r*1.0,11); g.fillStyle='#e0b0ff'; g.font='bold 10px sans-serif'; g.textAlign='center'; g.fillText('-'+(e.wkn*10)+'%',sx,sy-r-12);}
   hpbar(e,sx-r,sy-r-7,r*2);
 }
@@ -2710,8 +2721,8 @@ function reconcilePanel(items){
     if(el._lab!==it.label){
       el._lab=it.label; const c=it.b?compactLabel(it.label):null;
       el.classList.toggle('ic',!!c); el.classList.toggle('back',it.label==='← Geri'); el.title=c?it.label:'';
-      if(c&&c.n&&!SPR_N.includes(c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
-      if(c&&(c.e||atlasOK&&SPR_N.includes(c.n))){
+      if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
+      if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)))){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; el.appendChild(nm);
         if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
         if(c.sub){const sm=document.createElement('small'); sm.textContent=c.sub; el.appendChild(sm);}
