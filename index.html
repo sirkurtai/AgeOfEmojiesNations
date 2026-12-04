@@ -377,7 +377,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.41</div>
+        <div class="hint" id="verTag">Sürüm 1.42</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -430,8 +430,8 @@ const allyOf=t=>t<0?ALLY[ME]:ALLY[t];
 const alliances=()=>[...new Set(ALLY.slice(0,NP))];
 const newUP=()=>({atk_soldier:0,hp_soldier:0,atk_archer:0,hp_archer:0,atk_cavalry:0,hp_cavalry:0,atk_artillery:0,hp_artillery:0,range_archer:0,range_cavalry:0,range_artillery:0,range_tower:0,range_tc:0,wall:0,build:0,train:0,gather:0,carry:0,yield_f:0,yield_w:0,yield_s:0});
 const UPv=(t,k)=>t>=0&&UP[t]?(UP[t][k]|0):0;
-const UPK=k=>k==='horsearcher'?'cavalry':k;                         // atlı okçu, atlı geliştirmelerini (Mızrak/Zırh) kullanır
-const RNGK={archer:'range_archer',horsearcher:'range_cavalry',artillery:'range_artillery',tower:'range_tower',tc:'range_tc',house:'range_tc'};
+const UPK=k=>k==='horsearcher'?'cavalry':k==='catapult'?'artillery':k;                         // atlı okçu, atlı geliştirmelerini (Mızrak/Zırh) kullanır
+const RNGK={archer:'range_archer',horsearcher:'range_cavalry',artillery:'range_artillery',catapult:'range_artillery',tower:'range_tower',tc:'range_tc',house:'range_tc'};
 let cdT=null, cdShown=null, tcPend=[true,false], winner=-1, COMBATS=[[],[],[],[],[],[],[],[]];
 let MW=56, MH=56, N=MW*MH;
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -462,6 +462,7 @@ const DEF={
   cavalry:{name:'Atlı',emoji:'🏇',hp:100,spd:4,range:1.3,atk:9,cd:1,t:15,cost:{f:80,w:40},trainIn:'stable'},
   horsearcher:{name:'Atlı Okçu',emoji:'🏹',hp:65,spd:3.6,range:4,atk:5,cd:1.3,t:16,cost:{f:70,w:60},trainIn:'stable'},
   artillery:{name:'Topçu',emoji:'💣',hp:80,spd:1.3,range:5,atk:12,bAtk:30,cd:3,t:20,cost:{f:100,w:80},trainIn:'workshop'},
+  catapult:{name:'Mancınık',emoji:'🪨',hp:90,spd:1.1,range:7,atk:9,bAtk:45,cd:4,t:24,cost:{w:150,s:60},trainIn:'workshop'},
   kazan:{name:'Kudret Macunu Kazanı',emoji:'🍆',size:2,hp:300,buildT:40,cost:{w:200,s:150}},
   temple:{name:'İbadethane',emoji:'⛪',size:3,hp:350,buildT:35,cost:{w:150,s:150},req:'barracks'},
   priest:{name:'Rahip',emoji:'🙏',hp:35,spd:1.8,range:4,heal:4,hcd:1,t:22,cost:{f:150,s:60},trainIn:'temple'},
@@ -473,9 +474,10 @@ const BUILD_MENU={
   'Askeri':['barracks','archery','stable','workshop','temple'],
   'Savunma':['tower','wall','gate']
 };
-const MIL=['soldier','archer','cavalry','horsearcher','artillery'];
+const MIL=['soldier','archer','cavalry','horsearcher','artillery','catapult'];
+const SIEGE=['artillery','catapult'];   // surları da vurabilen kuşatma birimleri
 const SUPP=['priest','shaman'];   // destek birimleri (savaşmaz)
-const RANGED=['archer','horsearcher','artillery','tower','tc','house'];
+const RANGED=['archer','horsearcher','artillery','catapult','tower','tc','house'];
 const GARR={tc:15,tower:5,house:5};           // içine saklanabilecek işçi sayısı
 const HOUSE_POP=[5,25,50];                      // ev kademe kapasiteleri
 const HOUSE_UP=[{w:125},{w:1250}];              // 1. kademe: evin 5 katı, 2. kademe: bunun 10 katı
@@ -506,7 +508,7 @@ const RESEARCH={
 const hasRes=k=>Object.values(RESEARCH).some(R=>R.at===k);
 let UP=[newUP(),newUP()];
 // Saldıran -> hedef -> hasar çarpanı. Atlı > piyade, topçu > atlı, piyade > topçu.
-const MULT={cavalry:{soldier:1.3,archer:1.3},horsearcher:{soldier:1.2},soldier:{cavalry:0.8,horsearcher:1.2,artillery:1.5},artillery:{cavalry:3.5,horsearcher:3.5},archer:{cavalry:0.9}};
+const MULT={cavalry:{soldier:1.3,archer:1.3},horsearcher:{soldier:1.2},soldier:{cavalry:0.8,horsearcher:1.2,artillery:1.5},artillery:{cavalry:3.5,horsearcher:3.5},catapult:{soldier:1.3,archer:1.3},archer:{cavalry:0.9}};
 
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 const mini=document.getElementById('mini'), mg=mini.getContext('2d');
@@ -1115,7 +1117,7 @@ function nearestEnemy(u,r){
   let best=null,bd=r;
   for(const e of E){
     if(e.dead||!isEnemy(u.team,e.team)||e.kind==='eagle') continue;
-    if(isWall(e)&&u.kind!=='artillery') continue;
+    if(isWall(e)&&!SIEGE.includes(u.kind)) continue;
     const d=hasRect(e)?rectDist(u,e):dist(u,e); if(d<bd&&meleeLOS(u,e)){bd=d;best=e;}
   }
   return best;
@@ -1244,7 +1246,7 @@ function checkAlerts(){
   for(const c of COMBATS[ALLY[ME]]) if(c.mine&&gt-c.t<1&&gt-alertT>15&&(PX(c.x,c.y)<0||PX(c.x,c.y)>VW/Z||PY(c.x,c.y)<0||PY(c.x,c.y)>VH/Z)){alertT=gt; say('⚔️ Saldırı altındasın! Mini haritadaki kırmızı noktaya dokun.',4000);}
 }
 function hit(t,dmg,src,st){
-  if(isWall(t)&&src!=='artillery') return; noteCombat(t);
+  if(isWall(t)&&!SIEGE.includes(src)) return; noteCombat(t);
   if(t.kind==='kazan'&&t.built&&t.hp-dmg<=0&&st!=null&&st>=0&&isEnemy(st,t.team)&&!defeated[st]){   // kazan yıkılmaz, ele geçirilir
     const old=t.team; t.team=st; t.hp=t.maxhp*0.4; t.q=[]; t.kt=0;
     for(const u of E) if(u.cmd&&u.cmd.id===t.id&&!isEnemy(u.team,st)) u.cmd=null;
@@ -1257,7 +1259,7 @@ function fire(u,t){
   const dmg=(isB(t)?(d.bAtk||d.atk):d.atk*((MULT[u.kind]||{})[t.kind]||1))*atkMul(u.team,u.kind)*(1-0.1*(u.wkn|0));   // şaman laneti saldırıyı düşürür
   const ang=Math.atan2(t.y-u.y,t.x-u.x);
   if(RANGED.includes(u.kind)){
-    const ball=u.kind==='artillery', spd=ball?7:11;
+    const ball=SIEGE.includes(u.kind), spd=ball?(u.kind==='catapult'?6:7):11;
     FX.push({type:ball?'ball':'arrow',x:u.x,y:u.y-(isB(u)?0.6:0),tx:t.x,ty:t.y,tid:t.id,dmg,src:u.kind,st:u.team,t:0,T:Math.max(0.15,dist(u,t)/spd)});
   } else {
     hit(t,dmg,u.kind,u.team);
@@ -1355,7 +1357,7 @@ function updUnit(u,dt){
       if(r==='nopath'){
         // Yol duvarla kapalıysa en yakın duvarı ya da kapıyı yık
         // Yalnızca topçu duvarı yıkabilir. Diğerleri bekler, topçu yol açınca saldırır.
-        const w=u.kind==='artillery'&&nearestTo(u,E.filter(e=>!e.dead&&isEnemy(u.team,e.team)&&isWall(e)&&e.id!==c.id));
+        const w=SIEGE.includes(u.kind)&&nearestTo(u,E.filter(e=>!e.dead&&isEnemy(u.team,e.team)&&isWall(e)&&e.id!==c.id));
         if(w){c.id=w.id; u.path=null;} else {u.cmd=null; u.npU=now()+8000;}
       }
       return;
@@ -1618,7 +1620,7 @@ function ai(dt,T){
   for(const bk of mine('barracks').filter(b=>b.built)) if(bk.q.length<qmax) queue(bk,'soldier');
   for(const ar of mine('archery').filter(b=>b.built)) if(ar.q.length<qmax) queue(ar,'archer');
   for(const st of mine('stable').filter(b=>b.built)) if(st.q.length<qmax) queue(st,Math.random()<0.4?'horsearcher':'cavalry');
-  const ws=bld('workshop'); if(ws&&ws.q.length<(rich?2:1)) queue(ws,'artillery');
+  const ws=bld('workshop'); if(ws&&ws.q.length<(rich?2:1)) queue(ws,Math.random()<0.35?'catapult':'artillery');
   if(r.w>700){const h=mine('house').find(h=>h.built&&(h.up|0)<2&&canPay(T,HOUSE_UP[h.up|0])); if(h){pay(T,HOUSE_UP[h.up|0]); h.up=(h.up|0)+1;}}
   if(rich&&r.w>500&&vill.length>=16&&mine('barracks').length<2&&place('barracks',tc.x,tc.y,5)) return;
   const danger=E.some(e=>isEnemy(T,e.team)&&isMil(e)&&!e.dead&&dist(e,tc)<10);
@@ -1638,7 +1640,7 @@ function ai(dt,T){
 // (geliştirme ve tepe bonusu dahil). Yakın dövüşçüler, işçiler, rahip, kartal ve diğer binalar eski görüşünü korur.
 function sightOf(e){
   if(e.kind==='eagle') return 8;
-  if(e.kind==='archer'||e.kind==='artillery'||e.kind==='tower') return rangeOf(e);
+  if(e.kind==='archer'||e.kind==='horsearcher'||SIEGE.includes(e.kind)||e.kind==='tower') return rangeOf(e);
   if(e.kind==='tc'||e.kind==='house') return Math.max(7,rangeOf(e));
   return isB(e)?7:5;
 }
@@ -1746,8 +1748,13 @@ function drawSpr(n,team,cx,by,px,flip){
 // Millete özel tek görselli birimler (sağa bakar)
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
+const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}}}};
+for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im;}
+const xanim=(team,k)=>{const n=team>=0?natOf(team):'default', a=XANIM[n]&&XANIM[n][k]; return a&&a.img.complete&&a.img.naturalWidth?a:null;};
+function drawXAnim(A,key,fi,sx,by,r,flip){const a=A.anims[key]||A.anims.idle, H=r*A.h, W=H*A.fw/A.fh, f=Math.max(0,Math.min(a.n-1,fi));
+  g.save(); g.translate(sx,by); if(flip) g.scale(-1,1); g.drawImage(A.img,(a.x0+f)*A.fw,0,A.fw,A.fh,-W/2,-H,W,H); g.restore();}
 const ximg=(team,k)=>{const im=XIMG[natOf(team)+'|'+k]; return im&&im.complete&&im.naturalWidth?im:null;};
-function sprURL(n,team,px){{const xi=ximg(team,n); if(xi) return xi.src;}const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
+function sprURL(n,team,px){{const xi=ximg(team,n); if(xi) return xi.src; const xa=xanim(team,n); if(xa){const k='xa|'+n+'|'+team; if(!SPU[k]){const c=document.createElement('canvas'); c.width=xa.fw; c.height=xa.fh; c.getContext('2d').drawImage(xa.img,0,0,xa.fw,xa.fh,0,0,xa.fw,xa.fh); SPU[k]=c.toDataURL();} return SPU[k];}}const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
 // --- Surlar: otomatik bağlantılı duvar ve kapı parçaları (walls/*.png) -----------------------------
 // Bit değerleri: doğu 1, batı 2, güney 4, kuzey 8. Maske yalnızca komşuluk değişince hesaplanır.
 const WALL_OX=-0.22, WALL_OY=-182/128, WALL_W=1.30, WALL_H=320/128;   // parça tuvalinin karoya göre konumu (karo birimi)
@@ -1958,7 +1965,7 @@ function workOf(u){
   if(c.type==='repair'){const b=byId(c.id); return b&&b.built&&b.hp<b.maxhp&&rectDist(u,b)<=1.2?3:0;}
   return 0;
 }
-const UKINDS=['villager','soldier','archer','cavalry','artillery','eagle','priest'];
+const UKINDS=['villager','soldier','archer','cavalry','artillery','eagle','priest','horsearcher','shaman','catapult'];
 let animClock=performance.now(), animDt=0;
 function animTick(){const t=performance.now(); animDt=Math.min(0.1,(t-animClock)/1000); animClock=t;}
 // Birimin görsel durumu: ATTACK > WALK/RUN > WORK/GATHER/BUILD/REPAIR > IDLE
@@ -2025,7 +2032,7 @@ function drawAnimUnit(e,sn,sx,by,size){
 }
 // --- Tekerlekli araçlar: gövde ve tekerlekler ayrı katman. Tekerlek yalnızca hareket ederken, katedilen yola
 // orantılı döner (geri giderken ters). Varsayılan millette mancınık, diğerlerinde top arabası.
-function vehicleOf(e){if(!MAN||!MAN.vehicles||e.kind!=='artillery') return null; return MAN.vehicles[natOf(e.team)==='default'?'catapult':'cannon'];}
+function vehicleOf(e){if(!MAN||!MAN.vehicles||!SIEGE.includes(e.kind)) return null; return MAN.vehicles[natOf(e.team)==='default'||e.kind==='catapult'?'catapult':'cannon'];}
 function drawVehicle(e,V,x0,y0,size,flip){
   const b=sheetImg(V.body), w=sheetImg(V.wheel); if(!b.ok||!w.ok) return false;
   // dönüş: son çizimden beri katedilen yol (dünya pikseli) / tekerlek yarıçapı
@@ -2068,6 +2075,7 @@ function drawProcUnit(e,sn,sx,by,size){
 function drawDeath(f){
   const kind=UKINDS[Math.floor(f.ang/16)], team=Math.floor(f.ang%16), flip=f.ang%1>0.25;
   if(!kind) return;
+  {const xa=xanim(team,kind); if(xa&&xa.anims.death){const p=Math.min(1,f.t/f.T), d=xa.anims.death; g.globalAlpha=p>0.8?(1-p)*5:1; drawXAnim(xa,'death',Math.floor(p*1.6*d.n),SX(f.x),SY(f.y)+radiusOf(kind)*0.95,radiusOf(kind),flip); g.globalAlpha=1; return;}}
   const p=Math.min(1,f.t/f.T), sx=SX(f.x), sy=SY(f.y), r=radiusOf(kind), size=r*(kind==='cavalry'||kind==='artillery'?3.0:2.8);
   const U=unitAnims(natOf(team),kind), a=U&&U.anims.death;
   if(a&&a.frameCount>1){
@@ -2230,15 +2238,19 @@ function drawEnt0(e){
     if(AQ()===0){if(e._lx!==undefined){const dx=e.x-e._lx; if(dx>0.004) e._fl=false; else if(dx<-0.004) e._fl=true;} e._lx=e.x;}
     g.fillStyle=col; g.globalAlpha=0.9; g.beginPath(); g.ellipse(sx,sy+r*0.75,r*0.95,r*0.42,0,0,Math.PI*2); g.fill();
     g.globalAlpha=1; g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=1; g.stroke();
-    const xi=ximg(e.team,e.kind);
-    if(xi){                                                  // tek görsel: yürürken hafif zıplama, yöne göre aynalama
+    const xi=ximg(e.team,e.kind), xa=xanim(e.team,e.kind);
+    if(xa){                                                  // çok kareli animasyon (ör. Osmanlı mancınığı)
+      const {st,t}=animState(e), key=st==='attack'?'attack':(st==='walk'||st==='run')?'walk':'idle', a=xa.anims[key];
+      const fi=key==='attack'?Math.floor(t/1.0*a.n):Math.floor(performance.now()/1000*(a.fps||6)+e.id)%a.n;
+      drawXAnim(xa,key,fi,sx,sy+r*0.95,r,!!e._fl);
+    } else if(xi){                                                  // tek görsel: yürürken hafif zıplama, yöne göre aynalama
       if(e._lx2!==undefined){const dx=e.x-e._lx2; if(dx>0.003) e._xf=false; else if(dx<-0.003) e._xf=true;} const mv=e._lx2!==undefined&&Math.hypot(e.x-e._lx2,e.y-(e._ly2||e.y))>0.002; e._lx2=e.x; e._ly2=e.y;
       const H=r*(e.kind==='horsearcher'?3.3:3.0), W=H*xi.naturalWidth/xi.naturalHeight, bob=mv?Math.abs(Math.sin(performance.now()/110+e.id))*r*0.18:0, by=sy+r*0.95-bob;
       g.save(); g.translate(sx,by); if(e._xf) g.scale(-1,1); g.drawImage(xi,-W/2,-H,W,H); g.restore();
     } else {
-    let sn=e.kind==='horsearcher'?'cavalry':e.kind==='shaman'?'priest':e.kind;
+    let sn=e.kind==='horsearcher'?'cavalry':e.kind==='shaman'?'priest':e.kind==='catapult'?'artillery':e.kind;
     if(sn==='villager'&&natOf(e.team)==='default'){const c=e.cmd, t=e.carry>0?e.ct:(c&&c.type==='gather'?c.kind:null); if(t) sn=t==='w'?'v_wood':t==='s'?'v_stone':'v_food';}
-    const size=r*(e.kind==='cavalry'||e.kind==='horsearcher'||e.kind==='artillery'?3.0:2.8);
+    const size=r*(e.kind==='cavalry'||e.kind==='horsearcher'||SIEGE.includes(e.kind)?3.0:2.8);
     if(AQ()===0) drawSpr(sn,e.team,sx,sy+r*1.0,size,!!e._fl);
     else if(!drawAnimUnit(e,sn,sx,sy+r*1.0,size)) drawProcUnit(e,sn,sx,sy+r*1.0,size);
     }
@@ -2514,7 +2526,7 @@ function click(sx,sy){
     menuTab=null; buildPanel(true); return;
   }
   if(hit&&isEnemy(ME,hit.team)){
-    const att=myU.filter(s=>isMil(s)&&(!isWall(hit)||s.kind==='artillery'));
+    const att=myU.filter(s=>isMil(s)&&(!isWall(hit)||SIEGE.includes(s.kind)));
     if(isWall(hit)&&myU.some(isMil)&&!att.length){say('Duvarlara yalnızca topçu zarar verebilir'); return;}
     if(att.length){act({t:'attack',ids:idsOf(att),tid:hit.id}); mark(hit.x,hit.y,'#ff4d4d');}
     return;
@@ -2594,7 +2606,7 @@ function exec(T,c){
   const b=c.bid!=null?B(c.bid):null;
   switch(c.t){
     case 'move': {const us=U(c.ids).filter(isUnit); if(us.length) groupMove(us,c.x,c.y); break;}
-    case 'attack': {const t=byId(c.tid); if(!t||!isEnemy(T,t.team)) break; U(c.ids).filter(u=>isMil(u)&&(!isWall(t)||u.kind==='artillery')).forEach(s=>{s.cmd={type:'attack',id:t.id}; s.path=null; s.npU=0;}); break;}
+    case 'attack': {const t=byId(c.tid); if(!t||!isEnemy(T,t.team)) break; U(c.ids).filter(u=>isMil(u)&&(!isWall(t)||SIEGE.includes(u.kind))).forEach(s=>{s.cmd={type:'attack',id:t.id}; s.path=null; s.npU=0;}); break;}
     case 'gather': {const r=byId(c.rid); if(r&&isRes(r)&&(!isPlot(r)||r.team===T)) U(c.ids).filter(v=>v.kind==='villager').forEach(v=>setGather(v,r)); break;}
     case 'build': if(b&&!b.built) U(c.ids).filter(v=>v.kind==='villager').forEach(v=>setBuild(v,b)); break;
     case 'help': {
@@ -2721,8 +2733,8 @@ function reconcilePanel(items){
     if(el._lab!==it.label){
       el._lab=it.label; const c=it.b?compactLabel(it.label):null;
       el.classList.toggle('ic',!!c); el.classList.toggle('back',it.label==='← Geri'); el.title=c?it.label:'';
-      if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
-      if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)))){
+      if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
+      if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; el.appendChild(nm);
         if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
         if(c.sub){const sm=document.createElement('small'); sm.textContent=c.sub; el.appendChild(sm);}

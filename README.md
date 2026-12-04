@@ -128,3 +128,9 @@ Oyun mantığı (yol bulma, çarpışma, ağ) kare ızgarada kalır; yalnızca �
 Demirci ve Teknoloji Kışlası kaldırıldı. Araştırmalar ilgili binada, üretimi durdurmayan ayrı bir sırada yürür:
 Merkez (Alet, Sepet, Eğitim, Mimari), Kışla (Kılıç, Kalkan → piyade), Okmeydanı (Ok, Zırh, Menzil → okçu), Ahır (Mızrak, Zırh → atlı), Tophane (Barut, Zırh → topçu), Kule (Sur), Değirmen/Kereste/Taş ocağı (Bereket: kendi kaynağı).
 Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretilir.
+
+## Mancınık (Sürüm 1.42)
+- Tophane'de (atölye) üretilen yeni kuşatma birimi: 🪨 Mancınık — 150 odun + 60 taş, menzil 7, binalara/surlara 45 hasar, yavaş ama uzun menzilli.
+- Topçu gibi surları vurabilir; Topçu geliştirmelerini (saldırı/can/menzil) paylaşır.
+- Osmanlı'da animasyonlu sprite: bekleme, yürüme, kol atış animasyonu (9 kare) ve parçalanarak yıkılma (3 kare). Diğer milletler mevcut kuşatma çizimini kullanır.
+- Yapay zekâ da zaman zaman mancınık üretir.
