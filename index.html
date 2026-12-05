@@ -381,7 +381,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.54</div>
+        <div class="hint" id="verTag">Sürüm 1.55</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1803,7 +1803,7 @@ function drawSpr(n,team,cx,by,px,flip){
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
 const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
-  priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:104,h:3.73,n:8,rows:{N:0,NE:1,E:2,SE:3,S:4},hrows:{N:5,NE:6,E:7,SE:7,S:8},anims:{}},   // İmam: 4 yön × 8 kare yürüyüş + 4 yön × 8 kare iyileştirme (bekleme = iyileştirmenin ilk karesi); diğer yönler aynalanır
+  priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:104,h:3.73,n:8,rows:{N:0,NE:1,E:2,SE:3,S:4},hrows:{N:5,NE:6,E:7,SE:8,S:9},hn:7,irows:{N:10,NE:11,E:12,SE:13,S:14},anims:{}},   // yürüyüş 8, iyileştirme 7, bekleme 8 kare   // İmam: 4 yön × 8 kare yürüyüş + 4 yön × 8 kare iyileştirme (bekleme = iyileştirmenin ilk karesi); diğer yönler aynalanır
   sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}},
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
 for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im; if(a.dirs){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}
@@ -2306,8 +2306,8 @@ function drawEnt0(e){
     const xi=ximg(e.team,e.kind), xa=xanim(e.team,e.kind);
     if(xa&&xa.rows){                                        // yön satırlı yürüyüş (ör. Osmanlı İmamı): K, KD, D, G satırları; batı tarafı aynalanır
       const {st}=animState(e), walk=st==='walk'||st==='run', heal=st==='heal'&&!!xa.hrows, sd=scrDir(e,walk);
-      const nm=['E',xa.rows.SE!=null?'SE':'E','S',xa.rows.SE!=null?'SE':'S','E','NE','N','NE'][sd], flip=sd>=3&&sd<=5, row=heal?xa.hrows[nm]:xa.rows[nm];   // bekleme = yürüyüşün ilk karesi
-      const fi=walk?Math.floor(performance.now()/1000*10+e.id)%xa.n:heal?Math.floor(performance.now()/1000*8+e.id)%xa.n:0, H=r*xa.h, W=H*xa.fw/xa.fh;
+      const nm=['E',xa.rows.SE!=null?'SE':'E','S',xa.rows.SE!=null?'SE':'S','E','NE','N','NE'][sd], flip=sd>=3&&sd<=5, idle=!walk&&!heal&&!!xa.irows, row=heal?xa.hrows[nm]:idle?xa.irows[nm]:xa.rows[nm];
+      const tt=performance.now()/1000, fi=walk?Math.floor(tt*10+e.id)%xa.n:heal?Math.floor(tt*8+e.id)%(xa.hn||xa.n):idle?Math.floor(tt*5+e.id)%xa.n:0, H=r*xa.h, W=H*xa.fw/xa.fh;
       g.save(); g.translate(sx,sy+r*0.95); if(flip) g.scale(-1,1); g.drawImage(xa.img,fi*xa.fw,row*xa.fh,xa.fw,xa.fh,-W/2,-H,W,H); g.restore();
     } else if(xa){                                                  // çok kareli animasyon (ör. Osmanlı mancınığı)
       const {st,t}=animState(e), key=st==='attack'?'attack':(st==='walk'||st==='run')?'walk':'idle', a=xa.anims[key];
