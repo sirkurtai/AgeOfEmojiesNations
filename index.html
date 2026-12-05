@@ -377,7 +377,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.43</div>
+        <div class="hint" id="verTag">Sürüm 1.44</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1698,7 +1698,7 @@ function drawEmo(ch,x,y,px){const c=emo(ch,Math.round(px)); g.drawImage(c,x-c.sz
 // --- Özgün görseller: her millet için atlas (6x6, 192px). Varsayılan setin mavisi oyuncu rengine boyanır ---
 const SPR_N=['villager','soldier','archer','cavalry','artillery','eagle','tc','house','house1','house2','blacksmith','techlab',
   'mill','lumber','quarry','barracks','stable','workshop','tower','wall','gate','farm','nursery','mine','tree','berry','stone','i_food','i_wood','mountain',
-  'v_wood','v_stone','v_food','temple','priest'];
+  'v_wood','v_stone','v_food','temple','priest','archery'];
 const SPR_S=192, ATLS={}, SPB={}, SPC={}, SPU={}; let atlasOK=false, NEED=['default'], hudKey='';
 function atlasFor(nat){
   let a=ATLS[nat]; if(a) return a;
@@ -1741,6 +1741,7 @@ function tintBlue(x,w,h,col){
 function sprBase(n,team){
   const nat=natOf(team), col=(nat==='default'||n==='priest')&&team>=0&&PL[team]&&PL[team].col!==0?PCOL[team]:null, k=nat+'|'+n+'|'+(col||'');
   let c=SPB[k]; if(c) return c;
+  if(n==='archery'&&nat!=='ottoman') n='barracks';
   let i=SPR_N.indexOf(n); if(i<0) i=0;
   c=document.createElement('canvas'); c.width=c.height=SPR_S;
   const x=c.getContext('2d'); x.drawImage(ATLS[nat]||ATLS.default,(i%6)*SPR_S,Math.floor(i/6)*SPR_S,SPR_S,SPR_S,0,0,SPR_S,SPR_S);
@@ -2139,7 +2140,7 @@ function drawBuildingFx(e,px,py,w,civ){
 const swayOf=(e)=>AQ()>=2?Math.sin(animClock/900+e.id*1.7)*0.035:0;
 // Ağaç, çalı ve ekinler: alt noktası sabit, üstü hafifçe sallanır
 function swayed(e,ax,ay,fn){const k=swayOf(e); if(!k) return fn(); g.save(); g.translate(ax,ay); g.transform(1,0,k,1,0,0); g.translate(-ax,-ay); const r=fn(); g.restore(); return r;}
-const BSPR=e=>e.kind==='archery'?'barracks':e.kind==='house'?(e.up===2?'house2':e.up===1?'house1':'house'):e.kind;
+const BSPR=e=>e.kind==='archery'?(natOf(e.team)==='ottoman'?'archery':'barracks'):e.kind==='house'?(e.up===2?'house2':e.up===1?'house1':'house'):e.kind;
 const SX=x=>x*TILE-cam.x, SY=y=>y*TILE-cam.y;
 // --- İzometrik (baklava) görünüm: oyun mantığı kare ızgarada kalır, yalnızca çizim ve dokunma dönüştürülür ---
 let ISO=true; const IK=0.8;                          // karo ekranda 2*IK*TILE genişlik, IK*TILE yükseklikte baklava
@@ -2902,9 +2903,15 @@ function panelItems(btn,info,btnTail){
     if(b.kind!=='tc') btn(`Sat (+${costText(halfCost(b.kind))})`,()=>{A({t:'sell'}); sel=[]; buildPanel(true);});
   }
   if(sel.some(e=>e.team===ME&&isUnit(e)&&!e.dead)) btn('🔢 Grupla',makeGroup);
-  if(!sel.length) return;          // seçim yokken: alt menü (İnşa Et, Birlikler…) yeterli
-  btn('👷 Boştaki işçiler',()=>{const v=E.filter(e=>e.team===ME&&e.kind==='villager'&&!e.dead&&!e.inside&&!e.cmd); if(!v.length){say('Boşta işçi yok'); return;} sel=v; menuTab=null; buildPanel(true);});
-  btn('⚔️ Tüm ordu',()=>{sel=E.filter(e=>e.team===ME&&(isMil(e)||SUPP.includes(e.kind))&&!e.dead); buildPanel(true);});
+  if(!sel.length){                 // seçim yokken: alt menü; Birlikler alt menüsü yalnızca burada
+    if(menuTab==='army'){
+      const army=E.filter(e=>e.team===ME&&(isMil(e)||SUPP.includes(e.kind))&&!e.dead&&!e.inside), idle=E.filter(e=>e.team===ME&&e.kind==='villager'&&!e.dead&&!e.inside&&!e.cmd);
+      btn('⚔️ Tüm ordu',()=>{sel=army; menuTab=null; buildPanel(true);},army.length>0);
+      btn('👷 Boştaki işçiler',()=>{sel=idle; menuTab=null; buildPanel(true);},idle.length>0);
+      for(const G of GROUPS){const us=G.ids.map(byId).filter(u=>u&&!u.dead&&!u.inside); if(us.length) btn(`🔢 Grup ${G.n} (${us.length})`,()=>{sel=us; menuTab=null; buildPanel(true);});}
+    }
+    return;
+  }
   const myUnits=sel.filter(s=>s.team===ME&&isUnit(s)&&!s.dead);
   if(sel.length) btn('Seçimi kaldır',()=>{sel=[]; menuTab=null; buildPanel(true);});
 }
@@ -3488,7 +3495,7 @@ function navGo(k){
   if(!started||over) return;
   if(k==='set'){openSettings(); return;}
   placing=null; wallStart=null; settingRally=null;
-  if(k==='army'){sel=E.filter(e=>e.team===ME&&(isMil(e)||SUPP.includes(e.kind))&&!e.dead&&!e.inside); menuTab=null; if(!sel.length) say('Ordun yok: Kışla, Okmeydanı, Ahır ya da Tophanede asker üret');}
+  if(k==='army'){sel=[]; menuTab='army';}            // alt menü: Tüm ordu / Boştaki işçiler / gruplar
   else if(k==='res'){
     const ORD=['tc','barracks','archery','stable','workshop','tower','mill','lumber','quarry'], seen=new Set();
     const bs=E.filter(e=>e.team===ME&&e.built&&!e.dead&&hasRes(e.kind)&&!seen.has(e.kind)&&seen.add(e.kind)).sort((a,c)=>ORD.indexOf(a.kind)-ORD.indexOf(c.kind));
@@ -3502,7 +3509,7 @@ function navGo(k){
 }
 navEls.forEach(b=>b.onclick=()=>navGo(b.dataset.nav));
 function navUpdate(){
-  let on=$('settings').style.display!=='none'?'set':null;
+  let on=$('settings').style.display!=='none'?'set':(!sel.length&&menuTab==='army'?'army':null);
   if(!on&&sel.length){
     if(menuTab==='Ekonomi') on='eco'; else if(menuTab==='Savunma') on='def';
     else if(sel.every(e=>e.kind==='villager')) on='build';
@@ -3732,7 +3739,7 @@ const TSTEPS=[
   {t:'👋 Hoş geldin! Bu eğitimde oyunun temellerini adım adım öğreneceksin. Rakip bilgisayar eğitim boyunca saldırmaz. Hazırsan <b>Devam</b>a bas.'},
   {t:'🏰 Önce <b>Merkez</b>ini kur: kesik çizgili dairenin içinde bir yere dokun, sonra alttaki <b>"Merkezi burada kur"</b> düğmesine bas.', glow:'#panel button', done:()=>!tcPend[ME]},
   {t:'🗺️ Haritayı <b>tek parmakla sürükleyerek</b> kaydırabilir, <b>iki parmakla</b> yakınlaştırıp uzaklaştırabilirsin. Sağ üstteki küçük haritaya dokunursan oraya gidersin. Denedikten sonra <b>Devam</b>.'},
-  {t:'👷 Bir <b>köylüye dokun</b> ve onu seç. (Köylüleri Merkezin yanında görürsün; alttaki <b>Ekonomi → Boştakiler</b> düğmesi de boştaki köylüleri seçer.)', done:()=>sel.some(e=>e.kind==='villager')},
+  {t:'👷 Bir <b>köylüye dokun</b> ve onu seç. (Köylüleri Merkezin yanında görürsün; alttaki <b>Birlikler → Boştakiler</b> düğmesi de boştaki köylüleri seçer.)', done:()=>sel.some(e=>e.kind==='villager')},
   {t:'🍓 Köylü seçiliyken bir <b>meyve çalısına</b> dokun ya da alttaki <b>"Yiyecek ara"</b> düğmesine bas. Köylü yiyecek toplayıp Merkeze taşır.', glow:'#panel button[title*="Yiyecek"]', done:()=>myV().some(v=>v.cmd&&v.cmd.type==='gather'&&v.cmd.kind==='f')},
   {t:'🌲 Şimdi başka bir köylüyü seç ve <b>"Odun ara"</b> ile ağaca gönder. Odun ve taş bina kurmak için gerekir.', glow:'#panel button[title*="Odun"]', done:()=>myV().some(v=>v.cmd&&v.cmd.type==='gather'&&v.cmd.kind==='w')},
   {t:'🏠 Nüfusu artırmak için <b>Ev</b> kur: bir köylü seçiliyken alttan <b>İnşa Et</b>e, sonra <b>Ev</b>e bas; haritada yere dokun ve onayla.', glow:'#nav [data-nav="build"]', done:()=>myB('house')},

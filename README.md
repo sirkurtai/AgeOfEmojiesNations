@@ -140,3 +140,8 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - Her seviye: bina canı +%5, birim üretim hızı +%5 (taban değere göre).
 - Tophane: Seviye 1'de yalnızca Mancınık; Seviye 2'den itibaren Topçu (Mancınık menüden kalkar, sıradakiler iade edilir); Seviye 4'te Osmanlı için 💥 Şahi Topu (Fatih'in topları: menzil 8, binalara 90 hasar, yavaş).
 - Köylülerin kendiliğinden kaynağa gitme mesafesi 4 → 6 kare.
+
+## Sade menüler ve yeni Osmanlı görselleri (Sürüm 1.44)
+- "Boştaki işçiler" ve "Tüm ordu" düğmeleri seçim panellerinden kaldırıldı; yalnızca alttaki **Birlikler** menüsünün alt menüsünde (Ordu, Boştakiler, kayıtlı gruplar).
+- Osmanlı Okmeydanı'nın kendi görseli (diğer milletler kışla görselini kullanmaya devam eder).
+- Osmanlı köy evi: 1., 2. ve 3. kademe için yeni görseller.

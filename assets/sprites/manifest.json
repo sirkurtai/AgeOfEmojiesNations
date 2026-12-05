@@ -2061,14 +2061,7 @@
     ]
    }
   },
-  "ottoman": {
-   "house": {
-    "smoke": [
-     0.65,
-     0.29
-    ]
-   }
-  },
+  "ottoman": {},
   "english": {
    "house": {
     "smoke": [
