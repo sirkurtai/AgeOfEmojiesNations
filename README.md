@@ -148,3 +148,7 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 
 ## Şahi Topu animasyonu (Sürüm 1.45)
 - Osmanlı Şahi Topu kendi görseliyle çiziliyor: bekleme (2 kare), yürürken tekerlek sarsıntısı, ateşleme (namlu alevi, gülle, duman — 5 kare) ve yıkıldığında alevler içinde enkaz.
+
+## Şahi Topu 8 yön (Sürüm 1.46)
+- Şahi Topu hedefe ve yürüdüğü yöne göre ekranda 8 yönden birine bakar: Doğu (animasyonlu kareler), Güneydoğu, Güney, Kuzey görselleri; Batı tarafı aynalanır. Kuzeydoğu görseli gelene kadar Doğu karesi kullanılır.
+- Yan yönlerde ateşte topun ağzında alev, geri tepme ve duman çizilir.

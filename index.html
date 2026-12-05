@@ -377,7 +377,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.45</div>
+        <div class="hint" id="verTag">Sürüm 1.46</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1768,8 +1768,9 @@ function drawSpr(n,team,cx,by,px,flip){
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
 const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
-  sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}}}}};
-for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im;}
+  sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}},
+    dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]}}}}}};
+for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im; if(a.dirs){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}
 const xanim=(team,k)=>{const n=team>=0?natOf(team):'default', a=XANIM[n]&&XANIM[n][k]; return a&&a.img.complete&&a.img.naturalWidth?a:null;};
 function drawXAnim(A,key,fi,sx,by,r,flip){const a=A.anims[key]||A.anims.idle, H=r*A.h, W=H*A.fw/A.fh, f=Math.max(0,Math.min(a.n-1,fi));
   g.save(); g.translate(sx,by); if(flip) g.scale(-1,1); g.drawImage(A.img,(a.x0+f)*A.fw,0,A.fw,A.fh,-W/2,-H,W,H); g.restore();}
@@ -2263,7 +2264,26 @@ function drawEnt0(e){
       const {st,t}=animState(e), key=st==='attack'?'attack':(st==='walk'||st==='run')?'walk':'idle', a=xa.anims[key];
       const fi=key==='attack'?Math.floor(t/1.0*a.n):Math.floor(performance.now()/1000*(a.fps||6)+e.id)%a.n;
       const bob=key==='walk'&&a.n===1?Math.abs(Math.sin(performance.now()/130+e.id))*r*0.12:0;   // tek kareli yürüyüş: tekerlek sarsıntısı
-      drawXAnim(xa,key,fi,sx,sy+r*0.95-bob,r,!!e._fl);
+      const D=xa.dirs, by=sy+r*0.95-bob;
+      if(D&&D.img.complete&&D.img.naturalWidth){                  // 8 yön: ekran yönüne göre kare seç (Batı tarafı aynalanır)
+        const tid=e.cmd&&e.cmd.id||e.tg, tg=tid&&byId(tid); let vx=0, vy=0;
+        if(key!=='walk'&&tg){vx=WXs(tg.x,tg.y)-WXs(e.x,e.y); vy=WYs(tg.x,tg.y)-WYs(e.x,e.y);}
+        else if(e._psx!==undefined){vx=WXs(e.x,e.y)-e._psx; vy=WYs(e.x,e.y)-e._psy;}
+        e._psx=WXs(e.x,e.y); e._psy=WYs(e.x,e.y);
+        if(Math.hypot(vx,vy)>(key==='walk'?0.05:1)) e._sd=((Math.round(Math.atan2(vy,vx)/(Math.PI/4))%8)+8)%8;
+        const sd=e._sd==null?(e._fl?4:0):e._sd, nm=['E','SE','S','SE','E','E','N','E'][sd], flip=sd>=3&&sd<=5;
+        if(nm==='E') drawXAnim(xa,key,fi,sx,by,r,flip);
+        else {
+          const F=D.f[nm], k=r*xa.h/xa.fh, W=D.cw*k, H=D.ch*k, ang=sd*Math.PI/4, ux=Math.cos(ang), uy=Math.sin(ang);
+          const rc=key==='attack'?Math.exp(-t*7)*r*0.25:0, x0=sx-W/2-ux*rc, y0=by-D.base*k-uy*rc*0.5;
+          g.save(); if(flip){g.translate(sx*2,0); g.scale(-1,1);}
+          g.drawImage(D.img,F.i*D.cw,0,D.cw,D.ch,flip?sx*2-x0-W:x0,y0,W,H); g.restore();
+          if(key==='attack'){const mx=x0+(flip?1-F.m[0]:F.m[0])*W, my=y0+F.m[1]*H;     // ağız alevi ve duman
+            if(t<0.35){const R=r*(1.6-t*2.5), gr=g.createRadialGradient(mx,my,0,mx,my,R); gr.addColorStop(0,'rgba(255,250,210,0.95)'); gr.addColorStop(0.35,'rgba(255,170,40,0.8)'); gr.addColorStop(1,'rgba(255,90,0,0)'); g.fillStyle=gr; g.beginPath(); g.arc(mx,my,R,0,Math.PI*2); g.fill();}
+            for(let j=0;j<5;j++){const q=t-j*0.06; if(q<=0) continue; const R2=r*(0.35+q*1.1), px=mx+ux*r*q*1.4+Math.sin(j*2.1)*r*0.4*q, py=my+uy*r*q*0.9-q*r*1.1;
+              g.fillStyle=`rgba(${120+j*12},${120+j*12},${120+j*12},${Math.max(0,0.55*(1-q))})`; g.beginPath(); g.arc(px,py,R2,0,Math.PI*2); g.fill();}}
+        }
+      } else drawXAnim(xa,key,fi,sx,by,r,!!e._fl);
     } else if(xi){                                                  // tek görsel: yürürken hafif zıplama, yöne göre aynalama
       if(e._lx2!==undefined){const dx=e.x-e._lx2; if(dx>0.003) e._xf=false; else if(dx<-0.003) e._xf=true;} const mv=e._lx2!==undefined&&Math.hypot(e.x-e._lx2,e.y-(e._ly2||e.y))>0.002; e._lx2=e.x; e._ly2=e.y;
       const H=r*(e.kind==='horsearcher'?3.3:3.0), W=H*xi.naturalWidth/xi.naturalHeight, bob=mv?Math.abs(Math.sin(performance.now()/110+e.id))*r*0.18:0, by=sy+r*0.95-bob;
