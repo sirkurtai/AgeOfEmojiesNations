@@ -169,3 +169,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 
 ## Osmanlı İmamı (Sürüm 1.52)
 - Osmanlı'da Rahip'in adı İmam; 4 yönlü (K, KD, D, G) 8 karelik yürüyüş animasyonu, diğer yönler aynalanır. Panel simgesi yeni görsel.
+- 1.53: İyileştirirken 8 karelik dua/ışık animasyonu (4 yön + aynalama); beklerken iyileştirme setinin sakin ilk karesi.
