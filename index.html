@@ -381,7 +381,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.51</div>
+        <div class="hint" id="verTag">Sürüm 1.52</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1426,7 +1426,7 @@ function spawnPos(b){
 function spawnUnit(b,k){
   const sp=spawnPos(b);
   const nu=mk({kind:k,team:b.team,x:sp.x+rnd(-.2,.2),y:sp.y+rnd(-.2,.2)});
-  if(PL[b.team]&&PL[b.team].kind!=='ai') tell(b.team,`${DEF[k].name} hazır`,1800);
+  if(PL[b.team]&&PL[b.team].kind!=='ai') tell(b.team,`${uName(k,b.team)} hazır`,1800);
   if(b.rally){
     b.rc=(b.rc||0)+1; const a=b.rc*2.4, rr=0.45*Math.sqrt(b.rc%16);
     let x=b.rally.x+Math.cos(a)*rr, y=b.rally.y+Math.sin(a)*rr;
@@ -1803,14 +1803,23 @@ function drawSpr(n,team,cx,by,px,flip){
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
 const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
+  priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:92,h:3.3,n:8,rows:{N:0,NE:1,E:2,S:3},anims:{}},   // İmam: 4 yön × 8 kare yürüyüş, diğer yönler aynalanır
   sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}},
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
 for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im; if(a.dirs){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}
 const xanim=(team,k)=>{const n=team>=0?natOf(team):'default', a=XANIM[n]&&XANIM[n][k]; return a&&a.img.complete&&a.img.naturalWidth?a:null;};
+function scrDir(e,walk){            // ekran yönü (0 Doğu, 1 Güneydoğu … 6 Kuzey, 7 Kuzeydoğu): hedefe ya da yürüme yönüne göre
+  const tid=e.cmd&&e.cmd.id||e.tg||e.htg, tg=tid&&byId(tid); let vx=0, vy=0;
+  if(!walk&&tg){vx=WXs(tg.x,tg.y)-WXs(e.x,e.y); vy=WYs(tg.x,tg.y)-WYs(e.x,e.y);}
+  else if(e._psx!==undefined){vx=WXs(e.x,e.y)-e._psx; vy=WYs(e.x,e.y)-e._psy;}
+  e._psx=WXs(e.x,e.y); e._psy=WYs(e.x,e.y);
+  if(Math.hypot(vx,vy)>(walk?0.05:1)) e._sd=((Math.round(Math.atan2(vy,vx)/(Math.PI/4))%8)+8)%8;
+  return e._sd==null?2:e._sd;
+}
 function drawXAnim(A,key,fi,sx,by,r,flip){const a=A.anims[key]||A.anims.idle, H=r*A.h, W=H*A.fw/A.fh, f=Math.max(0,Math.min(a.n-1,fi));
   g.save(); g.translate(sx,by); if(flip) g.scale(-1,1); g.drawImage(A.img,(a.x0+f)*A.fw,0,A.fw,A.fh,-W/2,-H,W,H); g.restore();}
 const ximg=(team,k)=>{const im=XIMG[natOf(team)+'|'+k]; return im&&im.complete&&im.naturalWidth?im:null;};
-function sprURL(n,team,px){{const xi=ximg(team,n); if(xi) return xi.src; const xa=xanim(team,n); if(xa){const k='xa|'+n+'|'+team; if(!SPU[k]){const c=document.createElement('canvas'); c.width=xa.fw; c.height=xa.fh; c.getContext('2d').drawImage(xa.img,0,0,xa.fw,xa.fh,0,0,xa.fw,xa.fh); SPU[k]=c.toDataURL();} return SPU[k];}}const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
+function sprURL(n,team,px){{const xi=ximg(team,n); if(xi) return xi.src; const xa=xanim(team,n); if(xa){const k='xa|'+n+'|'+team; if(!SPU[k]){const c=document.createElement('canvas'), ry=xa.rows?xa.rows.S*xa.fh:0; c.width=xa.fw; c.height=xa.fh; c.getContext('2d').drawImage(xa.img,0,ry,xa.fw,xa.fh,0,0,xa.fw,xa.fh); SPU[k]=c.toDataURL();} return SPU[k];}}const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
 // --- Surlar: otomatik bağlantılı duvar ve kapı parçaları (walls/*.png) -----------------------------
 // Bit değerleri: doğu 1, batı 2, güney 4, kuzey 8. Maske yalnızca komşuluk değişince hesaplanır.
 const WALL_OX=-0.22, WALL_OY=-182/128, WALL_W=1.30, WALL_H=320/128;   // parça tuvalinin karoya göre konumu (karo birimi)
@@ -2295,7 +2304,12 @@ function drawEnt0(e){
     g.fillStyle=col; g.globalAlpha=0.9; g.beginPath(); g.ellipse(sx,sy+r*0.75,r*0.95,r*0.42,0,0,Math.PI*2); g.fill();
     g.globalAlpha=1; g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=1; g.stroke();
     const xi=ximg(e.team,e.kind), xa=xanim(e.team,e.kind);
-    if(xa){                                                  // çok kareli animasyon (ör. Osmanlı mancınığı)
+    if(xa&&xa.rows){                                        // yön satırlı yürüyüş (ör. Osmanlı İmamı): K, KD, D, G satırları; batı tarafı aynalanır
+      const {st}=animState(e), walk=st==='walk'||st==='run', sd=scrDir(e,walk);
+      const nm=['E','E','S','S','E','NE','N','NE'][sd], flip=sd>=3&&sd<=5, row=xa.rows[nm];
+      const fi=walk?Math.floor(performance.now()/1000*10+e.id)%xa.n:0, H=r*xa.h, W=H*xa.fw/xa.fh;
+      g.save(); g.translate(sx,sy+r*0.95); if(flip) g.scale(-1,1); g.drawImage(xa.img,fi*xa.fw,row*xa.fh,xa.fw,xa.fh,-W/2,-H,W,H); g.restore();
+    } else if(xa){                                                  // çok kareli animasyon (ör. Osmanlı mancınığı)
       const {st,t}=animState(e), key=st==='attack'?'attack':(st==='walk'||st==='run')?'walk':'idle', a=xa.anims[key];
       const fi=key==='attack'?Math.floor(t/1.0*a.n):Math.floor(performance.now()/1000*(a.fps||6)+e.id)%a.n;
       const bob=key==='walk'&&a.n===1?Math.abs(Math.sin(performance.now()/130+e.id))*r*0.12:0;   // tek kareli yürüyüş: tekerlek sarsıntısı
@@ -2699,7 +2713,7 @@ function exec(T,c){
     case 'place': doPlace(T,c); break;
     case 'deploy': if((tcPend[T]||tcRe[T])&&validTC(T,c)) deployTC(T,c.tx,c.ty); break;
     case 'queue': if(b&&b.built&&trainable(b,c.kind,T)&&!queue(b,c.kind)) tell(T,'Kaynak veya nüfus yetersiz'); break;
-    case 'rush': if(b&&b.built&&trainable(b,c.kind,T)&&rush(b,c.kind)) tell(T,`${DEF[c.kind].name} hemen hazır`); break;
+    case 'rush': if(b&&b.built&&trainable(b,c.kind,T)&&rush(b,c.kind)) tell(T,`${uName(c.kind,T)} hemen hazır`); break;
     case 'cancel': if(b) cancelQueue(b,c.kind); break;
     case 'clearq': if(b) while(b.q.length) cancelQueue(b,b.q[b.q.length-1].kind); break;
     case 'rally': if(b){b.rally=c.x==null?null:{x:c.x,y:c.y}; b.rc=0;} break;
@@ -2772,7 +2786,8 @@ function labelSpr(l){
 // Panel düğmeleri: ad yazısı yerine simge + maliyet. Düğmeye dokununca tam adı ekranda görünür.
 const COSTRE=/\+?\d+\s?(?:🍞|🪵|🪨)/gu;
 const costsOf=l=>(l.match(COSTRE)||[]).join(' ');
-const nameKind=nm=>Object.keys(DEF).find(k=>DEF[k].name===nm);
+const UNATN={ottoman:{priest:'İmam'}}, uName=(k,T)=>((UNATN[natOf(T)]||{})[k])||DEF[k].name;   // millete özel birim adı
+const nameKind=nm=>Object.keys(DEF).find(k=>DEF[k].name===nm)||Object.keys(DEF).find(k=>Object.values(UNATN).some(m=>m[k]===nm));
 function compactLabel(l){
   const lock=/gerekli\)/.test(l)?'🔒 ':'';
   const S=(n,sub,nm)=>({n,sub,nm}), M=(e,sub,nm)=>({e,sub,nm});
@@ -2801,8 +2816,8 @@ function compactLabel(l){
   if((m=l.match(/^\S+ (Yiyecek|Odun|Taş) ara$/))) return S({Yiyecek:'i_food',Odun:'i_wood','Taş':'stone'}[m[1]],'🔍',m[1]+' ara');
   if(l.startsWith('⚔️ Tüm ordu')) return S('soldier','','Ordu');
   if(l.startsWith('🏠 Saklan')) return S('house','👷','Saklan');
-  for(const k of Object.keys(DEF)) if(DEF[k].name&&(l.startsWith((DEF[k].emoji||'🧱')+' '+DEF[k].name+' ')||l===(DEF[k].emoji||'🧱')+' '+DEF[k].name))
-    return S(k,lock+costsOf(l)+(k==='wall'?'/1':''));
+  for(const k of Object.keys(DEF)){const nm=DEF[k].name&&uName(k,ME); if(nm&&(l.startsWith((DEF[k].emoji||'🧱')+' '+nm+' ')||l===(DEF[k].emoji||'🧱')+' '+nm))
+    return S(k,lock+costsOf(l)+(k==='wall'?'/1':''),nm!==DEF[k].name?nm:undefined);}
   return null;
 }
 function reconcilePanel(items){
@@ -2895,7 +2910,7 @@ function panelItems(btn,info,btnTail){
       btn(`${DEF[pk].emoji} ${DEF[pk].name} kur ${costText(DEF[pk].cost)}`,()=>{placing=pk; ghost=null; buildPanel(true);},canPay(ME,DEF[pk].cost));
     }
     else if(b.kind==='tower') info(`Kule: ${rangeOf(b)} kare menzilde düşman birimlerine ok atar`);
-    else if(b.kind==='temple') info(natOf(ME)==='ottoman'?'Rahip dostları iyileştirir · Şaman kara büyüyle düşmanı her büyüde biraz zayıflatır (öldürmez)':'İbadethane: rahip yetiştirir. Rahipler 4 kare uzaktan, saniyede 4 can iyileştirir.');
+    else if(b.kind==='temple') info(natOf(ME)==='ottoman'?'İmam dostları iyileştirir · Şaman kara büyüyle düşmanı her büyüde biraz zayıflatır (öldürmez)':'İbadethane: rahip yetiştirir. Rahipler 4 kare uzaktan, saniyede 4 can iyileştirir.');
     if(b.built&&b.kind==='kazan'){
       const k=res[ME].k|0, bk=bankGet();
       info(`${b.kind==='kazan'?`Kudret Macunu Kazanı: ${KAZAN_T} sn'de 1🍆 üretir. Düşman yıkarsa onun olur. `:''}Elinde ${k}🍆 · Depoda ${bk}🍆`);
@@ -2955,11 +2970,11 @@ function panelItems(btn,info,btnTail){
       info(b.q.length?`Sırada ${b.q.length}: ${b.q.slice(0,4).map(x=>DEF[x.kind].name).join(', ')}${b.q.length>4?'…':''}`:'Üretim boşta');
       const qc={}; for(const it of b.q) qc[it.kind]=(qc[it.kind]||0)+1;
       // Sıra düğmeleri her zaman yerinde (boşken soluk): panelin şekli değişmesin
-      for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))) btnTail(`➖ ${DEF[k].name} (${qc[k]||0})`,()=>A({t:'cancel',kind:k}),(qc[k]||0)>0);
+      for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))) btnTail(`➖ ${uName(k,ME)} (${qc[k]||0})`,()=>A({t:'cancel',kind:k}),(qc[k]||0)>0);
       btnTail('✖ Sırayı temizle',()=>A({t:'clearq'}),b.q.length>0);
       for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))){
-        btn(`${DEF[k].emoji} ${DEF[k].name} ${costText(DEF[k].cost)}`,()=>A({t:'queue',kind:k}),canPay(ME,DEF[k].cost)&&popUsed(ME)<popCap(ME));
-        btn(`⚡ Hızlı ${DEF[k].name} ${costText(rushCost(k))}`,()=>A({t:'rush',kind:k}),canPay(ME,rushCost(k))&&popUsed(ME)<popCap(ME));
+        btn(`${DEF[k].emoji} ${uName(k,ME)} ${costText(DEF[k].cost)}`,()=>A({t:'queue',kind:k}),canPay(ME,DEF[k].cost)&&popUsed(ME)<popCap(ME));
+        btn(`⚡ Hızlı ${uName(k,ME)} ${costText(rushCost(k))}`,()=>A({t:'rush',kind:k}),canPay(ME,rushCost(k))&&popUsed(ME)<popCap(ME));
       }
       {const l=lvOf(b), up=b.rq&&b.rq.find(x=>x.r==='lv');
        if(l<LV_MAX) btn(`⬆️ Seviye ${l+1}${up?' ⏳':''} ${costText(LV_COST(l))}`,()=>A({t:'lvup'}),!up&&canPay(ME,LV_COST(l)));

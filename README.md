@@ -166,3 +166,6 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 
 ## Osmanlı İbadethane, Tophane ve Ahır görselleri (Sürüm 1.51)
 - Üç binaya yeni görsel: camili İbadethane, toplu Tophane, atlı Ahır.
+
+## Osmanlı İmamı (Sürüm 1.52)
+- Osmanlı'da Rahip'in adı İmam; 4 yönlü (K, KD, D, G) 8 karelik yürüyüş animasyonu, diğer yönler aynalanır. Panel simgesi yeni görsel.
