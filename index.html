@@ -377,7 +377,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.47</div>
+        <div class="hint" id="verTag">Sürüm 1.49</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -402,9 +402,13 @@ const TILE=40, MAX_PER_RES=2, SEP_R=0.65, ARR=0.3, CARRY=10;
 const SIZES={XS:40,S:56,M:72,L:96,XL:120,XXL:144};
 const mapSide=()=>{const s=SIZES[CFG.size]; return CFG.map==='kingdoms'||CFG.map==='flower'?Math.min(288,s*2):s;};  // Krallıklar ve Çiçek haritası seçilen boyutun 2 katı
 const DIFFS={
-  kolay:{gather:0.75,vill:10,army:14,think:2,towers:0,firstAttack:420},
-  normal:{gather:1,vill:16,army:10,think:1,towers:1,firstAttack:240},
-  zor:{gather:1.35,vill:24,army:8,think:0.5,towers:3,firstAttack:150}
+  // firstAttack: ilk saldırı (sn) · siegeAt: topçu/mancınık bundan önce üretilmez ve saldırıya katılmaz
+  kolay:{gather:0.75,vill:10,army:14,think:2,towers:0,firstAttack:600,siegeAt:900},    // 10 dk / 15 dk
+  normal:{gather:1,vill:16,army:10,think:1,towers:1,firstAttack:420,siegeAt:600},     // 7 dk / 10 dk
+  zor:{gather:1.35,vill:24,army:8,think:0.5,towers:3,firstAttack:300,siegeAt:420}     // 5 dk / 7 dk
+};
+// Dalgalar arası rastgele süre (sn) ve aradaki küçük akınların aralığı
+const WAVES={kolay:{wv:[120,240],har:[45,80]},normal:{wv:[70,160],har:[30,60]},zor:{wv:[45,110],har:[20,40]}
 };
 let CFG={diff:'normal',size:'M',map:'random'};
 // Arazi: 0 çimen, 1 tepe, 2 dağ (geçilmez), 3 su (geçilmez), 4 köprü (geçilir, bina kurulmaz)
@@ -470,11 +474,14 @@ const DEF={
   shaman:{name:'Şaman',emoji:'🧿',hp:35,spd:1.8,range:4.5,hcd:2,t:24,cost:{f:150,s:60},trainIn:'temple',nat:'ottoman'},
   tree:{emoji:'🌳',hp:1}, berry:{emoji:'🫐',hp:1}, stone:{emoji:'🪨',hp:1}
 };
+for(const k in DEF) if(DEF[k].size&&DEF[k].hp>1) DEF[k].hp=Math.round(DEF[k].hp*1.5);   // binalar ve surlar %50 daha dayanıklı
 const BUILD_MENU={
   'Ekonomi':['house','mill','farm','lumber','nursery','quarry','mine','kazan'],
   'Askeri':['barracks','archery','stable','workshop','temple'],
   'Savunma':['tower','wall','gate']
 };
+// Kuşatma birimi olmayanlar binalara az hasar verir: piyade/atlı %50, okçular %30. Kuşatma birimleri surlara %60 hasar verir
+const BDMG=k=>k==='archer'||k==='horsearcher'?0.3:0.5;
 const MIL=['soldier','archer','cavalry','horsearcher','artillery','catapult','sahi'];
 const SIEGE=['artillery','catapult','sahi'];   // surları da vurabilen kuşatma birimleri
 const SUPP=['priest','shaman'];   // destek birimleri (savaşmaz)
@@ -1262,7 +1269,7 @@ function hit(t,dmg,src,st){
 }
 function fire(u,t){
   const d=DEF[u.kind];
-  const dmg=(isB(t)?(d.bAtk||d.atk):d.atk*((MULT[u.kind]||{})[t.kind]||1))*atkMul(u.team,u.kind)*(1-0.1*(u.wkn|0));   // şaman laneti saldırıyı düşürür
+  const dmg=(isB(t)?(d.bAtk?d.bAtk*(isWall(t)?0.6:1):d.atk*BDMG(u.kind)):d.atk*((MULT[u.kind]||{})[t.kind]||1))*atkMul(u.team,u.kind)*(1-0.1*(u.wkn|0));   // şaman laneti saldırıyı düşürür
   const ang=Math.atan2(t.y-u.y,t.x-u.x);
   if(RANGED.includes(u.kind)){
     const ball=SIEGE.includes(u.kind), spd=ball?(u.kind==='catapult'?6:7):11;
@@ -1577,7 +1584,14 @@ function update(dt){
   for(const id of [...IDX.keys()]) if(IDX.get(id).dead) IDX.delete(id);
   BL=blOf(ME);
   for(const T of alliances()) COMBATS[T]=COMBATS[T].filter(c=>gt-c.t<5);
-  if(!over) for(let p=0;p<NP;p++) if(!defeated[p]&&!tcPend[p]&&!E.some(e=>e.team===p&&e.kind==='tc')) defeat(p,'tc');
+  if(!over) for(let p=0;p<NP;p++) if(!defeated[p]&&!tcPend[p]&&!E.some(e=>e.team===p&&e.kind==='tc')){
+    if(!tcLost[p]&&E.some(e=>e.team===p&&!e.dead)){            // ilk yıkılış: bir kez istediği yere yeniden kurabilir
+      tcLost[p]=1; tcRe[p]=true;
+      tell(p,'🏚️ Merkezin yıkıldı! Yeni merkezini keşfettiğin herhangi bir yere kur. Bu son hakkın: ikinci kez yıkılırsa oyun biter.',9000);
+      for(let q=0;q<NP;q++) if(q!==p&&isEnemy(q,p)) tell(q,`${PNAME[p]} oyuncunun merkezi yıkıldı!`,3000);
+      if(PL[p].kind==='ai') aiRebuildTC(p); else if(p===ME) startRebuildTC();
+    } else if(!tcRe[p]||!E.some(e=>e.team===p&&!e.dead)) defeat(p,'tc');
+  }
 }
 
 // --- Yapay zeka ------------------------------------------------------------------
@@ -1601,12 +1615,13 @@ function ai(dt,T){
   if(defeated[T]) return;
   if(tcPend[T]){const b=BASES()[T]; const sp=findSpot('tc',b.x-1.5,b.y-1.5,0,T); if(sp&&validTC(T,sp)) deployTC(T,sp.tx,sp.ty); return;}
   const tc=E.find(e=>e.team===T&&e.kind==='tc'&&!e.dead);
-  if(!tc) return;
+  if(!tc){if(tcRe[T]) aiRebuildTC(T); return;}
   const mine=k=>E.filter(e=>e.team===T&&e.kind===k&&!e.dead);
   const vill=mine('villager');
   const mil=E.filter(e=>e.team===T&&isMil(e)&&!e.dead);
   const bld=k=>E.find(e=>e.team===T&&e.kind===k&&e.built&&!e.dead);
   for(const e of E) if(e.team===T&&isB(e)&&!e.built&&!e.dead&&gt-(e.born||gt)>90&&e.prog<0.05){e.dead=true; for(const [k,v] of Object.entries(DEF[e.kind].cost)) res[T][k]+=v;}
+  aiWaves(T,tc,mil,DIFF);
   const pending=E.some(e=>e.team===T&&isB(e)&&!e.dead&&!e.built);
   const place=(kind,cx,cy,r0)=>{
     if(!canPay(T,DEF[kind].cost)||!vill.length) return false;
@@ -1627,7 +1642,7 @@ function ai(dt,T){
   if(vill.length>=8&&!mine('barracks').length&&place('barracks',tc.x,tc.y,4)) return;
   if(bld('barracks')&&vill.length>=9&&!mine('archery').length&&place('archery',tc.x,tc.y,4)) return;
   if(bld('barracks')&&vill.length>=10&&!mine('stable').length&&place('stable',tc.x,tc.y,4)) return;
-  if(bld('barracks')&&bld('stable')&&vill.length>=12&&!mine('workshop').length&&place('workshop',tc.x,tc.y,4)) return;
+  if(bld('barracks')&&bld('stable')&&vill.length>=12&&gt>=DIFF.siegeAt-180&&!mine('workshop').length&&place('workshop',tc.x,tc.y,4)) return;
   if(mine('tower').length<DIFF.towers&&vill.length>=10){
     const dir={x:(MW/2-tc.x),y:(MH/2-tc.y)}, L=Math.hypot(dir.x,dir.y)||1;
     if(place('tower',tc.x+dir.x/L*6,tc.y+dir.y/L*6,1)) return;
@@ -1637,7 +1652,7 @@ function ai(dt,T){
   for(const bk of mine('barracks').filter(b=>b.built)) if(bk.q.length<qmax) queue(bk,'soldier');
   for(const ar of mine('archery').filter(b=>b.built)) if(ar.q.length<qmax) queue(ar,'archer');
   for(const st of mine('stable').filter(b=>b.built)) if(st.q.length<qmax) queue(st,Math.random()<0.4?'horsearcher':'cavalry');
-  const ws=bld('workshop'); if(ws){ if(rich&&lvOf(ws)<(PL[T].diff==='zor'?4:2)&&!(ws.rq&&ws.rq.length)) queueLevel(ws);
+  const ws=gt>=DIFF.siegeAt-60&&bld('workshop'); if(ws){ if(rich&&lvOf(ws)<(PL[T].diff==='zor'?4:2)&&!(ws.rq&&ws.rq.length)) queueLevel(ws);
     if(ws.q.length<(rich?2:1)){const ks=['sahi','artillery','catapult'].filter(k=>trainable(ws,k,T)); if(ks.length) queue(ws,ks[0]);}}
   if(r.w>700){const h=mine('house').find(h=>h.built&&(h.up|0)<2&&canPay(T,HOUSE_UP[h.up|0])); if(h){pay(T,HOUSE_UP[h.up|0]); h.up=(h.up|0)+1;}}
   if(rich&&r.w>500&&vill.length>=16&&mine('barracks').length<2&&place('barracks',tc.x,tc.y,5)) return;
@@ -1646,10 +1661,26 @@ function ai(dt,T){
   else if(!E.some(e=>isEnemy(T,e.team)&&isMil(e)&&!e.dead&&dist(e,tc)<16)) for(const b of E) if(b.team===T&&b.garr&&b.garr.length) ungarrison(b);
   if(PL[T].diff!=='kolay'&&vill.length>=13) for(const [k,rs] of [['barracks',['atk_soldier','hp_soldier']],['archery',['atk_archer','range_archer','hp_archer']],['tower',['range_tower']],['stable',['atk_cavalry','hp_cavalry']],['workshop',['atk_artillery']]]){const b=bld(k); if(b&&!(b.rq&&b.rq.length)) for(const r of rs) if(queueResearch(b,r)) break;}
   if(vill.length>=15&&!(tc.rq&&tc.rq.length)) for(const r of ['gather','carry','train','build']) if(queueResearch(tc,r)) break;
-  if((mil.length>=DIFF.army&&gt>=DIFF.firstAttack)||(mil.length>=Math.ceil(DIFF.army/2)&&gt>=DIFF.firstAttack+360)){
-    let tgt=null,bd=1e9;
-    for(const e of E){if(!isEnemy(T,e.team)||e.dead||isWall(e)||e.kind==='eagle') continue; const d=dist(e,tc); if(d<bd){bd=d;tgt=e;}}
-    if(tgt) for(const m of mil) if(!m.cmd&&!(m.npU>now())){m.cmd={type:'attack',id:tgt.id}; m.path=null;}
+
+}
+
+// Bilgisayarın saldırı düzeni: rastgele aralıklı büyük dalgalar, aralarda küçük akınlar
+function aiWaves(T,tc,mil,DIFF){
+  const WV=WAVES[(PL[T]&&PL[T].diff)||'normal'], rr=([a,b])=>a+Math.random()*(b-a);
+  const AW=aiW[T]||(aiW[T]={next:DIFF.firstAttack+Math.random()*60,har:DIFF.firstAttack+rr(WV.har)});
+  const idle=mil.filter(m=>!m.cmd&&!(m.npU>now())&&!(SIEGE.includes(m.kind)&&gt<DIFF.siegeAt));
+  const target=pref=>{let tgt=null,bd=1e9; for(const e of E){if(!isEnemy(T,e.team)||e.dead||e.inside||isWall(e)||e.kind==='eagle'||isPlot(e)) continue; if(pref&&!pref(e)) continue; const d=dist(e,tc); if(d<bd){bd=d;tgt=e;}} return tgt;};
+  const send=(us,tgt)=>{for(const m of us){m.cmd={type:'attack',id:tgt.id}; m.path=null;}};
+  if(gt>=AW.next){                                   // büyük dalga: rastgele aralıklarla
+    const need=gt>AW.next+60?3:Math.ceil(DIFF.army/2), tgt=target();
+    if(tgt&&idle.length>=need){send(idle,tgt); AW.next=gt+rr(WV.wv); AW.har=gt+rr(WV.har);
+      if(tgt.team>=0&&!(aiWarn[tgt.team]>gt)){aiWarn[tgt.team]=gt+40; tell(tgt.team,`⚠️ Düşman ordusu (${idle.length} birlik) saldırıya geçti!`,4000);}}
+    else AW.next=gt+10;
+  } else if(gt>=DIFF.firstAttack&&gt>=AW.har){       // dalgalar arası: 1-3 birlikle küçük akın (köylüleri ve dış binaları hedefler)
+    const raid=idle.filter(m=>!SIEGE.includes(m.kind)).slice(0,1+Math.floor(Math.random()*3));
+    const tgt=target(e=>e.kind==='villager')||target(e=>isB(e)&&e.kind!=='tc');
+    if(raid.length&&tgt) send(raid,tgt);
+    AW.har=gt+rr(WV.har);
   }
 }
 
@@ -2372,6 +2403,7 @@ function drawRally(){
   }
 }
 // Kesintisiz çim: kare deseni yok; yumuşak geçişli renk dalgası + seyrek ot öbekleri
+const EDGE_M=4;                 // haritanın çevresinde gösterilen, oynanamayan kenar şeridi (kare)
 const GRASSC=[]; for(let i=0;i<16;i++){const k=i/15; GRASSC.push(`rgb(${Math.round(68+8*k)},${Math.round(116+10*k)},${Math.round(54+6*k)})`);}
 const gnoise=(x,y)=>0.5+0.25*Math.sin(x*0.37+y*0.21)+0.15*Math.sin(x*0.13-y*0.29+1.7)+0.1*Math.sin((x+y)*0.71);
 const ghash=(x,y)=>(((x*73856093)^(y*19349663))>>>0)%1000/1000;
@@ -2416,6 +2448,10 @@ function drawWorld(){
   else {x0=Math.max(0,Math.floor(cam.x/TILE)); x1=Math.min(MW-1,Math.floor((cam.x+VW)/TILE)); y0=Math.max(0,Math.floor(cam.y/TILE)); y1=Math.min(MH-1,Math.floor((cam.y+VH)/TILE));}
   const inIso=(x,y)=>{const sx=PX(x,y), sy=PY(x,y); return sx>-TILE*2&&sx<VW+TILE*2&&sy>-TILE*2&&sy<VH+TILE*4;};
   if(ISO) isoT();
+  {const M=EDGE_M, bx0=Math.max(-M,x0-3), bx1=Math.min(MW-1+M,x1+3), by0=Math.max(-M,y0-3), by1=Math.min(MH-1+M,y1+3);   // harita dışı şerit (oynanamaz)
+   for(let y=by0;y<=by1;y++) for(let x=bx0;x<=bx1;x++){ if(x>=0&&y>=0&&x<MW&&y<MH) continue; if(ISO&&!inIso(x+.5,y+.5)) continue;
+     const d=Math.max(x<0?-x:x>=MW?x-MW+1:0, y<0?-y:y>=MH?y-MH+1:0); g.fillStyle=GRASSC[Math.max(0,Math.min(15,Math.round(gnoise(x,y)*15)))]; g.fillRect(SX(x),SY(y),TILE+1,TILE+1);
+     g.fillStyle=`rgba(0,0,0,${0.35+0.6*d/(M+1)})`; g.fillRect(SX(x),SY(y),TILE+1,TILE+1);}}
   for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(!ISO||inIso(x+.5,y+.5)) drawTile(x,y);
   if(ISO) g.restore();
   if(!ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38);}
@@ -2454,8 +2490,8 @@ function drawWorld(){
   } else if(placing==='tc'){
     const b0=BASES()[ME];
     if(ISO) isoT();
-    g.strokeStyle='rgba(255,255,255,.8)'; g.lineWidth=2; g.setLineDash([8,8]);
-    g.beginPath(); g.arc(SX(b0.x),SY(b0.y),TC_ZONE*TILE,0,Math.PI*2); g.stroke(); g.setLineDash([]);
+    if(!tcRe[ME]){g.strokeStyle='rgba(255,255,255,.8)'; g.lineWidth=2; g.setLineDash([8,8]);
+    g.beginPath(); g.arc(SX(b0.x),SY(b0.y),TC_ZONE*TILE,0,Math.PI*2); g.stroke(); g.setLineDash([]);}
     const th=fpOf('tc',ME)[1];
     if(tcSpot){g.globalAlpha=.55; g.fillStyle=validTC(ME,tcSpot)?'#2ecc71':'#e74c3c'; g.fillRect(SX(tcSpot.tx),SY(tcSpot.ty),3*TILE,th*TILE); g.globalAlpha=1;}
     if(ISO) g.restore();
@@ -2498,8 +2534,8 @@ function drawMini(){
   else mg.strokeRect(cam.x/TILE*sx,cam.y/TILE*sy,VW/Z/TILE*sx,VH/Z/TILE*sy);
 }
 function clampCam(){const nv=document.getElementById('nav'), w=VW/Z, h=VH/Z, pb=((panel.offsetHeight||0)+(nv?nv.offsetHeight:0))/Z, pt=0;
-  if(ISO){const x0=-MH*TILE*IK-w/2, x1=MW*TILE*IK-w/2, y1=(MW+MH)*TILE*IK/2-h+pb; cam.x=clamp(cam.x,x0,x1); cam.y=clamp(cam.y,-h/2,Math.max(-h/2,y1+h/2)); return;}
-  cam.x=clamp(cam.x,0,Math.max(0,MW*TILE-w)); cam.y=clamp(cam.y,-pt,Math.max(0,MH*TILE-h+pb));}
+  if(ISO){const m=EDGE_M*TILE*IK, x0=-MH*TILE*IK-w/2-m, x1=MW*TILE*IK-w/2+m, y1=(MW+MH)*TILE*IK/2-h+pb; cam.x=clamp(cam.x,x0,x1); cam.y=clamp(cam.y,-h/2-m,Math.max(-h/2,y1+h/2+m)); return;}
+  const m=EDGE_M*TILE; cam.x=clamp(cam.x,-m,Math.max(-m,MW*TILE-w+m)); cam.y=clamp(cam.y,-pt-m,Math.max(-m,MH*TILE-h+pb+m));}
 mini.addEventListener('pointerdown',e=>{
   e.stopPropagation();
   const r=mini.getBoundingClientRect();
@@ -2657,7 +2693,7 @@ function exec(T,c){
       break;
     }
     case 'place': doPlace(T,c); break;
-    case 'deploy': if(tcPend[T]&&validTC(T,c)) deployTC(T,c.tx,c.ty); break;
+    case 'deploy': if((tcPend[T]||tcRe[T])&&validTC(T,c)) deployTC(T,c.tx,c.ty); break;
     case 'queue': if(b&&b.built&&trainable(b,c.kind,T)&&!queue(b,c.kind)) tell(T,'Kaynak veya nüfus yetersiz'); break;
     case 'rush': if(b&&b.built&&trainable(b,c.kind,T)&&rush(b,c.kind)) tell(T,`${DEF[c.kind].name} hemen hazır`); break;
     case 'cancel': if(b) cancelQueue(b,c.kind); break;
@@ -2804,7 +2840,7 @@ function panelItems(btn,info,btnTail){
   if(defeated[ME]){info('Yenildin. Oyunu izliyorsun.'); btn('Ana menü',()=>{forgetSession(); location.reload();}); return;}
   if(settingRally){info('Toplanma noktası için haritada bir yere dokun'); btn('İptal',()=>{settingRally=null; buildPanel(true);}); return;}
   if(placing==='tc'){
-    info(tcSpot?(validTC(ME,tcSpot)?'Merkez buraya kurulabilir':'Bu yere kurulamaz: kesik çizgili alanın içinde boş bir yer seç'):'Merkezini kurmak istediğin yere dokun (kesik çizgili alan içinde)');
+    info(tcRe[ME]?(tcSpot?(validTC(ME,tcSpot)?'Yeni merkez buraya kurulabilir':'Bu yere kurulamaz: keşfettiğin boş bir yer seç'):'🏚️ Yeni merkezini kurmak istediğin yere dokun (son hakkın)'):tcSpot?(validTC(ME,tcSpot)?'Merkez buraya kurulabilir':'Bu yere kurulamaz: kesik çizgili alanın içinde boş bir yer seç'):'Merkezini kurmak istediğin yere dokun (kesik çizgili alan içinde)');
     btn('✅ Merkezi burada kur',()=>{ghost=null; act({t:'deploy',tx:tcSpot.tx,ty:tcSpot.ty}); placing=null; tcSpot=null; buildPanel(true);},validTC(ME,tcSpot));
     return;
   }
@@ -2957,13 +2993,18 @@ function hudUpdate(){
 
 // --- Oyun kurulumu ---------------------------------------------------------------------
 const TC_ZONE=9;
-let tcSpot=null, lastTap=null;
+let tcSpot=null, lastTap=null, tcLost=[], tcRe=[], aiW={};
+function startRebuildTC(){tcSpot=null; ghost=null; sel=[]; menuTab=null; placing='tc'; buildPanel(true);}
+function aiRebuildTC(T){       // bilgisayar: en kalabalık birim grubunun yakınına kurar
+  const us=E.filter(e=>e.team===T&&!e.dead&&isUnit(e)); const c=us.length?us[0]:E.find(e=>e.team===T&&!e.dead); if(!c) return;
+  for(let rr=0;rr<14;rr++){const sp=findSpot('tc',c.x-1.5,c.y-1.5,rr,T); if(sp&&validTC(T,sp)){deployTC(T,sp.tx,sp.ty); return;}}
+}
 function resetState(){
   MW=MH=mapSide(); N=MW*MH;
   E=[]; FX=[]; IDX=new Map(); WG=new Map(); nid=1; gt=0; over=false; winner=-1; sel=[]; cdT=null; cdShown=null;
   res=Array.from({length:NP},()=>({f:200,w:250,s:100,k:0}));
   UP=Array.from({length:NP},newUP);
-  defeated=new Array(NP).fill(false);
+  defeated=new Array(NP).fill(false); tcLost=new Array(NP).fill(0); tcRe=new Array(NP).fill(false); aiW={};
   COMBATS=new Array(MAXP).fill(null).map(()=>[]); alertT=-1e9;
   VIS=new Array(MAXP).fill(null).map(()=>new Uint8Array(N)); EXPL=new Array(MAXP).fill(null).map(()=>new Uint8Array(N));
   BLS=new Array(MAXP).fill(null).map(()=>new Uint8Array(N));
@@ -2998,10 +3039,10 @@ function init(){
   startPlacingTC();
   fogUpdate();
 }
-function validTC(T,sp){const b0=BASES()[T], th=fpOf('tc',T)[1]; return !!sp&&canPlace('tc',sp.tx,sp.ty,T)&&!!REACH[(sp.ty+1)*MW+sp.tx+1]&&Math.hypot(sp.tx+1.5-b0.x,sp.ty+th/2-b0.y)<=TC_ZONE;}
+function validTC(T,sp){const b0=BASES()[T], th=fpOf('tc',T)[1]; if(tcRe[T]) return !!sp&&canPlace('tc',sp.tx,sp.ty,T)&&!!REACH[(sp.ty+1)*MW+sp.tx+1]&&!!EXPL[ALLY[T]][(sp.ty+1)*MW+sp.tx+1]; return !!sp&&canPlace('tc',sp.tx,sp.ty,T)&&!!REACH[(sp.ty+1)*MW+sp.tx+1]&&Math.hypot(sp.tx+1.5-b0.x,sp.ty+th/2-b0.y)<=TC_ZONE;}
 function deployTC(T,tx,ty){
   mk({kind:'tc',team:T,tx,ty,x:tx+1.5,y:ty+fpOf('tc',T)[1]/2,built:true,prog:1});
-  tcPend[T]=false; buildBlocked();
+  tcPend[T]=false; tcRe[T]=false; buildBlocked();
   for(const v of E) if(v.team===T&&v.kind==='villager'){v.cmd=null; v.path=null;}
   tell(T,'Merkez kuruldu! İşçiler çalışmaya başlıyor.');
 }
@@ -3021,6 +3062,7 @@ function netSend(o){
 }
 function sendTo(tok,o){const g=GUESTS.get(tok); if(g&&g.online&&g.send) try{g.send(o);}catch(e){}}
 function guestOf(p){for(const [tok,g] of GUESTS) if(g.p===p) return tok; return null;}
+const aiWarn={};
 function tell(team,text,ms){if(team===ME) say(text,ms); else if(MODE==='host'){const tok=guestOf(team); if(tok) sendTo(tok,{type:'msg',text,ms});}}
 // Oturum: misafir sayfa yeniden açılsa bile aynı oyuncu olarak döner
 function saveSession(){try{localStorage.setItem('aoen-session',JSON.stringify({code:ROOM,tok:MYTOK,t:Date.now()}));}catch(e){}}
@@ -3067,13 +3109,13 @@ function snapFor(g){
   const fx=[];
   for(const f of FX){ if(f.type==='mark') continue; if(!V[idxOf(f.x,f.y)]&&!V[idxOf(f.tx||f.x,f.ty||f.y)]) continue;
     fx.push([f.type,r2(f.x),r2(f.y),r2(f.tx||0),r2(f.ty||0),Math.round(f.t*100)/100,f.T,f.ang||0]); }
-  return {type:'s',cd:cdT,gt,myRes:res[p],myUP:UP[p],over,winner,tcPend,def:defeated,E:ents,R:resD,rm,FX:fx,C:COMBATS[a]};
+  return {type:'s',cd:cdT,gt,myRes:res[p],myUP:UP[p],over,winner,tcPend,tcRe,def:defeated,E:ents,R:resD,rm,FX:fx,C:COMBATS[a]};
 }
 function sendSnaps(){for(const [tok,g] of GUESTS) if(g.online&&g.p!=null) sendTo(tok,snapFor(g));}
 function applySnap(s){
   lastSnapAt=performance.now(); hideBanner();
   if(s.cd!==undefined) cdT=s.cd;
-  gt=s.gt; res[ME]=s.myRes; UP[ME]=s.myUP; tcPend=s.tcPend; defeated=s.def; COMBATS[ALLY[ME]]=s.C||[];
+  gt=s.gt; res[ME]=s.myRes; UP[ME]=s.myUP; tcPend=s.tcPend; tcRe=s.tcRe||[]; defeated=s.def; COMBATS[ALLY[ME]]=s.C||[];
   const now_=performance.now();
   for(const [id,kind,x,y,amt] of s.R){
     let e=IDX.get(id);
@@ -3107,7 +3149,7 @@ function applySnap(s){
   if(settingRally&&IDX.get(settingRally.id)!==settingRally) settingRally=null;
   FX=s.FX.map(([type,x,y,tx,ty,t,T,ang])=>({type,x,y,tx,ty,t,T,ang})).concat(FX.filter(f=>f.type==='mark'));
   sfxFX(FX,true);
-  if(!tcPend[ME]&&placing==='tc') placing=null;
+  if(!tcPend[ME]&&!tcRe[ME]&&placing==='tc') placing=null; else if(tcRe[ME]&&placing!=='tc') startRebuildTC();
   buildBlocked();
   if(s.over&&!over) endGame(s.winner);
 }
@@ -3703,7 +3745,7 @@ function frame(t){
   } else for(const f of FX) f.t+=dt;
   cdUpdate(); if(TUT&&TUT.on) tutTick();
   if(MODE==='host'&&t-lastSnap>SNAP_MS){sendSnaps(); lastSnap=t;}
-  if(placing==='tc'&&!tcPend[ME]){placing=null; tcSpot=null; buildPanel(true);}
+  if(placing==='tc'&&!tcPend[ME]&&!tcRe[ME]){placing=null; tcSpot=null; buildPanel(true);}
   if(t-fogT>60){fogUpdate(); fogT=t;}
   checkAlerts();
   if(!over&&!bannerOn&&performance.now()>msgT) msgEl.textContent='';
