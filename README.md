@@ -196,3 +196,15 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - Araştırma ve Seviye yan yana; seviye rakamı düğmenin arkasında soluk, son seviyede yeşil ✔. Araştırma kartları da aynı.
 - Sol alt düzen (bütün panellerde): Gözcü, yanında üstte Saklan / Sat, altta ✖ (Bırak).
 - Merkezdeki 🍆 rozeti %50 küçük; kaynak çubuğu arma ile ayar düğmesi arasına sığar; harita dışı alan siyah.
+
+## Sürüm 1.60
+- Kuşatma birimlerinde parça tesiri: yarıçap Tophane seviyesiyle 1 → 2 kare; Şahi Topu (artık Tophane Sv.5) +%25. Çevredeki düşman birimleri kenara doğru yarıya inen hasar alır.
+- Üretim düğmesi %25 uzun; sağ şeridin üst 1/3'ü sıradan çıkarma (➖ sayı), alt 2/3'ü ⚡ hızlı üretim.
+- Temizle (üstte) / GİT (altta) küçük ikili: tek birimli binada birimin sağında, çok birimlide ilk iki birimin arasında.
+- Seviye (üstte) / Araştırma (altta) küçük ikili, panelin en sağında.
+- "Araştırmayı iptal" kalktı: araştırılan karta dokununca İptal ve (varsa) Yükselt çıkar; sonraki seviye sıraya eklenebilir.
+- Birimler tam canla doğar (can araştırması hatası düzeltildi).
+- Kışla: Saldırı / Zırh; Ahır: Saldırı.
+- İbadethane her seviye: İmam iyileştirmesi ve Şaman güçsüzleştirmesi +%10.
+- Propaganda (İbadethane Sv.5): İmam + Şaman seçilince "Propaganda" düğmesi; her çift aynı anda bir düşman askerini 6 sn'de ikna eder, sonra sıradakine geçer. İkna edilenler 200 nüfus sınırına sayılmaz.
+- Tarla / Maden / Fidanlık seçilebilir; "Kaldır" bedelin yarısını iade eder.
