@@ -163,3 +163,6 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 ## Merkez paneli (Sürüm 1.50)
 - Merkez araştırmaları kısa adlarla kart olarak, 5'i yan yana: Saldırı Menzili, Toplama Hızı, Eğitim Hızı, İnşaat Hızı, Sepet Kapasitesi. Kartta üstte ad ve seviye, altta bedel; en üst seviyedekiler soluk ✔. Diğer binaların araştırmaları da aynı kart düzeninde.
 - Merkezde tek satır: Alarm: Saklan!, Gözcü (eski Kartal), Depola, Depodan Al.
+
+## Osmanlı İbadethane, Tophane ve Ahır görselleri (Sürüm 1.51)
+- Üç binaya yeni görsel: camili İbadethane, toplu Tophane, atlı Ahır.
