@@ -156,6 +156,10 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 ## Daha dengeli bilgisayar rakip (Sürüm 1.49)
 - İlk saldırı: kolay 10 dk, normal 7 dk, zor 5 dk. Topçu/mancınık bundan sonra: kolay 15, normal 10, zor 7 dk.
 - Saldırılar rastgele aralıklarla büyük dalgalar halinde gelir (normal: 1–2,5 dk arası); aralarda 1–3 birlikle küçük akınlar köylüleri ve dış binaları hedefler. Büyük saldırıda uyarı mesajı çıkar.
-- Binalar ve surlar %50 daha dayanıklı; piyade/atlı binalara %50, okçular %30 hasar verir; kuşatma birimleri surlara %60 hasar verir.
+- Binalar ve surlar %80 daha dayanıklı; piyade/atlı binalara %50, okçular %30 hasar verir; kuşatma birimleri surlara %50 hasar verir.
 - Merkez ilk yıkıldığında oyun bitmez: keşfettiğin herhangi bir yere yeni merkez kurabilirsin. İkinci kez yıkılırsa oyun biter. Bilgisayar da aynı hakkı kullanır.
 - Haritanın çevresinde 4 karelik oynanamayan kenar şeridi görünür; kenardaki karelere parmakla rahat ulaşılır.
+
+## Merkez paneli (Sürüm 1.50)
+- Merkez araştırmaları kısa adlarla kart olarak, 5'i yan yana: Saldırı Menzili, Toplama Hızı, Eğitim Hızı, İnşaat Hızı, Sepet Kapasitesi. Kartta üstte ad ve seviye, altta bedel; en üst seviyedekiler soluk ✔. Diğer binaların araştırmaları da aynı kart düzeninde.
+- Merkezde tek satır: Alarm: Saklan!, Gözcü (eski Kartal), Depola, Depodan Al.
