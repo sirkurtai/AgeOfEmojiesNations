@@ -377,7 +377,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.42</div>
+        <div class="hint" id="verTag">Sürüm 1.43</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -430,8 +430,8 @@ const allyOf=t=>t<0?ALLY[ME]:ALLY[t];
 const alliances=()=>[...new Set(ALLY.slice(0,NP))];
 const newUP=()=>({atk_soldier:0,hp_soldier:0,atk_archer:0,hp_archer:0,atk_cavalry:0,hp_cavalry:0,atk_artillery:0,hp_artillery:0,range_archer:0,range_cavalry:0,range_artillery:0,range_tower:0,range_tc:0,wall:0,build:0,train:0,gather:0,carry:0,yield_f:0,yield_w:0,yield_s:0});
 const UPv=(t,k)=>t>=0&&UP[t]?(UP[t][k]|0):0;
-const UPK=k=>k==='horsearcher'?'cavalry':k==='catapult'?'artillery':k;                         // atlı okçu, atlı geliştirmelerini (Mızrak/Zırh) kullanır
-const RNGK={archer:'range_archer',horsearcher:'range_cavalry',artillery:'range_artillery',catapult:'range_artillery',tower:'range_tower',tc:'range_tc',house:'range_tc'};
+const UPK=k=>k==='horsearcher'?'cavalry':k==='catapult'||k==='sahi'?'artillery':k;                         // atlı okçu, atlı geliştirmelerini (Mızrak/Zırh) kullanır
+const RNGK={archer:'range_archer',horsearcher:'range_cavalry',artillery:'range_artillery',catapult:'range_artillery',sahi:'range_artillery',tower:'range_tower',tc:'range_tc',house:'range_tc'};
 let cdT=null, cdShown=null, tcPend=[true,false], winner=-1, COMBATS=[[],[],[],[],[],[],[],[]];
 let MW=56, MH=56, N=MW*MH;
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -461,8 +461,9 @@ const DEF={
   archer:{name:'Okçu',emoji:'🏹',hp:40,spd:2.4,range:4.5,atk:6,cd:1.2,t:10,cost:{f:50,w:30},trainIn:'archery'},
   cavalry:{name:'Atlı',emoji:'🏇',hp:100,spd:4,range:1.3,atk:9,cd:1,t:15,cost:{f:80,w:40},trainIn:'stable'},
   horsearcher:{name:'Atlı Okçu',emoji:'🏹',hp:65,spd:3.6,range:4,atk:5,cd:1.3,t:16,cost:{f:70,w:60},trainIn:'stable'},
-  artillery:{name:'Topçu',emoji:'💣',hp:80,spd:1.3,range:5,atk:12,bAtk:30,cd:3,t:20,cost:{f:100,w:80},trainIn:'workshop'},
-  catapult:{name:'Mancınık',emoji:'🪨',hp:90,spd:1.1,range:7,atk:9,bAtk:45,cd:4,t:24,cost:{w:150,s:60},trainIn:'workshop'},
+  artillery:{name:'Topçu',emoji:'💣',hp:80,spd:1.3,range:5,atk:12,bAtk:30,cd:3,t:20,cost:{f:100,w:80},trainIn:'workshop',minLv:2},
+  catapult:{name:'Mancınık',emoji:'🪨',hp:90,spd:1.1,range:7,atk:9,bAtk:45,cd:4,t:24,cost:{w:150,s:60},trainIn:'workshop',maxLv:1},
+  sahi:{name:'Şahi Topu',emoji:'💥',hp:170,spd:0.8,range:8,atk:20,bAtk:90,cd:5,t:36,cost:{f:250,w:200,s:200},trainIn:'workshop',minLv:4,nat:'ottoman'},
   kazan:{name:'Kudret Macunu Kazanı',emoji:'🍆',size:2,hp:300,buildT:40,cost:{w:200,s:150}},
   temple:{name:'İbadethane',emoji:'⛪',size:3,hp:350,buildT:35,cost:{w:150,s:150},req:'barracks'},
   priest:{name:'Rahip',emoji:'🙏',hp:35,spd:1.8,range:4,heal:4,hcd:1,t:22,cost:{f:150,s:60},trainIn:'temple'},
@@ -474,11 +475,16 @@ const BUILD_MENU={
   'Askeri':['barracks','archery','stable','workshop','temple'],
   'Savunma':['tower','wall','gate']
 };
-const MIL=['soldier','archer','cavalry','horsearcher','artillery','catapult'];
-const SIEGE=['artillery','catapult'];   // surları da vurabilen kuşatma birimleri
+const MIL=['soldier','archer','cavalry','horsearcher','artillery','catapult','sahi'];
+const SIEGE=['artillery','catapult','sahi'];   // surları da vurabilen kuşatma birimleri
 const SUPP=['priest','shaman'];   // destek birimleri (savaşmaz)
-const RANGED=['archer','horsearcher','artillery','catapult','tower','tc','house'];
+const RANGED=['archer','horsearcher','artillery','catapult','sahi','tower','tc','house'];
 const GARR={tc:15,tower:5,house:5};           // içine saklanabilecek işçi sayısı
+// Bina seviyeleri (üretim binaları): her seviye can +%5, üretim hızı +%5. Tophane: 1 Mancınık, 2+ Topçu, 4+ Şahi Topu
+const LV_MAX=5, LV_KINDS=PROD;
+const LV_COST=l=>({w:150*l,s:100*l,f:100*l}), LV_T=l=>25+10*l;
+const lvOf=b=>b&&b.lv||1;
+const trainable=(b,k,T)=>{const d=DEF[k], l=lvOf(b); return !!d&&d.trainIn===b.kind&&(!d.nat||d.nat===natOf(T))&&l>=(d.minLv||1)&&l<=(d.maxLv||99);};
 const HOUSE_POP=[5,25,50];                      // ev kademe kapasiteleri
 const HOUSE_UP=[{w:125},{w:1250}];              // 1. kademe: evin 5 katı, 2. kademe: bunun 10 katı
 // Araştırmalar ilgili binada, ayrı bir sırada yürür (üretimi durdurmaz). Kısa adlar.
@@ -508,7 +514,7 @@ const RESEARCH={
 const hasRes=k=>Object.values(RESEARCH).some(R=>R.at===k);
 let UP=[newUP(),newUP()];
 // Saldıran -> hedef -> hasar çarpanı. Atlı > piyade, topçu > atlı, piyade > topçu.
-const MULT={cavalry:{soldier:1.3,archer:1.3},horsearcher:{soldier:1.2},soldier:{cavalry:0.8,horsearcher:1.2,artillery:1.5},artillery:{cavalry:3.5,horsearcher:3.5},catapult:{soldier:1.3,archer:1.3},archer:{cavalry:0.9}};
+const MULT={cavalry:{soldier:1.3,archer:1.3},horsearcher:{soldier:1.2},soldier:{cavalry:0.8,horsearcher:1.2,artillery:1.5},artillery:{cavalry:3.5,horsearcher:3.5},catapult:{soldier:1.3,archer:1.3},sahi:{cavalry:2.5,horsearcher:2.5,soldier:1.3},archer:{cavalry:0.9}};
 
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 const mini=document.getElementById('mini'), mg=mini.getContext('2d');
@@ -1156,7 +1162,7 @@ function giveBuild(v,b){
   if(cur&&!cur.built&&cur!==b){(v.bq=v.bq||[]).includes(b.id)||v.bq.push(b.id); return;}
   setBuild(v,b);
 }
-const NEAR_RES=4;                               // oyuncunun işçileri yalnızca bu kadar yakındaki kaynağa kendiliğinden gider
+const NEAR_RES=6;                               // oyuncunun işçileri yalnızca bu kadar yakındaki kaynağa kendiliğinden gider
 const isHumanT=T=>!PL[T]||PL[T].kind!=='ai';
 function assignIdle(v){
   if(isHumanT(v.team)&&v.nscan>gt) return; v.nscan=gt+1;     // oyuncu işçileri saniyede bir bakar
@@ -1476,6 +1482,17 @@ function queueResearch(b,r){
   if(R0.at!==b.kind||lvl>=R0.max||researching(b.team,r)||!canPay(b.team,c)) return false;
   pay(b.team,c); (b.rq=b.rq||[]).push({kind:'research',r,t:R0.t,T:R0.t,cost:c}); return true;
 }
+function queueLevel(b){
+  const l=lvOf(b), c=LV_COST(l);
+  if(!b.built||!LV_KINDS.includes(b.kind)||l>=LV_MAX||(b.rq&&b.rq.some(x=>x.r==='lv'))||!canPay(b.team,c)) return false;
+  pay(b.team,c); (b.rq=b.rq||[]).push({kind:'research',r:'lv',t:LV_T(l),T:LV_T(l),cost:c}); return true;
+}
+function levelUp(b){
+  const l0=lvOf(b), f=(1+0.05*l0)/(1+0.05*(l0-1)); b.lv=l0+1; b.maxhp*=f; b.hp*=f;   // her seviye taban canın %5'i
+  if(b.kind==='workshop') b.q=b.q.filter(it=>{if(trainable(b,it.kind,b.team)) return true; for(const [k,v] of Object.entries(it.cost||{})) res[b.team][k]+=v; return false;});
+  tell(b.team,`⬆️ ${DEF[b.kind].name} seviye ${b.lv} oldu (can +%5, üretim +%5)${b.kind==='workshop'&&b.lv===2?' · Topçu açıldı':''}${b.kind==='workshop'&&b.lv===4&&natOf(b.team)==='ottoman'?' · Şahi Topu açıldı':''}`,3000);
+}
+const resName=r=>r==='lv'?'Seviye':RESEARCH[r].name;
 const researching=(t,r)=>E.some(b=>b.team===t&&!b.dead&&b.rq&&b.rq.some(x=>x.r===r));
 function applyResearch(t,r){
   const old=UPv(t,r); UP[t][r]=old+1;
@@ -1542,9 +1559,9 @@ function update(dt){
         }
       }
     }
-    if(b.rq&&b.rq.length){b.rq[0].t-=dt; if(b.rq[0].t<=0) applyResearch(b.team,b.rq.shift().r);}   // araştırma sırası (ayrı)
+    if(b.rq&&b.rq.length){b.rq[0].t-=dt; if(b.rq[0].t<=0){const it=b.rq.shift(); if(it.r==='lv') levelUp(b); else applyResearch(b.team,it.r);}}   // araştırma sırası (ayrı)
     if(!b.q.length) continue;
-    b.q[0].t-=dt*(b.q[0].kind==='research'?1:1+0.25*UPv(b.team,'train'));
+    b.q[0].t-=dt*(b.q[0].kind==='research'?1:(1+0.25*UPv(b.team,'train'))*(1+0.05*(lvOf(b)-1)));
     if(b.q[0].t<=0){
       const it=b.q.shift();
       if(it.kind==='research') applyResearch(b.team,it.r); else spawnUnit(b,it.kind);
@@ -1620,7 +1637,8 @@ function ai(dt,T){
   for(const bk of mine('barracks').filter(b=>b.built)) if(bk.q.length<qmax) queue(bk,'soldier');
   for(const ar of mine('archery').filter(b=>b.built)) if(ar.q.length<qmax) queue(ar,'archer');
   for(const st of mine('stable').filter(b=>b.built)) if(st.q.length<qmax) queue(st,Math.random()<0.4?'horsearcher':'cavalry');
-  const ws=bld('workshop'); if(ws&&ws.q.length<(rich?2:1)) queue(ws,Math.random()<0.35?'catapult':'artillery');
+  const ws=bld('workshop'); if(ws){ if(rich&&lvOf(ws)<(PL[T].diff==='zor'?4:2)&&!(ws.rq&&ws.rq.length)) queueLevel(ws);
+    if(ws.q.length<(rich?2:1)){const ks=['sahi','artillery','catapult'].filter(k=>trainable(ws,k,T)); if(ks.length) queue(ws,ks[0]);}}
   if(r.w>700){const h=mine('house').find(h=>h.built&&(h.up|0)<2&&canPay(T,HOUSE_UP[h.up|0])); if(h){pay(T,HOUSE_UP[h.up|0]); h.up=(h.up|0)+1;}}
   if(rich&&r.w>500&&vill.length>=16&&mine('barracks').length<2&&place('barracks',tc.x,tc.y,5)) return;
   const danger=E.some(e=>isEnemy(T,e.team)&&isMil(e)&&!e.dead&&dist(e,tc)<10);
@@ -1953,7 +1971,7 @@ function sheetCanvas(a,civ,team,h){
   return SHC[k]=c;
 }
 // Saldırıda hasarın verildiği an (olay karesi / fps). Oyun mantığı bu değerleri kullanır, görsel ayardan etkilenmez.
-const WINDUP={default:{villager:0.5,soldier:0.4,archer:0.4,cavalry:0.2,artillery:0.6},other:{villager:0.25,soldier:0.2,archer:0.25,cavalry:0.2,artillery:0.15}};
+const WINDUP={default:{villager:0.5,soldier:0.4,archer:0.4,cavalry:0.2,artillery:0.6,sahi:0.7},other:{villager:0.25,soldier:0.2,archer:0.25,cavalry:0.2,artillery:0.15,sahi:0.2}};
 const windupOf=u=>{const n=natOf(u.team), W=n==='default'?WINDUP.default:WINDUP.other; return W[u.kind]||0.2;};
 // İşçinin o an gerçekten çalışıp çalışmadığı: 1 toplama, 2 inşaat, 3 onarım
 function workOf(u){
@@ -1965,7 +1983,7 @@ function workOf(u){
   if(c.type==='repair'){const b=byId(c.id); return b&&b.built&&b.hp<b.maxhp&&rectDist(u,b)<=1.2?3:0;}
   return 0;
 }
-const UKINDS=['villager','soldier','archer','cavalry','artillery','eagle','priest','horsearcher','shaman','catapult'];
+const UKINDS=['villager','soldier','archer','cavalry','artillery','eagle','priest','horsearcher','shaman','catapult','sahi'];
 let animClock=performance.now(), animDt=0;
 function animTick(){const t=performance.now(); animDt=Math.min(0.1,(t-animClock)/1000); animClock=t;}
 // Birimin görsel durumu: ATTACK > WALK/RUN > WORK/GATHER/BUILD/REPAIR > IDLE
@@ -2055,19 +2073,19 @@ function drawProcUnit(e,sn,sx,by,size){
   e._ph=(e._ph||0)+animDt*8*(st==='walk'||st==='run'?Math.max(0.5,Math.min(1.7,(e._spd||nominal)/nominal)):1);
   g.save(); g.translate(sx,by);
   const f=e._fl?-1:1;
-  if((st==='walk'||st==='run')&&e.kind!=='artillery'){const p=e._ph*Math.PI/2; g.translate(0,-Math.abs(Math.sin(p))*size*0.07); g.rotate(Math.sin(p)*0.05);}
+  if((st==='walk'||st==='run')&&!(e.kind==='artillery'||e.kind==='sahi')){const p=e._ph*Math.PI/2; g.translate(0,-Math.abs(Math.sin(p))*size*0.07); g.rotate(Math.sin(p)*0.05);}
   else if(st==='attack'){
-    if(e.kind==='artillery'){const w=windupOf(e); if(t>w) g.translate(-f*Math.exp(-(t-w)*8)*size*0.12,0);}
+    if((e.kind==='artillery'||e.kind==='sahi')){const w=windupOf(e); if(t>w) g.translate(-f*Math.exp(-(t-w)*8)*size*0.12,0);}
     else if(e.kind==='archer'){const w=windupOf(e); g.scale(1,1-0.04*Math.sin(Math.min(1,t/w)*Math.PI));}
     else {const w=windupOf(e), k=t<w?-0.3*t/w:Math.max(0,1-(t-w)/0.25); g.translate(f*k*size*0.15,0); g.rotate(f*k*0.12);}
   }
   else if(st!=='idle'){const p=Math.sin(e._ph*Math.PI/4); g.rotate(f*p*0.08); g.translate(0,Math.max(0,p)*size*0.03);}
-  else if(q>=3&&e.kind!=='artillery') g.scale(1,1+Math.sin(animClock/600+e.id)*0.015);
+  else if(q>=3&&!(e.kind==='artillery'||e.kind==='sahi')) g.scale(1,1+Math.sin(animClock/600+e.id)*0.015);
   const V=vehicleOf(e);
   if(!(V&&drawVehicle(e,V,0,0,size,!!e._fl))) drawSpr(sn,e.team,0,0,size,!!e._fl);
   g.restore();
   // top ateşi: namlu ağzında alev ve duman
-  if(e.kind==='artillery'&&st==='attack'&&q>=2){const w=windupOf(e), d=t-w; if(d>0&&d<0.7){const mx=sx+f*size*0.45, my=by-size*0.42;
+  if((e.kind==='artillery'||e.kind==='sahi')&&st==='attack'&&q>=2){const w=windupOf(e), d=t-w; if(d>0&&d<0.7){const mx=sx+f*size*0.45, my=by-size*0.42;
     if(d<0.12){g.fillStyle='rgba(255,210,90,.9)'; g.beginPath(); g.arc(mx,my,size*0.12,0,7); g.fill();}
     g.fillStyle=`rgba(200,200,200,${0.6*(1-d/0.7)})`; for(let i=0;i<3;i++){g.beginPath(); g.arc(mx+f*(i*size*0.07+d*size*0.3),my-d*size*0.4-i*3,size*(0.07+d*0.2),0,7); g.fill();}}}
 }
@@ -2248,9 +2266,9 @@ function drawEnt0(e){
       const H=r*(e.kind==='horsearcher'?3.3:3.0), W=H*xi.naturalWidth/xi.naturalHeight, bob=mv?Math.abs(Math.sin(performance.now()/110+e.id))*r*0.18:0, by=sy+r*0.95-bob;
       g.save(); g.translate(sx,by); if(e._xf) g.scale(-1,1); g.drawImage(xi,-W/2,-H,W,H); g.restore();
     } else {
-    let sn=e.kind==='horsearcher'?'cavalry':e.kind==='shaman'?'priest':e.kind==='catapult'?'artillery':e.kind;
+    let sn=e.kind==='horsearcher'?'cavalry':e.kind==='shaman'?'priest':e.kind==='catapult'||e.kind==='sahi'?'artillery':e.kind;
     if(sn==='villager'&&natOf(e.team)==='default'){const c=e.cmd, t=e.carry>0?e.ct:(c&&c.type==='gather'?c.kind:null); if(t) sn=t==='w'?'v_wood':t==='s'?'v_stone':'v_food';}
-    const size=r*(e.kind==='cavalry'||e.kind==='horsearcher'||SIEGE.includes(e.kind)?3.0:2.8);
+    const size=r*(e.kind==='sahi'?3.8:e.kind==='cavalry'||e.kind==='horsearcher'||SIEGE.includes(e.kind)?3.0:2.8);
     if(AQ()===0) drawSpr(sn,e.team,sx,sy+r*1.0,size,!!e._fl);
     else if(!drawAnimUnit(e,sn,sx,sy+r*1.0,size)) drawProcUnit(e,sn,sx,sy+r*1.0,size);
     }
@@ -2617,8 +2635,8 @@ function exec(T,c){
     }
     case 'place': doPlace(T,c); break;
     case 'deploy': if(tcPend[T]&&validTC(T,c)) deployTC(T,c.tx,c.ty); break;
-    case 'queue': if(b&&b.built&&DEF[c.kind]&&DEF[c.kind].trainIn===b.kind&&(!DEF[c.kind].nat||DEF[c.kind].nat===natOf(T))&&!queue(b,c.kind)) tell(T,'Kaynak veya nüfus yetersiz'); break;
-    case 'rush': if(b&&b.built&&DEF[c.kind]&&DEF[c.kind].trainIn===b.kind&&(!DEF[c.kind].nat||DEF[c.kind].nat===natOf(T))&&rush(b,c.kind)) tell(T,`${DEF[c.kind].name} hemen hazır`); break;
+    case 'queue': if(b&&b.built&&trainable(b,c.kind,T)&&!queue(b,c.kind)) tell(T,'Kaynak veya nüfus yetersiz'); break;
+    case 'rush': if(b&&b.built&&trainable(b,c.kind,T)&&rush(b,c.kind)) tell(T,`${DEF[c.kind].name} hemen hazır`); break;
     case 'cancel': if(b) cancelQueue(b,c.kind); break;
     case 'clearq': if(b) while(b.q.length) cancelQueue(b,b.q[b.q.length-1].kind); break;
     case 'rally': if(b){b.rally=c.x==null?null:{x:c.x,y:c.y}; b.rc=0;} break;
@@ -2635,6 +2653,7 @@ function exec(T,c){
       tell(T,`📥 ${n}🍆 depoya kondu`,2000); break;}
     case 'kwith': {const n=Math.max(0,Math.min(500,c.n|0)); res[T].k=(res[T].k||0)+n; if(n) tell(T,`📤 ${n}🍆 depodan alındı`,2000); break;}
     case 'gatelock': if(b&&b.kind==='gate'){b.lock=!!c.lock; buildBlocked(); tell(T,b.lock?'🔒 Kapı kilitlendi: kimse geçemez':'🔓 Kapı açıldı: dostlar geçebilir');} break;
+    case 'lvup': if(b&&b.team===T&&!queueLevel(b)) tell(T,'Kaynak yetersiz'); break;
     case 'research': if(b&&b.built&&RESEARCH[c.r]&&RESEARCH[c.r].at===b.kind&&!queueResearch(b,c.r)) tell(T,'Kaynak yetersiz'); break;
     case 'cancelr': if(b&&b.rq&&b.rq.length){const it=b.rq.pop(); for(const [k,v] of Object.entries(it.cost)) res[T][k]+=v;} break;
     case 'houseup': if(b&&b.kind==='house'&&b.built){const lv=b.up|0; if(lv<2&&canPay(T,HOUSE_UP[lv])){pay(T,HOUSE_UP[lv]); b.up=lv+1; tell(T,`Ev ${lv+1}. kademeye yükseltildi: kapasite ${HOUSE_POP[lv+1]}`);}} break;
@@ -2660,7 +2679,7 @@ function exec(T,c){
 
 let pkey='';
 function buildPanel(force){
-  const key=[sel.map(e=>e.id+'/'+(e.q?e.q.length:'')+'/'+(e.built?1:0)+'/'+(e.rally?1:0)+'/'+(e.prog&&!e.built?Math.round(e.prog*100):'')+'/'+gcount(e)+(e.up?'u'+e.up:'')+(isB(e)&&e.hp<e.maxhp?'d'+Math.round(e.hp/e.maxhp*20):'')+(e.q&&e.q[0]&&e.q[0].kind==='research'?Math.round(e.q[0].t):'')).join(','),E.some(x=>x.kind==='eagle'&&x.team===ME),E.reduce((a,x)=>a+(x.team===ME?gcount(x):0),0),placing,!!wallStart,ghost?ghost.tx+','+ghost.ty:'',menuTab,settingRally?settingRally.id:'',over,performance.now()<surrenderAsk,defeated[ME],tcPend[ME],tcSpot?tcSpot.tx+','+tcSpot.ty:'',res[ME].f,res[ME].w,res[ME].s,popUsed(ME),popCap(ME)].join('|');
+  const key=[sel.map(e=>e.id+'/'+(e.q?e.q.length:'')+'/'+(e.built?1:0)+'/'+(e.rally?1:0)+'/'+(e.prog&&!e.built?Math.round(e.prog*100):'')+'/'+gcount(e)+(e.up?'u'+e.up:'')+(e.lv?'l'+e.lv:'')+(isB(e)&&e.hp<e.maxhp?'d'+Math.round(e.hp/e.maxhp*20):'')+(e.q&&e.q[0]&&e.q[0].kind==='research'?Math.round(e.q[0].t):'')).join(','),E.some(x=>x.kind==='eagle'&&x.team===ME),E.reduce((a,x)=>a+(x.team===ME?gcount(x):0),0),placing,!!wallStart,ghost?ghost.tx+','+ghost.ty:'',menuTab,settingRally?settingRally.id:'',over,performance.now()<surrenderAsk,defeated[ME],tcPend[ME],tcSpot?tcSpot.tx+','+tcSpot.ty:'',res[ME].f,res[ME].w,res[ME].s,popUsed(ME),popCap(ME)].join('|');
   if(!force&&(key===pkey||panelTouch)) return;
   pkey=key;
   const items=[];
@@ -2733,6 +2752,7 @@ function reconcilePanel(items){
     if(el._lab!==it.label){
       el._lab=it.label; const c=it.b?compactLabel(it.label):null;
       el.classList.toggle('ic',!!c); el.classList.toggle('back',it.label==='← Geri'); el.title=c?it.label:'';
+      if(c&&c.n==='sahi'){c.nm=c.nm||DEF.sahi.name; c.n='artillery';}   // Şahi Topu: topçu görseli
       if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; el.appendChild(nm);
@@ -2849,7 +2869,7 @@ function panelItems(btn,info,btnTail){
     }
     if(b.built&&hasRes(b.kind)&&(menuTab==='res'||!PROD.includes(b.kind))){
       const cur=b.rq&&b.rq[0];
-      if(cur) info(`⚗️ ${RESEARCH[cur.r].name} %${Math.round((1-cur.t/cur.T)*100)}${b.rq.length>1?' · sırada '+(b.rq.length-1):''}`);
+      if(cur) info(`⚗️ ${resName(cur.r)} %${Math.round((1-cur.t/cur.T)*100)}${b.rq.length>1?' · sırada '+(b.rq.length-1):''}`);
       const done=[];
       for(const [r,R0] of Object.entries(RESEARCH)){
         if(R0.at!==b.kind) continue;
@@ -2867,12 +2887,15 @@ function panelItems(btn,info,btnTail){
       info(b.q.length?`Sırada ${b.q.length}: ${b.q.slice(0,4).map(x=>DEF[x.kind].name).join(', ')}${b.q.length>4?'…':''}`:'Üretim boşta');
       const qc={}; for(const it of b.q) qc[it.kind]=(qc[it.kind]||0)+1;
       // Sıra düğmeleri her zaman yerinde (boşken soluk): panelin şekli değişmesin
-      for(const k of Object.keys(DEF).filter(k=>DEF[k].trainIn===b.kind&&(!DEF[k].nat||DEF[k].nat===natOf(ME)))) btnTail(`➖ ${DEF[k].name} (${qc[k]||0})`,()=>A({t:'cancel',kind:k}),(qc[k]||0)>0);
+      for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))) btnTail(`➖ ${DEF[k].name} (${qc[k]||0})`,()=>A({t:'cancel',kind:k}),(qc[k]||0)>0);
       btnTail('✖ Sırayı temizle',()=>A({t:'clearq'}),b.q.length>0);
-      for(const k of Object.keys(DEF).filter(k=>DEF[k].trainIn===b.kind&&(!DEF[k].nat||DEF[k].nat===natOf(ME)))){
+      for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))){
         btn(`${DEF[k].emoji} ${DEF[k].name} ${costText(DEF[k].cost)}`,()=>A({t:'queue',kind:k}),canPay(ME,DEF[k].cost)&&popUsed(ME)<popCap(ME));
         btn(`⚡ Hızlı ${DEF[k].name} ${costText(rushCost(k))}`,()=>A({t:'rush',kind:k}),canPay(ME,rushCost(k))&&popUsed(ME)<popCap(ME));
       }
+      {const l=lvOf(b), up=b.rq&&b.rq.find(x=>x.r==='lv');
+       if(l<LV_MAX) btn(`⬆️ Seviye ${l+1}${up?' ⏳':''} ${costText(LV_COST(l))}`,()=>A({t:'lvup'}),!up&&canPay(ME,LV_COST(l)));
+       info(`Seviye ${l}/${LV_MAX} · can +%${(l-1)*5} · üretim +%${(l-1)*5}`+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':natOf(ME)==='ottoman'&&l<4?' · Sv.4: Şahi Topu':''):''));}
       btn('🚩 Toplanma noktası',()=>{settingRally=b; buildPanel(true);});
       btnTail('Noktayı kaldır',()=>{A({t:'rally',x:null}); b.rally=null;},!!b.rally);
     }
@@ -2993,6 +3016,7 @@ function snapFor(g){
     if(isB(e)){
       o.b=e.built?1:0; if(!e.built) o.p=Math.round(e.prog*1000)/1000;
       if(e.q.length&&e.team===p) o.q=e.q.map(q=>[q.kind,Math.round(q.t*10)/10,q.T,q.r||0]);
+      if(e.lv>1) o.lv=e.lv;
       if(e.rq&&e.rq.length&&e.team===p) o.rq=e.rq.map(q=>[q.r,Math.round(q.t*10)/10,q.T]);
       const gn=gcount(e); if(gn) o.g=gn;
       if(e.up) o.u=e.up;
@@ -3040,7 +3064,7 @@ function applySnap(s){
     e.amt=o.a;
     e.built=!!o.b; e.prog=o.p==null?1:o.p;
     e.q=(o.q||[]).map(([kind,t,T,r])=>({kind,t,T,r:r||undefined})); e.rq=(o.rq||[]).map(([r,t,T])=>({kind:'research',r,t,T}));
-    e.garrN=o.g|0; e.up=o.u|0;
+    e.garrN=o.g|0; e.up=o.u|0; e.lv=o.lv||1;
     if(e.team===ME) e.rally=o.r?{x:o.r[0],y:o.r[1]}:null;
     e.carry=o.c|0; e.ct=o.ct||'f'; e.wkn=o.wn|0;
     e.cmd=o.cm?{type:o.cm[0],id:o.cm[1]}:null;

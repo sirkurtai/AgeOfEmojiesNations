@@ -134,3 +134,9 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - Topçu gibi surları vurabilir; Topçu geliştirmelerini (saldırı/can/menzil) paylaşır.
 - Osmanlı'da animasyonlu sprite: bekleme, yürüme, kol atış animasyonu (9 kare) ve parçalanarak yıkılma (3 kare). Diğer milletler mevcut kuşatma çizimini kullanır.
 - Yapay zekâ da zaman zaman mancınık üretir.
+
+## Bina seviyeleri ve Tophane (Sürüm 1.43)
+- Üretim binaları (Merkez, Kışla, Okmeydanı, Ahır, Tophane, İbadethane) 5 seviyeye kadar yükseltilebilir (panelde ⬆️ Seviye). Yükseltme araştırma sırasında yürür, üretimi durdurmaz.
+- Her seviye: bina canı +%5, birim üretim hızı +%5 (taban değere göre).
+- Tophane: Seviye 1'de yalnızca Mancınık; Seviye 2'den itibaren Topçu (Mancınık menüden kalkar, sıradakiler iade edilir); Seviye 4'te Osmanlı için 💥 Şahi Topu (Fatih'in topları: menzil 8, binalara 90 hasar, yavaş).
+- Köylülerin kendiliğinden kaynağa gitme mesafesi 4 → 6 kare.
