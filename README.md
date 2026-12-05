@@ -145,3 +145,6 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - "Boştaki işçiler" ve "Tüm ordu" düğmeleri seçim panellerinden kaldırıldı; yalnızca alttaki **Birlikler** menüsünün alt menüsünde (Ordu, Boştakiler, kayıtlı gruplar).
 - Osmanlı Okmeydanı'nın kendi görseli (diğer milletler kışla görselini kullanmaya devam eder).
 - Osmanlı köy evi: 1., 2. ve 3. kademe için yeni görseller.
+
+## Şahi Topu animasyonu (Sürüm 1.45)
+- Osmanlı Şahi Topu kendi görseliyle çiziliyor: bekleme (2 kare), yürürken tekerlek sarsıntısı, ateşleme (namlu alevi, gülle, duman — 5 kare) ve yıkıldığında alevler içinde enkaz.

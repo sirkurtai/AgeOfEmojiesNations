@@ -377,7 +377,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.44</div>
+        <div class="hint" id="verTag">Sürüm 1.45</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1767,7 +1767,8 @@ function drawSpr(n,team,cx,by,px,flip){
 // Millete özel tek görselli birimler (sağa bakar)
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
-const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}}}};
+const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
+  sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}}}}};
 for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im;}
 const xanim=(team,k)=>{const n=team>=0?natOf(team):'default', a=XANIM[n]&&XANIM[n][k]; return a&&a.img.complete&&a.img.naturalWidth?a:null;};
 function drawXAnim(A,key,fi,sx,by,r,flip){const a=A.anims[key]||A.anims.idle, H=r*A.h, W=H*A.fw/A.fh, f=Math.max(0,Math.min(a.n-1,fi));
@@ -2261,7 +2262,8 @@ function drawEnt0(e){
     if(xa){                                                  // çok kareli animasyon (ör. Osmanlı mancınığı)
       const {st,t}=animState(e), key=st==='attack'?'attack':(st==='walk'||st==='run')?'walk':'idle', a=xa.anims[key];
       const fi=key==='attack'?Math.floor(t/1.0*a.n):Math.floor(performance.now()/1000*(a.fps||6)+e.id)%a.n;
-      drawXAnim(xa,key,fi,sx,sy+r*0.95,r,!!e._fl);
+      const bob=key==='walk'&&a.n===1?Math.abs(Math.sin(performance.now()/130+e.id))*r*0.12:0;   // tek kareli yürüyüş: tekerlek sarsıntısı
+      drawXAnim(xa,key,fi,sx,sy+r*0.95-bob,r,!!e._fl);
     } else if(xi){                                                  // tek görsel: yürürken hafif zıplama, yöne göre aynalama
       if(e._lx2!==undefined){const dx=e.x-e._lx2; if(dx>0.003) e._xf=false; else if(dx<-0.003) e._xf=true;} const mv=e._lx2!==undefined&&Math.hypot(e.x-e._lx2,e.y-(e._ly2||e.y))>0.002; e._lx2=e.x; e._ly2=e.y;
       const H=r*(e.kind==='horsearcher'?3.3:3.0), W=H*xi.naturalWidth/xi.naturalHeight, bob=mv?Math.abs(Math.sin(performance.now()/110+e.id))*r*0.18:0, by=sy+r*0.95-bob;
@@ -2753,7 +2755,7 @@ function reconcilePanel(items){
     if(el._lab!==it.label){
       el._lab=it.label; const c=it.b?compactLabel(it.label):null;
       el.classList.toggle('ic',!!c); el.classList.toggle('back',it.label==='← Geri'); el.title=c?it.label:'';
-      if(c&&c.n==='sahi'){c.nm=c.nm||DEF.sahi.name; c.n='artillery';}   // Şahi Topu: topçu görseli
+      if(c&&c.n==='sahi'&&!xanim(ME,'sahi')){c.nm=c.nm||DEF.sahi.name; c.n='artillery';}   // Şahi Topu: topçu görseli
       if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; el.appendChild(nm);
