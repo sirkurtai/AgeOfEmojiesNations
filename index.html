@@ -381,7 +381,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.55</div>
+        <div class="hint" id="verTag">Sürüm 1.56</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1803,7 +1803,9 @@ function drawSpr(n,team,cx,by,px,flip){
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
 const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
-  priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:104,h:3.73,n:8,rows:{N:0,NE:1,E:2,SE:3,S:4},hrows:{N:5,NE:6,E:7,SE:8,S:9},hn:7,irows:{N:10,NE:11,E:12,SE:13,S:14},anims:{}},   // yürüyüş 8, iyileştirme 7, bekleme 8 kare   // İmam: 4 yön × 8 kare yürüyüş + 4 yön × 8 kare iyileştirme (bekleme = iyileştirmenin ilk karesi); diğer yönler aynalanır
+  // Yön satırlı setler: her set 5 satır (K, KD, D, GD, G) × 8 kare; batı tarafı aynalanır. death: tek satır, doğuya bakar
+  priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:104,h:3.73,n:8,sets:{walk:{r:0,fps:10},heal:{r:5,n:7,fps:8},idle:{r:10,fps:5}},death:{r:15,n:8},anims:{}},
+  villager:{src:'assets/sprites/ottoman/extra/villager.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},gw:{r:10,fps:10},gs:{r:15,fps:10},gf:{r:20,fps:10},build:{r:25,fps:10},cw:{r:30,fps:10},cs:{r:35,fps:10},cf:{r:40,fps:10}},death:{r:45,n:8},anims:{}},
   sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}},
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
 for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im; if(a.dirs){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}
@@ -1819,7 +1821,7 @@ function scrDir(e,walk){            // ekran yönü (0 Doğu, 1 Güneydoğu … 
 function drawXAnim(A,key,fi,sx,by,r,flip){const a=A.anims[key]||A.anims.idle, H=r*A.h, W=H*A.fw/A.fh, f=Math.max(0,Math.min(a.n-1,fi));
   g.save(); g.translate(sx,by); if(flip) g.scale(-1,1); g.drawImage(A.img,(a.x0+f)*A.fw,0,A.fw,A.fh,-W/2,-H,W,H); g.restore();}
 const ximg=(team,k)=>{const im=XIMG[natOf(team)+'|'+k]; return im&&im.complete&&im.naturalWidth?im:null;};
-function sprURL(n,team,px){{const xi=ximg(team,n); if(xi) return xi.src; const xa=xanim(team,n); if(xa){const k='xa|'+n+'|'+team; if(!SPU[k]){const c=document.createElement('canvas'), ry=xa.rows?xa.rows.S*xa.fh:0; c.width=xa.fw; c.height=xa.fh; c.getContext('2d').drawImage(xa.img,0,ry,xa.fw,xa.fh,0,0,xa.fw,xa.fh); SPU[k]=c.toDataURL();} return SPU[k];}}const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
+function sprURL(n,team,px){{const xi=ximg(team,n); if(xi) return xi.src; const xa=xanim(team,n); if(xa){const k='xa|'+n+'|'+team; if(!SPU[k]){const c=document.createElement('canvas'), ry=xa.sets?((xa.sets.idle||xa.sets.walk).r+4)*xa.fh:0; c.width=xa.fw; c.height=xa.fh; c.getContext('2d').drawImage(xa.img,0,ry,xa.fw,xa.fh,0,0,xa.fw,xa.fh); SPU[k]=c.toDataURL();} return SPU[k];}}const k=n+'|'+team+'|'+px; if(SPU[k]) return SPU[k]; if(!atlasOK) return ''; return SPU[k]=sprC(n,team,px).toDataURL();}
 // --- Surlar: otomatik bağlantılı duvar ve kapı parçaları (walls/*.png) -----------------------------
 // Bit değerleri: doğu 1, batı 2, güney 4, kuzey 8. Maske yalnızca komşuluk değişince hesaplanır.
 const WALL_OX=-0.22, WALL_OY=-182/128, WALL_W=1.30, WALL_H=320/128;   // parça tuvalinin karoya göre konumu (karo birimi)
@@ -2140,7 +2142,9 @@ function drawProcUnit(e,sn,sx,by,size){
 function drawDeath(f){
   const kind=UKINDS[Math.floor(f.ang/16)], team=Math.floor(f.ang%16), flip=f.ang%1>0.25;
   if(!kind) return;
-  {const xa=xanim(team,kind); if(xa&&xa.anims.death){const p=Math.min(1,f.t/f.T), d=xa.anims.death; g.globalAlpha=p>0.8?(1-p)*5:1; drawXAnim(xa,'death',Math.floor(p*1.6*d.n),SX(f.x),SY(f.y)+radiusOf(kind)*0.95,radiusOf(kind),flip); g.globalAlpha=1; return;}}
+  {const xa=xanim(team,kind); if(xa&&xa.death){const p=Math.min(1,f.t/f.T), D=xa.death, R=radiusOf(kind), H=R*xa.h, W=H*xa.fw/xa.fh, fi=Math.min(D.n-1,Math.floor(p*1.5*D.n));
+      g.globalAlpha=p>0.8?(1-p)*5:1; g.save(); g.translate(SX(f.x),SY(f.y)+R*0.95+H*(xa.yo||0)); if(flip) g.scale(-1,1); g.drawImage(xa.img,fi*xa.fw,D.r*xa.fh,xa.fw,xa.fh,-W/2,-H,W,H); g.restore(); g.globalAlpha=1; return;}
+    if(xa&&xa.anims.death){const p=Math.min(1,f.t/f.T), d=xa.anims.death; g.globalAlpha=p>0.8?(1-p)*5:1; drawXAnim(xa,'death',Math.floor(p*1.6*d.n),SX(f.x),SY(f.y)+radiusOf(kind)*0.95,radiusOf(kind),flip); g.globalAlpha=1; return;}}
   const p=Math.min(1,f.t/f.T), sx=SX(f.x), sy=SY(f.y), r=radiusOf(kind), size=r*(kind==='cavalry'||kind==='artillery'?3.0:2.8);
   const U=unitAnims(natOf(team),kind), a=U&&U.anims.death;
   if(a&&a.frameCount>1){
@@ -2304,11 +2308,14 @@ function drawEnt0(e){
     g.fillStyle=col; g.globalAlpha=0.9; g.beginPath(); g.ellipse(sx,sy+r*0.75,r*0.95,r*0.42,0,0,Math.PI*2); g.fill();
     g.globalAlpha=1; g.strokeStyle='rgba(0,0,0,.45)'; g.lineWidth=1; g.stroke();
     const xi=ximg(e.team,e.kind), xa=xanim(e.team,e.kind);
-    if(xa&&xa.rows){                                        // yön satırlı yürüyüş (ör. Osmanlı İmamı): K, KD, D, G satırları; batı tarafı aynalanır
-      const {st}=animState(e), walk=st==='walk'||st==='run', heal=st==='heal'&&!!xa.hrows, sd=scrDir(e,walk);
-      const nm=['E',xa.rows.SE!=null?'SE':'E','S',xa.rows.SE!=null?'SE':'S','E','NE','N','NE'][sd], flip=sd>=3&&sd<=5, idle=!walk&&!heal&&!!xa.irows, row=heal?xa.hrows[nm]:idle?xa.irows[nm]:xa.rows[nm];
-      const tt=performance.now()/1000, fi=walk?Math.floor(tt*10+e.id)%xa.n:heal?Math.floor(tt*8+e.id)%(xa.hn||xa.n):idle?Math.floor(tt*5+e.id)%xa.n:0, H=r*xa.h, W=H*xa.fw/xa.fh;
-      g.save(); g.translate(sx,sy+r*0.95); if(flip) g.scale(-1,1); g.drawImage(xa.img,fi*xa.fw,row*xa.fh,xa.fw,xa.fh,-W/2,-H,W,H); g.restore();
+    if(xa&&xa.sets){                                        // yön satırlı setler (Osmanlı İmamı ve Köylüsü)
+      const {st}=animState(e), walk=st==='walk'||st==='run', sd=scrDir(e,walk), S=xa.sets;
+      let key=walk?'walk':st==='heal'?'heal':st==='gather'?'g'+((e.cmd&&e.cmd.type==='gather'&&e.cmd.kind)||e.ct||'f'):(st==='build'||st==='repair')?'build':'idle';
+      if(walk&&e.carry>0&&S['c'+e.ct]) key='c'+e.ct;
+      const A=S[key]||(walk?S.walk:S.idle||S.walk);
+      const dof={N:0,NE:1,E:2,SE:3,S:4}, nm=['E','SE','S','SE','E','NE','N','NE'][sd], flip=sd>=3&&sd<=5, row=A.r+dof[nm];
+      const fi=Math.floor(performance.now()/1000*(A.fps||8)+e.id)%(A.n||xa.n), H=r*xa.h, W=H*xa.fw/xa.fh;
+      g.save(); g.translate(sx,sy+r*0.95+H*(xa.yo||0)); if(flip) g.scale(-1,1); g.drawImage(xa.img,fi*xa.fw,row*xa.fh,xa.fw,xa.fh,-W/2,-H,W,H); g.restore();
     } else if(xa){                                                  // çok kareli animasyon (ör. Osmanlı mancınığı)
       const {st,t}=animState(e), key=st==='attack'?'attack':(st==='walk'||st==='run')?'walk':'idle', a=xa.anims[key];
       const fi=key==='attack'?Math.floor(t/1.0*a.n):Math.floor(performance.now()/1000*(a.fps||6)+e.id)%a.n;
@@ -2348,7 +2355,7 @@ function drawEnt0(e){
   g.fillStyle=col; g.globalAlpha=0.85; g.beginPath(); g.arc(sx,sy,r,0,Math.PI*2); g.fill(); g.globalAlpha=1;
   drawEmo(DEF[e.kind].emoji,sx,sy,r*1.8);
   }
-  if(e.carry>0) drawEmo(ICON[e.ct],sx+r*0.8,sy-r*0.8,13);
+  if(e.carry>0&&!(xanim(e.team,e.kind)||{}).sets) drawEmo(ICON[e.ct],sx+r*0.8,sy-r*0.8,13);   // yük çizimde görünüyorsa simge gerekmez
   if(atlasOK&&e.kind==='horsearcher'&&!ximg(e.team,e.kind)) drawEmo('🏹',sx+r*0.95,sy-r*0.2,14);
   if(atlasOK&&e.kind==='shaman'&&!ximg(e.team,e.kind)){g.globalAlpha=0.35; g.fillStyle='#8e44ad'; g.beginPath(); g.arc(sx,sy-r*0.6,r*1.1,0,7); g.fill(); g.globalAlpha=1; drawEmo('🧿',sx+r*0.9,sy-r*0.9,13);}
   if(e.wkn>0){const a=0.25+0.08*e.wkn; g.strokeStyle=`rgba(155,60,220,${a+0.3})`; g.lineWidth=2; g.beginPath(); g.ellipse(sx,sy+r*0.7,r*1.15,r*0.5,0,0,7); g.stroke(); drawEmo('🌀',sx-r*0.95,sy-r*1.0,11); g.fillStyle='#e0b0ff'; g.font='bold 10px sans-serif'; g.textAlign='center'; g.fillText('-'+(e.wkn*10)+'%',sx,sy-r-12);}

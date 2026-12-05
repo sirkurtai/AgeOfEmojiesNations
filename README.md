@@ -172,3 +172,8 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 1.53: İyileştirirken 8 karelik dua/ışık animasyonu (4 yön + aynalama); beklerken iyileştirme setinin sakin ilk karesi.
 - 1.54: Yeni İmam görünüşü; 5 yönlü (K, KD, D, GD, G) 8 karelik yürüyüş, bekleme yürüyüşün ilk karesi. İyileştirme kareleri şimdilik eski set.
 - 1.55: Yeni İmam iyileştirme (5 yön × 7 kare, altın ışık halkası) ve bekleme (5 yön × 8 kare) animasyonları.
+
+## Osmanlı Köylüsü animasyonları (Sürüm 1.56)
+- 9 hareket seti × 5 yön (K, KD, D, GD, G; batı tarafı aynalanır) × 8 kare: bekleme, yürüme, odun kesme (balta), taş kırma (kazma), yiyecek toplama (orak), inşaat/onarım (çekiç), odun/taş/yiyecek taşıma. Ölüm 8 kare.
+- Taşınan yük artık çizimde görünür (simge kalktı).
+- İmam ölüm animasyonu (8 kare).
