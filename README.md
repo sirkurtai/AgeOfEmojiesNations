@@ -177,3 +177,6 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 9 hareket seti × 5 yön (K, KD, D, GD, G; batı tarafı aynalanır) × 8 kare: bekleme, yürüme, odun kesme (balta), taş kırma (kazma), yiyecek toplama (orak), inşaat/onarım (çekiç), odun/taş/yiyecek taşıma. Ölüm 8 kare.
 - Taşınan yük artık çizimde görünür (simge kalktı).
 - İmam ölüm animasyonu (8 kare).
+
+## Osmanlı Şamanı animasyonları (Sürüm 1.57)
+- Yürüme, bekleme ve güçsüzleştirme (mor büyü halkası): 5 yön × 8 kare, batı tarafı aynalanır. Ölüm 8 kare.

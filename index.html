@@ -381,7 +381,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.56</div>
+        <div class="hint" id="verTag">Sürüm 1.57</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1805,6 +1805,7 @@ for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m))
 const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
   // Yön satırlı setler: her set 5 satır (K, KD, D, GD, G) × 8 kare; batı tarafı aynalanır. death: tek satır, doğuya bakar
   priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:104,h:3.73,n:8,sets:{walk:{r:0,fps:10},heal:{r:5,n:7,fps:8},idle:{r:10,fps:5}},death:{r:15,n:8},anims:{}},
+  shaman:{src:'assets/sprites/ottoman/extra/shaman_anim.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,sets:{walk:{r:0,fps:10},idle:{r:5,fps:5},heal:{r:10,fps:7}},death:{r:15,n:8},anims:{}},   // güçsüzleştirme = 'heal' durumu
   villager:{src:'assets/sprites/ottoman/extra/villager.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},gw:{r:10,fps:10},gs:{r:15,fps:10},gf:{r:20,fps:10},build:{r:25,fps:10},cw:{r:30,fps:10},cs:{r:35,fps:10},cf:{r:40,fps:10}},death:{r:45,n:8},anims:{}},
   sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}},
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
