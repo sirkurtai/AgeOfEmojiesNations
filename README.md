@@ -180,3 +180,10 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 
 ## Osmanlı Şamanı animasyonları (Sürüm 1.57)
 - Yürüme, bekleme ve güçsüzleştirme (mor büyü halkası): 5 yön × 8 kare, batı tarafı aynalanır. Ölüm 8 kare.
+
+## Sade menüler (Sürüm 1.58)
+- Panel en fazla ekranın üçte biri (dikey telefon); bütün düğmeler eşit boyutlu kutucuk, bilgiler tek satırda.
+- Bırak / Geri / Grupla küçük simge düğmeler; boş sıra düğmeleri (Çıkar, Temizle, Nokta sil) yalnızca işe yaradığında görünür.
+- PES ET merkez panelinden Ayarlar'a taşındı (iki kez dokunarak).
+- Köylü menüsünde Ev, Ekonomi/Askeri/Savunma ile aynı sırada; Ekonomi simgesi değirmen.
+- Şaman güçsüzleştirme karelerindeki duman geri getirildi.

@@ -180,6 +180,18 @@ body.notxt #nav button span{display:none}
 #panel button.ic small:empty{display:none}
 #panel button.ic .nm{font-size:calc(clamp(11px,1.6vw,17px) - 1px);font-weight:800;line-height:1.1;max-width:92px;text-align:center}
 #panel button.ic .nm:empty{display:none}
+/* 1.58 sade panel: eşit kutucuklar, tek bilgi satırı, kısa yükseklik */
+#panel{max-height:34vh!important}
+#panel .info{font-size:12px!important;line-height:1.25;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel button.ic{width:64px;min-width:0!important;height:72px;padding:3px 2px!important}
+#panel button.ic img.bi{width:30px!important;height:30px!important}
+#panel button.ic b{font-size:24px!important;line-height:30px!important;height:30px!important}
+#panel button.ic .nm{font-size:10.5px!important;white-space:normal;max-width:62px;line-height:1.05;min-height:22px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#panel button.ic small{font-size:10px!important}
+#panel button.ic.ctl{width:44px;height:44px;align-self:center;opacity:.85}
+#panel button.ic.ctl .nm{display:none}
+#panel button.ic.ctl small{display:none}
+@media (orientation:landscape){#panel{max-height:46vh!important}}
 #panel button.ic.rc{width:68px;min-width:0!important;padding:3px 2px 4px!important}       /* araştırma kartı: 5 tanesi yan yana sığar */
 #panel button.ic.rc .nm{font-size:10.5px;white-space:normal;max-width:64px;line-height:1.05;min-height:22px;display:flex;align-items:center;justify-content:center}
 #panel button.ic.rc b{font-size:22px;line-height:28px;height:28px}
@@ -305,7 +317,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
       <button data-tab="ctl">🎮<span>Kontroller</span></button>
       <button data-tab="mp">👥<span>Çok Oyunculu</span></button>
       <button data-tab="acc">👤<span>Hesap</span></button>
-      <div class="sgame"><button id="gRestart" class="gold2">🔄<span>Yeniden Başlat</span></button><button id="gExit" class="red2">🚪<span>Çıkış</span></button></div>
+      <div class="sgame"><button id="gRestart" class="gold2">🔄<span>Yeniden Başlat</span></button><button id="gExit" class="red2">🚪<span>Çıkış</span></button><button id="gSurr" class="red2">🏳️<span>Pes Et</span></button></div>
     </div>
     <div class="spane">
       <div class="tab" data-tab="vis">
@@ -381,7 +393,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.57</div>
+        <div class="hint" id="verTag">Sürüm 1.58</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -480,7 +492,7 @@ const DEF={
 };
 for(const k in DEF) if(DEF[k].size&&DEF[k].hp>1) DEF[k].hp=Math.round(DEF[k].hp*1.8);   // binalar ve surlar %80 daha dayanıklı
 const BUILD_MENU={
-  'Ekonomi':['house','mill','farm','lumber','nursery','quarry','mine','kazan'],
+  'Ekonomi':['mill','farm','lumber','nursery','quarry','mine','kazan'],
   'Askeri':['barracks','archery','stable','workshop','temple'],
   'Savunma':['tower','wall','gate']
 };
@@ -2773,7 +2785,8 @@ function buildPanel(force){
   const tail=[];   // sonradan beliren düğmeler (sıra iptali vb.) en sona: diğerlerinin yeri kaymasın
   const btnTail=(label,fn,ok=true)=>tail.push({b:1,label,fn,ok});
   try{ panelItems(btn,info,btnTail); } finally {
-    const all=items.concat(tail), bi=all.findIndex(x=>x.label==='← Geri');
+    const inf=items.filter(x=>!x.b).map(x=>x.label).filter(Boolean), rest=items.filter(x=>x.b);
+    const all=(inf.length?[{b:0,label:inf.join(' · ')}]:[]).concat(rest,tail), bi=all.findIndex(x=>x.label==='← Geri');
     if(bi>=0) all.push(all.splice(bi,1)[0]);          // Geri her zaman en sonda: sağ alt köşe
     reconcilePanel(all);
   }
@@ -2802,7 +2815,10 @@ function compactLabel(l){
   let m;
   if(l==='Seçimi kaldır') return M('✖️','','Bırak');
   if((m=l.match(/^(\S+) (.+?) Sv(\d+|✔) · /))) return M(m[1],m[3]==='✔'?'✔':costsOf(l.split(' · ').pop())+(/⏳$/.test(l)?' ⏳':''),m[2]+(m[3]==='✔'?'':' '+m[3]));
-  if(l==='🔔 Alarm: Saklan!') return M('🔔','','Alarm: Saklan!');
+  if(l==='🔔 Alarm: Saklan!') return M('🔔','','Saklan!');
+  if(l==='⚗️ Araştırmalar') return M('⚗️','','Araştırma');
+  if((m=l.match(/^⬆️ Seviye (\d+)( ⏳)? /))) return M('⬆️',costsOf(l)+(m[2]||''),'Seviye '+m[1]);
+  if(l==='🔕 Herkes işe dönsün') return M('🔕','','İşe dön');
   if((m=l.match(/^📥 Depola (\d+)/))) return M('📥','🍆'+m[1],'Depola');
   if((m=l.match(/^📤 Depodan al (\d+)/))) return M('📤','🍆'+m[1],'Depodan al');
   if(l==='🔢 Grupla') return M('🔢','','Grupla');
@@ -2816,7 +2832,7 @@ function compactLabel(l){
   if((m=l.match(/^📤 .*\((\d+)\)/))) return M('📤',m[1],'Çıkar');
   if((m=l.match(/^👷 Doldur \((\d+)\)/))) return S('villager','＋'+m[1],'Doldur');
   if(l.startsWith('🦅 Gözcü')) return S('eagle',costsOf(l),'Gözcü');
-  if(/binaları$/.test(l)) return S(l.includes('Ekonomi')?'house':l.includes('Askeri')?'barracks':'wall','',l.split(' ')[1]);
+  if(/binaları$/.test(l)) return S(l.includes('Ekonomi')?'mill':l.includes('Askeri')?'barracks':'wall','',l.split(' ')[1]);
   if((m=l.match(/^\S+ Çevreye (.+?) kur/))){const k=Object.keys(DEF).find(k=>DEF[k].name.toLowerCase()===m[1]); if(k) return S(k,'🔄 '+costsOf(l),'Çevreye');}
   if((m=l.match(/^\S+ (.+?) kur \d/))&&nameKind(m[1])) return S(nameKind(m[1]),costsOf(l));
   if((m=l.match(/^⚡ Hızlı (.+?) \d/))&&nameKind(m[1])) return S(nameKind(m[1]),'⚡ '+costsOf(l),'Hızlı');
@@ -2825,7 +2841,7 @@ function compactLabel(l){
   if(l.startsWith('⚔️ Tüm ordu')) return S('soldier','','Ordu');
   if(l.startsWith('🏠 Saklan')) return S('house','👷','Saklan');
   for(const k of Object.keys(DEF)){const nm=DEF[k].name&&uName(k,ME); if(nm&&(l.startsWith((DEF[k].emoji||'🧱')+' '+nm+' ')||l===(DEF[k].emoji||'🧱')+' '+nm))
-    return S(k,lock+costsOf(l)+(k==='wall'?'/1':''),nm!==DEF[k].name?nm:undefined);}
+    return S(k,lock+costsOf(l)+(k==='wall'?'/1':''),k==='kazan'?'Macun Kazanı':nm!==DEF[k].name?nm:undefined);}
   return null;
 }
 function reconcilePanel(items){
@@ -2839,7 +2855,7 @@ function reconcilePanel(items){
     }
     if(el._lab!==it.label){
       el._lab=it.label; const c=it.b?compactLabel(it.label):null;
-      el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.title=c?it.label:'';
+      el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla','Noktayı kaldır'].includes(it.label)); el.title=c?it.label:'';
       if(c&&c.n==='sahi'&&!xanim(ME,'sahi')){c.nm=c.nm||DEF.sahi.name; c.n='artillery';}   // Şahi Topu: topçu görseli
       if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
@@ -2895,6 +2911,7 @@ function panelItems(btn,info,btnTail){
   }
   if(vs.length){
     if(!menuTab){
+      {const d=DEF.house; btn(`${d.emoji} ${d.name} ${costText(d.cost)}`,()=>{placing='house'; wallStart=null; ghost=null; buildPanel(true);},canPay(ME,d.cost));}   // Ev: kategorilerle aynı sırada
       for(const tab of Object.keys(BUILD_MENU)) btn(`${tab==='Ekonomi'?'🏠':tab==='Askeri'?'⚔️':'🏯'} ${tab} binaları`,()=>{menuTab=tab; buildPanel(true);});
     } else {
       for(const k of BUILD_MENU[menuTab]){
@@ -2948,12 +2965,6 @@ function panelItems(btn,info,btnTail){
       btn(`📤 Depodan al ${w}`,()=>{const n=Math.min(bankGet(),5); if(!n) return; bankAdd(-n); A({t:'kwith',n});},w>0);
       if(gn) btn(`📤 Dışarı çıkar (${gn})`,()=>A({t:'ungarr'}));
       if(E.some(x=>x.team===ME&&gcount(x))) btn('🔕 Herkes işe dönsün',()=>act({t:'allout'}));
-      const ask=performance.now()<surrenderAsk;
-      btnTail(ask?'⚠️ Emin misin? PES ET':'🏳️ PES ET!',()=>{
-        if(performance.now()<surrenderAsk){surrenderAsk=0; act({t:'surrender'});}
-        else {surrenderAsk=performance.now()+4000; say('Pes etmek için 4 saniye içinde tekrar bas',4000);}
-        buildPanel(true);
-      });
     }
     if(b.built&&b.kind==='house'){
       const lv=b.up|0;
@@ -2978,17 +2989,17 @@ function panelItems(btn,info,btnTail){
       info(b.q.length?`Sırada ${b.q.length}: ${b.q.slice(0,4).map(x=>DEF[x.kind].name).join(', ')}${b.q.length>4?'…':''}`:'Üretim boşta');
       const qc={}; for(const it of b.q) qc[it.kind]=(qc[it.kind]||0)+1;
       // Sıra düğmeleri her zaman yerinde (boşken soluk): panelin şekli değişmesin
-      for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))) btnTail(`➖ ${uName(k,ME)} (${qc[k]||0})`,()=>A({t:'cancel',kind:k}),(qc[k]||0)>0);
-      btnTail('✖ Sırayı temizle',()=>A({t:'clearq'}),b.q.length>0);
+      for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))) if(qc[k]) btnTail(`➖ ${uName(k,ME)} (${qc[k]})`,()=>A({t:'cancel',kind:k}));   // yalnızca sırada varsa
+      if(b.q.length>1) btnTail('✖ Sırayı temizle',()=>A({t:'clearq'}));
       for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))){
         btn(`${DEF[k].emoji} ${uName(k,ME)} ${costText(DEF[k].cost)}`,()=>A({t:'queue',kind:k}),canPay(ME,DEF[k].cost)&&popUsed(ME)<popCap(ME));
         btn(`⚡ Hızlı ${uName(k,ME)} ${costText(rushCost(k))}`,()=>A({t:'rush',kind:k}),canPay(ME,rushCost(k))&&popUsed(ME)<popCap(ME));
       }
       {const l=lvOf(b), up=b.rq&&b.rq.find(x=>x.r==='lv');
        if(l<LV_MAX) btn(`⬆️ Seviye ${l+1}${up?' ⏳':''} ${costText(LV_COST(l))}`,()=>A({t:'lvup'}),!up&&canPay(ME,LV_COST(l)));
-       info(`Seviye ${l}/${LV_MAX} · can +%${(l-1)*5} · üretim +%${(l-1)*5}`+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':natOf(ME)==='ottoman'&&l<4?' · Sv.4: Şahi Topu':''):''));}
+       info(`Sv ${l}/${LV_MAX}`+(l>1?` (+%${(l-1)*5})`:'')+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':natOf(ME)==='ottoman'&&l<4?' · Sv.4: Şahi Topu':''):''));}
       btn('🚩 Toplanma noktası',()=>{settingRally=b; buildPanel(true);});
-      btnTail('Noktayı kaldır',()=>{A({t:'rally',x:null}); b.rally=null;},!!b.rally);
+      if(b.rally) btnTail('Noktayı kaldır',()=>{A({t:'rally',x:null}); b.rally=null;});
     }
     if(b.kind!=='tc') btn(`Sat (+${costText(halfCost(b.kind))})`,()=>{A({t:'sell'}); sel=[]; buildPanel(true);});
   }
@@ -3556,6 +3567,7 @@ function exitGame(){
   forgetSession(); setTimeout(()=>location.reload(),MODE==='host'?300:0);
 }
 $('gRestart').onclick=()=>askTwice($('gRestart'),'🔄<span>Yeniden Başlat</span>','❓<span>Emin misin? Tekrar bas</span>',restartGame);
+$('gSurr').onclick=()=>askTwice($('gSurr'),'🏳️<span>Pes Et</span>','❓<span>Emin misin? Tekrar bas</span>',()=>{if(typeof act==='function'&&!over){act({t:'surrender'}); $('settings').style.display='none';}});
 $('gExit').onclick=()=>askTwice($('gExit'),'🚪<span>Çıkış</span>','❓<span>Emin misin? Tekrar bas</span>',exitGame);
 // Zafer ve yenilgi ekranı
 let endShown=null;
