@@ -187,3 +187,12 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - PES ET merkez panelinden Ayarlar'a taşındı (iki kez dokunarak).
 - Köylü menüsünde Ev, Ekonomi/Askeri/Savunma ile aynı sırada; Ekonomi simgesi değirmen.
 - Şaman güçsüzleştirme karelerindeki duman geri getirildi.
+
+## Panel düzeni (Sürüm 1.59)
+- Üretim: normal ve hızlı üretim tek düğmede (sağdaki ⚡ yarısı hızlı üretim, bedeli alt alta); bütün binalarda.
+- Sıradan çıkarma: yazısız küçük düğme (birim simgesi + sayı).
+- Toplanma → "GİT": nokta varken bayrakta soluk ✖, basınca nokta kalkar.
+- Depola / Depodan al yalnızca Kudret Macunu Kazanı'nda.
+- Araştırma ve Seviye yan yana; seviye rakamı düğmenin arkasında soluk, son seviyede yeşil ✔. Araştırma kartları da aynı.
+- Sol alt düzen (bütün panellerde): Gözcü, yanında üstte Saklan / Sat, altta ✖ (Bırak).
+- Merkezdeki 🍆 rozeti %50 küçük; kaynak çubuğu arma ile ayar düğmesi arasına sığar; harita dışı alan siyah.

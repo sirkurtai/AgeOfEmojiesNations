@@ -95,7 +95,8 @@ select.sel{width:auto;min-width:220px;font-size:16px}
 @keyframes cdpop{0%{transform:scale(2.2);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:.9}}
 #rushBtn{position:fixed;z-index:6;transform:translate(-50%,4px);padding:6px 12px;font-size:15px;white-space:nowrap;background:linear-gradient(#b264ff,#7b2fbf 55%,#5e1f99);border-color:#e2b8ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #3a0f63,0 4px 10px rgba(0,0,0,.5)}
 #rushBtn.no{filter:grayscale(.6) brightness(.8)}
-#rushBtn.eg{font-size:22px;padding:4px 10px}
+#rushBtn.eg{font-size:11px;padding:2px 5px}
+#rushBtn{font-size:8px!important;padding:3px 6px!important;border-radius:6px}
 #groups{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 #groups button{width:40px;height:40px;padding:0;border-radius:10px;font-size:18px;position:relative;background:linear-gradient(#e0a326,#b47c12);border-color:#ffe08a;color:#2a1a00;text-shadow:none}
 #groups button.on{box-shadow:0 0 0 3px #fff,0 0 12px #ffd34d}
@@ -153,7 +154,7 @@ button.green,#menu .big,#mpBox .big{background:linear-gradient(#5fd35b,#2f9f34 5
 button.gray{background:linear-gradient(#8a98b0,#5d6b85);border-color:#b4c0d4;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #2e3747}
 .ui{position:fixed;z-index:6}
 #topbar{position:fixed;top:0;left:0;right:0;z-index:6;background:#000;display:flex;align-items:center;gap:8px;padding:calc(4px + env(safe-area-inset-top)) calc(6px + var(--sr)) 4px calc(6px + var(--sl));box-sizing:border-box}
-#hud{position:static!important;flex:1 1 auto;min-width:0;display:flex;justify-content:center;background:linear-gradient(#24365e,#16264a);border:2px solid #3c5b93;border-radius:24px;padding:4px 14px!important;max-width:max-content;margin:0 auto;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);font-size:17px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px #000;align-items:center;min-height:0;height:36px;box-sizing:border-box}
+#hud{position:static!important;flex:1 1 auto;min-width:0;overflow:hidden;display:flex;justify-content:center;background:linear-gradient(#24365e,#16264a);border:2px solid #3c5b93;border-radius:24px;padding:4px 14px!important;max-width:max-content;margin:0 auto;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);font-size:17px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px #000;align-items:center;min-height:0;height:36px;box-sizing:border-box}
 #hud img.hi{width:26px;height:26px;vertical-align:-7px;margin:0 4px 0 6px}
 #topL{display:flex;align-items:center;pointer-events:none;flex:none}
 #badge{width:44px;height:50px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));z-index:1}
@@ -192,6 +193,33 @@ body.notxt #nav button span{display:none}
 #panel button.ic.ctl .nm{display:none}
 #panel button.ic.ctl small{display:none}
 @media (orientation:landscape){#panel{max-height:46vh!important}}
+/* 1.59 panel düzeni */
+#panel{align-items:flex-end;flex-wrap:wrap-reverse!important}   /* sol alt grup en alt satırda */
+#panel .grp.bl{display:flex;gap:5px;align-items:flex-end;flex:none;order:1;margin-right:auto}
+#panel .grp.stk{display:flex;flex-direction:column;gap:4px}
+#panel .grp.tiles{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:5px;flex:0 1 auto;min-width:0;order:2}
+#panel .info{order:9}
+#panel .stk button.ic{width:44px;height:44px;padding:1px!important}
+#panel .stk button.ic .nm{display:none}
+#panel .stk button.ic b{font-size:20px!important;line-height:24px!important;height:24px!important}
+#panel .stk button.ic small{font-size:9px!important}
+#panel button.ic{position:relative;overflow:hidden}
+#panel button.ic.mini{width:44px;height:44px;padding:1px!important}
+#panel button.ic.mini .nm{display:none}
+#panel button.ic.mini img.bi{width:26px!important;height:26px!important}
+#panel button.ic.dual{width:96px;padding-right:32px!important}
+#panel button.ic .r2{position:absolute;right:0;top:0;bottom:0;width:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:1px solid rgba(255,255,255,.25);background:rgba(255,215,64,.12);font-size:9px;font-weight:800;line-height:1.15}
+#panel button.ic .r2 b{font-size:16px!important;line-height:18px!important;height:18px!important}
+#panel button.ic .r2 i{font-style:normal;white-space:nowrap}
+#panel button.ic.noL>:not(.r2){opacity:.35}
+#panel button.ic.noR .r2{opacity:.35}
+#panel button.ic .bgn{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);font-size:70px;font-weight:900;color:rgba(255,224,120,.38);text-align:center;pointer-events:none;line-height:1;z-index:0}
+#panel button.ic>img,#panel button.ic>b,#panel button.ic>small,#panel button.ic>.nm{position:relative;z-index:1}
+#panel button.ic:has(.bgn)>img,#panel button.ic:has(.bgn)>b{opacity:.8;transform:scale(.8)}
+#panel button.ic .tick{position:absolute;right:3px;top:2px;font-size:18px;color:#3ddc5a;text-shadow:0 1px 2px #000;font-weight:900}
+#panel button.ic .ov{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:30px;color:rgba(255,80,80,.55);pointer-events:none;font-weight:900}
+#panel button.ic.done{opacity:.9}
+#hud img.hi{width:1.3em!important;height:1.3em!important}
 #panel button.ic.rc{width:68px;min-width:0!important;padding:3px 2px 4px!important}       /* araştırma kartı: 5 tanesi yan yana sığar */
 #panel button.ic.rc .nm{font-size:10.5px;white-space:normal;max-width:64px;line-height:1.05;min-height:22px;display:flex;align-items:center;justify-content:center}
 #panel button.ic.rc b{font-size:22px;line-height:28px;height:28px}
@@ -393,7 +421,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.58</div>
+        <div class="hint" id="verTag">Sürüm 1.59</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2486,10 +2514,7 @@ function drawWorld(){
   else {x0=Math.max(0,Math.floor(cam.x/TILE)); x1=Math.min(MW-1,Math.floor((cam.x+VW)/TILE)); y0=Math.max(0,Math.floor(cam.y/TILE)); y1=Math.min(MH-1,Math.floor((cam.y+VH)/TILE));}
   const inIso=(x,y)=>{const sx=PX(x,y), sy=PY(x,y); return sx>-TILE*2&&sx<VW+TILE*2&&sy>-TILE*2&&sy<VH+TILE*4;};
   if(ISO) isoT();
-  {const M=EDGE_M, bx0=Math.max(-M,x0-3), bx1=Math.min(MW-1+M,x1+3), by0=Math.max(-M,y0-3), by1=Math.min(MH-1+M,y1+3);   // harita dışı şerit (oynanamaz)
-   for(let y=by0;y<=by1;y++) for(let x=bx0;x<=bx1;x++){ if(x>=0&&y>=0&&x<MW&&y<MH) continue; if(ISO&&!inIso(x+.5,y+.5)) continue;
-     const d=Math.max(x<0?-x:x>=MW?x-MW+1:0, y<0?-y:y>=MH?y-MH+1:0); g.fillStyle=GRASSC[Math.max(0,Math.min(15,Math.round(gnoise(x,y)*15)))]; g.fillRect(SX(x),SY(y),TILE+1,TILE+1);
-     g.fillStyle=`rgba(0,0,0,${0.35+0.6*d/(M+1)})`; g.fillRect(SX(x),SY(y),TILE+1,TILE+1);}}
+  {const M=EDGE_M; g.fillStyle='#000'; g.fillRect(SX(-M),SY(-M),(MW+2*M)*TILE,(MH+2*M)*TILE);}   // harita dışı (oynanamaz) alan siyah
   for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(!ISO||inIso(x+.5,y+.5)) drawTile(x,y);
   if(ISO) g.restore();
   if(!ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38);}
@@ -2780,14 +2805,19 @@ function buildPanel(force){
   if(!force&&(key===pkey||panelTouch)) return;
   pkey=key;
   const items=[];
-  const btn=(label,fn,ok=true)=>items.push({b:1,label,fn,ok});
+  const btn=(label,fn,ok=true,x)=>items.push(Object.assign({b:1,label,fn,ok},x||{}));
   const info=t=>items.push({b:0,label:t});
   const tail=[];   // sonradan beliren düğmeler (sıra iptali vb.) en sona: diğerlerinin yeri kaymasın
   const btnTail=(label,fn,ok=true)=>tail.push({b:1,label,fn,ok});
   try{ panelItems(btn,info,btnTail); } finally {
-    const inf=items.filter(x=>!x.b).map(x=>x.label).filter(Boolean), rest=items.filter(x=>x.b);
-    const all=(inf.length?[{b:0,label:inf.join(' · ')}]:[]).concat(rest,tail), bi=all.findIndex(x=>x.label==='← Geri');
-    if(bi>=0) all.push(all.splice(bi,1)[0]);          // Geri her zaman en sonda: sağ alt köşe
+    const inf=items.filter(x=>!x.b).map(x=>x.label).filter(Boolean), rest=items.filter(x=>x.b).concat(tail);
+    const take=f=>{const i=rest.findIndex(f); return i>=0?rest.splice(i,1)[0]:null;};
+    {const ra=take(x=>x.label==='⚗️ Araştırmalar'); if(ra){const li=rest.findIndex(x=>/^⬆️ Seviye/.test(x.label)); rest.splice(li>=0?li:rest.length,0,ra);}}   // Araştırma ile Seviye yan yana
+    const gz=take(x=>x.label.startsWith('🦅 Gözcü')), top=take(x=>x.label==='🔔 Alarm: Saklan!'||x.label.startsWith('Sat (')), xb=take(x=>x.label==='Seçimi kaldır');
+    const bi=rest.findIndex(x=>x.label==='← Geri'); if(bi>=0) rest.push(rest.splice(bi,1)[0]);   // Geri en sonda
+    const bl=[]; if(gz) bl.push(gz); if(top||xb) bl.push({g:'stk',items:[top,xb].filter(Boolean)});   // sol alt: Gözcü, yanında üstte Saklan/Sat, altta X
+    const all=(inf.length?[{b:0,label:inf.join(' · ')}]:[]);
+    if(bl.length) all.push({g:'bl',items:bl}); if(rest.length) all.push({g:'tiles',items:rest});
     reconcilePanel(all);
   }
 }
@@ -2814,10 +2844,12 @@ function compactLabel(l){
   const S=(n,sub,nm)=>({n,sub,nm}), M=(e,sub,nm)=>({e,sub,nm});
   let m;
   if(l==='Seçimi kaldır') return M('✖️','','Bırak');
-  if((m=l.match(/^(\S+) (.+?) Sv(\d+|✔) · /))) return M(m[1],m[3]==='✔'?'✔':costsOf(l.split(' · ').pop())+(/⏳$/.test(l)?' ⏳':''),m[2]+(m[3]==='✔'?'':' '+m[3]));
+  if((m=l.match(/^(\S+) (.+?) Sv(\d+|✔) · /))) return Object.assign(M(m[1],m[3]==='✔'?'':costsOf(l.split(' · ').pop())+(/⏳$/.test(l)?' ⏳':''),m[2]),m[3]==='✔'?{tick:1}:{bg:m[3]});
   if(l==='🔔 Alarm: Saklan!') return M('🔔','','Saklan!');
   if(l==='⚗️ Araştırmalar') return M('⚗️','','Araştırma');
-  if((m=l.match(/^⬆️ Seviye (\d+)( ⏳)? /))) return M('⬆️',costsOf(l)+(m[2]||''),'Seviye '+m[1]);
+  if(l==='⬆️ Seviye ✔') return Object.assign(M('⬆️','','Seviye'),{tick:1});
+  if((m=l.match(/^⬆️ Seviye (\d+)( ⏳)? /))) return Object.assign(M('⬆️',costsOf(l)+(m[2]||''),'Seviye'),{bg:m[1]});
+  if(l.startsWith('🚩 GİT')) return Object.assign(M('🚩','','GİT'),l.endsWith('✖')?{ov:'✖'}:{});
   if(l==='🔕 Herkes işe dönsün') return M('🔕','','İşe dön');
   if((m=l.match(/^📥 Depola (\d+)/))) return M('📥','🍆'+m[1],'Depola');
   if((m=l.match(/^📤 Depodan al (\d+)/))) return M('📤','🍆'+m[1],'Depodan al');
@@ -2827,7 +2859,7 @@ function compactLabel(l){
   if(l==='Noktayı kaldır') return M('🚩','✖','Nokta sil');
   if(l.startsWith('Sat (')) return M('💰',costsOf(l),'Sat');
   if(l.startsWith('✖ Sırayı')||l.startsWith('✖ Geliştirmeyi')) return M('🗑️','','Temizle');
-  if((m=l.match(/^➖ (.+) \((\d+)\)$/))&&nameKind(m[1])) return S(nameKind(m[1]),'➖ '+m[2],'Çıkar');
+  if((m=l.match(/^➖ (.+) \((\d+)\)$/))&&nameKind(m[1])) return S(nameKind(m[1]),m[2],'');
   if(l.startsWith('🔧 Onar')) return M('🔧',(l.match(/\((\d+)/)||['',''])[1],'Onar');
   if((m=l.match(/^📤 .*\((\d+)\)/))) return M('📤',m[1],'Çıkar');
   if((m=l.match(/^👷 Doldur \((\d+)\)/))) return S('villager','＋'+m[1],'Doldur');
@@ -2844,37 +2876,44 @@ function compactLabel(l){
     return S(k,lock+costsOf(l)+(k==='wall'?'/1':''),k==='kazan'?'Macun Kazanı':nm!==DEF[k].name?nm:undefined);}
   return null;
 }
-function reconcilePanel(items){
-  const ch=panel.children;
+function reconcilePanel(items,box){
+  const top=!box; box=box||panel; const ch=box.children;
   for(let i=0;i<items.length;i++){
     const it=items[i], tag=it.b?'BUTTON':'DIV';
     let el=ch[i];
-    if(!el||el.tagName!==tag){
-      const n=document.createElement(it.b?'button':'div'); if(!it.b) n.className='info';
-      if(el) panel.insertBefore(n,el); else panel.appendChild(n); el=n;
+    if(!el||el.tagName!==tag||(el._g||'')!==(it.g||'')){
+      const n=document.createElement(it.b?'button':'div'); if(!it.b) n.className=it.g?'grp '+it.g:'info'; n._g=it.g||'';
+      if(el) box.insertBefore(n,el); else box.appendChild(n); el=n;
     }
-    if(el._lab!==it.label){
-      el._lab=it.label; const c=it.b?compactLabel(it.label):null;
-      el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla','Noktayı kaldır'].includes(it.label)); el.title=c?it.label:'';
+    if(it.g){reconcilePanel(it.items,el); continue;}
+    if(el._lab!==it.label+(it.r2?'|r2':'')){
+      el._lab=it.label+(it.r2?'|r2':''); const c=it.b?compactLabel(it.label):null;
+      el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla'].includes(it.label)); el.classList.toggle('mini',/^➖ /.test(it.label)); el.classList.toggle('dual',!!it.r2); el.classList.toggle('done',!!(c&&c.tick)); el.title=c?it.label:'';
       if(c&&c.n==='sahi'&&!xanim(ME,'sahi')){c.nm=c.nm||DEF.sahi.name; c.n='artillery';}   // Şahi Topu: topçu görseli
       if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; el.appendChild(nm);
         if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
         if(c.sub){const sm=document.createElement('small'); sm.textContent=c.sub; el.appendChild(sm);}
+        if(c.bg!=null){const s2=document.createElement('span'); s2.className='bgn'; s2.textContent=c.bg; el.insertBefore(s2,el.firstChild);}   // soluk seviye rakamı
+        if(c.tick){const s2=document.createElement('span'); s2.className='tick'; s2.textContent='✔'; el.appendChild(s2);}
+        if(c.ov){const s2=document.createElement('span'); s2.className='ov'; s2.textContent=c.ov; el.appendChild(s2);}
+        if(it.r2){const s2=document.createElement('span'); s2.className='r2'; s2.innerHTML='<b>⚡</b>'+Object.entries(it.r2).map(([k,v])=>`<i>${v}${ICON[k]}</i>`).join(''); el.appendChild(s2);}
       } else {const ic=atlasOK&&it.b?labelSpr(it.label):null;
         if(ic){el.innerHTML=''; const im=document.createElement('img'); im.className='bi'; im.src=sprURL(ic.n,ME,30); el.appendChild(im); el.appendChild(document.createTextNode(ic.rest));}
         else el.textContent=it.label;}
     }
-    if(it.b){if(el.disabled!==!it.ok) el.disabled=!it.ok; el.onclick=it.fn;}
+    if(it.b&&it.r2){const en=it.ok||it.ok2; if(el.disabled!==!en) el.disabled=!en; el.classList.toggle('noL',!it.ok); el.classList.toggle('noR',!it.ok2);
+      el.onclick=ev=>{const rc=el.getBoundingClientRect(); if(ev.clientX>rc.left+rc.width*0.64){if(it.ok2) it.fn2();} else if(it.ok) it.fn();};}
+    else if(it.b){if(el.disabled!==!it.ok) el.disabled=!it.ok; el.onclick=it.fn;}
   }
-  while(ch.length>items.length) panel.removeChild(panel.lastChild);
-  if(panel.offsetHeight!==lastPanelH){lastPanelH=panel.offsetHeight; clampCam();}
+  while(ch.length>items.length) box.removeChild(box.lastChild);
+  if(top&&panel.offsetHeight!==lastPanelH){lastPanelH=panel.offsetHeight; clampCam();}
 }
 let panelTouch=false, lastPanelH=0;
 panel.addEventListener('pointerdown',e=>{panelTouch=true; audioUnlock(); sfx('click');
   // simge düğmesinin adı (kapalı düğmede neden kapalı olduğu da) kısa süre görünür
-  const b=[...panel.children].find(x=>{if(x.tagName!=='BUTTON') return false; const r=x.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
+  const b=[...panel.querySelectorAll('button')].find(x=>{ const r=x.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
   if(b&&b.classList.contains('ic')&&b.title) say(b.title,1600);
 },true);
 ['pointerup','pointercancel','pointerleave'].forEach(t=>panel.addEventListener(t,()=>{setTimeout(()=>{panelTouch=false;},60);},true));
@@ -2958,11 +2997,9 @@ function panelItems(btn,info,btnTail){
     }
     if(b.built&&b.kind==='tc'){
       const gn=gcount(b), k=res[ME].k|0, bk=bankGet(), w=Math.min(bk,5);
-      info(`İçeride ${gn}/${GARR.tc} işçi · Elinde ${k}🍆 · Depoda ${bk}🍆`);
+      info(`İçeride ${gn}/${GARR.tc} işçi`);
       btn('🔔 Alarm: Saklan!',()=>act({t:'alarm'}));
       btn('🦅 Gözcü 500🍞',()=>act({t:'eagle'}),canPay(ME,{f:500})&&!E.some(x=>x.kind==='eagle'&&x.team===ME));
-      btn(`📥 Depola ${k}`,()=>{A({t:'kdep',n:k});},k>0);
-      btn(`📤 Depodan al ${w}`,()=>{const n=Math.min(bankGet(),5); if(!n) return; bankAdd(-n); A({t:'kwith',n});},w>0);
       if(gn) btn(`📤 Dışarı çıkar (${gn})`,()=>A({t:'ungarr'}));
       if(E.some(x=>x.team===ME&&gcount(x))) btn('🔕 Herkes işe dönsün',()=>act({t:'allout'}));
     }
@@ -2977,9 +3014,9 @@ function panelItems(btn,info,btnTail){
       for(const [r,R0] of Object.entries(RESEARCH)){      // kart: üstte ad ve seviye, altta bedel; en üst seviyedekiler soluk ✔
         if(R0.at!==b.kind) continue;
         const lvl=UPv(ME,r), ic=R0.ic||'⚗️';
-        if(lvl>=R0.max){btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{},false); continue;}
+        if(lvl>=R0.max){btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{}); continue;}
         const busy=researching(ME,r);
-        btn(`${ic} ${R0.name} Sv${lvl+1} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(lvl))}${busy?' ⏳':''}`,()=>A({t:'research',r}),!busy&&canPay(ME,R0.cost(lvl)));
+        btn(`${ic} ${R0.name} Sv${lvl} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(lvl))}${busy?' ⏳':''}`,()=>A({t:'research',r}),!busy&&canPay(ME,R0.cost(lvl)));
       }
       if(b.rq&&b.rq.length) btnTail('✖ Araştırmayı iptal',()=>A({t:'cancelr'}),true);
     }
@@ -2992,14 +3029,13 @@ function panelItems(btn,info,btnTail){
       for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))) if(qc[k]) btnTail(`➖ ${uName(k,ME)} (${qc[k]})`,()=>A({t:'cancel',kind:k}));   // yalnızca sırada varsa
       if(b.q.length>1) btnTail('✖ Sırayı temizle',()=>A({t:'clearq'}));
       for(const k of Object.keys(DEF).filter(k=>trainable(b,k,ME))){
-        btn(`${DEF[k].emoji} ${uName(k,ME)} ${costText(DEF[k].cost)}`,()=>A({t:'queue',kind:k}),canPay(ME,DEF[k].cost)&&popUsed(ME)<popCap(ME));
-        btn(`⚡ Hızlı ${uName(k,ME)} ${costText(rushCost(k))}`,()=>A({t:'rush',kind:k}),canPay(ME,rushCost(k))&&popUsed(ME)<popCap(ME));
+        const room=popUsed(ME)<popCap(ME);   // tek düğme: sol normal üretim, sağdaki ⚡ yarısı hızlı üretim
+        btn(`${DEF[k].emoji} ${uName(k,ME)} ${costText(DEF[k].cost)}`,()=>A({t:'queue',kind:k}),canPay(ME,DEF[k].cost)&&room,{r2:rushCost(k),fn2:()=>A({t:'rush',kind:k}),ok2:canPay(ME,rushCost(k))&&room});
       }
       {const l=lvOf(b), up=b.rq&&b.rq.find(x=>x.r==='lv');
-       if(l<LV_MAX) btn(`⬆️ Seviye ${l+1}${up?' ⏳':''} ${costText(LV_COST(l))}`,()=>A({t:'lvup'}),!up&&canPay(ME,LV_COST(l)));
+       if(l<LV_MAX) btn(`⬆️ Seviye ${l}${up?' ⏳':''} ${costText(LV_COST(l))}`,()=>A({t:'lvup'}),!up&&canPay(ME,LV_COST(l))); else btn('⬆️ Seviye ✔',()=>{});
        info(`Sv ${l}/${LV_MAX}`+(l>1?` (+%${(l-1)*5})`:'')+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':natOf(ME)==='ottoman'&&l<4?' · Sv.4: Şahi Topu':''):''));}
-      btn('🚩 Toplanma noktası',()=>{settingRally=b; buildPanel(true);});
-      if(b.rally) btnTail('Noktayı kaldır',()=>{A({t:'rally',x:null}); b.rally=null;});
+      btn(b.rally?'🚩 GİT ✖':'🚩 GİT',()=>{if(b.rally){A({t:'rally',x:null}); b.rally=null; buildPanel(true);} else {settingRally=b; buildPanel(true);}});   // nokta varken basınca kaldırır
     }
     if(b.kind!=='tc') btn(`Sat (+${costText(halfCost(b.kind))})`,()=>{A({t:'sell'}); sel=[]; buildPanel(true);});
   }
@@ -3032,6 +3068,8 @@ function hudUpdate(){
   if(t===hudKey) return; hudKey=t;
   const I=n=>`<img class="hi" src="${sprURL(n,ME,22)}">`;
   hudEl.innerHTML=`${PEMO[ME]}&nbsp; ${I('i_food')}${Math.floor(r.f)} &nbsp;${I('i_wood')}${Math.floor(r.w)} &nbsp;${I('stone')}${Math.floor(r.s)} &nbsp;<span class="hk">🍆${r.k|0}</span> &nbsp;${I('villager')}${popUsed(ME)}/${popCap(ME)}`;
+  {hudEl.style.fontSize=''; let fs=parseFloat(getComputedStyle(hudEl).fontSize);   // arma ile ayar düğmesi arasına sığdır
+   for(let i=0;i<8&&hudEl.scrollWidth>hudEl.clientWidth+1;i++){fs*=0.92; hudEl.style.fontSize=fs+'px';}}
 }
 
 // --- Oyun kurulumu ---------------------------------------------------------------------
