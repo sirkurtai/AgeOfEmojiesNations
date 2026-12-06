@@ -258,6 +258,9 @@ body.notxt #nav button span{display:none}
 #layBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 54px);z-index:60;display:none;flex-direction:column;gap:4px;align-items:stretch;background:rgba(19,33,63,.96);border:2px solid var(--gold);border-radius:12px;padding:5px 7px;max-width:96vw;flex-wrap:wrap;justify-content:center}
 #layBar span{color:#ffe08a;font-size:12px;font-weight:700}
 #layBar{width:min(96vw,400px)}
+#layPrev{display:none;justify-content:center;align-items:center;min-height:120px;max-height:240px;background:repeating-conic-gradient(#1d2d52 0 25%,#16233f 0 50%) 0 0/16px 16px;border-radius:10px;padding:6px;overflow:hidden}
+#layPrev button{pointer-events:auto}
+#layPrev .psel{outline:1px dashed #3ddcff!important;outline-offset:1px!important;background-color:rgba(61,220,255,.18)!important}
 #layBar b{color:#ffe08a;font-size:11px;min-width:54px;text-align:center}
 .lguide{position:fixed;z-index:70;pointer-events:none;background:#3ddcff;display:none;box-shadow:0 0 4px #3ddcff}
 .lguide.v{top:0;bottom:0;width:1px}.lguide:not(.v){left:0;right:0;height:1px}
@@ -491,7 +494,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.69</div>
+        <div class="hint" id="verTag">Sürüm 1.70</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3030,10 +3033,33 @@ function layApply(el,label,i){const k=layKey(label), L=LAY[k]||{}; el._lk=k;
   for(const c of el.querySelectorAll(':scope>small,:scope>.r2,:scope>.r3,:scope>.bgn')) c.style.zoom=L.nu&&L.nu!==1?String(L.nu):'';
   for(const c of el.querySelectorAll(':scope>small')) c.style.marginTop=L.gd?L.gd+'px':'';   // görsel–rakam boşluğu
   const nm=el.querySelector(':scope>.nm'); if(nm){if(nm._orig==null) nm._orig=nm.textContent; nm.textContent=L.n!=null&&L.n!==''?L.n:nm._orig; nm.style.zoom=L.tx&&L.tx!==1?String(L.tx):'';}
+  const PS=L.parts||{};                                   // iç parçalar: her biri ayrı taşınır, boyutlanır, gizlenir; sabit yazılar yeniden yazılabilir
+  for(const c of el.children){const pk=partKey(c); if(!pk) continue; c.dataset.part=pk; const P=PS[pk]||{};
+    c.style.position=(P.x||P.y)&&!/absolute/.test(getComputedStyle(c).position)?'relative':(c.style.position==='relative'?'':c.style.position);
+    c.style.translate=(P.x||P.y)?`${P.x||0}px ${P.y||0}px`:''; c.style.scale=P.z&&P.z!==1?String(P.z):''; c.style.visibility=P.h?'hidden':'';
+    if(P.t!=null&&P.t!==''&&pk==='ad') c.textContent=P.t;}
   el.classList.toggle('laysel',layEdit&&laySel===k);}
+const PARTN={görsel:'Görsel',ad:'Ad yazısı',bedel:'Bedel rakamları',hızlı:'Hızlı üretim',çıkar:'Sıradan çıkar',seviye:'Seviye rakamı',tik:'Yeşil tik',iptal:'İptal işareti',çubuk:'İlerleme çubuğu',görseller:'Görseller',bölme:'Yükselt/İptal'};
+function partKey(c){const cl=c.classList; return c.tagName==='IMG'||c.tagName==='B'?'görsel':cl.contains('nm')?'ad':c.tagName==='SMALL'?'bedel':cl.contains('r2')?'hızlı':cl.contains('r3')?'çıkar':cl.contains('bgn')?'seviye':cl.contains('tick')?'tik':cl.contains('ov')?'iptal':cl.contains('pbar')?'çubuk':cl.contains('r4')?'görseller':cl.contains('spl')?'bölme':null;}
+let layPart=null;
+function layPrev(){const box=$('layPrev'); if(!box) return; box.innerHTML='';
+  const el=[...panel.querySelectorAll('button')].find(x=>x._lk===laySel); if(!el){box.style.display='none'; return;} box.style.display='flex';
+  const c=el.cloneNode(true); {const src=[el,...el.querySelectorAll('*')], dst=[c,...c.querySelectorAll('*')]; src.forEach((n,i)=>{const cs=getComputedStyle(n), d=dst[i]; if(!d) return; let t=''; for(let k=0;k<cs.length;k++){const pn=cs[k]; if(pn==='zoom'||pn.startsWith('transition')||pn.startsWith('animation')) continue; t+=`${pn}:${cs.getPropertyValue(pn)};`;} d.style.cssText=t;});} c.classList.remove('laysel'); c.style.transform=''; c.style.translate=''; c.style.order=''; c.style.zoom=''; c.disabled=false; c.onclick=null;
+  const ow=el.offsetWidth, oh=el.offsetHeight, bw=Math.max(120,(box.clientWidth||340)-16); const z=Math.max(1,Math.min(2.6,170/Math.max(30,oh),bw/Math.max(30,ow))); c.style.cssText+=`;width:${ow}px;height:${oh}px;min-width:0;max-width:none;flex:none;margin:0;grid-column:auto;grid-row:auto`; c.style.outline='none'; c.style.boxShadow='none'; c.style.zoom=String(z); box.appendChild(c); c._z=z;
+  for(const ch of c.children) if(ch.dataset.part){ch.classList.toggle('psel',ch.dataset.part===layPart); ch.style.pointerEvents='auto';}
+  c.style.pointerEvents='auto';
+  let pd=null;
+  c.addEventListener('pointerdown',ev=>{const t=ev.target.closest('[data-part]'); if(!t||!c.contains(t)) return; ev.preventDefault(); ev.stopPropagation(); layPart=t.dataset.part; layInfo();
+    const P=((LAY[laySel]||(LAY[laySel]={})).parts||(LAY[laySel].parts={}))[layPart]||(LAY[laySel].parts[layPart]={}); pd={t,x0:ev.clientX,y0:ev.clientY,bx:P.x||0,by:P.y||0,P}; for(const ch of c.children) ch.classList.toggle('psel',ch===t);});
+  c.addEventListener('pointermove',ev=>{if(!pd) return; ev.preventDefault(); const zz=(parseFloat(el.style.zoom)||1)*z; pd.P.x=Math.round(pd.bx+(ev.clientX-pd.x0)/zz); pd.P.y=Math.round(pd.by+(ev.clientY-pd.y0)/zz); pd.t.style.translate=`${pd.P.x}px ${pd.P.y}px`; if(!/absolute/.test(getComputedStyle(pd.t).position)) pd.t.style.position='relative';});
+  const end=()=>{if(!pd) return; pd=null; laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true); layInfo();};
+  c.addEventListener('pointerup',end); c.addEventListener('pointercancel',end);}
 const LAYOPS={um:['gu',-1],up:['gu',1],dm:['gd',-1],dp:['gd',1],wm:['w',-6],wp:['w',6],hm:['h',-6],hp:['h',6],sm:['s',-0.1],sp:['s',0.1],im:['ic',-0.1],ip:['ic',0.1],nm:['nu',-0.1],np:['nu',0.1],tm:['tx',-0.1],tp:['tx',0.1]};
 function layBar(){let b=$('layBar'); if(!b){b=document.createElement('div'); b.id='layBar'; document.body.appendChild(b);
   b.innerHTML=`<div class="lr"><span id="layNm">Bir düğmeye dokun · sürükleyerek taşı</span></div>
+  <div id="layPrev"></div>
+  <div class="lr" id="layPR"><span id="layPN">Büyütülmüş düğmede bir parçaya dokun</span></div>
+  <div class="lr" id="layPC"><button data-a="pl">←</button><button data-a="pu">↑</button><button data-a="pd">↓</button><button data-a="pr">→</button><i>Boyut</i><button data-a="pzm">－</button><button data-a="pzp">＋</button><button data-a="ph">👁 Gizle/Göster</button><button data-a="p0">↺ Parça</button></div>
   <div class="lr"><i>Genişlik</i><button data-a="wm">－</button><button data-a="wp">＋</button><i>Yükseklik</i><button data-a="hm">－</button><button data-a="hp">＋</button><i>Ölçek</i><button data-a="sm">－</button><button data-a="sp">＋</button></div>
   <div class="lr"><i>Görsel</i><button data-a="im">－</button><button data-a="ip">＋</button><i>Rakam</i><button data-a="nm">－</button><button data-a="np">＋</button><i>Yazı</i><button data-a="tm">－</button><button data-a="tp">＋</button></div>
   <div class="lr"><i>Ad↕Görsel</i><button data-a="um">－</button><button data-a="up">＋</button><i>Görsel↕Rakam</i><button data-a="dm">－</button><button data-a="dp">＋</button><b id="layGap"></b></div>
@@ -3049,15 +3075,19 @@ function layBar(){let b=$('layBar'); if(!b){b=document.createElement('div'); b.i
       else L[f]=Math.max(0.4,Math.min(2.5,Math.round(((L[f]||1)+d)*10)/10));}
     if(a==='al') L.a='l'; if(a==='ac') delete L.a; if(a==='ar') L.a='r';
     if(a==='ol') L.o=(L.o||0)-1; if(a==='or') L.o=(L.o||0)+1;
-    if(a==='nn'){const v=$('layName').value.trim(); if(v) L.n=v; else delete L.n;}
+    if(a==='nn'){const v=$('layName').value.trim(); if(layPart&&layPart!=='ad'){say('Bu parçanın yazısı oyunda değişir (bağlı metin); yalnızca konum, boyut ve görünürlük ayarlanır',2600);} else if(v) L.n=v; else delete L.n;}
+    if(['pl','pr','pu','pd','pzm','pzp','ph','p0'].includes(a)){if(!layPart){say('Önce büyütülmüş düğmede bir parçaya dokun',1800); return;} const PS=L.parts||(L.parts={}), P=PS[layPart]||(PS[layPart]={});
+      if(a==='pl') P.x=(P.x||0)-1; if(a==='pr') P.x=(P.x||0)+1; if(a==='pu') P.y=(P.y||0)-1; if(a==='pd') P.y=(P.y||0)+1;
+      if(a==='pzm') P.z=Math.max(0.3,Math.round(((P.z||1)-0.1)*10)/10); if(a==='pzp') P.z=Math.min(3,Math.round(((P.z||1)+0.1)*10)/10);
+      if(a==='ph') P.h=!P.h; if(a==='p0') delete PS[layPart];}
     if(a==='z'){delete LAY[laySel]; $('layName').value='';}
-    laySave(); layInfo(); buildPanel(true);};}
+    laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true); layInfo();};}
   b.style.display=layEdit?'flex':'none'; panel.classList.toggle('layedit',layEdit);}
 function layGuide(x,y){for(const [id,v,vert] of [['lgX',x,1],['lgY',y,0]]){let g=$(id); if(!g){g=document.createElement('div'); g.id=id; g.className='lguide'+(vert?' v':''); document.body.appendChild(g);}
   g.style.display=v==null?'none':'block'; if(v!=null){if(vert) g.style.left=v+'px'; else g.style.top=v+'px';}}}
-function layInfo(){const L=LAY[laySel]||{}; if($('layGap')) $('layGap').textContent=`${L.gu||0} / ${L.gd||0} px`; $('layNm').textContent=`"${laySel}"`+(L.w?` · gen ${L.w}`:'')+(L.s?` · ${L.s}×`:'')+(L.x||L.y?` · taşındı`:''); $('layName').value=L.n||'';}
+function layInfo(){const L=LAY[laySel]||{}; setTimeout(layPrev,0); if($('layPN')){const P=layPart&&((L.parts||{})[layPart]||{}); $('layPN').textContent=layPart?`Parça: ${PARTN[layPart]||layPart}`+(P.x||P.y?` · ${P.x||0},${P.y||0}`:'')+(P.z?` · ${P.z}×`:'')+(P.h?' · gizli':''):'Büyütülmüş düğmede bir parçaya dokun';} if($('layGap')) $('layGap').textContent=`${L.gu||0} / ${L.gd||0} px`; $('layNm').textContent=`"${laySel}"`+(L.w?` · gen ${L.w}`:'')+(L.s?` · ${L.s}×`:'')+(L.x||L.y?` · taşındı`:''); $('layName').value=L.n||'';}
 panel.addEventListener('click',ev=>{if(!layEdit) return; const btn=ev.target.closest('button'); if(!btn||!btn._lk) return; ev.stopPropagation(); ev.preventDefault();
-  if(btn._drag){btn._drag=false; return;} laySel=btn._lk; layInfo(); buildPanel(true);},true);
+  if(btn._drag){btn._drag=false; return;} if(laySel!==btn._lk) layPart=null; laySel=btn._lk; buildPanel(true); layInfo();},true);
 {let dr=null;                                     // sürükleyerek taşıma
  panel.addEventListener('pointerdown',ev=>{if(!layEdit) return; const btn=ev.target.closest('button'); if(!btn||!btn._lk) return; ev.stopPropagation();
    const L=LAY[btn._lk]||{}, z=parseFloat(btn.style.zoom)||1, rc=btn.getBoundingClientRect();
