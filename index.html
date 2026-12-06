@@ -503,7 +503,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.72</div>
+        <div class="hint" id="verTag">Sürüm 1.73</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1969,7 +1969,7 @@ function drawSpr(n,team,cx,by,px,flip){
 }
 // Millete özel tek görselli birimler (sağa bakar)
 // Verim seviyesine göre tarla/fidanlık/taş madeni görselleri (dizide olmayan seviye için en yakın alt görsel)
-const PLOTV={ottoman:{farm:[0,1,2,3,4].map(i=>`assets/sprites/ottoman/plots/farm_${i}.webp`)}}, PLOTI={}, PLOTR={farm:'yield_f',nursery:'yield_w',mine:'yield_s'};
+const PLOTV={ottoman:Object.fromEntries(['farm','nursery','mine'].map(k=>[k,[0,1,2,3,4].map(i=>`assets/sprites/ottoman/plots/${k}_${i}.webp`)]))}, PLOTI={}, PLOTR={farm:'yield_f',nursery:'yield_w',mine:'yield_s'};
 function plotImg(e){const L=(PLOTV[natOf(e.team)]||{})[e.kind]; if(!L) return null; const lv=Math.min(L.length-1,UPv(e.team,PLOTR[e.kind])), u=L[lv];
   let im=PLOTI[u]; if(!im){im=PLOTI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
