@@ -477,7 +477,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.64</div>
+        <div class="hint" id="verTag">Sürüm 1.65</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2357,8 +2357,7 @@ function drawEnt0(e){
   if(isPlot(e)){
     const px=SX(e.tx), py=SY(e.ty), w=2*TILE;
     const full=e.amt>120;   // görsel varsa: yalnız tesis (kare zemin/çerçeve yok)
-    if(atlasOK){g.fillStyle='rgba(0,0,0,.14)'; g.beginPath(); g.ellipse(px+w/2,py+w*0.72,w*0.44,w*0.26,0,0,7); g.fill();}
-    const ok=e.kind==='mine'?drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98):swayed(e,px+w/2,py+w-3,()=>drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98));
+    const ok=drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98);   // zemin tesisi: gölge ve yapay sallanma yok, toprak sabit
     if(!ok){
       const C={farm:['#7a5a2e','#5e4320'],nursery:['#3d5a25','#2c4219'],mine:['#77716a','#55504a']}[e.kind];
       g.fillStyle=C[0]; g.fillRect(px+2,py+2,w-4,w-4); g.strokeStyle=col; g.lineWidth=2; g.strokeRect(px+2,py+2,w-4,w-4);
