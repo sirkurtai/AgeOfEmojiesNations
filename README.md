@@ -232,3 +232,7 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - Ana menüde 🧪 Test modu: harita, boyut ve milliyet seçilir; oyuncuya 1.000.000 yiyecek/odun/taş ve 100 macun; inşaat, üretim, araştırma ve bina seviyesi anlık; rakip saldırmaz.
 - Test modunda geri alma: araştırma kartına dokununca Yükselt / Geri al; Seviye düşür; Ev kademe düşür.
 - Ayarlar → ✏️ Düğme düzeni: bir düğmeye dokun, ◀ ▶ ile sırasını kaydır, － ＋ ile boyutlandır (0,5×–2×). Cihazda saklanır. 📋 Düzeni kopyala ile ayarlar paylaşılabilir; ↺ Düzeni sıfırla.
+
+## Verim seviyesine göre tarla görseli (Sürüm 1.67)
+- Osmanlı Tarlası, Değirmen'deki Verim seviyesine göre değişir: Sv0 filizler, Sv1 genç başaklar, Sv2 dolgun başaklar, Sv3 sık ve çuvallı, Sv4–5 demetlenmiş hasat.
+- Fidanlık ve Taş madeni için de aynı altyapı hazır (görseller gelince bağlanacak).

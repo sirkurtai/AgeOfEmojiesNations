@@ -483,7 +483,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.66</div>
+        <div class="hint" id="verTag">Sürüm 1.67</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1948,6 +1948,10 @@ function drawSpr(n,team,cx,by,px,flip){
   return true;
 }
 // Millete özel tek görselli birimler (sağa bakar)
+// Verim seviyesine göre tarla/fidanlık/taş madeni görselleri (dizide olmayan seviye için en yakın alt görsel)
+const PLOTV={ottoman:{farm:[0,1,2,3,4].map(i=>`assets/sprites/ottoman/plots/farm_${i}.webp`)}}, PLOTI={}, PLOTR={farm:'yield_f',nursery:'yield_w',mine:'yield_s'};
+function plotImg(e){const L=(PLOTV[natOf(e.team)]||{})[e.kind]; if(!L) return null; const lv=Math.min(L.length-1,UPv(e.team,PLOTR[e.kind])), u=L[lv];
+  let im=PLOTI[u]; if(!im){im=PLOTI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
 const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
@@ -2367,7 +2371,7 @@ function drawEnt0(e){
   if(isPlot(e)){
     const px=SX(e.tx), py=SY(e.ty), w=2*TILE;
     const full=e.amt>120;   // görsel varsa: yalnız tesis (kare zemin/çerçeve yok)
-    const ok=drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98);   // zemin tesisi: gölge ve yapay sallanma yok, toprak sabit
+    const pim=plotImg(e), ok=pim?(g.drawImage(pim,px+w/2-w*0.49,py+w-3-w*0.98,w*0.98,w*0.98),true):drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98);   // zemin tesisi: gölge ve yapay sallanma yok; Verim seviyesine göre görsel
     if(!ok){
       const C={farm:['#7a5a2e','#5e4320'],nursery:['#3d5a25','#2c4219'],mine:['#77716a','#55504a']}[e.kind];
       g.fillStyle=C[0]; g.fillRect(px+2,py+2,w-4,w-4); g.strokeStyle=col; g.lineWidth=2; g.strokeRect(px+2,py+2,w-4,w-4);
