@@ -260,6 +260,9 @@ body.notxt #nav button span{display:none}
 #layBar{width:min(96vw,400px)}
 #layPrev{display:none;justify-content:center;align-items:center;min-height:120px;max-height:240px;background:repeating-conic-gradient(#1d2d52 0 25%,#16233f 0 50%) 0 0/16px 16px;border-radius:10px;padding:6px;overflow:hidden}
 #layPrev button{pointer-events:auto}
+#panel button.ic small .cs{display:inline-block}
+#layBar .lr.tabs button.on{background:linear-gradient(#ffd75e,#d49a1a);color:#1b2440}
+#zoomBar .lyb{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:auto;min-width:40px;padding:2px 4px}#zoomBar .lyb span{font-size:9px;font-weight:800}#zoomBar .lyb.on{outline:2px solid var(--gold)}
 #layPrev .psel{outline:1px dashed #3ddcff!important;outline-offset:1px!important;background-color:rgba(61,220,255,.18)!important}
 #layBar b{color:#ffe08a;font-size:11px;min-width:54px;text-align:center}
 .lguide{position:fixed;z-index:70;pointer-events:none;background:#3ddcff;display:none;box-shadow:0 0 4px #3ddcff}
@@ -394,7 +397,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
 <button id="kill">💀 Öldür</button>
 <div id="topbar"><div id="topL" class="gx"><div id="badge"><svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 18-17 21C11 41 3 34 3 23z" fill="var(--pc,#2f6fe0)" stroke="#f3c552" stroke-width="3"/><text x="20" y="29" text-anchor="middle" font-size="20" fill="#ffe08a">⚜</text></svg></div><span id="pname">Oyuncu1</span></div>
 <div id="hud"></div><div id="topR" class="gx"><button class="rb" id="setBtn" title="Ayarlar">⚙️</button></div></div>
-<div id="zoomBar" class="ui gx"><button class="sq" id="fs">⛶</button><div id="groups"></div></div>
+<div id="zoomBar" class="ui gx"><button class="sq" id="fs">⛶</button><button class="sq lyb" id="lyM" title="Menü düzeni">🧩<span>Menü</span></button><button class="sq lyb" id="lyD" title="Düğme içi düzen">🔍<span>Düğme</span></button><div id="groups"></div></div>
 <div id="cdOv" style="display:none"><b id="cdNum"></b><span id="cdTxt"></span></div>
 <button id="rushBtn" style="display:none"></button>
 <div id="tut" style="display:none"><div class="th"><span id="tutN"></span><button id="tutX" title="Eğitimi kapat">✖</button></div><div id="tutT"></div><div class="tb"><button id="tutPrev">◀</button><button id="tutNext">Devam ▶</button></div></div>
@@ -494,7 +497,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.70</div>
+        <div class="hint" id="verTag">Sürüm 1.71</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3021,7 +3024,7 @@ function compactLabel(l){
   return null;
 }
 // --- Düğme düzeni: düğmeleri sola/sağa kaydırma ve büyütüp küçültme (cihazda saklanır) ---
-let LAY={}, layEdit=false, laySel=null; try{LAY=JSON.parse(localStorage.getItem('aoe_layout')||'{}');}catch(e){LAY={};}
+let LAY={}, layEdit=false, layMode=null, laySel=null; try{LAY=JSON.parse(localStorage.getItem('aoe_layout')||'{}');}catch(e){LAY={};}
 const layKey=l=>String(l||'').replace(/[\d.,⏳✔✖]+/g,'').replace(/\s+/g,' ').trim().slice(0,28);
 function laySave(){try{localStorage.setItem('aoe_layout',JSON.stringify(LAY));}catch(e){}}
 function layApply(el,label,i){const k=layKey(label), L=LAY[k]||{}; el._lk=k;
@@ -3037,36 +3040,42 @@ function layApply(el,label,i){const k=layKey(label), L=LAY[k]||{}; el._lk=k;
   for(const c of el.children){const pk=partKey(c); if(!pk) continue; c.dataset.part=pk; const P=PS[pk]||{};
     c.style.position=(P.x||P.y)&&!/absolute/.test(getComputedStyle(c).position)?'relative':(c.style.position==='relative'?'':c.style.position);
     c.style.translate=(P.x||P.y)?`${P.x||0}px ${P.y||0}px`:''; c.style.scale=P.z&&P.z!==1?String(P.z):''; c.style.visibility=P.h?'hidden':'';
-    if(P.t!=null&&P.t!==''&&pk==='ad') c.textContent=P.t;}
+    if(P.t!=null&&P.t!==''&&pk==='ad') c.textContent=P.t;
+    if(pk==='bedel'||pk==='hızlı') for(const d of c.children){const sk=subKey(pk,d); if(!sk) continue; d.dataset.part=sk; const Q=PS[sk]||{};
+      d.style.translate=(Q.x||Q.y)?`${Q.x||0}px ${Q.y||0}px`:''; d.style.scale=Q.z&&Q.z!==1?String(Q.z):''; d.style.visibility=Q.h?'hidden':'';}}
   el.classList.toggle('laysel',layEdit&&laySel===k);}
 const PARTN={görsel:'Görsel',ad:'Ad yazısı',bedel:'Bedel rakamları',hızlı:'Hızlı üretim',çıkar:'Sıradan çıkar',seviye:'Seviye rakamı',tik:'Yeşil tik',iptal:'İptal işareti',çubuk:'İlerleme çubuğu',görseller:'Görseller',bölme:'Yükselt/İptal'};
+function subKey(pk,d){if(pk==='bedel') return d.classList.contains('cs')?'bedel·'+d.dataset.r:null; if(d.tagName==='B') return 'hızlı·⚡'; if(d.tagName==='I') return 'hızlı·'+d.textContent.replace(/[\d\s]/g,''); return null;}
+const RESN={'🍞':'yiyecek','🪵':'odun','🪨':'taş','🍆':'patlıcan'};
+function partName(k){if(PARTN[k]) return PARTN[k]; const [a,b]=k.split('·'); if(a==='hızlı') return b==='⚡'?'Hızlı üretim şimşeği':`Hızlı üretim bedeli ${b} ${RESN[b]||''}`; if(a==='bedel') return `Bedel ${b} ${RESN[b]||''}`; return k;}
 function partKey(c){const cl=c.classList; return c.tagName==='IMG'||c.tagName==='B'?'görsel':cl.contains('nm')?'ad':c.tagName==='SMALL'?'bedel':cl.contains('r2')?'hızlı':cl.contains('r3')?'çıkar':cl.contains('bgn')?'seviye':cl.contains('tick')?'tik':cl.contains('ov')?'iptal':cl.contains('pbar')?'çubuk':cl.contains('r4')?'görseller':cl.contains('spl')?'bölme':null;}
 let layPart=null;
-function layPrev(){const box=$('layPrev'); if(!box) return; box.innerHTML='';
+function layPrev(){const box=$('layPrev'); if(!box) return; box.innerHTML=''; if(layMode!=='d'){box.style.display='none'; return;}
   const el=[...panel.querySelectorAll('button')].find(x=>x._lk===laySel); if(!el){box.style.display='none'; return;} box.style.display='flex';
   const c=el.cloneNode(true); {const src=[el,...el.querySelectorAll('*')], dst=[c,...c.querySelectorAll('*')]; src.forEach((n,i)=>{const cs=getComputedStyle(n), d=dst[i]; if(!d) return; let t=''; for(let k=0;k<cs.length;k++){const pn=cs[k]; if(pn==='zoom'||pn.startsWith('transition')||pn.startsWith('animation')) continue; t+=`${pn}:${cs.getPropertyValue(pn)};`;} d.style.cssText=t;});} c.classList.remove('laysel'); c.style.transform=''; c.style.translate=''; c.style.order=''; c.style.zoom=''; c.disabled=false; c.onclick=null;
   const ow=el.offsetWidth, oh=el.offsetHeight, bw=Math.max(120,(box.clientWidth||340)-16); const z=Math.max(1,Math.min(2.6,170/Math.max(30,oh),bw/Math.max(30,ow))); c.style.cssText+=`;width:${ow}px;height:${oh}px;min-width:0;max-width:none;flex:none;margin:0;grid-column:auto;grid-row:auto`; c.style.outline='none'; c.style.boxShadow='none'; c.style.zoom=String(z); box.appendChild(c); c._z=z;
-  for(const ch of c.children) if(ch.dataset.part){ch.classList.toggle('psel',ch.dataset.part===layPart); ch.style.pointerEvents='auto';}
+  for(const ch of c.querySelectorAll('[data-part]')){ch.classList.toggle('psel',ch.dataset.part===layPart); ch.style.pointerEvents='auto';}
   c.style.pointerEvents='auto';
   let pd=null;
-  c.addEventListener('pointerdown',ev=>{const t=ev.target.closest('[data-part]'); if(!t||!c.contains(t)) return; ev.preventDefault(); ev.stopPropagation(); layPart=t.dataset.part; layInfo();
-    const P=((LAY[laySel]||(LAY[laySel]={})).parts||(LAY[laySel].parts={}))[layPart]||(LAY[laySel].parts[layPart]={}); pd={t,x0:ev.clientX,y0:ev.clientY,bx:P.x||0,by:P.y||0,P}; for(const ch of c.children) ch.classList.toggle('psel',ch===t);});
+  c.addEventListener('pointerdown',ev=>{const t=ev.target.closest('[data-part]'); if(!t||!c.contains(t)) return; ev.preventDefault(); ev.stopPropagation(); layPart=t.dataset.part; layInfo(true); try{c.setPointerCapture(ev.pointerId);}catch(e){}
+    const P=((LAY[laySel]||(LAY[laySel]={})).parts||(LAY[laySel].parts={}))[layPart]||(LAY[laySel].parts[layPart]={}); pd={t,x0:ev.clientX,y0:ev.clientY,bx:P.x||0,by:P.y||0,P}; for(const ch of c.querySelectorAll('[data-part]')) ch.classList.toggle('psel',ch===t);});
   c.addEventListener('pointermove',ev=>{if(!pd) return; ev.preventDefault(); const zz=(parseFloat(el.style.zoom)||1)*z; pd.P.x=Math.round(pd.bx+(ev.clientX-pd.x0)/zz); pd.P.y=Math.round(pd.by+(ev.clientY-pd.y0)/zz); pd.t.style.translate=`${pd.P.x}px ${pd.P.y}px`; if(!/absolute/.test(getComputedStyle(pd.t).position)) pd.t.style.position='relative';});
   const end=()=>{if(!pd) return; pd=null; laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true); layInfo();};
   c.addEventListener('pointerup',end); c.addEventListener('pointercancel',end);}
 const LAYOPS={um:['gu',-1],up:['gu',1],dm:['gd',-1],dp:['gd',1],wm:['w',-6],wp:['w',6],hm:['h',-6],hp:['h',6],sm:['s',-0.1],sp:['s',0.1],im:['ic',-0.1],ip:['ic',0.1],nm:['nu',-0.1],np:['nu',0.1],tm:['tx',-0.1],tp:['tx',0.1]};
 function layBar(){let b=$('layBar'); if(!b){b=document.createElement('div'); b.id='layBar'; document.body.appendChild(b);
-  b.innerHTML=`<div class="lr"><span id="layNm">Bir düğmeye dokun · sürükleyerek taşı</span></div>
-  <div id="layPrev"></div>
-  <div class="lr" id="layPR"><span id="layPN">Büyütülmüş düğmede bir parçaya dokun</span></div>
-  <div class="lr" id="layPC"><button data-a="pl">←</button><button data-a="pu">↑</button><button data-a="pd">↓</button><button data-a="pr">→</button><i>Boyut</i><button data-a="pzm">－</button><button data-a="pzp">＋</button><button data-a="ph">👁 Gizle/Göster</button><button data-a="p0">↺ Parça</button></div>
-  <div class="lr"><i>Genişlik</i><button data-a="wm">－</button><button data-a="wp">＋</button><i>Yükseklik</i><button data-a="hm">－</button><button data-a="hp">＋</button><i>Ölçek</i><button data-a="sm">－</button><button data-a="sp">＋</button></div>
-  <div class="lr"><i>Görsel</i><button data-a="im">－</button><button data-a="ip">＋</button><i>Rakam</i><button data-a="nm">－</button><button data-a="np">＋</button><i>Yazı</i><button data-a="tm">－</button><button data-a="tp">＋</button></div>
-  <div class="lr"><i>Ad↕Görsel</i><button data-a="um">－</button><button data-a="up">＋</button><i>Görsel↕Rakam</i><button data-a="dm">－</button><button data-a="dp">＋</button><b id="layGap"></b></div>
-  <div class="lr"><i>Hiza</i><button data-a="al">⇤</button><button data-a="ac">↔</button><button data-a="ar">⇥</button><button data-a="ol">◀ Sıra</button><button data-a="or">Sıra ▶</button></div>
+  b.innerHTML=`<div class="lr tabs"><button data-a="mm">🧩 Menü düzeni</button><button data-a="md">🔍 Düğme içi</button><button data-a="x">✔ Bitti</button></div>
+  <div class="lr"><span id="layNm">Bir düğmeye dokun · sürükleyerek taşı</span></div>
+  <div id="layPrev" class="ld"></div>
+  <div class="lr ld" id="layPR"><span id="layPN">Büyütülmüş düğmede bir parçaya dokun</span></div>
+  <div class="lr ld" id="layPC"><button data-a="pl">←</button><button data-a="pu">↑</button><button data-a="pd">↓</button><button data-a="pr">→</button><i>Boyut</i><button data-a="pzm">－</button><button data-a="pzp">＋</button><button data-a="ph">👁 Gizle/Göster</button><button data-a="p0">↺ Parça</button></div>
+  <div class="lr lm"><i>Genişlik</i><button data-a="wm">－</button><button data-a="wp">＋</button><i>Yükseklik</i><button data-a="hm">－</button><button data-a="hp">＋</button><i>Ölçek</i><button data-a="sm">－</button><button data-a="sp">＋</button></div>
+  <div class="lr lm"><i>Görsel</i><button data-a="im">－</button><button data-a="ip">＋</button><i>Rakam</i><button data-a="nm">－</button><button data-a="np">＋</button><i>Yazı</i><button data-a="tm">－</button><button data-a="tp">＋</button></div>
+  <div class="lr lm"><i>Ad↕Görsel</i><button data-a="um">－</button><button data-a="up">＋</button><i>Görsel↕Rakam</i><button data-a="dm">－</button><button data-a="dp">＋</button><b id="layGap"></b></div>
+  <div class="lr lm"><i>Hiza</i><button data-a="al">⇤</button><button data-a="ac">↔</button><button data-a="ar">⇥</button><button data-a="ol">◀ Sıra</button><button data-a="or">Sıra ▶</button></div>
   <div class="lr"><input id="layName" placeholder="Yeni ad (boş = varsayılan)" maxlength="20"><button data-a="nn">Ad ver</button></div>
-  <div class="lr"><button data-a="z">↺ Bu düğmeyi sıfırla</button><button data-a="x">✔ Bitti</button></div>`;
-  b.onclick=ev=>{const a=ev.target.dataset&&ev.target.dataset.a; if(!a) return; if(a==='x'){layEdit=false; laySel=null; b.style.display='none'; panel.classList.remove('layedit'); buildPanel(true); return;}
+  <div class="lr"><button data-a="z">↺ Bu düğmeyi sıfırla</button></div>`;
+  b.onclick=ev=>{const a=ev.target.dataset&&ev.target.dataset.a; if(!a) return; if(a==='x'){layOpen(null); return;} if(a==='mm'||a==='md'){layOpen(a==='mm'?'m':'d'); return;}
     if(!laySel){say('Önce bir düğmeye dokun',1500); return;} const L=LAY[laySel]||(LAY[laySel]={});
     const el=[...panel.querySelectorAll('button')].find(x=>x._lk===laySel);
     if(LAYOPS[a]){const [f,d]=LAYOPS[a];
@@ -3082,14 +3091,21 @@ function layBar(){let b=$('layBar'); if(!b){b=document.createElement('div'); b.i
       if(a==='ph') P.h=!P.h; if(a==='p0') delete PS[layPart];}
     if(a==='z'){delete LAY[laySel]; $('layName').value='';}
     laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true); layInfo();};}
-  b.style.display=layEdit?'flex':'none'; panel.classList.toggle('layedit',layEdit);}
+  b.style.display=layEdit?'flex':'none'; panel.classList.toggle('layedit',layEdit);
+  for(const r of b.querySelectorAll('.lm')) r.style.display=layMode==='m'?'':'none';
+  for(const r of b.querySelectorAll('.ld')) r.style.display=layMode==='d'?'':'none';
+  const pv=$('layPrev'); if(pv&&layMode!=='d') pv.style.display='none';
+  b.querySelector('[data-a="mm"]').classList.toggle('on',layMode==='m'); b.querySelector('[data-a="md"]').classList.toggle('on',layMode==='d');
+  for(const [id,m] of [['lyM','m'],['lyD','d']]) if($(id)) $(id).classList.toggle('on',layMode===m);}
+function layOpen(m){layMode=m; layEdit=!!m; if(!m){laySel=null; layPart=null;} layBar(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true); if(laySel) layInfo();
+  if(m==='m') say('🧩 Menü düzeni: düğmeye dokun, sürükleyerek taşı',2500); if(m==='d') say('🔍 Düğme içi: düğmeye dokun, büyütülmüş görüntüde parçayı seç',2500);}
 function layGuide(x,y){for(const [id,v,vert] of [['lgX',x,1],['lgY',y,0]]){let g=$(id); if(!g){g=document.createElement('div'); g.id=id; g.className='lguide'+(vert?' v':''); document.body.appendChild(g);}
   g.style.display=v==null?'none':'block'; if(v!=null){if(vert) g.style.left=v+'px'; else g.style.top=v+'px';}}}
-function layInfo(){const L=LAY[laySel]||{}; setTimeout(layPrev,0); if($('layPN')){const P=layPart&&((L.parts||{})[layPart]||{}); $('layPN').textContent=layPart?`Parça: ${PARTN[layPart]||layPart}`+(P.x||P.y?` · ${P.x||0},${P.y||0}`:'')+(P.z?` · ${P.z}×`:'')+(P.h?' · gizli':''):'Büyütülmüş düğmede bir parçaya dokun';} if($('layGap')) $('layGap').textContent=`${L.gu||0} / ${L.gd||0} px`; $('layNm').textContent=`"${laySel}"`+(L.w?` · gen ${L.w}`:'')+(L.s?` · ${L.s}×`:'')+(L.x||L.y?` · taşındı`:''); $('layName').value=L.n||'';}
+function layInfo(noPrev){const L=LAY[laySel]||{}; if(!noPrev) setTimeout(layPrev,0); if($('layPN')){const P=layPart&&((L.parts||{})[layPart]||{}); $('layPN').textContent=layPart?`Parça: ${partName(layPart)}`+(P.x||P.y?` · ${P.x||0},${P.y||0}`:'')+(P.z?` · ${P.z}×`:'')+(P.h?' · gizli':''):'Büyütülmüş düğmede bir parçaya dokun';} if($('layGap')) $('layGap').textContent=`${L.gu||0} / ${L.gd||0} px`; $('layNm').textContent=`"${laySel}"`+(L.w?` · gen ${L.w}`:'')+(L.s?` · ${L.s}×`:'')+(L.x||L.y?` · taşındı`:''); $('layName').value=L.n||'';}
 panel.addEventListener('click',ev=>{if(!layEdit) return; const btn=ev.target.closest('button'); if(!btn||!btn._lk) return; ev.stopPropagation(); ev.preventDefault();
   if(btn._drag){btn._drag=false; return;} if(laySel!==btn._lk) layPart=null; laySel=btn._lk; buildPanel(true); layInfo();},true);
 {let dr=null;                                     // sürükleyerek taşıma
- panel.addEventListener('pointerdown',ev=>{if(!layEdit) return; const btn=ev.target.closest('button'); if(!btn||!btn._lk) return; ev.stopPropagation();
+ panel.addEventListener('pointerdown',ev=>{if(!layEdit) return; const btn=ev.target.closest('button'); if(!btn||!btn._lk) return; ev.stopPropagation(); if(layMode!=='m') return;
    const L=LAY[btn._lk]||{}, z=parseFloat(btn.style.zoom)||1, rc=btn.getBoundingClientRect();
    const others=[...panel.querySelectorAll('button')].filter(o=>o!==btn&&o.offsetParent).map(o=>o.getBoundingClientRect());
    const pr=panel.getBoundingClientRect(); others.push({left:pr.left+6,right:pr.right-6,top:pr.top+6,bottom:pr.bottom-6,width:pr.width-12,height:pr.height-12,pan:1});
@@ -3129,7 +3145,7 @@ function reconcilePanel(items,box){
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; el.appendChild(nm);
         if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
-        if(c.sub){const sm=document.createElement('small'); sm.textContent=c.sub; el.appendChild(sm);}
+        if(c.sub){const sm=document.createElement('small'); sm.innerHTML=String(c.sub).split(' ').map(t=>{const m=t.match(/^([＋+]?[\d/]+)(\D+)$/u); return m?`<span class="cs" data-r="${m[2]}">${t}</span>`:t;}).join(' '); el.appendChild(sm);}
         if(c.bg!=null){const s2=document.createElement('span'); s2.className='bgn'; s2.textContent=c.bg; el.insertBefore(s2,el.firstChild);}   // soluk seviye rakamı
         if(c.tick){const s2=document.createElement('span'); s2.className='tick'; s2.textContent='✔'; el.appendChild(s2);}
         if(c.ov){const s2=document.createElement('span'); s2.className='ov'; s2.textContent=c.ov; el.appendChild(s2);}
@@ -3871,7 +3887,8 @@ function exitGame(){
   forgetSession(); setTimeout(()=>location.reload(),MODE==='host'?300:0);
 }
 $('gRestart').onclick=()=>askTwice($('gRestart'),'🔄<span>Yeniden Başlat</span>','❓<span>Emin misin? Tekrar bas</span>',restartGame);
-$('gLay').onclick=()=>{layEdit=true; laySel=null; $('settings').style.display='none'; layBar(); buildPanel(true); say('✏️ Düğme düzeni: düğmeye dokunup seç, parmakla sürükleyerek taşı',3500);};
+$('gLay').onclick=()=>{laySel=null; $('settings').style.display='none'; layOpen('m');};
+$('lyM').onclick=()=>layOpen(layMode==='m'?null:'m'); $('lyD').onclick=()=>layOpen(layMode==='d'?null:'d');
 $('gLayCp').onclick=()=>{const t=JSON.stringify(LAY); try{navigator.clipboard.writeText(t).then(()=>say('📋 Düzen kopyalandı, bana yapıştırabilirsin',2500),()=>prompt('Düzen',t));}catch(e){say(t,8000);}};
 $('gLayRs').onclick=()=>askTwice($('gLayRs'),'↺<span>Düzeni sıfırla</span>','❓<span>Emin misin? Tekrar bas</span>',()=>{LAY={}; laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true);});
 $('gSurr').onclick=()=>askTwice($('gSurr'),'🏳️<span>Pes Et</span>','❓<span>Emin misin? Tekrar bas</span>',()=>{if(typeof act==='function'&&!over){act({t:'surrender'}); $('settings').style.display='none';}});
