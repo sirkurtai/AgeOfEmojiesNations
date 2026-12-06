@@ -208,3 +208,13 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - İbadethane her seviye: İmam iyileştirmesi ve Şaman güçsüzleştirmesi +%10.
 - Propaganda (İbadethane Sv.5): İmam + Şaman seçilince "Propaganda" düğmesi; her çift aynı anda bir düşman askerini 6 sn'de ikna eder, sonra sıradakine geçer. İkna edilenler 200 nüfus sınırına sayılmaz.
 - Tarla / Maden / Fidanlık seçilebilir; "Kaldır" bedelin yarısını iade eder.
+
+## Sürüm 1.61
+- Yalnızca Sat/✖ olan panellerde ikisi yan yana; dar panel.
+- Köylü paneli: solda Saklan/✖, ortada Ev–Ekonomi–Askeri–Savunma, sağda küçük dörtlü (Grupla, Yiyecek, Odun, Taş ara).
+- Gözcü yalnızca Merkezin ana menüsünde (araştırma menüsünde yok).
+- Araştırılan karta dokununca kart ikiye bölünür: üstte Yükselt, altta İptal (son seviyede yalnızca İptal).
+- Araştırma ve seviye yükseltmede yüzdeli ilerleme çubuğu.
+- Propaganda köylüleri de ikna edebilir.
+- Oklar ve gülleler güdümlü değil: hedefin hızına göre önüne nişan alınır (önlemeli atış), nişan noktasına düşer.
+- Değirmen / Kereste / Taş ocağı: Çevreye → Toplu, Doldur → İşbaşı, Bereket → Verim.

@@ -207,6 +207,28 @@ body.notxt #nav button span{display:none}
 #panel button.ic.mini{width:44px;height:44px;padding:1px!important}
 #panel button.ic.mini .nm{display:none}
 #panel button.ic.mini img.bi{width:26px!important;height:26px!important}
+#panel.few .info{white-space:normal!important;max-width:200px;text-align:center}
+#panel .grp.row{display:flex;flex-direction:row;gap:5px}
+#panel .grp.row button.ic{width:44px;height:44px;padding:1px!important}
+#panel .grp.row button.ic .nm{display:none}
+#panel .grp.row button.ic b{font-size:20px!important;line-height:24px!important;height:24px!important}
+#panel .grp.quad{display:grid;grid-template-columns:40px 40px;gap:4px;order:3;align-self:flex-end}
+#panel .grp.quad button.ic{width:40px;height:40px;padding:1px!important}
+#panel .grp.quad button.ic .nm,#panel .grp.quad button.ic small{display:none}
+#panel .grp.quad button.ic img.bi{width:26px!important;height:26px!important}
+#panel .grp.quad button.ic b{font-size:20px!important;line-height:24px!important;height:24px!important}
+#panel.vp .stk button.ic{width:40px;height:40px}
+#panel.vp .tiles button.ic{width:56px}
+#panel button.ic:has(.pbar)>small{visibility:hidden}
+#panel button.ic .pbar{position:absolute;left:3px;right:3px;bottom:2px;height:11px;background:rgba(0,0,0,.55);border-radius:5px;overflow:hidden;z-index:3}
+#panel button.ic .pbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#7ee87e,#2fa84f)}
+#panel button.ic .pbar em{position:relative;font-style:normal;font-size:9px;font-weight:900;line-height:11px;display:block;text-align:center;text-shadow:0 1px 1px #000}
+#panel button.ic.split>:not(.spl){visibility:hidden}
+#panel button.ic .spl{position:absolute;inset:0;display:flex;flex-direction:column;z-index:4}
+#panel button.ic .spl u{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:20px;line-height:1}
+#panel button.ic .spl u+u{border-top:2px solid rgba(255,255,255,.35)}
+#panel button.ic .spl u small{font-size:10px!important;font-weight:800}
+#panel button.ic .spl u.no{opacity:.35}
 #panel button.ic.dual{width:96px;height:90px;padding-right:32px!important}
 #panel button.ic .r3{position:absolute;right:0;top:0;width:32px;height:33%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;border-left:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25);background:rgba(255,90,90,.18);z-index:2}
 #panel button.ic .r3.off{opacity:.3}
@@ -429,7 +451,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.60</div>
+        <div class="hint" id="verTag">Sürüm 1.61</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -566,9 +588,9 @@ const RESEARCH={
   carry:{at:'tc',name:'Sepet Kapasitesi',ic:'🧺',desc:'taşıma +5',max:2,cost:l=>({w:150*(l+1),f:50*(l+1)}),t:20},
   train:{at:'tc',name:'Eğitim Hızı',ic:'🎓',desc:'üretim hızı +%25',max:4,cost:l=>({f:200*(l+1),w:100*(l+1)}),t:25},
   build:{at:'tc',name:'İnşaat Hızı',ic:'🏗️',desc:'inşaat hızı',dsc:l=>'inşaat +%'+[30,30,25,15][l]+' (top. %'+[30,60,85,100][l]+')',max:4,cost:l=>({w:200*(l+1),s:50*(l+1)}),t:25},
-  yield_f:{at:'mill',name:'Bereket',desc:'yiyecek verimi',dsc:l=>'yiyecek ×'+YIELDF[l+1],max:5,cost:l=>({f:150*(l+1),w:120*(l+1)}),t:25},
-  yield_w:{at:'lumber',name:'Bereket',desc:'odun verimi',dsc:l=>'odun ×'+YIELDF[l+1],max:5,cost:l=>({f:120*(l+1),w:150*(l+1)}),t:25},
-  yield_s:{at:'quarry',name:'Bereket',desc:'taş verimi',dsc:l=>'taş ×'+YIELDF[l+1],max:5,cost:l=>({f:120*(l+1),w:120*(l+1),s:60*(l+1)}),t:25}
+  yield_f:{at:'mill',name:'Verim',desc:'yiyecek verimi',dsc:l=>'yiyecek ×'+YIELDF[l+1],max:5,cost:l=>({f:150*(l+1),w:120*(l+1)}),t:25},
+  yield_w:{at:'lumber',name:'Verim',desc:'odun verimi',dsc:l=>'odun ×'+YIELDF[l+1],max:5,cost:l=>({f:120*(l+1),w:150*(l+1)}),t:25},
+  yield_s:{at:'quarry',name:'Verim',desc:'taş verimi',dsc:l=>'taş ×'+YIELDF[l+1],max:5,cost:l=>({f:120*(l+1),w:120*(l+1),s:60*(l+1)}),t:25}
 };
 const hasRes=k=>Object.values(RESEARCH).some(R=>R.at===k);
 let UP=[newUP(),newUP()];
@@ -1326,7 +1348,9 @@ function fire(u,t){
   const ang=Math.atan2(t.y-u.y,t.x-u.x);
   if(RANGED.includes(u.kind)){
     const ball=SIEGE.includes(u.kind), spd=ball?(u.kind==='catapult'?6:7):11;
-    FX.push({type:ball?'ball':'arrow',sd:ball?d.atk*atkMul(u.team,u.kind)*(1-0.1*(u.wkn|0)*(u.wkp||1)):0,x:u.x,y:u.y-(isB(u)?0.6:0),tx:t.x,ty:t.y,tid:t.id,dmg,src:u.kind,st:u.team,t:0,T:Math.max(0.15,dist(u,t)/spd)});
+    let ax=t.x, ay=t.y; const vx=isUnit(t)?(t.vx||0):0, vy=isUnit(t)?(t.vy||0):0;      // önlemeli atış: uçuş süresince hedefin gideceği yere nişan al
+    for(let k=0;k<3;k++){const T0=Math.hypot(ax-u.x,ay-u.y)/spd; ax=t.x+vx*T0; ay=t.y+vy*T0;}
+    FX.push({type:ball?'ball':'arrow',sd:ball?d.atk*atkMul(u.team,u.kind)*(1-0.1*(u.wkn|0)*(u.wkp||1)):0,x:u.x,y:u.y-(isB(u)?0.6:0),tx:ax,ty:ay,tid:t.id,dmg,src:u.kind,st:u.team,t:0,T:Math.max(0.15,Math.hypot(ax-u.x,ay-u.y)/spd)});
   } else {
     hit(t,dmg,u.kind,u.team);
     FX.push({type:'slash',x:t.x,y:t.y,ang,t:0,T:0.3});
@@ -1337,10 +1361,10 @@ function updFX(dt){
   for(const f of FX){
     f.t+=dt;
     if(f.type==='arrow'||f.type==='ball'){
-      const tg=byId(f.tid); if(tg){f.tx=tg.x; f.ty=tg.y;}
+      const tg=byId(f.tid);                                 // güdümsüz: nişan alınan noktaya düşer
       if(f.t>=f.T&&!f.done){
         f.done=true;
-        if(tg) hit(tg,f.dmg,f.src,f.st);
+        if(tg&&!tg.dead&&(isB(tg)||Math.hypot(tg.x-f.tx,tg.y-f.ty)<=(f.type==='ball'?0.8:0.6))) hit(tg,f.dmg,f.src,f.st);
         if(f.type==='ball'){const R=splashR(f.st,f.src);          // parça tesiri: çevredeki düşman birimlerine azalan hasar
           if(f.st!=null&&f.st>=0&&f.sd) for(const e of E){if(e===tg||e.dead||e.inside||!isUnit(e)||!isEnemy(f.st,e.team)) continue; const dd=Math.hypot(e.x-f.tx,e.y-f.ty); if(dd<=R) hit(e,f.sd*((MULT[f.src]||{})[e.kind]||1)*(1-0.5*dd/R),f.src,f.st);}
           FX.push({type:'boom',x:f.tx,y:f.ty,tx:R,t:0,T:0.45});}
@@ -1382,7 +1406,7 @@ function propTick(u,dt){
   let tg=u.ptg&&byId(u.ptg);
   if(!tg||tg.dead||!isEnemy(u.team,tg.team)){
     tg=null; let bd=14; const taken=new Set(E.filter(x=>x.prop&&x.ptg&&x!==u).map(x=>x.ptg));
-    for(const e of E){if(e.dead||e.inside||!isEnemy(u.team,e.team)||!isMil(e)||SIEGE.includes(e.kind)||taken.has(e.id)) continue; const dd=dist(u,e); if(dd<bd){bd=dd; tg=e;}}
+    for(const e of E){if(e.dead||e.inside||!isEnemy(u.team,e.team)||!((isMil(e)&&!SIEGE.includes(e.kind))||e.kind==='villager')||taken.has(e.id)) continue; const dd=dist(u,e); if(dd<bd){bd=dd; tg=e;}}
     u.ptg=tg?tg.id:null; u.pt=0;
     if(!tg){u.prop=null; m.prop=null; tell(u.team,'📜 Propaganda: yakında ikna edilecek düşman askeri yok',2000); return false;}
   }
@@ -1416,6 +1440,7 @@ function shamanTick(u,dt){
   return false;
 }
 function updUnit(u,dt){
+  if(dt>0){if(u._lx!=null){u.vx=(u.x-u._lx)/dt; u.vy=(u.y-u._ly)/dt;} u._lx=u.x; u._ly=u.y;}   // hız (önlemeli atış için)
   if(u.wkn>0&&gt-(u.wkT||0)>6){u.wkn--; u.wkT=gt-4; if(!u.wkn) u.wkp=1;}          // lanet etkisi yavaşça geçer
   BL=blOf(u.team);
   const d=DEF[u.kind];
@@ -1531,7 +1556,7 @@ function autoPlots(b){
     pay(b.team,DEF[pk].cost); startBuild(b.team,pk,p.x,p.y,null); n++;
   }
   const more=spots.some(p=>canPlace(pk,p.x,p.y,b.team));
-  tell(b.team,n?`${n} ${DEF[pk].name.toLowerCase()} kuruldu`+(more?' (kaynak yetmedi)':'')+'. İşçi göndermek için Doldur':(more?'Kaynak yetersiz':'Binanın çevresinde boş yer yok'));
+  tell(b.team,n?`${n} ${DEF[pk].name.toLowerCase()} kuruldu`+(more?' (kaynak yetmedi)':'')+'. İşçi göndermek için İşbaşı':(more?'Kaynak yetersiz':'Binanın çevresinde boş yer yok'));
 }
 // İşçiler binaya saklanır: haritadan çıkarılır, bina içinden ok atarlar
 function garrisonSpace(b){return b&&!b.dead&&b.built&&GARR[b.kind]?GARR[b.kind]-gcount(b)-E.filter(v=>v.cmd&&v.cmd.type==='garrison'&&v.cmd.id===b.id).length:0;}
@@ -2854,11 +2879,14 @@ function buildPanel(force){
   try{ panelItems(btn,info,btnTail); } finally {
     const inf=items.filter(x=>!x.b).map(x=>x.label).filter(Boolean), rest=items.filter(x=>x.b).concat(tail);
     const take=f=>{const i=rest.findIndex(x=>!x.g&&f(x)); return i>=0?rest.splice(i,1)[0]:null;};
-    const gz=take(x=>x.label.startsWith('🦅 Gözcü')), top=take(x=>x.label==='🔔 Alarm: Saklan!'||x.label.startsWith('Sat (')), xb=take(x=>x.label==='Seçimi kaldır');
+    const gz=take(x=>x.label.startsWith('🦅 Gözcü')), top=take(x=>x.label==='🔔 Alarm: Saklan!'||x.label==='🏠 Saklan'||x.label.startsWith('Sat (')), xb=take(x=>x.label==='Seçimi kaldır');
     const bi=rest.findIndex(x=>x.label==='← Geri'); if(bi>=0) rest.push(rest.splice(bi,1)[0]);   // Geri en sonda
     const bl=[]; if(gz) bl.push(gz); if(top||xb) bl.push({g:'stk',items:[top,xb].filter(Boolean)});   // sol alt: Gözcü, yanında üstte Saklan/Sat, altta X
+    const qi=rest.findIndex(x=>x.g==='quad'), quad=qi>=0?rest.splice(qi,1)[0]:null;
     const all=(inf.length?[{b:0,label:inf.join(' · ')}]:[]);
-    if(bl.length) all.push({g:'bl',items:bl}); if(rest.length) all.push({g:'tiles',items:rest});
+    if(!rest.length&&!quad&&bl.length===1&&bl[0].g==='stk') bl[0]={g:'row',items:bl[0].items};    // yalnızca Sat/✖: yan yana
+    if(bl.length) all.push({g:'bl',items:bl}); if(rest.length) all.push({g:'tiles',items:rest}); if(quad) all.push(quad);
+    panel.classList.toggle('few',!rest.length&&!quad); panel.classList.toggle('vp',!!quad);
     reconcilePanel(all);
   }
 }
@@ -2908,10 +2936,10 @@ function compactLabel(l){
   if((m=l.match(/^➖ (.+) \((\d+)\)$/))&&nameKind(m[1])) return S(nameKind(m[1]),m[2],'');
   if(l.startsWith('🔧 Onar')) return M('🔧',(l.match(/\((\d+)/)||['',''])[1],'Onar');
   if((m=l.match(/^📤 .*\((\d+)\)/))) return M('📤',m[1],'Çıkar');
-  if((m=l.match(/^👷 Doldur \((\d+)\)/))) return S('villager','＋'+m[1],'Doldur');
+  if((m=l.match(/^👷 Doldur \((\d+)\)/))) return S('villager','＋'+m[1],'İşbaşı');
   if(l.startsWith('🦅 Gözcü')) return S('eagle',costsOf(l),'Gözcü');
   if(/binaları$/.test(l)) return S(l.includes('Ekonomi')?'mill':l.includes('Askeri')?'barracks':'wall','',l.split(' ')[1]);
-  if((m=l.match(/^\S+ Çevreye (.+?) kur/))){const k=Object.keys(DEF).find(k=>DEF[k].name.toLowerCase()===m[1]); if(k) return S(k,'🔄 '+costsOf(l),'Çevreye');}
+  if((m=l.match(/^\S+ Çevreye (.+?) kur/))){const k=Object.keys(DEF).find(k=>DEF[k].name.toLowerCase()===m[1]); if(k) return S(k,'🔄 '+costsOf(l),'Toplu');}
   if((m=l.match(/^\S+ (.+?) kur \d/))&&nameKind(m[1])) return S(nameKind(m[1]),costsOf(l));
   if((m=l.match(/^⚡ Hızlı (.+?) \d/))&&nameKind(m[1])) return S(nameKind(m[1]),'⚡ '+costsOf(l),'Hızlı');
   if(l.startsWith('👷 Boştaki işçiler')) return S('villager','💤','Boştakiler');
@@ -2932,9 +2960,10 @@ function reconcilePanel(items,box){
       if(el) box.insertBefore(n,el); else box.appendChild(n); el=n;
     }
     if(it.g){reconcilePanel(it.items,el); continue;}
-    if(el._lab!==it.label+(it.r2?'|r2'+it.qn:'')){
-      el._lab=it.label+(it.r2?'|r2'+it.qn:''); const c=it.b?compactLabel(it.label):null;
-      el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla'].includes(it.label)); el.classList.toggle('mini',/^➖ /.test(it.label)); el.classList.toggle('dual',!!it.r2); el.classList.toggle('done',!!(c&&c.tick)); el.title=c?it.label:'';
+    const lk=it.label+(it.r2?'|r2'+it.qn:'')+(it.pr!=null?'|'+Math.floor(it.pr*100):'')+(it.split?'|sp'+it.split.upOk:'');
+    if(el._lab!==lk){
+      el._lab=lk; const c=it.b?compactLabel(it.label):null;
+      el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla'].includes(it.label)); el.classList.toggle('mini',/^➖ /.test(it.label)); el.classList.toggle('dual',!!it.r2); el.classList.toggle('done',!!(c&&c.tick)); el.classList.toggle('split',!!it.split); el.title=c?it.label:'';
       if(c&&c.n==='sahi'&&!xanim(ME,'sahi')){c.nm=c.nm||DEF.sahi.name; c.n='artillery';}   // Şahi Topu: topçu görseli
       if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
@@ -2944,6 +2973,8 @@ function reconcilePanel(items,box){
         if(c.bg!=null){const s2=document.createElement('span'); s2.className='bgn'; s2.textContent=c.bg; el.insertBefore(s2,el.firstChild);}   // soluk seviye rakamı
         if(c.tick){const s2=document.createElement('span'); s2.className='tick'; s2.textContent='✔'; el.appendChild(s2);}
         if(c.ov){const s2=document.createElement('span'); s2.className='ov'; s2.textContent=c.ov; el.appendChild(s2);}
+        if(it.pr!=null){const pb=document.createElement('span'); pb.className='pbar'; pb.innerHTML=`<i style="width:${Math.round(it.pr*100)}%"></i><em>%${Math.floor(it.pr*100)}</em>`; el.appendChild(pb);}
+        if(it.split){const s4=document.createElement('span'); s4.className='spl'; s4.innerHTML=(it.split.up?`<u class="${it.split.upOk?'':'no'}">⬆️<small>Yükselt</small></u>`:'')+'<u>🚫<small>İptal</small></u>'; el.appendChild(s4);}
         if(it.r2){const s3=document.createElement('span'); s3.className='r3'+(it.qn?'':' off'); s3.textContent='➖'+(it.qn||''); el.appendChild(s3);
           const s2=document.createElement('span'); s2.className='r2'; s2.innerHTML='<b>⚡</b>'+Object.entries(it.r2).map(([k,v])=>`<i>${v}${ICON[k]}</i>`).join(''); el.appendChild(s2);}
       } else {const ic=atlasOK&&it.b?labelSpr(it.label):null;
@@ -2993,8 +3024,10 @@ function panelItems(btn,info,btnTail){
   }
   const vs=sel.filter(s=>s.team===ME&&s.kind==='villager');
   if(vs.length&&!menuTab){
-    for(const [cat,lb] of [['f','🍓 Yiyecek ara'],['w','🌲 Odun ara'],['s','🪨 Taş ara']]) btn(lb,()=>{act({t:'seek',ids:idsOf(vs),cat}); say(`${vs.length>1?vs.length+' işçi':'İşçi'} en yakın ${lb.split(' ')[1].toLowerCase()} kaynağına gidiyor`,1500);});
+    const q4=[{b:1,label:'🔢 Grupla',fn:makeGroup,ok:true}];
+    for(const [cat,lb] of [['f','🍓 Yiyecek ara'],['w','🌲 Odun ara'],['s','🪨 Taş ara']]) q4.push({b:1,label:lb,ok:true,fn:()=>{act({t:'seek',ids:idsOf(vs),cat}); say(`${vs.length>1?vs.length+' işçi':'İşçi'} en yakın ${lb.split(' ')[1].toLowerCase()} kaynağına gidiyor`,1500);}});
     btn('🏠 Saklan',()=>act({t:'garrison',ids:idsOf(vs)}));
+    pushI({g:'quad',b:2,items:q4});
   }
   if(vs.length){
     if(!menuTab){
@@ -3047,7 +3080,7 @@ function panelItems(btn,info,btnTail){
       const gn=gcount(b), k=res[ME].k|0, bk=bankGet(), w=Math.min(bk,5);
       info(`İçeride ${gn}/${GARR.tc} işçi`);
       btn('🔔 Alarm: Saklan!',()=>act({t:'alarm'}));
-      btn('🦅 Gözcü 500🍞',()=>act({t:'eagle'}),canPay(ME,{f:500})&&!E.some(x=>x.kind==='eagle'&&x.team===ME));
+      if(menuTab!=='res') btn('🦅 Gözcü 500🍞',()=>act({t:'eagle'}),canPay(ME,{f:500})&&!E.some(x=>x.kind==='eagle'&&x.team===ME));
       if(gn) btn(`📤 Dışarı çıkar (${gn})`,()=>A({t:'ungarr'}));
       if(E.some(x=>x.team===ME&&gcount(x))) btn('🔕 Herkes işe dönsün',()=>act({t:'allout'}));
     }
@@ -3064,10 +3097,12 @@ function panelItems(btn,info,btnTail){
         const lvl=UPv(ME,r), ic=R0.ic||'⚗️';
         if(lvl>=R0.max){btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{}); continue;}
         const pend=resPend(ME,r), L=lvl+pend;
-        if(pend&&resPick===r){                                   // araştırılan karta dokununca: İptal / Yükselt
-          pushI({g:'stk',b:2,items:[...(L<R0.max?[{b:1,label:`⬆️ Yükselt ${costText(R0.cost(L))}`,fn:()=>{A({t:'research',r}); resPick=null; buildPanel(true);},ok:canPay(ME,R0.cost(L))}]:[]),
-            {b:1,label:'✖ İptal',fn:()=>{A({t:'cancelr',r}); resPick=null; buildPanel(true);},ok:true}]}); continue;}
-        btn(`${ic} ${R0.name} Sv${lvl} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(L))}${pend?' ⏳'+(pend>1?pend:''):''}`,()=>{if(resPend(ME,r)){resPick=r; buildPanel(true);} else A({t:'research',r});},pend>0||canPay(ME,R0.cost(L)));
+        if(pend&&resPick===r){                                   // araştırılan kart ikiye bölünür: üstte Yükselt, altta İptal
+          const up=L<R0.max, cu=up?R0.cost(L):null;
+          pushI({b:1,label:`${ic} ${R0.name} Sv${lvl} · bölünmüş · ${up?costText(cu):''}`,ok:true,split:{up,upOk:up&&canPay(ME,cu||{})},
+            fn:ev=>{const rc=ev.currentTarget.getBoundingClientRect(); if(up&&ev.clientY<rc.top+rc.height/2){if(canPay(ME,cu)) A({t:'research',r});} else A({t:'cancelr',r}); resPick=null; buildPanel(true);}}); continue;}
+        const cur=E.find(x=>x.team===ME&&!x.dead&&x.rq&&x.rq[0]&&x.rq[0].r===r), pr=cur?1-cur.rq[0].t/cur.rq[0].T:null;
+        btn(`${ic} ${R0.name} Sv${lvl} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(L))}${pend?' ⏳'+(pend>1?pend:''):''}`,()=>{if(resPend(ME,r)){resPick=r; buildPanel(true);} else A({t:'research',r});},pend>0||canPay(ME,R0.cost(L)),pr!=null?{pr}:null);
       }
     }
     if(b.built&&PROD.includes(b.kind)&&menuTab==='res') btn('← Geri',()=>{menuTab=null; buildPanel(true);});
@@ -3081,14 +3116,14 @@ function panelItems(btn,info,btnTail){
         {b:1,label:b.rally?'🚩 GİT ✖':'🚩 GİT',fn:()=>{if(b.rally){A({t:'rally',x:null}); b.rally=null; buildPanel(true);} else {settingRally=b; buildPanel(true);}},ok:true}]};
       ub.splice(1,0,pair); for(const x of ub) pushI(x);     // tek birimde sağına, çok birimde ilk ikisinin arasına
       {const l=lvOf(b), up=b.rq&&b.rq.find(x=>x.r==='lv'), st=[];
-       st.push(l<LV_MAX?{b:1,label:`⬆️ Seviye ${l}${up?' ⏳':''} ${costText(LV_COST(l))}`,fn:()=>A({t:'lvup'}),ok:!up&&canPay(ME,LV_COST(l))}:{b:1,label:'⬆️ Seviye ✔',fn:()=>{},ok:true});
+       st.push(l<LV_MAX?{b:1,label:`⬆️ Seviye ${l}${up?' ⏳':''} ${costText(LV_COST(l))}`,fn:()=>A({t:'lvup'}),ok:!up&&canPay(ME,LV_COST(l)),pr:up&&b.rq[0]===up?1-up.t/up.T:undefined}:{b:1,label:'⬆️ Seviye ✔',fn:()=>{},ok:true});
        if(hasRes(b.kind)) st.push({b:1,label:'⚗️ Araştırmalar',fn:()=>{menuTab='res'; buildPanel(true);},ok:true});
        pushI({g:'stk',b:2,cls:'rt',items:st});                // en sağda: üstte Seviye, altta Araştırma
        info(`Sv ${l}/${LV_MAX}`+(l>1?` (+%${(l-1)*5})`:'')+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':natOf(ME)==='ottoman'&&l<5?' · Sv.5: Şahi Topu':''):''));}
     }
     if(b.kind!=='tc') btn(`Sat (+${costText(halfCost(b.kind))})`,()=>{A({t:'sell'}); sel=[]; buildPanel(true);});
   }
-  if(sel.some(e=>e.team===ME&&isUnit(e)&&!e.dead)) btn('🔢 Grupla',makeGroup);
+  if(sel.some(e=>e.team===ME&&isUnit(e)&&!e.dead)&&!(vs.length&&!menuTab)) btn('🔢 Grupla',makeGroup);
   if(!sel.length){                 // seçim yokken: alt menü; Birlikler alt menüsü yalnızca burada
     if(menuTab==='army'){
       const army=E.filter(e=>e.team===ME&&(isMil(e)||SUPP.includes(e.kind))&&!e.dead&&!e.inside), idle=E.filter(e=>e.team===ME&&e.kind==='villager'&&!e.dead&&!e.inside&&!e.cmd);
