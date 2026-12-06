@@ -237,3 +237,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - Osmanlı Tarlası, Değirmen'deki Verim seviyesine göre değişir: Sv0 filizler, Sv1 genç başaklar, Sv2 dolgun başaklar, Sv3 sık ve çuvallı, Sv4–5 demetlenmiş hasat.
 - Fidanlık ve Taş madeni için de aynı altyapı hazır (görseller gelince bağlanacak).
 - 1.68: Düğme düzeninde genişlik/yükseklik/ölçek, görsel–rakam–yazı boyutu, hizalama, yeniden adlandırma ve parmakla sürükleyerek serbest konumlandırma.
+- 1.69: Düğme düzeninde ad–görsel ve görsel–rakam boşluğu (1 px adım); sürüklerken komşu düğme ve panel kenarlarına otomatik hizalama (mavi kılavuz çizgiler).
