@@ -218,3 +218,12 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - Propaganda köylüleri de ikna edebilir.
 - Oklar ve gülleler güdümlü değil: hedefin hızına göre önüne nişan alınır (önlemeli atış), nişan noktasına düşer.
 - Değirmen / Kereste / Taş ocağı: Çevreye → Toplu, Doldur → İşbaşı, Bereket → Verim.
+
+## Sürüm 1.62
+- Harita boyutları: X Small 72, Small 96, Medium 120, Large 144 (varsayılan), X Large 168. Krallıklar/Çiçek haritaları eski kuralla (seçilen boyutun 2 katı, en fazla 288).
+- Oyun sonu istatistikleri: süre, üretilen köylü/asker, öldürülen/kaybedilen birim, yapılan/yıkılan/kaybedilen bina, toplanan kaynaklar, araştırma ve seviye, propaganda, en yüksek nüfus; nüfus ve ordu grafiği.
+- Osmanlı Atlı Okçu Menzil araştırması 4 seviye görseli; tamamlanınca dördü birden ve yeşil ✔.
+- Kartlardaki seviye rakamı kutuyu dolduracak kadar büyük.
+- Merkezde Gözcü %25 büyük ve Saklan/✖ ikilisinin sağında.
+- Ekonomi inşa menüsü: Değirmen/Tarla, Kereste/Fidanlık, Taş ocağı/Taş madeni ikili sütunlar, uzun Macun Kazanı, en sağda Geri/Grupla/✖.
+- Kazan ve Ev panellerinde açıklamalar boşlukta alt alta.
