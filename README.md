@@ -236,3 +236,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 ## Verim seviyesine göre tarla görseli (Sürüm 1.67)
 - Osmanlı Tarlası, Değirmen'deki Verim seviyesine göre değişir: Sv0 filizler, Sv1 genç başaklar, Sv2 dolgun başaklar, Sv3 sık ve çuvallı, Sv4–5 demetlenmiş hasat.
 - Fidanlık ve Taş madeni için de aynı altyapı hazır (görseller gelince bağlanacak).
+- 1.68: Düğme düzeninde genişlik/yükseklik/ölçek, görsel–rakam–yazı boyutu, hizalama, yeniden adlandırma ve parmakla sürükleyerek serbest konumlandırma.
