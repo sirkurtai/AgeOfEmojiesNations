@@ -255,6 +255,10 @@ body.notxt #nav button span{display:none}
 #panel button.ic .r4 img{width:100%;height:100%;object-fit:contain;border-radius:4px}
 #panel button.ic .r4 em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:26px;font-weight:900;color:#3ddc5a;text-shadow:0 0 3px #000,0 1px 2px #000}
 #panel button.ic:has(.r4)>.tick{display:none}
+#layBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 54px);z-index:60;display:none;gap:5px;align-items:center;background:rgba(19,33,63,.96);border:2px solid var(--gold);border-radius:12px;padding:5px 7px;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#layBar span{color:#ffe08a;font-size:12px;font-weight:700;max-width:180px}
+#layBar button{min-width:38px;height:36px;font-size:16px;padding:0 8px}
+#panel button.laysel{outline:3px dashed #ffd34d;outline-offset:1px}
 #panel button.ic.dual{width:96px;height:90px;padding-right:32px!important}
 #panel button.ic .r3{position:absolute;right:0;top:0;width:32px;height:33%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;border-left:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25);background:rgba(255,90,90,.18);z-index:2}
 #panel button.ic .r3.off{opacity:.3}
@@ -402,6 +406,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
       <button data-tab="mp">👥<span>Çok Oyunculu</span></button>
       <button data-tab="acc">👤<span>Hesap</span></button>
       <div class="sgame"><button id="gRestart" class="gold2">🔄<span>Yeniden Başlat</span></button><button id="gExit" class="red2">🚪<span>Çıkış</span></button><button id="gSurr" class="red2">🏳️<span>Pes Et</span></button></div>
+      <div class="sgame"><button id="gLay" class="gold2">✏️<span>Düğme düzeni</span></button><button id="gLayCp" class="gold2">📋<span>Düzeni kopyala</span></button><button id="gLayRs" class="red2">↺<span>Düzeni sıfırla</span></button></div>
     </div>
     <div class="spane">
       <div class="tab" data-tab="vis">
@@ -466,6 +471,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
       <div class="mcol">
         <button id="soloBtn" class="big"><b>🤖</b>Tek oyunculu</button>
         <button id="tutBtn" class="big"><b>🎓</b>Eğitim <small>(yeni başlayanlar)</small></button>
+        <button id="testBtn" class="big"><b>🧪</b>Test modu <small>(1.000.000 kaynak, anlık)</small></button>
         <button id="hostBtn" class="big blue"><b>🏠</b>Oda kur <small>(arkadaşlarla)</small></button>
         <button id="resumeBtn" class="big gold" style="display:none"></button>
       </div>
@@ -477,7 +483,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.65</div>
+        <div class="hint" id="verTag">Sürüm 1.66</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1669,6 +1675,9 @@ function updEagle(e,dt){
 }
 let PATHS=0;
 function update(dt){
+  if(TEST&&MODE!=='guest') for(const e of E) if(e.team===ME&&!e.dead){       // test: inşaat, üretim, araştırma ve seviye anlık
+    if(isB(e)&&!e.built){e.prog=1; e.built=true; e.hp=e.maxhp; for(const v of E) if(v.cmd&&v.cmd.type==='build'&&v.cmd.id===e.id){v.cmd=null; v.path=null;}}
+    if(e.q&&e.q[0]) e.q[0].t=0; if(e.rq&&e.rq[0]) e.rq[0].t=0;}
   statsTick();
   PATHS=0;
   buildBlocked();
@@ -1808,6 +1817,7 @@ function ai(dt,T){
 
 // Bilgisayarın saldırı düzeni: rastgele aralıklı büyük dalgalar, aralarda küçük akınlar
 function aiWaves(T,tc,mil,DIFF){
+  if(TEST) return;                                  // test modunda rakip saldırmaz
   const WV=WAVES[(PL[T]&&PL[T].diff)||'normal'], rr=([a,b])=>a+Math.random()*(b-a);
   const AW=aiW[T]||(aiW[T]={next:DIFF.firstAttack+Math.random()*60,har:DIFF.firstAttack+rr(WV.har)});
   const idle=mil.filter(m=>!m.cmd&&!(m.npU>now())&&!(SIEGE.includes(m.kind)&&gt<DIFF.siegeAt));
@@ -2881,6 +2891,12 @@ function exec(T,c){
       tell(T,n?`📜 ${n} çift propagandaya başladı`:'İmam ve Şaman gerekli',2000); break;}
     case 'research': if(b&&b.built&&RESEARCH[c.r]&&RESEARCH[c.r].at===b.kind&&!queueResearch(b,c.r)) tell(T,'Kaynak yetersiz'); break;
     case 'cancelr': if(b&&b.rq&&b.rq.length){let i=-1; if(c.r){for(let j=b.rq.length-1;j>=0;j--) if(b.rq[j].r===c.r){i=j;break;}} else i=b.rq.length-1; if(i<0) break; const it=b.rq.splice(i,1)[0]; for(const [k,v] of Object.entries(it.cost)) res[T][k]+=v;} break;
+    case 'resdown': if(TEST&&RESEARCH[c.r]&&UPv(T,c.r)>0){const r0=c.r, old=UPv(T,r0); UP[T][r0]=old-1;
+      if(r0.startsWith('hp_')){const k=r0.slice(3); for(const e of E) if(e.team===T&&UPK(e.kind)===k){const f=(1+0.25*(old-1))/(1+0.25*old); e.maxhp*=f; e.hp=Math.min(e.hp*f,e.maxhp);}}
+      if(r0==='wall') for(const e of E) if(e.team===T&&isWall(e)){e.maxhp/=2; e.hp=Math.min(e.hp/2,e.maxhp);}
+      tell(T,`⬇️ ${RESEARCH[r0].name} seviye ${UP[T][r0]}`,1500);} break;
+    case 'lvdown': if(TEST&&b&&lvOf(b)>1){const l0=lvOf(b), f=(1+0.05*(l0-2))/(1+0.05*(l0-1)); b.lv=l0-1; b.maxhp*=f; b.hp=Math.min(b.hp*f,b.maxhp); tell(T,`⬇️ ${DEF[b.kind].name} seviye ${b.lv}`,1500);} break;
+    case 'housedown': if(TEST&&b&&b.kind==='house'&&(b.up|0)>0){b.up--; tell(T,`⬇️ Ev ${b.up+1}. kademe`,1500);} break;
     case 'houseup': if(b&&b.kind==='house'&&b.built){const lv=b.up|0; if(lv<2&&canPay(T,HOUSE_UP[lv])){pay(T,HOUSE_UP[lv]); b.up=lv+1; tell(T,`Ev ${lv+1}. kademeye yükseltildi: kapasite ${HOUSE_POP[lv+1]}`);}} break;
     case 'garrison': {const n=sendToGarrison(U(c.ids).filter(v=>v.kind==='villager'),T); tell(T,n?`${n} işçi saklanmaya gidiyor`:'Boş yeri olan bina yok'); break;}
     case 'alarm': {const n=sendToGarrison(E.filter(v=>v.team===T&&v.kind==='villager'&&!v.dead),T); tell(T,n?`${n} işçi binalara saklanıyor`:'Boş yer yok'); break;}
@@ -2954,6 +2970,8 @@ function compactLabel(l){
   if(l==='🔔 Alarm: Saklan!') return M('🔔','','Saklan!');
   if(l==='⚗️ Araştırmalar') return M('⚗️','','Araştırma');
   if(l==='🧹 Temizle') return M('🧹','','Temizle');
+  if(l==='⬇️ Seviye düşür') return M('⬇️','','Düşür');
+  if(l==='⬇️ Kademe düşür') return M('⬇️','','Kademe düşür');
   if(l==='✖ İptal') return M('🚫','','İptal');
   if(l.startsWith('⬆️ Yükselt')) return M('⬆️',costsOf(l),'Yükselt');
   if(l.startsWith('📜 Propaganda')) return M('📜',l.replace(/^📜 Propaganda ?/,''),'Propaganda');
@@ -2987,6 +3005,20 @@ function compactLabel(l){
     return S(k,lock+costsOf(l)+(k==='wall'?'/1':''),k==='kazan'?'Macun Kazanı':nm!==DEF[k].name?nm:undefined);}
   return null;
 }
+// --- Düğme düzeni: düğmeleri sola/sağa kaydırma ve büyütüp küçültme (cihazda saklanır) ---
+let LAY={}, layEdit=false, laySel=null; try{LAY=JSON.parse(localStorage.getItem('aoe_layout')||'{}');}catch(e){LAY={};}
+const layKey=l=>String(l||'').replace(/[\d.,⏳✔✖]+/g,'').replace(/\s+/g,' ').trim().slice(0,28);
+function laySave(){try{localStorage.setItem('aoe_layout',JSON.stringify(LAY));}catch(e){}}
+function layApply(el,label,i){const k=layKey(label), L=LAY[k]||{}; el._lk=k; el.style.order=L.o?String(i*10+L.o*15):''; el.style.zoom=L.s&&L.s!==1?String(L.s):''; el.classList.toggle('laysel',layEdit&&laySel===k);}
+function layBar(){let b=$('layBar'); if(!b){b=document.createElement('div'); b.id='layBar'; document.body.appendChild(b);
+  b.innerHTML='<span id="layNm">Düzenlemek için bir düğmeye dokun</span><button data-a="l">◀</button><button data-a="r">▶</button><button data-a="m">－</button><button data-a="p">＋</button><button data-a="z">↺</button><button data-a="x">✔ Bitti</button>';
+  b.onclick=ev=>{const a=ev.target.dataset&&ev.target.dataset.a; if(!a) return; if(a==='x'){layEdit=false; laySel=null; b.style.display='none'; buildPanel(true); return;}
+    if(!laySel) return; const L=LAY[laySel]||(LAY[laySel]={o:0,s:1});
+    if(a==='l') L.o=(L.o||0)-1; if(a==='r') L.o=(L.o||0)+1; if(a==='m') L.s=Math.max(0.5,Math.round(((L.s||1)-0.1)*10)/10); if(a==='p') L.s=Math.min(2,Math.round(((L.s||1)+0.1)*10)/10); if(a==='z') delete LAY[laySel];
+    laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true);};}
+  b.style.display=layEdit?'flex':'none';}
+panel.addEventListener('click',ev=>{if(!layEdit) return; const btn=ev.target.closest('button'); if(!btn||!btn._lk) return; ev.stopPropagation(); ev.preventDefault();
+  laySel=btn._lk; $('layNm').textContent=`"${laySel}" · ${((LAY[laySel]||{}).s||1).toFixed(1)}×`; buildPanel(true);},true);
 function reconcilePanel(items,box){
   const top=!box; box=box||panel; const ch=box.children;
   for(let i=0;i<items.length;i++){
@@ -3013,13 +3045,14 @@ function reconcilePanel(items,box){
         if(it.rimg){const old=el.querySelector('b,img.bi'), im=new Image(); im.className='bi rimg'; im.src=it.rimg; if(old) old.replaceWith(im); else el.appendChild(im);}
         if(it.rimgs){const old=el.querySelector('b,img.bi'); if(old) old.remove(); const g4=document.createElement('span'); g4.className='r4'; g4.innerHTML=it.rimgs.map(u=>`<img src="${u}">`).join('')+'<em>✔</em>'; el.appendChild(g4);}
         if(it.pr!=null){const pb=document.createElement('span'); pb.className='pbar'; pb.innerHTML=`<i style="width:${Math.round(it.pr*100)}%"></i><em>%${Math.floor(it.pr*100)}</em>`; el.appendChild(pb);}
-        if(it.split){const s4=document.createElement('span'); s4.className='spl'; s4.innerHTML=(it.split.up?`<u class="${it.split.upOk?'':'no'}">⬆️<small>Yükselt</small></u>`:'')+'<u>🚫<small>İptal</small></u>'; el.appendChild(s4);}
+        if(it.split){const s4=document.createElement('span'); s4.className='spl'; s4.innerHTML=(it.split.up?`<u class="${it.split.upOk?'':'no'}">⬆️<small>Yükselt</small></u>`:'')+(it.split.dn?'<u>⬇️<small>Geri al</small></u>':'<u>🚫<small>İptal</small></u>'); el.appendChild(s4);}
         if(it.r2){const s3=document.createElement('span'); s3.className='r3'+(it.qn?'':' off'); s3.textContent='➖'+(it.qn||''); el.appendChild(s3);
           const s2=document.createElement('span'); s2.className='r2'; s2.innerHTML='<b>⚡</b>'+Object.entries(it.r2).map(([k,v])=>`<i>${v}${ICON[k]}</i>`).join(''); el.appendChild(s2);}
       } else {const ic=atlasOK&&it.b?labelSpr(it.label):null;
         if(ic){el.innerHTML=''; const im=document.createElement('img'); im.className='bi'; im.src=sprURL(ic.n,ME,30); el.appendChild(im); el.appendChild(document.createTextNode(ic.rest));}
         else el.textContent=it.label;}
     }
+    if(it.b) layApply(el,it.label,i);
     if(it.b&&it.r2){const en=it.ok||it.ok2; if(el.disabled!==!en) el.disabled=!en; el.classList.toggle('noL',!it.ok); el.classList.toggle('noR',!it.ok2);
       el.onclick=ev=>{const rc=el.getBoundingClientRect(); if(ev.clientX>rc.left+rc.width*0.64){if(ev.clientY<rc.top+rc.height/3){if(it.qn) it.fn3();} else if(it.ok2) it.fn2();} else if(it.ok) it.fn();};}
     else if(it.b){if(el.disabled!==!it.ok) el.disabled=!it.ok; el.onclick=it.fn;}
@@ -3034,7 +3067,7 @@ panel.addEventListener('pointerdown',e=>{panelTouch=true; audioUnlock(); sfx('cl
   if(b&&b.classList.contains('ic')&&b.title) say(b.title,1600);
 },true);
 ['pointerup','pointercancel','pointerleave'].forEach(t=>panel.addEventListener(t,()=>{setTimeout(()=>{panelTouch=false;},60);},true));
-let surrenderAsk=0, resPick=null;
+let surrenderAsk=0, resPick=null, TEST=false;
 const RIMG={ottoman:{range_cavalry:[1,2,3,4].map(i=>`assets/sprites/ottoman/research/range_cavalry_${i}.webp`)}};   // araştırma kartı görselleri (seviyeye göre)
 function panelItems(btn,info,btnTail){
   const pushI=x=>btn(x.label,x.fn,x.ok,x); let ecoL=false;   // hazır düğme/grup nesnesi
@@ -3135,6 +3168,7 @@ function panelItems(btn,info,btnTail){
     if(b.built&&b.kind==='house'){
       const lv=b.up|0;
       info(`Ev kademesi ${lv}: kapasite ${HOUSE_POP[lv]}`);
+      if(TEST&&lv>0) btn('⬇️ Kademe düşür',()=>A({t:'housedown'}));
       if(lv<2) btn(`⬆️ ${lv+1}. kademe: kapasite ${HOUSE_POP[lv]}→${HOUSE_POP[lv+1]} ${costText(HOUSE_UP[lv])}`,()=>A({t:'houseup'}),canPay(ME,HOUSE_UP[lv]));
     }
     if(b.built&&hasRes(b.kind)&&(menuTab==='res'||!PROD.includes(b.kind))){
@@ -3143,14 +3177,17 @@ function panelItems(btn,info,btnTail){
       for(const [r,R0] of Object.entries(RESEARCH)){      // kart: üstte ad ve seviye, altta bedel; en üst seviyedekiler soluk ✔
         if(R0.at!==b.kind) continue;
         const lvl=UPv(ME,r), ic=R0.ic||'⚗️';
-        if(lvl>=R0.max){const RI=(RIMG[natOf(ME)]||{})[r]; btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{},true,RI?{rimgs:RI}:null); continue;}
+        if(TEST&&lvl>0&&!resPend(ME,r)&&resPick===r){const up=lvl<R0.max, cu=up?R0.cost(lvl):null;     // test: Yükselt / Geri al
+          pushI({b:1,label:`${ic} ${R0.name} Sv${lvl} · bölünmüş · ${up?costText(cu):''}`,ok:true,split:{up,upOk:up,dn:1},
+            fn:ev=>{const rc=ev.currentTarget.getBoundingClientRect(); if(up&&ev.clientY<rc.top+rc.height/2) A({t:'research',r}); else A({t:'resdown',r}); resPick=null; buildPanel(true);}}); continue;}
+        if(lvl>=R0.max){const RI=(RIMG[natOf(ME)]||{})[r]; btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{if(TEST){resPick=r; buildPanel(true);}},true,RI?{rimgs:RI}:null); continue;}
         const pend=resPend(ME,r), L=lvl+pend;
         if(pend&&resPick===r){                                   // araştırılan kart ikiye bölünür: üstte Yükselt, altta İptal
           const up=L<R0.max, cu=up?R0.cost(L):null;
           pushI({b:1,label:`${ic} ${R0.name} Sv${lvl} · bölünmüş · ${up?costText(cu):''}`,ok:true,split:{up,upOk:up&&canPay(ME,cu||{})},
             fn:ev=>{const rc=ev.currentTarget.getBoundingClientRect(); if(up&&ev.clientY<rc.top+rc.height/2){if(canPay(ME,cu)) A({t:'research',r});} else A({t:'cancelr',r}); resPick=null; buildPanel(true);}}); continue;}
         const cur=E.find(x=>x.team===ME&&!x.dead&&x.rq&&x.rq[0]&&x.rq[0].r===r), pr=cur?1-cur.rq[0].t/cur.rq[0].T:null, RI=(RIMG[natOf(ME)]||{})[r];
-        btn(`${ic} ${R0.name} Sv${lvl} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(L))}${pend?' ⏳'+(pend>1?pend:''):''}`,()=>{if(resPend(ME,r)){resPick=r; buildPanel(true);} else A({t:'research',r});},pend>0||canPay(ME,R0.cost(L)),Object.assign(pr!=null?{pr}:{},RI?{rimg:RI[Math.min(lvl,RI.length-1)]}:{}));
+        btn(`${ic} ${R0.name} Sv${lvl} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(L))}${pend?' ⏳'+(pend>1?pend:''):''}`,()=>{if(resPend(ME,r)||(TEST&&lvl>0)){resPick=r; buildPanel(true);} else A({t:'research',r});},pend>0||canPay(ME,R0.cost(L)),Object.assign(pr!=null?{pr}:{},RI?{rimg:RI[Math.min(lvl,RI.length-1)]}:{}));
       }
     }
     if(b.built&&PROD.includes(b.kind)&&menuTab==='res') btn('← Geri',()=>{menuTab=null; buildPanel(true);});
@@ -3165,6 +3202,7 @@ function panelItems(btn,info,btnTail){
       ub.splice(1,0,pair); for(const x of ub) pushI(x);     // tek birimde sağına, çok birimde ilk ikisinin arasına
       {const l=lvOf(b), up=b.rq&&b.rq.find(x=>x.r==='lv'), st=[];
        st.push(l<LV_MAX?{b:1,label:`⬆️ Seviye ${l}${up?' ⏳':''} ${costText(LV_COST(l))}`,fn:()=>A({t:'lvup'}),ok:!up&&canPay(ME,LV_COST(l)),pr:up&&b.rq[0]===up?1-up.t/up.T:undefined}:{b:1,label:'⬆️ Seviye ✔',fn:()=>{},ok:true});
+       if(TEST&&l>1) st.push({b:1,label:'⬇️ Seviye düşür',fn:()=>A({t:'lvdown'}),ok:true});
        if(hasRes(b.kind)) st.push({b:1,label:'⚗️ Araştırmalar',fn:()=>{menuTab='res'; buildPanel(true);},ok:true});
        pushI({g:'stk',b:2,cls:'rt',items:st});                // en sağda: üstte Seviye, altta Araştırma
        info(`Sv ${l}/${LV_MAX}`+(l>1?` (+%${(l-1)*5})`:'')+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':natOf(ME)==='ottoman'&&l<5?' · Sv.5: Şahi Topu':''):''));}
@@ -3220,7 +3258,7 @@ function resetState(){
   statsReset();
   MW=MH=mapSide(); N=MW*MH;
   E=[]; FX=[]; IDX=new Map(); WG=new Map(); nid=1; gt=0; over=false; winner=-1; sel=[]; cdT=null; cdShown=null;
-  res=Array.from({length:NP},()=>({f:200,w:250,s:100,k:0}));
+  res=Array.from({length:NP},(_,p)=>TEST&&p===ME?{f:1e6,w:1e6,s:1e6,k:100}:{f:200,w:250,s:100,k:0});
   UP=Array.from({length:NP},newUP);
   defeated=new Array(NP).fill(false); tcLost=new Array(NP).fill(0); tcRe=new Array(NP).fill(false); aiW={};
   COMBATS=new Array(MAXP).fill(null).map(()=>[]); alertT=-1e9;
@@ -3742,6 +3780,9 @@ function exitGame(){
   forgetSession(); setTimeout(()=>location.reload(),MODE==='host'?300:0);
 }
 $('gRestart').onclick=()=>askTwice($('gRestart'),'🔄<span>Yeniden Başlat</span>','❓<span>Emin misin? Tekrar bas</span>',restartGame);
+$('gLay').onclick=()=>{layEdit=true; laySel=null; $('settings').style.display='none'; layBar(); buildPanel(true); say('✏️ Düğme düzeni: bir düğmeye dokun, ◀ ▶ ile kaydır, － ＋ ile boyutla',3500);};
+$('gLayCp').onclick=()=>{const t=JSON.stringify(LAY); try{navigator.clipboard.writeText(t).then(()=>say('📋 Düzen kopyalandı, bana yapıştırabilirsin',2500),()=>prompt('Düzen',t));}catch(e){say(t,8000);}};
+$('gLayRs').onclick=()=>askTwice($('gLayRs'),'↺<span>Düzeni sıfırla</span>','❓<span>Emin misin? Tekrar bas</span>',()=>{LAY={}; laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true);});
 $('gSurr').onclick=()=>askTwice($('gSurr'),'🏳️<span>Pes Et</span>','❓<span>Emin misin? Tekrar bas</span>',()=>{if(typeof act==='function'&&!over){act({t:'surrender'}); $('settings').style.display='none';}});
 $('gExit').onclick=()=>askTwice($('gExit'),'🚪<span>Çıkış</span>','❓<span>Emin misin? Tekrar bas</span>',exitGame);
 // Zafer ve yenilgi ekranı
@@ -4073,14 +4114,15 @@ function tutTick(){
 $('tutNext').onclick=()=>{if(TSTEPS[TUT.i].last) tutEnd(); else tutGo(1);};
 $('tutPrev').onclick=()=>tutGo(-1);
 $('tutX').onclick=()=>tutEnd();
-$('tutBtn').onclick=()=>{
+$('tutBtn').onclick=()=>{TEST=false;
   MODE='single'; ME=0; CFG.size='XS'; CFG.map='random'; CFG.diff='kolay';
   LOBBY={size:'XS',slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'kolay',team:1,col:1,nat:'default'}]};
   TUT={on:true,i:0,ok:false}; startFromLobby();
   res[ME].f=Math.max(res[ME].f,400); res[ME].w=Math.max(res[ME].w,500); res[ME].s=Math.max(res[ME].s,200);
   tutShow();
 };
-$('soloBtn').onclick=()=>{MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'normal',team:1,col:1,nat:'default'}]}; lobStatus(''); showLobby();};
+$('testBtn').onclick=()=>{TEST=true; MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'ottoman'},{type:'ai',diff:'kolay',team:1,col:1,nat:'default'}]}; lobStatus('🧪 Test modu: rakip saldırmaz, her şey anlık'); showLobby();};
+$('soloBtn').onclick=()=>{TEST=false; MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'normal',team:1,col:1,nat:'default'}]}; lobStatus(''); showLobby();};
 $('hostBtn').onclick=()=>{hostRoom();};
 $('joinBtn').onclick=()=>{const c=$('codeIn').value.trim(); const s=loadSession(); joinRoom(c,s&&s.code===c?s.tok:null);};
 $('addAI').onclick=()=>{if(LOBBY.slots.length<MAXP){LOBBY.slots.push({type:'ai',diff:'normal',team:LOBBY.slots.length,col:freeCol(-1),nat:'default'}); broadcastLobby();}};

@@ -227,3 +227,8 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - Merkezde Gözcü %25 büyük ve Saklan/✖ ikilisinin sağında.
 - Ekonomi inşa menüsü: Değirmen/Tarla, Kereste/Fidanlık, Taş ocağı/Taş madeni ikili sütunlar, uzun Macun Kazanı, en sağda Geri/Grupla/✖.
 - Kazan ve Ev panellerinde açıklamalar boşlukta alt alta.
+
+## Test modu ve düğme düzeni (Sürüm 1.66)
+- Ana menüde 🧪 Test modu: harita, boyut ve milliyet seçilir; oyuncuya 1.000.000 yiyecek/odun/taş ve 100 macun; inşaat, üretim, araştırma ve bina seviyesi anlık; rakip saldırmaz.
+- Test modunda geri alma: araştırma kartına dokununca Yükselt / Geri al; Seviye düşür; Ev kademe düşür.
+- Ayarlar → ✏️ Düğme düzeni: bir düğmeye dokun, ◀ ▶ ile sırasını kaydır, － ＋ ile boyutlandır (0,5×–2×). Cihazda saklanır. 📋 Düzeni kopyala ile ayarlar paylaşılabilir; ↺ Düzeni sıfırla.
