@@ -456,7 +456,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
       </div>
       <div class="tab" data-tab="gen" style="display:none">
         <div class="sh"><span class="si">⚙️</span><div><div class="stitle">Genel</div><div class="ssub">Ekran düzeni ve görünüm.</div></div></div>
-        <label class="opt">🔷 Baklava (izometrik) görünüm<input type="checkbox" id="optIso"><i class="tg"></i></label>
+        <label class="opt">🔷 Baklava görünüm (kapalı: düz, güneyden)<input type="checkbox" id="optIso"><i class="tg"></i></label>
         <label class="opt">🗺️ Mini harita<input type="checkbox" id="optMini"><i class="tg"></i></label>
         <label class="opt">❤️ Can çubuklarını her zaman göster<input type="checkbox" id="optHp"><i class="tg"></i></label>
         <label class="opt">🏷️ Alt menü yazıları<input type="checkbox" id="optNavTxt"><i class="tg"></i></label>
@@ -517,7 +517,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.76</div>
+        <div class="hint" id="verTag">Sürüm 1.77</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1983,6 +1983,9 @@ function drawSpr(n,team,cx,by,px,flip){
 }
 // Millete özel tek görselli birimler (sağa bakar)
 // Verim seviyesine göre tarla/fidanlık/taş madeni görselleri (dizide olmayan seviye için en yakın alt görsel)
+const SOUTHV={ottoman:{mill:'assets/sprites/ottoman/south/mill.webp',farm:[0,1,2,3,4].map(i=>`assets/sprites/ottoman/south/farm_${i}.webp`)}}, SOUTHI={};
+function southImg(e){const L=(SOUTHV[natOf(e.team)]||{})[e.kind]; if(!L) return null; const u=Array.isArray(L)?L[Math.min(L.length-1,UPv(e.team,PLOTR[e.kind]))]:L;
+  let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const PLOTV={ottoman:Object.fromEntries(['farm','nursery','mine'].map(k=>[k,[0,1,2,3,4].map(i=>`assets/sprites/ottoman/plots/${k}_${i}.webp`)]))}, PLOTI={}, PLOTR={farm:'yield_f',nursery:'yield_w',mine:'yield_s'};
 function plotImg(e){const L=(PLOTV[natOf(e.team)]||{})[e.kind]; if(!L) return null; const lv=Math.min(L.length-1,UPv(e.team,PLOTR[e.kind])), u=L[lv];
   let im=PLOTI[u]; if(!im){im=PLOTI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
@@ -2380,14 +2383,15 @@ function swayed(e,ax,ay,fn){const k=swayOf(e); if(!k) return fn(); g.save(); g.t
 const BSPR=e=>e.kind==='archery'?(natOf(e.team)==='ottoman'?'archery':'barracks'):e.kind==='house'?(e.up===2?'house2':e.up===1?'house1':'house'):e.kind;
 const SX=x=>x*TILE-cam.x, SY=y=>y*TILE-cam.y;
 // --- İzometrik (baklava) görünüm: oyun mantığı kare ızgarada kalır, yalnızca çizim ve dokunma dönüştürülür ---
-let ISO=true; const IK=0.8;                          // karo ekranda 2*IK*TILE genişlik, IK*TILE yükseklikte baklava
-const WXs=(x,y)=>ISO?(x-y)*TILE*IK:x*TILE, WYs=(x,y)=>ISO?(x+y)*TILE*IK/2:y*TILE;   // dünya → ekran (kamera hariç)
+let ISO=true, SOUTH=false; const IK=0.8, KS=1.6;   // SOUTH: düz görünüm = güneyden 30° bakış; karo KS*TILE genişlik, yarısı derinlik (2:1)
+                          // karo ekranda 2*IK*TILE genişlik, IK*TILE yükseklikte baklava
+const WXs=(x,y)=>ISO?(SOUTH?x*TILE*KS:(x-y)*TILE*IK):x*TILE, WYs=(x,y)=>ISO?(SOUTH?y*TILE*KS/2:(x+y)*TILE*IK/2):y*TILE;   // dünya → ekran (kamera hariç)
 const PX=(x,y)=>WXs(x,y)-cam.x, PY=(x,y)=>WYs(x,y)-cam.y;
-function s2w(sx,sy){const X=sx/Z+cam.x, Y=sy/Z+cam.y; if(!ISO) return {x:X/TILE,y:Y/TILE}; const a=X/(TILE*IK), b=Y/(TILE*IK/2); return {x:(a+b)/2,y:(b-a)/2};}
+function s2w(sx,sy){const X=sx/Z+cam.x, Y=sy/Z+cam.y; if(!ISO) return {x:X/TILE,y:Y/TILE}; if(SOUTH) return {x:X/(TILE*KS),y:Y/(TILE*KS/2)}; const a=X/(TILE*IK), b=Y/(TILE*IK/2); return {x:(a+b)/2,y:(b-a)/2};}
 function camTo(x,y){cam.x=WXs(x,y)-VW/Z/2; cam.y=WYs(x,y)-VH/Z/2; clampCam();}
-function isoT(){g.save(); g.transform(IK,IK/2,-IK,IK/2,-cam.x+IK*(cam.x-cam.y),-cam.y+IK/2*(cam.x+cam.y));}   // düz (SX/SY) çizimi baklavaya çevirir
+function isoT(){g.save(); if(SOUTH){g.transform(KS,0,0,KS/2,(KS-1)*cam.x,(KS/2-1)*cam.y); return;} g.transform(IK,IK/2,-IK,IK/2,-cam.x+IK*(cam.x-cam.y),-cam.y+IK/2*(cam.x+cam.y));}   // düz (SX/SY) çizimi baklavaya çevirir
 function atPt(x,y){g.save(); g.translate(PX(x,y)-SX(x),PY(x,y)-SY(y));}                             // bir noktaya bağlı dik çizim
-function bT(tx,ty,s,sh){const f=IK*(s+sh)/s; g.save(); g.translate(PX(tx+s/2,ty+sh/2),PY(tx+s,ty+sh)); g.scale(f,f); g.translate(-SX(tx+s/2),-SY(ty+sh));}   // bina: taban baklavasına oturur
+function bT(tx,ty,s,sh){const f=SOUTH?KS:IK*(s+sh)/s; g.save(); g.translate(PX(tx+s/2,ty+sh/2),PY(tx+s,ty+sh)); g.scale(f,f); g.translate(-SX(tx+s/2),-SY(ty+sh));}   // bina: taban baklavasına oturur
 const TCOL=t=>PCOL[t]||'#888';
 function hpbar(e,x,y,w){
   if(e.hp>=e.maxhp&&!(UIO.hp&&isUnit(e))) return;
@@ -2396,7 +2400,7 @@ function hpbar(e,x,y,w){
 }
 function drawEnt(e){
   if(!ISO) return drawEnt0(e);
-  if(isWall(e)&&wallsOK) return drawWallIso(e);
+  if(isWall(e)&&wallsOK&&!SOUTH) return drawWallIso(e);
   if(isPlot(e)||isB(e)){const s=isPlot(e)?2:SWo(e), sh=isPlot(e)?2:SHo(e); bT(e.tx,e.ty,s,sh); try{drawEnt0(e);}finally{g.restore();} return;}
   atPt(e.x,e.y); try{drawEnt0(e);}finally{g.restore();}
 }
@@ -2405,7 +2409,7 @@ function drawEnt0(e){
   if(isPlot(e)){
     const px=SX(e.tx), py=SY(e.ty), w=2*TILE;
     const full=e.amt>120;   // görsel varsa: yalnız tesis (kare zemin/çerçeve yok)
-    const pim=plotImg(e), ok=pim?(g.drawImage(pim,px+w/2-w*0.49,py+w-3-w*0.98,w*0.98,w*0.98),true):drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98);   // zemin tesisi: gölge ve yapay sallanma yok; Verim seviyesine göre görsel
+    const sim=SOUTH&&ISO?southImg(e):null, pim=sim?null:plotImg(e), ok=sim?(g.drawImage(sim,px,py+w-w*sim.height/sim.width,w,w*sim.height/sim.width),true):pim?(g.drawImage(pim,px+w/2-w*0.49,py+w-3-w*0.98,w*0.98,w*0.98),true):drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98);   // zemin tesisi: gölge ve yapay sallanma yok; Verim seviyesine göre görsel
     if(!ok){
       const C={farm:['#7a5a2e','#5e4320'],nursery:['#3d5a25','#2c4219'],mine:['#77716a','#55504a']}[e.kind];
       g.fillStyle=C[0]; g.fillRect(px+2,py+2,w-4,w-4); g.strokeStyle=col; g.lineWidth=2; g.strokeRect(px+2,py+2,w-4,w-4);
@@ -2460,7 +2464,7 @@ function drawEnt0(e){
         drawEmo('🍆',cx+w*0.2,cy-w*0.3,w*0.3); g.globalAlpha=1;
         if(!e.built) drawEmo('🏗️',px+w/2,py+w/2,Math.min(36,w*0.4));
       } else if(atlasOK){
-        g.globalAlpha=e.built?1:0.5; drawSpr(BSPR(e),e.team,px+w/2,py+hh-2,bSize(e.kind,e.team,w,hh,w*(s>1?1.08:1.25))); g.globalAlpha=1;
+        g.globalAlpha=e.built?1:0.5; {const si=SOUTH&&ISO?southImg(e):null; if(si) g.drawImage(si,px,py+hh-w*si.height/si.width,w,w*si.height/si.width); else drawSpr(BSPR(e),e.team,px+w/2,py+hh-2,bSize(e.kind,e.team,w,hh,w*(s>1?1.08:1.25)));} g.globalAlpha=1;
         drawBuildingFx(e,px,py+hh-w,w,natOf(e.team));
         if(!e.built) drawEmo('🏗️',px+w/2,py+hh/2,Math.min(36,w*0.4));
       } else {
@@ -2665,7 +2669,7 @@ function drawWorld(){
   if(ISO) g.restore();
   if(!ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38);}
   const ord=e=>isPlot(e)?0:isB(e)&&!(isWall(e)&&wallsOK)?1:2;
-  const ky=e=>ISO?(e.mt?e.x+e.y+0.5:hasRect(e)?e.tx+e.ty+(SWo(e)+SHo(e))/2:e.x+e.y):isWall(e)&&wallsOK?e.ty+(e.kind==='gate'?0.99:0.98):e.y;           // sur: karonun ön kenarı; birim: ayak noktası; baklavada x+y
+  const ky=e=>ISO&&SOUTH?(e.mt?e.y+0.5:hasRect(e)?e.ty+SHo(e)-0.01:e.y):ISO?(e.mt?e.x+e.y+0.5:hasRect(e)?e.tx+e.ty+(SWo(e)+SHo(e))/2:e.x+e.y):isWall(e)&&wallsOK?e.ty+(e.kind==='gate'?0.99:0.98):e.y;           // sur: karonun ön kenarı; birim: ayak noktası; baklavada x+y
   const LST=E.slice();
   if(ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2&&expl[y*MW+x]&&inIso(x+.5,y+.5)) LST.push({mt:true,x:x+.5,y:y+.5});
   const gnd=e=>isPlot(e)?0:1;   // tarla/fidanlık/maden zemin katmanında: binalar ve birimler her zaman üstte
@@ -2744,6 +2748,7 @@ function drawMini(){
   else mg.strokeRect(cam.x/TILE*sx,cam.y/TILE*sy,VW/Z/TILE*sx,VH/Z/TILE*sy);
 }
 function clampCam(){const nv=document.getElementById('nav'), w=VW/Z, h=VH/Z, pb=((panel.offsetHeight||0)+(nv?nv.offsetHeight:0))/Z, pt=0;
+  if(ISO&&SOUTH){const m=EDGE_M*TILE*KS; cam.x=clamp(cam.x,-m,Math.max(-m,MW*TILE*KS-w+m)); cam.y=clamp(cam.y,-m,Math.max(-m,MH*TILE*KS/2-h+pb+m)); return;}
   if(ISO){const m=EDGE_M*TILE*IK, x0=-MH*TILE*IK-w/2-m, x1=MW*TILE*IK-w/2+m, y1=(MW+MH)*TILE*IK/2-h+pb; cam.x=clamp(cam.x,x0,x1); cam.y=clamp(cam.y,-h/2-m,Math.max(-h/2,y1+h/2+m)); return;}
   const m=EDGE_M*TILE; cam.x=clamp(cam.x,-m,Math.max(-m,MW*TILE-w+m)); cam.y=clamp(cam.y,-pt-m,Math.max(-m,MH*TILE-h+pb+m));}
 mini.addEventListener('pointerdown',e=>{
@@ -4017,7 +4022,8 @@ function closeSettings(){$('settings').style.display='none'; cancelAnimationFram
 function setAnimQ(q){ANIMQ=q; try{localStorage.setItem('aoen-anim',q);}catch(e){} if($('animQ')) $('animQ').value=q;}
 $('liveT').onchange=()=>{UIO.live=$('liveT').checked; saveUI(); if(UIO.live) setAnimQ(aqPick); showPick();};
 $('optMini').onchange=()=>{UIO.mini=$('optMini').checked; saveUI(); applyUI();};
-ISO=UIO.iso!==false&&!/[?&]iso=0/.test(location.search); $('optIso').checked=ISO; $('optIso').onchange=()=>{const c=s2w(VW/2,VH/2); ISO=UIO.iso=$('optIso').checked; saveUI(); camTo(c.x,c.y);};
+{const q0=/[?&]iso=0/.test(location.search); ISO=!q0; SOUTH=!q0&&(UIO.south===true||UIO.iso===false);}   // düz görünüm artık güneyden bakış; eski kare görünüm yalnızca ?iso=0 ile
+$('optIso').checked=ISO&&!SOUTH; $('optIso').onchange=()=>{const c=s2w(VW/2,VH/2); const iso=$('optIso').checked; ISO=true; SOUTH=!iso; UIO.iso=true; UIO.south=SOUTH; saveUI(); camTo(c.x,c.y);};
 $('optSfx').onchange=()=>{UIO.sfx=$('optSfx').checked; saveUI();};
 $('optVoice').onchange=()=>{UIO.voice=$('optVoice').checked; saveUI(); if(!UIO.voice) try{speechSynthesis.cancel();}catch(e){}};
 $('optVol').oninput=()=>{UIO.vol=+$('optVol').value; saveUI(); if(AC&&MASTER) MASTER.gain.value=UIO.vol/100;};

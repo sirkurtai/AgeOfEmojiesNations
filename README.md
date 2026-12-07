@@ -245,3 +245,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 1.74: Düzen düzenleyicisi (🧩/🔍 ve Ayarlar'daki düzen düğmeleri) yalnızca test modunda; kayıtlı düzen yalnızca test modunda uygulanır, eski kayıtlı düzen silindi; panel ekran genişliğini aşmıyor (border-box); köylü paneli tek sıra
 - 1.75: Araştırma kartları gönderilen görüntüye göre: solda üstte ad, sağ üstte seviye rakamı, ortada büyük görsel, sol altta alt alta bedeller
 - 1.76: Tarla, fidanlık ve maden zemin katmanında çiziliyor: binalar ve birimler her zaman üstte (baklava görünümünde değirmenin tarlalarca örtülmesi giderildi)
+- 1.77: Düz görünüm artık güneyden 30° bakış: karolar 2:1 dikdörtgen; Osmanlı değirmeni ve tarlası (Verim Sv0–Sv4) için güneyden çizilmiş resimler; diğerleri düz resmi gelene kadar mevcut resimle
