@@ -517,7 +517,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.79</div>
+        <div class="hint" id="verTag">Sürüm 1.80</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2672,8 +2672,9 @@ function drawWorld(){
   const ky=e=>ISO&&SOUTH?(e.mt?e.y+0.5:hasRect(e)?e.ty+SHo(e)-0.01:e.y):ISO?(e.mt?e.x+e.y+0.5:hasRect(e)?e.tx+e.ty+(SWo(e)+SHo(e))/2:e.x+e.y):isWall(e)&&wallsOK?e.ty+(e.kind==='gate'?0.99:0.98):e.y;           // sur: karonun ön kenarı; birim: ayak noktası; baklavada x+y
   const LST=E.slice();
   if(ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2&&expl[y*MW+x]&&inIso(x+.5,y+.5)) LST.push({mt:true,x:x+.5,y:y+.5});
-  const gnd=e=>isPlot(e)?0:1;   // tarla/fidanlık/maden zemin katmanında: binalar ve birimler her zaman üstte
-  for(const e of LST.sort((a,b)=>(ISO?0:ord(a)-ord(b))||ky(a)-ky(b)||a.x-b.x)){
+  const PGM=new Map(); for(const p of E) if(isPlot(p)&&!p.dead) for(let dy=0;dy<2;dy++) for(let dx=0;dx<2;dx++) PGM.set((p.ty+dy)*MW+p.tx+dx,p);
+  const KY=new Map(); for(const e of LST){let k=ky(e); if(!e.mt&&!hasRect(e)){const p=PGM.get(Math.floor(e.y)*MW+Math.floor(e.x)); if(p) k=Math.max(k,ky(p)+0.001);} KY.set(e,k);}   // tarla üstündeki birim: tarladan hemen sonra çizilir
+  for(const e of LST.sort((a,b)=>(ISO?0:ord(a)-ord(b))||KY.get(a)-KY.get(b)||a.x-b.x)){
     if(e.mt){const cx=PX(e.x,e.y), by=PY(e.x+.5,e.y+.5); if(!drawSpr('mountain',-1,cx,by+2,TILE*IK*2.1)) drawEmo('⛰️',cx,by-TILE*0.5,38); continue;}
     if(e.kind==='eagle') continue;
     if(isEnemy(ME,e.team)&&!vis[idxOf(e.x,e.y)]&&!(isB(e)&&expl[idxOf(e.x,e.y)])) continue;
