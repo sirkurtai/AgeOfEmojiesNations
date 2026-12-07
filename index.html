@@ -398,6 +398,15 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
 #tut .ok{color:#7dff8a}
 .tutGlow{animation:tutG 1s infinite alternate;outline:3px solid #ffd34d!important;outline-offset:2px}
 @keyframes tutG{from{box-shadow:0 0 0 0 rgba(255,211,77,.9)}to{box-shadow:0 0 18px 6px rgba(255,211,77,.9)}}
+/* araştırma kartı (tek sıra düzeni): solda üstte ad, sağ üstte seviye rakamı, ortada büyük görsel, sol altta iki satır bedel */
+#panel .grp.line>button.ic.rc{display:block;flex:0 1 66px;width:66px;min-width:52px!important;height:96px;padding:0!important;text-align:left}
+#panel .grp.line>button.ic.rc .nm{position:absolute;left:4px;right:3px;top:3px;display:block;min-height:0;max-width:none;text-align:left;font-size:11px!important;line-height:1.05;z-index:2;text-shadow:0 1px 2px #000}
+#panel .grp.line>button.ic.rc .bgn{left:auto;right:3px;top:1px;transform:none;font-size:46px;text-align:right;z-index:1}
+#panel .grp.line>button.ic.rc>img,#panel .grp.line>button.ic.rc>b{position:absolute;left:50%;top:24px;width:46px!important;height:46px!important;transform:translateX(-50%)!important;opacity:1!important;object-fit:contain;z-index:1;font-size:40px!important;line-height:46px!important;text-align:center}
+#panel .grp.line>button.ic.rc small{position:absolute;left:5px;right:2px;bottom:3px;font-size:11px!important;line-height:1.1;white-space:normal;text-align:left;z-index:2;text-shadow:0 1px 2px #000}
+#panel .grp.line>button.ic.rc small .cs{display:block}
+#panel .grp.line>button.ic.rc .r4{inset:26px 3px 3px}
+#panel .grp.line>.grp.col3{justify-content:space-between}
 </style>
 </head>
 <body>
@@ -508,7 +517,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.74</div>
+        <div class="hint" id="verTag">Sürüm 1.75</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
