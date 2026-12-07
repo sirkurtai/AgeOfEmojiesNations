@@ -517,7 +517,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.77</div>
+        <div class="hint" id="verTag">Sürüm 1.78</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2383,13 +2383,13 @@ function swayed(e,ax,ay,fn){const k=swayOf(e); if(!k) return fn(); g.save(); g.t
 const BSPR=e=>e.kind==='archery'?(natOf(e.team)==='ottoman'?'archery':'barracks'):e.kind==='house'?(e.up===2?'house2':e.up===1?'house1':'house'):e.kind;
 const SX=x=>x*TILE-cam.x, SY=y=>y*TILE-cam.y;
 // --- İzometrik (baklava) görünüm: oyun mantığı kare ızgarada kalır, yalnızca çizim ve dokunma dönüştürülür ---
-let ISO=true, SOUTH=false; const IK=0.8, KS=1.6;   // SOUTH: düz görünüm = güneyden 30° bakış; karo KS*TILE genişlik, yarısı derinlik (2:1)
+let ISO=true, SOUTH=false; const IK=0.8, KS=1.6, KD=0.62;   // SOUTH: düz görünüm = güneyden 30° bakış; karo KS*TILE genişlik, yarısı derinlik (2:1)
                           // karo ekranda 2*IK*TILE genişlik, IK*TILE yükseklikte baklava
-const WXs=(x,y)=>ISO?(SOUTH?x*TILE*KS:(x-y)*TILE*IK):x*TILE, WYs=(x,y)=>ISO?(SOUTH?y*TILE*KS/2:(x+y)*TILE*IK/2):y*TILE;   // dünya → ekran (kamera hariç)
+const WXs=(x,y)=>ISO?(SOUTH?x*TILE*KS:(x-y)*TILE*IK):x*TILE, WYs=(x,y)=>ISO?(SOUTH?y*TILE*KS*KD:(x+y)*TILE*IK/2):y*TILE;   // dünya → ekran (kamera hariç)
 const PX=(x,y)=>WXs(x,y)-cam.x, PY=(x,y)=>WYs(x,y)-cam.y;
-function s2w(sx,sy){const X=sx/Z+cam.x, Y=sy/Z+cam.y; if(!ISO) return {x:X/TILE,y:Y/TILE}; if(SOUTH) return {x:X/(TILE*KS),y:Y/(TILE*KS/2)}; const a=X/(TILE*IK), b=Y/(TILE*IK/2); return {x:(a+b)/2,y:(b-a)/2};}
+function s2w(sx,sy){const X=sx/Z+cam.x, Y=sy/Z+cam.y; if(!ISO) return {x:X/TILE,y:Y/TILE}; if(SOUTH) return {x:X/(TILE*KS),y:Y/(TILE*KS*KD)}; const a=X/(TILE*IK), b=Y/(TILE*IK/2); return {x:(a+b)/2,y:(b-a)/2};}
 function camTo(x,y){cam.x=WXs(x,y)-VW/Z/2; cam.y=WYs(x,y)-VH/Z/2; clampCam();}
-function isoT(){g.save(); if(SOUTH){g.transform(KS,0,0,KS/2,(KS-1)*cam.x,(KS/2-1)*cam.y); return;} g.transform(IK,IK/2,-IK,IK/2,-cam.x+IK*(cam.x-cam.y),-cam.y+IK/2*(cam.x+cam.y));}   // düz (SX/SY) çizimi baklavaya çevirir
+function isoT(){g.save(); if(SOUTH){g.transform(KS,0,0,KS*KD,(KS-1)*cam.x,(KS*KD-1)*cam.y); return;} g.transform(IK,IK/2,-IK,IK/2,-cam.x+IK*(cam.x-cam.y),-cam.y+IK/2*(cam.x+cam.y));}   // düz (SX/SY) çizimi baklavaya çevirir
 function atPt(x,y){g.save(); g.translate(PX(x,y)-SX(x),PY(x,y)-SY(y));}                             // bir noktaya bağlı dik çizim
 function bT(tx,ty,s,sh){const f=SOUTH?KS:IK*(s+sh)/s; g.save(); g.translate(PX(tx+s/2,ty+sh/2),PY(tx+s,ty+sh)); g.scale(f,f); g.translate(-SX(tx+s/2),-SY(ty+sh));}   // bina: taban baklavasına oturur
 const TCOL=t=>PCOL[t]||'#888';
@@ -2748,7 +2748,7 @@ function drawMini(){
   else mg.strokeRect(cam.x/TILE*sx,cam.y/TILE*sy,VW/Z/TILE*sx,VH/Z/TILE*sy);
 }
 function clampCam(){const nv=document.getElementById('nav'), w=VW/Z, h=VH/Z, pb=((panel.offsetHeight||0)+(nv?nv.offsetHeight:0))/Z, pt=0;
-  if(ISO&&SOUTH){const m=EDGE_M*TILE*KS; cam.x=clamp(cam.x,-m,Math.max(-m,MW*TILE*KS-w+m)); cam.y=clamp(cam.y,-m,Math.max(-m,MH*TILE*KS/2-h+pb+m)); return;}
+  if(ISO&&SOUTH){const m=EDGE_M*TILE*KS; cam.x=clamp(cam.x,-m,Math.max(-m,MW*TILE*KS-w+m)); cam.y=clamp(cam.y,-m,Math.max(-m,MH*TILE*KS*KD-h+pb+m)); return;}
   if(ISO){const m=EDGE_M*TILE*IK, x0=-MH*TILE*IK-w/2-m, x1=MW*TILE*IK-w/2+m, y1=(MW+MH)*TILE*IK/2-h+pb; cam.x=clamp(cam.x,x0,x1); cam.y=clamp(cam.y,-h/2-m,Math.max(-h/2,y1+h/2+m)); return;}
   const m=EDGE_M*TILE; cam.x=clamp(cam.x,-m,Math.max(-m,MW*TILE-w+m)); cam.y=clamp(cam.y,-pt-m,Math.max(-m,MH*TILE-h+pb+m));}
 mini.addEventListener('pointerdown',e=>{
