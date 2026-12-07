@@ -244,3 +244,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 1.73: Osmanlı fidanlık ve taş madeni için Verim seviyesine göre 5 görsel (Sv0–Sv4; Sv5 son görseli kullanır)
 - 1.74: Düzen düzenleyicisi (🧩/🔍 ve Ayarlar'daki düzen düğmeleri) yalnızca test modunda; kayıtlı düzen yalnızca test modunda uygulanır, eski kayıtlı düzen silindi; panel ekran genişliğini aşmıyor (border-box); köylü paneli tek sıra
 - 1.75: Araştırma kartları gönderilen görüntüye göre: solda üstte ad, sağ üstte seviye rakamı, ortada büyük görsel, sol altta alt alta bedeller
+- 1.76: Tarla, fidanlık ve maden zemin katmanında çiziliyor: binalar ve birimler her zaman üstte (baklava görünümünde değirmenin tarlalarca örtülmesi giderildi)
