@@ -180,7 +180,7 @@ button.gray{background:linear-gradient(#8a98b0,#5d6b85);border-color:#b4c0d4;box
 #nav button span{font-size:clamp(11px,1.6vw,17px);white-space:nowrap}
 #nav button.on{border-color:var(--gold);box-shadow:0 0 0 2px #fff3,0 0 12px #ffd34d88,inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #0d1a33}
 body.notxt #nav button span{display:none}
-#panel{bottom:calc(var(--nav) + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%);max-width:calc(100vw - 2*var(--rb) - 40px);width:max-content;background:linear-gradient(rgba(29,47,85,.93),rgba(19,33,63,.93))!important;border:2px solid var(--gold);border-radius:16px;padding:6px 8px!important;box-shadow:0 6px 16px rgba(0,0,0,.5);max-height:44vh;overflow-y:auto;z-index:6}
+#panel{bottom:calc(var(--nav) + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%);max-width:calc(100vw - 2*var(--rb) - 40px);width:max-content;background:linear-gradient(rgba(29,47,85,.93),rgba(19,33,63,.93))!important;border:2px solid var(--gold);border-radius:16px;padding:6px 8px!important;box-shadow:0 6px 16px rgba(0,0,0,.5);max-height:44vh;overflow-y:auto;z-index:6;box-sizing:border-box}
 #panel.empty{display:none}
 #panel button.ic{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;padding:3px 6px 4px!important;line-height:1.05}
 #panel button.ic img.bi{width:36px;height:36px;margin:0;vertical-align:0}
@@ -243,6 +243,10 @@ body.notxt #nav button span{display:none}
 #panel button.ic.gzb{width:80px;height:90px}
 #panel button.ic.gzb img.bi{width:40px!important;height:40px!important}
 #panel .grp.eco{display:flex;gap:5px;align-items:flex-end;flex-wrap:nowrap;max-width:100%}
+#panel.vp{flex-wrap:nowrap!important}
+#panel.vp>.info{display:none}
+#panel.vp .grp.tiles{flex-wrap:nowrap;flex:0 1 auto;min-width:0}
+#panel.vp .grp.tiles>button.ic{min-width:40px;flex:0 1 auto;padding-left:2px!important;padding-right:2px!important}
 #panel .grp.line{display:flex;gap:5px;align-items:stretch;flex-wrap:nowrap;max-width:100%;order:2}
 #panel .grp.line>button.ic{flex:0 1 auto;min-width:48px;min-height:93px}
 #panel .grp.line>.grp.col3{justify-content:flex-end}
@@ -265,6 +269,7 @@ body.notxt #nav button span{display:none}
 #layPrev button{pointer-events:auto}
 #panel button.ic small .cs{display:inline-block}
 #layBar .lr.tabs button.on{background:linear-gradient(#ffd75e,#d49a1a);color:#1b2440}
+body:not(.test) #zoomBar .lyb,body:not(.test) .tonly,body:not(.test) #layBar{display:none!important}
 #zoomBar .lyb{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:auto;min-width:40px;padding:2px 4px}#zoomBar .lyb span{font-size:9px;font-weight:800}#zoomBar .lyb.on{outline:2px solid var(--gold)}
 #layPrev .psel{outline:1px dashed #3ddcff!important;outline-offset:1px!important;background-color:rgba(61,220,255,.18)!important}
 #layBar b{color:#ffe08a;font-size:11px;min-width:54px;text-align:center}
@@ -426,7 +431,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
       <button data-tab="mp">👥<span>Çok Oyunculu</span></button>
       <button data-tab="acc">👤<span>Hesap</span></button>
       <div class="sgame"><button id="gRestart" class="gold2">🔄<span>Yeniden Başlat</span></button><button id="gExit" class="red2">🚪<span>Çıkış</span></button><button id="gSurr" class="red2">🏳️<span>Pes Et</span></button></div>
-      <div class="sgame"><button id="gLay" class="gold2">✏️<span>Düğme düzeni</span></button><button id="gLayCp" class="gold2">📋<span>Düzeni kopyala</span></button><button id="gLayRs" class="red2">↺<span>Düzeni sıfırla</span></button></div>
+      <div class="sgame tonly"><button id="gLay" class="gold2">✏️<span>Düğme düzeni</span></button><button id="gLayCp" class="gold2">📋<span>Düzeni kopyala</span></button><button id="gLayRs" class="red2">↺<span>Düzeni sıfırla</span></button></div>
     </div>
     <div class="spane">
       <div class="tab" data-tab="vis">
@@ -503,7 +508,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.73</div>
+        <div class="hint" id="verTag">Sürüm 1.74</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3036,10 +3041,10 @@ function compactLabel(l){
   return null;
 }
 // --- Düğme düzeni: düğmeleri sola/sağa kaydırma ve büyütüp küçültme (cihazda saklanır) ---
-let LAY={}, layEdit=false, layMode=null, laySel=null; try{LAY=JSON.parse(localStorage.getItem('aoe_layout')||'{}');}catch(e){LAY={};}
+let LAY={}, layEdit=false, layMode=null, laySel=null; try{localStorage.removeItem('aoe_layout'); LAY=JSON.parse(localStorage.getItem('aoe_layout2')||'{}');}catch(e){LAY={};}   // eski kayıtlı düzen atılır; düzen yalnızca test modunda uygulanır
 const layKey=l=>String(l||'').replace(/[\d.,⏳✔✖]+/g,'').replace(/\s+/g,' ').trim().slice(0,28);
-function laySave(){try{localStorage.setItem('aoe_layout',JSON.stringify(LAY));}catch(e){}}
-function layApply(el,label,i){const k=layKey(label), L=LAY[k]||{}; el._lk=k;
+function laySave(){try{localStorage.setItem('aoe_layout2',JSON.stringify(LAY));}catch(e){}}
+function layApply(el,label,i){const k=layKey(label), L=(TEST&&LAY[k])||{}; el._lk=TEST?k:null;
   el.style.order=L.o?String(i*10+L.o*15):''; el.style.zoom=L.s&&L.s!==1?String(L.s):'';
   el.style.width=L.w?L.w+'px':''; el.style.minWidth=L.w?L.w+'px':''; el.style.height=L.h?L.h+'px':'';
   el.style.transform=(L.x||L.y)?`translate(${L.x||0}px,${L.y||0}px)`:''; el.style.position=(L.x||L.y)?'relative':''; el.style.zIndex=(L.x||L.y)?'5':'';
@@ -3109,7 +3114,7 @@ function layBar(){let b=$('layBar'); if(!b){b=document.createElement('div'); b.i
   const pv=$('layPrev'); if(pv&&layMode!=='d') pv.style.display='none';
   b.querySelector('[data-a="mm"]').classList.toggle('on',layMode==='m'); b.querySelector('[data-a="md"]').classList.toggle('on',layMode==='d');
   for(const [id,m] of [['lyM','m'],['lyD','d']]) if($(id)) $(id).classList.toggle('on',layMode===m);}
-function layOpen(m){layMode=m; layEdit=!!m; if(!m){laySel=null; layPart=null;} layBar(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true); if(laySel) layInfo();
+function layOpen(m){if(m&&!TEST) return; layMode=m; layEdit=!!m; if(!m){laySel=null; layPart=null;} layBar(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true); if(laySel) layInfo();
   if(m==='m') say('🧩 Menü düzeni: düğmeye dokun, sürükleyerek taşı',2500); if(m==='d') say('🔍 Düğme içi: düğmeye dokun, büyütülmüş görüntüde parçayı seç',2500);}
 function layGuide(x,y){for(const [id,v,vert] of [['lgX',x,1],['lgY',y,0]]){let g=$(id); if(!g){g=document.createElement('div'); g.id=id; g.className='lguide'+(vert?' v':''); document.body.appendChild(g);}
   g.style.display=v==null?'none':'block'; if(v!=null){if(vert) g.style.left=v+'px'; else g.style.top=v+'px';}}}
@@ -3687,7 +3692,7 @@ function startGuestGame(o){
   hideMenu(); lastSnapAt=performance.now();
   if(wasStarted&&o.restart){$('endOv').style.display='none'; endShown=null; cdShown=null; GROUPS=[]; startPlacingTC(); say('🔄 Kurucu oyunu yeniden başlattı. Merkezini kur.',5000); buildPanel(true); return;}
   if(wasStarted){cam.x=keepCam.x; cam.y=keepCam.y; placing=tcPend[ME]?'tc':null; hideBanner(); say('Yeniden bağlandın, oyun devam ediyor',3000); return;}
-  started=true;
+  started=true; document.body.classList.toggle('test',TEST);
   if(tcPend[ME]) startPlacingTC(); else {const b=BASES()[ME]; camTo(b.x,b.y);}
   say(`${PEMO[ME]} Sen ${PNAME[ME]} oyuncusun. Merkezini kurmak istediğin yere dokun.`,8000); buildPanel(true);
   last=performance.now(); requestAnimationFrame(frame);
@@ -3892,7 +3897,7 @@ function restartGame(){
   setupPlayers(list.map(s=>({kind:s.type,diff:s.diff,tok:s.tok,team:s.team,col:s.col,nat:s.nat})));
   ME=list.findIndex(s=>s.type==='me');
   list.forEach((s,p)=>{if(s.type==='guest'){const g=GUESTS.get(s.tok); if(g) g.p=p;}});
-  init(); started=true; cdShown=null;
+  init(); started=true; cdShown=null; document.body.classList.toggle('test',TEST);
   if(MODE==='host') for(const [tok,g] of GUESTS) if(g.p!=null){sendTo(tok,Object.assign(initMsg(g.p),{restart:true})); sendTo(tok,snapFor(g));}
   say('🔄 Oyun yeniden başladı. Merkezini kur.',4000); buildPanel(true);
 }
@@ -4122,7 +4127,7 @@ function startFromLobby(){
   setupPlayers(list.map(s=>({kind:s.type,diff:s.diff,tok:s.tok,team:s.team,col:s.col,nat:s.nat})));
   ME=list.findIndex(s=>s.type==='me');
   list.forEach((s,p)=>{if(s.type==='guest'){const g=GUESTS.get(s.tok); if(g) g.p=p;}});
-  hideMenu(); init(); started=true;
+  hideMenu(); init(); started=true; document.body.classList.toggle('test',TEST);
   if(MODE==='host') for(const [tok,g] of GUESTS) if(g.p!=null){sendTo(tok,initMsg(g.p)); sendTo(tok,snapFor(g));}
   say(`${PEMO[ME]} Sen ${PNAME[ME]} oyuncusun. Merkezini kurmak istediğin yere dokun, sonra "Merkezi burada kur"a bas.`,8000); buildPanel(true);
   last=performance.now(); requestAnimationFrame(frame);
