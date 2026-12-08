@@ -2011,6 +2011,7426 @@
      }
     }
    }
+  },
+  "english": {
+   "units": {
+    "english_villager": {
+     "unit": "villager",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/villager/idle.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/villager/walk.webp",
+       "frameWidth": 107,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_N.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_NE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "english/units/villager/death.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "english_v_wood": {
+     "unit": "v_wood",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/villager/idle.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/villager/walk.webp",
+       "frameWidth": 107,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_N.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_NE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "english/units/villager/death.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "english_v_stone": {
+     "unit": "v_stone",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/villager/idle.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/villager/walk.webp",
+       "frameWidth": 107,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_N.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_NE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "english/units/villager/death.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "english_v_food": {
+     "unit": "v_food",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/villager/idle.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/villager/walk.webp",
+       "frameWidth": 107,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_N.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_NE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/villager/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "english/units/villager/death.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "english/units/villager/work.webp",
+       "frameWidth": 119,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "english_soldier": {
+     "unit": "soldier",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/soldier/idle.webp",
+       "frameWidth": 101,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/soldier/walk.webp",
+       "frameWidth": 103,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 51,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/soldier/walk_N.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 120
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/soldier/walk_NE.webp",
+         "frameWidth": 118,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 59,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 120
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/soldier/walk_SE.webp",
+         "frameWidth": 116,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 58,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 120
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/soldier/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "english/units/soldier/attack.webp",
+       "frameWidth": 123,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 118
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "english/units/soldier/death.webp",
+       "frameWidth": 123,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "english_archer": {
+     "unit": "archer",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/archer/idle.webp",
+       "frameWidth": 120,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 60,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/archer/walk.webp",
+       "frameWidth": 117,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/archer/walk_N.webp",
+         "frameWidth": 109,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 122
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/archer/walk_NE.webp",
+         "frameWidth": 120,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 60,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/archer/walk_SE.webp",
+         "frameWidth": 129,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 64,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/archer/walk_S.webp",
+         "frameWidth": 125,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 62,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "english/units/archer/attack.webp",
+       "frameWidth": 135,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 67,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 117
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "english/units/archer/death.webp",
+       "frameWidth": 137,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 68,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "english_cavalry": {
+     "unit": "cavalry",
+     "refHeight": 120,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/cavalry/idle.webp",
+       "frameWidth": 116,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/cavalry/walk.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/cavalry/walk_N.webp",
+         "frameWidth": 74,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 37,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 123
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/cavalry/walk_NE.webp",
+         "frameWidth": 106,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 53,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 123
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/cavalry/walk_SE.webp",
+         "frameWidth": 131,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 65,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "english/units/cavalry/walk_S.webp",
+         "frameWidth": 81,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 40,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "run": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/cavalry/run.webp",
+       "frameWidth": 131,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 65,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "english/units/cavalry/death.webp",
+       "frameWidth": 134,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 67,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121
+      },
+      "attack": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "english/units/cavalry/run.webp",
+       "frameWidth": 131,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 65,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      }
+     }
+    }
+   }
+  },
+  "french": {
+   "units": {
+    "french_villager": {
+     "unit": "villager",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/villager/idle.webp",
+       "frameWidth": 111,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/villager/walk.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_N.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_NE.webp",
+         "frameWidth": 115,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 57,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "french/units/villager/death.webp",
+       "frameWidth": 112,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "french_v_wood": {
+     "unit": "v_wood",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/villager/idle.webp",
+       "frameWidth": 111,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/villager/walk.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_N.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_NE.webp",
+         "frameWidth": 115,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 57,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "french/units/villager/death.webp",
+       "frameWidth": 112,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "french_v_stone": {
+     "unit": "v_stone",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/villager/idle.webp",
+       "frameWidth": 111,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/villager/walk.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_N.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_NE.webp",
+         "frameWidth": 115,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 57,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "french/units/villager/death.webp",
+       "frameWidth": 112,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "french_v_food": {
+     "unit": "v_food",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/villager/idle.webp",
+       "frameWidth": 111,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/villager/walk.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_N.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_NE.webp",
+         "frameWidth": 115,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 57,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/villager/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "french/units/villager/death.webp",
+       "frameWidth": 112,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "french/units/villager/work.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "french_soldier": {
+     "unit": "soldier",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/soldier/idle.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/soldier/walk.webp",
+       "frameWidth": 107,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/soldier/walk_N.webp",
+         "frameWidth": 94,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 120
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/soldier/walk_NE.webp",
+         "frameWidth": 119,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 59,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 120
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/soldier/walk_SE.webp",
+         "frameWidth": 121,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 60,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 120
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/soldier/walk_S.webp",
+         "frameWidth": 96,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "french/units/soldier/attack.webp",
+       "frameWidth": 127,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 118
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "french/units/soldier/death.webp",
+       "frameWidth": 120,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 60,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "french_archer": {
+     "unit": "archer",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/archer/idle.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/archer/walk.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/archer/walk_N.webp",
+         "frameWidth": 128,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 64,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 122
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/archer/walk_NE.webp",
+         "frameWidth": 132,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 66,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/archer/walk_SE.webp",
+         "frameWidth": 141,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 70,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/archer/walk_S.webp",
+         "frameWidth": 132,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 66,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "french/units/archer/attack.webp",
+       "frameWidth": 143,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 71,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 117
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "french/units/archer/death.webp",
+       "frameWidth": 600,
+       "frameHeight": 128,
+       "frameCount": 5,
+       "anchorX": 300,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "french_cavalry": {
+     "unit": "cavalry",
+     "refHeight": 120,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/cavalry/idle.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/cavalry/walk.webp",
+       "frameWidth": 118,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/cavalry/walk_N.webp",
+         "frameWidth": 94,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 123
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/cavalry/walk_NE.webp",
+         "frameWidth": 115,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 57,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 123
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/cavalry/walk_SE.webp",
+         "frameWidth": 122,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 61,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "french/units/cavalry/walk_S.webp",
+         "frameWidth": 94,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "run": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/cavalry/run.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "french/units/cavalry/death.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121
+      },
+      "attack": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "french/units/cavalry/run.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      }
+     }
+    }
+   }
+  },
+  "german": {
+   "units": {
+    "german_villager": {
+     "unit": "villager",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/villager/idle.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/villager/walk.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_N.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_NE.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_SE.webp",
+         "frameWidth": 99,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 49,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_S.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "german/units/villager/death.webp",
+       "frameWidth": 112,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "german_v_wood": {
+     "unit": "v_wood",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/villager/idle.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/villager/walk.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_N.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_NE.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_SE.webp",
+         "frameWidth": 99,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 49,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_S.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "german/units/villager/death.webp",
+       "frameWidth": 112,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "german_v_stone": {
+     "unit": "v_stone",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/villager/idle.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/villager/walk.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_N.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_NE.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_SE.webp",
+         "frameWidth": 99,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 49,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_S.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "german/units/villager/death.webp",
+       "frameWidth": 112,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "german_v_food": {
+     "unit": "v_food",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/villager/idle.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/villager/walk.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_N.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_NE.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_SE.webp",
+         "frameWidth": 99,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 49,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/villager/walk_S.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "german/units/villager/death.webp",
+       "frameWidth": 112,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "german/units/villager/work.webp",
+       "frameWidth": 122,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "german_soldier": {
+     "unit": "soldier",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/soldier/idle.webp",
+       "frameWidth": 113,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/soldier/walk.webp",
+       "frameWidth": 113,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/soldier/walk_N.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 120
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/soldier/walk_NE.webp",
+         "frameWidth": 121,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 60,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 120
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/soldier/walk_SE.webp",
+         "frameWidth": 123,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 61,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 120
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/soldier/walk_S.webp",
+         "frameWidth": 109,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "german/units/soldier/attack.webp",
+       "frameWidth": 143,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 71,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 118
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "german/units/soldier/death.webp",
+       "frameWidth": 133,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "anchorX": 66,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "german_archer": {
+     "unit": "archer",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/archer/idle.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/archer/walk.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/archer/walk_N.webp",
+         "frameWidth": 96,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 122
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/archer/walk_NE.webp",
+         "frameWidth": 100,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/archer/walk_SE.webp",
+         "frameWidth": 109,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/archer/walk_S.webp",
+         "frameWidth": 107,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 53,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "german/units/archer/attack.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 117
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "german/units/archer/death.webp",
+       "frameWidth": 132,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 66,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "german_cavalry": {
+     "unit": "cavalry",
+     "refHeight": 120,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/cavalry/idle.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/cavalry/walk.webp",
+       "frameWidth": 121,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 60,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/cavalry/walk_N.webp",
+         "frameWidth": 69,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 34,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 123
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/cavalry/walk_NE.webp",
+         "frameWidth": 101,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 123
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/cavalry/walk_SE.webp",
+         "frameWidth": 116,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 58,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "german/units/cavalry/walk_S.webp",
+         "frameWidth": 76,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 38,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "run": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/cavalry/run.webp",
+       "frameWidth": 123,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "german/units/cavalry/death.webp",
+       "frameWidth": 116,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121
+      },
+      "attack": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "german/units/cavalry/run.webp",
+       "frameWidth": 123,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      }
+     }
+    }
+   }
+  },
+  "spanish": {
+   "units": {
+    "spanish_villager": {
+     "unit": "villager",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/villager/idle.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/villager/walk.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_N.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_NE.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_SE.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_S.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "spanish/units/villager/death.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "spanish_v_wood": {
+     "unit": "v_wood",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/villager/idle.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/villager/walk.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_N.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_NE.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_SE.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_S.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "spanish/units/villager/death.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "spanish_v_stone": {
+     "unit": "v_stone",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/villager/idle.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/villager/walk.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_N.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_NE.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_SE.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_S.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "spanish/units/villager/death.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "spanish_v_food": {
+     "unit": "v_food",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/villager/idle.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/villager/walk.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_N.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_NE.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_SE.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/villager/walk_S.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "spanish/units/villager/death.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "spanish/units/villager/work.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "spanish_soldier": {
+     "unit": "soldier",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/soldier/idle.webp",
+       "frameWidth": 101,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/soldier/walk.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/soldier/walk_N.webp",
+         "frameWidth": 101,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 120
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/soldier/walk_NE.webp",
+         "frameWidth": 112,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 56,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 120
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/soldier/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 120
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/soldier/walk_S.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "spanish/units/soldier/attack.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 118
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "spanish/units/soldier/death.webp",
+       "frameWidth": 135,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 67,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "spanish_archer": {
+     "unit": "archer",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/archer/idle.webp",
+       "frameWidth": 115,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/archer/walk.webp",
+       "frameWidth": 111,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/archer/walk_N.webp",
+         "frameWidth": 95,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 122
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/archer/walk_NE.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/archer/walk_SE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/archer/walk_S.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "spanish/units/archer/attack.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 117
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "spanish/units/archer/death.webp",
+       "frameWidth": 269,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "anchorX": 134,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "spanish_cavalry": {
+     "unit": "cavalry",
+     "refHeight": 120,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/cavalry/idle.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/cavalry/walk.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/cavalry/walk_N.webp",
+         "frameWidth": 59,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 29,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 123
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/cavalry/walk_NE.webp",
+         "frameWidth": 98,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 49,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 123
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/cavalry/walk_SE.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "spanish/units/cavalry/walk_S.webp",
+         "frameWidth": 68,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 34,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "run": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/cavalry/run.webp",
+       "frameWidth": 120,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 60,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "spanish/units/cavalry/death.webp",
+       "frameWidth": 116,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121
+      },
+      "attack": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "spanish/units/cavalry/run.webp",
+       "frameWidth": 120,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 60,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      }
+     }
+    }
+   }
+  },
+  "greek": {
+   "units": {
+    "greek_villager": {
+     "unit": "villager",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/villager/idle.webp",
+       "frameWidth": 113,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/villager/walk.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_N.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_NE.webp",
+         "frameWidth": 106,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 53,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_SE.webp",
+         "frameWidth": 120,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 60,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_S.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "greek/units/villager/death.webp",
+       "frameWidth": 115,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "greek_v_wood": {
+     "unit": "v_wood",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/villager/idle.webp",
+       "frameWidth": 113,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/villager/walk.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_N.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_NE.webp",
+         "frameWidth": 106,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 53,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_SE.webp",
+         "frameWidth": 120,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 60,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_S.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "greek/units/villager/death.webp",
+       "frameWidth": 115,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "greek_v_stone": {
+     "unit": "v_stone",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/villager/idle.webp",
+       "frameWidth": 113,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/villager/walk.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_N.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_NE.webp",
+         "frameWidth": 106,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 53,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_SE.webp",
+         "frameWidth": 120,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 60,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_S.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "greek/units/villager/death.webp",
+       "frameWidth": 115,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "greek_v_food": {
+     "unit": "v_food",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/villager/idle.webp",
+       "frameWidth": 113,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/villager/walk.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_N.webp",
+         "frameWidth": 104,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_NE.webp",
+         "frameWidth": 106,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 53,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_SE.webp",
+         "frameWidth": 120,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 60,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/villager/walk_S.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "greek/units/villager/death.webp",
+       "frameWidth": 115,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "greek/units/villager/work.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "greek_soldier": {
+     "unit": "soldier",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/soldier/idle.webp",
+       "frameWidth": 101,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 50,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/soldier/walk.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/soldier/walk_N.webp",
+         "frameWidth": 91,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 45,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 120
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/soldier/walk_NE.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 120
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/soldier/walk_SE.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 120
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/soldier/walk_S.webp",
+         "frameWidth": 92,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 46,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "greek/units/soldier/attack.webp",
+       "frameWidth": 117,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 118
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "greek/units/soldier/death.webp",
+       "frameWidth": 120,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 60,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "greek_archer": {
+     "unit": "archer",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/archer/idle.webp",
+       "frameWidth": 130,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 65,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/archer/walk.webp",
+       "frameWidth": 123,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/archer/walk_N.webp",
+         "frameWidth": 96,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 122
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/archer/walk_NE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/archer/walk_SE.webp",
+         "frameWidth": 116,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 58,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/archer/walk_S.webp",
+         "frameWidth": 113,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 56,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "greek/units/archer/attack.webp",
+       "frameWidth": 136,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 68,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 117
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "greek/units/archer/death.webp",
+       "frameWidth": 137,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 68,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "greek_cavalry": {
+     "unit": "cavalry",
+     "refHeight": 120,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/cavalry/idle.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/cavalry/walk.webp",
+       "frameWidth": 118,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/cavalry/walk_N.webp",
+         "frameWidth": 73,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 36,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 123
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/cavalry/walk_NE.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 123
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/cavalry/walk_SE.webp",
+         "frameWidth": 120,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 60,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "greek/units/cavalry/walk_S.webp",
+         "frameWidth": 78,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 39,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "run": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/cavalry/run.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "greek/units/cavalry/death.webp",
+       "frameWidth": 117,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121
+      },
+      "attack": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "greek/units/cavalry/run.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      }
+     }
+    }
+   }
+  },
+  "arab": {
+   "units": {
+    "arab_villager": {
+     "unit": "villager",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/villager/idle.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/villager/walk.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_N.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_NE.webp",
+         "frameWidth": 119,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 59,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_SE.webp",
+         "frameWidth": 101,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_S.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "arab/units/villager/death.webp",
+       "frameWidth": 117,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "arab_v_wood": {
+     "unit": "v_wood",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/villager/idle.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/villager/walk.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_N.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_NE.webp",
+         "frameWidth": 119,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 59,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_SE.webp",
+         "frameWidth": 101,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_S.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "arab/units/villager/death.webp",
+       "frameWidth": 117,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "arab_v_stone": {
+     "unit": "v_stone",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/villager/idle.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/villager/walk.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_N.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_NE.webp",
+         "frameWidth": 119,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 59,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_SE.webp",
+         "frameWidth": 101,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_S.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "arab/units/villager/death.webp",
+       "frameWidth": 117,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "arab_v_food": {
+     "unit": "v_food",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/villager/idle.webp",
+       "frameWidth": 108,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/villager/walk.webp",
+       "frameWidth": 106,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_N.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_NE.webp",
+         "frameWidth": 119,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 59,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_SE.webp",
+         "frameWidth": 101,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/villager/walk_S.webp",
+         "frameWidth": 108,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "arab/units/villager/death.webp",
+       "frameWidth": 117,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 58,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "arab/units/villager/work.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "arab_soldier": {
+     "unit": "soldier",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/soldier/idle.webp",
+       "frameWidth": 105,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/soldier/walk.webp",
+       "frameWidth": 107,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/soldier/walk_N.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 120
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/soldier/walk_NE.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 120
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/soldier/walk_SE.webp",
+         "frameWidth": 114,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 57,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 120
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/soldier/walk_S.webp",
+         "frameWidth": 110,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "arab/units/soldier/attack.webp",
+       "frameWidth": 123,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 61,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 118
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "arab/units/soldier/death.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "arab_archer": {
+     "unit": "archer",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/archer/idle.webp",
+       "frameWidth": 128,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/archer/walk.webp",
+       "frameWidth": 118,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 59,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/archer/walk_N.webp",
+         "frameWidth": 111,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 55,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 122
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/archer/walk_NE.webp",
+         "frameWidth": 105,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 52,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/archer/walk_SE.webp",
+         "frameWidth": 109,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/archer/walk_S.webp",
+         "frameWidth": 112,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 56,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "arab/units/archer/attack.webp",
+       "frameWidth": 132,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 66,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 117
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "arab/units/archer/death.webp",
+       "frameWidth": 135,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 67,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "arab_cavalry": {
+     "unit": "cavalry",
+     "refHeight": 120,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/cavalry/idle.webp",
+       "frameWidth": 107,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/cavalry/walk.webp",
+       "frameWidth": 124,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/cavalry/walk_N.webp",
+         "frameWidth": 85,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 42,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 123
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/cavalry/walk_NE.webp",
+         "frameWidth": 112,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 56,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 123
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/cavalry/walk_SE.webp",
+         "frameWidth": 124,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 62,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "arab/units/cavalry/walk_S.webp",
+         "frameWidth": 83,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 41,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "run": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/cavalry/run.webp",
+       "frameWidth": 136,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 68,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "arab/units/cavalry/death.webp",
+       "frameWidth": 125,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 62,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121
+      },
+      "attack": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "arab/units/cavalry/run.webp",
+       "frameWidth": 136,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 68,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      }
+     }
+    }
+   }
+  },
+  "egypt": {
+   "units": {
+    "egypt_villager": {
+     "unit": "villager",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/idle.webp",
+       "frameWidth": 96,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 48,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/walk.webp",
+       "frameWidth": 93,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 46,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_N.webp",
+         "frameWidth": 97,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_NE.webp",
+         "frameWidth": 94,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_SE.webp",
+         "frameWidth": 96,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_S.webp",
+         "frameWidth": 92,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 46,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/death.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "egypt_v_wood": {
+     "unit": "v_wood",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/idle.webp",
+       "frameWidth": 96,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 48,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/walk.webp",
+       "frameWidth": 93,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 46,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_N.webp",
+         "frameWidth": 97,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_NE.webp",
+         "frameWidth": 94,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_SE.webp",
+         "frameWidth": 96,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_S.webp",
+         "frameWidth": 92,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 46,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/death.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "egypt_v_stone": {
+     "unit": "v_stone",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/idle.webp",
+       "frameWidth": 96,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 48,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/walk.webp",
+       "frameWidth": 93,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 46,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_N.webp",
+         "frameWidth": 97,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_NE.webp",
+         "frameWidth": 94,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_SE.webp",
+         "frameWidth": 96,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_S.webp",
+         "frameWidth": 92,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 46,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/death.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "egypt_v_food": {
+     "unit": "v_food",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/idle.webp",
+       "frameWidth": 96,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 48,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/walk.webp",
+       "frameWidth": 93,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 46,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_N.webp",
+         "frameWidth": 97,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 119
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_NE.webp",
+         "frameWidth": 94,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_SE.webp",
+         "frameWidth": 96,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 48,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 114
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/villager/walk_S.webp",
+         "frameWidth": 92,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 46,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "work": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "egyptian/units/villager/death.webp",
+       "frameWidth": 110,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 55,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "gather": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "build": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "repair": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "attack": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [
+        5
+       ],
+       "file": "egyptian/units/villager/work.webp",
+       "frameWidth": 114,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      }
+     }
+    },
+    "egypt_soldier": {
+     "unit": "soldier",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/soldier/idle.webp",
+       "frameWidth": 104,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/soldier/walk.webp",
+       "frameWidth": 104,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 52,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/soldier/walk_N.webp",
+         "frameWidth": 87,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 43,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 120
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/soldier/walk_NE.webp",
+         "frameWidth": 101,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 120
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/soldier/walk_SE.webp",
+         "frameWidth": 109,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 54,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 120
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/soldier/walk_S.webp",
+         "frameWidth": 92,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 46,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "egyptian/units/soldier/attack.webp",
+       "frameWidth": 120,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 60,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 118
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "egyptian/units/soldier/death.webp",
+       "frameWidth": 129,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "egypt_archer": {
+     "unit": "archer",
+     "refHeight": 123,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/archer/idle.webp",
+       "frameWidth": 109,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 54,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/archer/walk.webp",
+       "frameWidth": 107,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 53,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/archer/walk_N.webp",
+         "frameWidth": 95,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 47,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 122
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/archer/walk_NE.webp",
+         "frameWidth": 102,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 122
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/archer/walk_SE.webp",
+         "frameWidth": 107,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 53,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/archer/walk_S.webp",
+         "frameWidth": 101,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 50,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 122
+        }
+       }
+      },
+      "attack": {
+       "fps": 10,
+       "loop": false,
+       "eventFrames": [
+        4
+       ],
+       "file": "egyptian/units/archer/attack.webp",
+       "frameWidth": 129,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 64,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 117
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "egyptian/units/archer/death.webp",
+       "frameWidth": 127,
+       "frameHeight": 128,
+       "frameCount": 7,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123
+      }
+     }
+    },
+    "egypt_cavalry": {
+     "unit": "cavalry",
+     "refHeight": 120,
+     "staticHeight": 1.0,
+     "anims": {
+      "idle": {
+       "fps": 4,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/cavalry/idle.webp",
+       "frameWidth": 103,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 51,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 120
+      },
+      "walk": {
+       "fps": 8,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/cavalry/walk.webp",
+       "frameWidth": 113,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 56,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 123,
+       "dirs": {
+        "N": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/cavalry/walk_N.webp",
+         "frameWidth": 62,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 31,
+         "anchorY": 121,
+         "direction": "N",
+         "refHeight": 123
+        },
+        "NE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/cavalry/walk_NE.webp",
+         "frameWidth": 103,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 51,
+         "anchorY": 121,
+         "direction": "NE",
+         "refHeight": 123
+        },
+        "SE": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/cavalry/walk_SE.webp",
+         "frameWidth": 118,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 59,
+         "anchorY": 121,
+         "direction": "SE",
+         "refHeight": 119
+        },
+        "S": {
+         "fps": 8,
+         "loop": true,
+         "eventFrames": [],
+         "file": "egyptian/units/cavalry/walk_S.webp",
+         "frameWidth": 62,
+         "frameHeight": 128,
+         "frameCount": 5,
+         "anchorX": 31,
+         "anchorY": 121,
+         "direction": "S",
+         "refHeight": 123
+        }
+       }
+      },
+      "run": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/cavalry/run.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      },
+      "death": {
+       "fps": 8,
+       "loop": false,
+       "eventFrames": [],
+       "file": "egyptian/units/cavalry/death.webp",
+       "frameWidth": 115,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 57,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 121
+      },
+      "attack": {
+       "fps": 12,
+       "loop": true,
+       "eventFrames": [],
+       "file": "egyptian/units/cavalry/run.webp",
+       "frameWidth": 126,
+       "frameHeight": 128,
+       "frameCount": 8,
+       "anchorX": 63,
+       "anchorY": 121,
+       "direction": "E",
+       "refHeight": 122
+      }
+     }
+    }
+   }
   }
  },
  "notes": [
