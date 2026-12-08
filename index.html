@@ -520,7 +520,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.82</div>
+        <div class="hint" id="verTag">Sürüm 1.83</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -572,6 +572,9 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
   </div>
 </div>
 <script>
+const DEV=false;   // true yalnızca sana özel test oyununda (Test modu + düzen düzenleyicisi)
+const DEVX=DEV||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
 // --- Ayarlar -------------------------------------------------------------------
 const TILE=40, MAX_PER_RES=2, SEP_R=0.65, ARR=0.3, CARRY=10;
 const SIZES={XS:72,S:96,M:120,L:144,XL:168};
@@ -3483,7 +3486,7 @@ function deployTC(T,tx,ty){
 // --- Ağ ------------------------------------------------------------------------------
 // Kurucu oyunu çalıştırır; her misafire yalnızca kendi takımının gördüğünü yollar.
 // Misafir komut gönderir. Bağlantı koparsa (arama, mesaj, uygulamadan çıkma) oyun sürer, misafir dönünce yeniden bağlanır.
-const SNAP_MS=180, ROOM_PREFIX='aoenations-';
+const SNAP_MS=180, ROOM_PREFIX=DEV?'aoenations-dev-':'aoenations-';   // test oyunu ayrı odalar kullanır
 const TEST_NET=new URLSearchParams(location.search).get('net')==='bc';
 let peer=null, hostConn=null, ROOM=null, MYTOK=null, lastSnap=0, lastSnapAt=0, reconnectT=null, netDown=false;
 const GUESTS=new Map();   // tok -> {send, online, p, sentRes:Map, slot}
@@ -4335,7 +4338,8 @@ $('tutBtn').onclick=()=>{TEST=false;
   res[ME].f=Math.max(res[ME].f,400); res[ME].w=Math.max(res[ME].w,500); res[ME].s=Math.max(res[ME].s,200);
   tutShow();
 };
-$('testBtn').onclick=()=>{TEST=true; MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'ottoman'},{type:'ai',diff:'kolay',team:1,col:1,nat:'default'}]}; lobStatus('🧪 Test modu: rakip saldırmaz, her şey anlık'); showLobby();};
+if(!DEVX) $('testBtn').remove(); if(DEV){$('verTag').textContent+=' · 🧪 TEST OYUNU'; document.title='🧪 '+document.title;}
+if(DEVX) $('testBtn').onclick=()=>{TEST=true; MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'ottoman'},{type:'ai',diff:'kolay',team:1,col:1,nat:'default'}]}; lobStatus('🧪 Test modu: rakip saldırmaz, her şey anlık'); showLobby();};
 $('soloBtn').onclick=()=>{TEST=false; MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'normal',team:1,col:1,nat:'default'}]}; lobStatus(''); showLobby();};
 $('mpBtn').onclick=()=>{$('mainMenu').style.display='none'; $('mpMenu').style.display='';};
 $('mpBack').onclick=()=>{$('mpMenu').style.display='none'; $('mainMenu').style.display='';};
