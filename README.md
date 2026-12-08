@@ -249,3 +249,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 1.78: Düz görünüm 45° güney bakış (zemin oranı ~1.6:1); değirmen ve tarla için keskin köşeli 45° resimler, tarlalar boşluksuz birleşiyor
 - 1.79: 1.76'daki tarla zemin katmanı geri alındı: baklava görünümünde derinlik sırası yeniden normal (öndeki tarla binanın önünde)
 - 1.80: Tarlanın üzerindeki birimler her zaman o tarladan sonra çiziliyor (başakların altında kaybolmuyor); bina–tarla derinlik sırası korunuyor
+- 1.81: Merkez kurulmadan alt menüye basınca yerleştirme iptal olmuyor (oyunun donması giderildi)
