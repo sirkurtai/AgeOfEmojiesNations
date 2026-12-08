@@ -520,7 +520,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.88</div>
+        <div class="hint" id="verTag">Sürüm 1.89</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3597,6 +3597,11 @@ function netSend(o){
   if(MODE==='guest'){if(hostConn) try{hostConn.send(o);}catch(e){}}
   else for(const tok of GUESTS.keys()) sendTo(tok,o);
 }
+// Büyük mesajlar parçalara bölünür: PeerJS json kanalı ~16 KB üstündeki mesajı göndermiyor (büyük harita, kalabalık oyun)
+const CK=5000; let ckId=0;
+function bigSend(raw,o){const s=JSON.stringify(o); if(s.length<=CK){raw(o); return;} const id=++ckId, n=Math.ceil(s.length/CK); for(let i=0;i<n;i++) raw({type:'ck',id,i,n,d:s.slice(i*CK,(i+1)*CK)});}
+function ckJoin(st,o){if(!o||o.type!=='ck') return o; if(o.i===0||st.id!==o.id){st.id=o.id; st.buf=[];} st.buf[o.i]=o.d; if(o.i!==o.n-1) return null; const t=st.buf.join(''); st.buf=null; try{return JSON.parse(t);}catch(e){return null;}}
+const bcBig=o=>new TextEncoder().encode(JSON.stringify(o)).length>=16300;   // test ağı: PeerJS sınırını taklit eder
 function sendTo(tok,o){const g=GUESTS.get(tok); if(g&&g.online&&g.send) try{g.send(o);}catch(e){}}
 function guestOf(p){for(const [tok,g] of GUESTS) if(g.p===p) return tok; return null;}
 const aiWarn={};
@@ -3780,7 +3785,7 @@ async function hostRoom(){
   if(TEST_NET){
     const ch=new BroadcastChannel('aoe-'+code); window.__ch=ch;
     ch.onmessage=e=>{const m=e.data; if(m.to!=='h'||window.__bcOff) return;
-      if(m.o.type==='hello') hostOnHello(m.from,o=>{if(!window.__bcOff) ch.postMessage({from:'h',to:m.from,o});},m.o.pw);
+      if(m.o.type==='hello') hostOnHello(m.from,o=>bigSend(x=>{if(window.__bcOff) return; if(bcBig(x)){console.warn('çok büyük mesaj düştü',x.type); return;} ch.postMessage({from:'h',to:m.from,o:x});},o),m.o.pw);
       else hostOnData(m.from,m.o);
       if(m.o.type==='bye') hostOnClose(m.from);};
     lobStatus(roomTxt(code)); window.ROOMCODE=code; return;
@@ -3793,9 +3798,10 @@ async function hostRoom(){
     peer.on('disconnected',()=>{setTimeout(()=>{if(peer&&peer.disconnected&&!peer.destroyed) try{peer.reconnect();}catch(e){}},1500);});
     peer.on('error',e=>{if(e.type==='unavailable-id'&&!started){peer.destroy(); hostRoom();} else if(!started) lobStatus(netErr(e));});
     peer.on('connection',conn=>{
-      let tok=null;
+      let tok=null; const ck={};
       conn.on('data',o=>{
-        if(o&&o.type==='hello'){tok=o.tok; hostOnHello(tok,m=>conn.send(m),o.pw); const g=GUESTS.get(tok); if(g) g._conn=conn;}
+        o=ckJoin(ck,o); if(!o) return;
+        if(o&&o.type==='hello'){tok=o.tok; hostOnHello(tok,m=>bigSend(x=>conn.send(x),m),o.pw); const g=GUESTS.get(tok); if(g) g._conn=conn;}
         else if(tok) hostOnData(tok,o);
       });
       const gone=()=>{if(!tok) return; const g=GUESTS.get(tok); if(g&&g._conn===conn) hostOnClose(tok);};
@@ -3827,8 +3833,8 @@ async function joinRoom(code,tok){
 function guestConnect(){
   if(TEST_NET){
     const ch=window.__ch||(window.__ch=new BroadcastChannel('aoe-'+ROOM));
-    ch.onmessage=e=>{const m=e.data; if(m.to!==MYTOK||window.__bcOff) return; guestHandle(m.o);};
-    hostConn={send:o=>{if(!window.__bcOff) ch.postMessage({from:MYTOK,to:'h',o});},close(){}};
+    const ck={}; ch.onmessage=e=>{const m=e.data; if(m.to!==MYTOK||window.__bcOff) return; const o=ckJoin(ck,m.o); if(o) guestHandle(o);};
+    hostConn={send:o=>bigSend(x=>{if(window.__bcOff) return; if(bcBig(x)){console.warn('çok büyük mesaj düştü',x.type); return;} ch.postMessage({from:MYTOK,to:'h',o:x});},o),close(){}};
     hostConn.send({type:'hello',tok:MYTOK,pw:JOINPW}); return;
   }
   const go=()=>{
@@ -3836,14 +3842,14 @@ function guestConnect(){
     const conn=peer.connect(ROOM_PREFIX+ROOM,{reliable:true,serialization:'json'});
     clearTimeout(joinT);
     if(!started) joinT=setTimeout(()=>{          // 12 sn içinde açılmazsa: önce aktarma (TURN) ile, sonra hata
-      if(hostConn===conn) return;
+      if(hostConn&&hostConn._c===conn) return;
       try{conn.close();}catch(e){} try{peer.destroy();}catch(e){} peer=null;
       if(!RELAY){RELAY=true; mpStatus('Doğrudan bağlantı kurulamadı, aktarma sunucusuyla deneniyor...'); guestConnect();}
       else {RELAY=false; mpStatus('Bağlanılamadı. Oda kodunu kontrol et; odayı kuran telefonda oyun açık ve ekranı açık olmalı. Sonra yeniden Katıl\'a bas.');}
     },12000);
-    conn.on('open',()=>{clearTimeout(joinT); hostConn=conn; conn.send({type:'hello',tok:MYTOK,pw:JOINPW}); if(!started) mpStatus('Bağlandı! Lobi açılıyor...');});
-    conn.on('data',guestHandle);
-    const gone=()=>{if(hostConn===conn) hostConn=null; if(started&&!over) scheduleReconnect();};
+    conn.on('open',()=>{clearTimeout(joinT); hostConn={send:o=>bigSend(x=>conn.send(x),o),close:()=>conn.close(),_c:conn}; conn.send({type:'hello',tok:MYTOK,pw:JOINPW}); if(!started) mpStatus('Bağlandı! Lobi açılıyor...');});
+    {const ck={}; conn.on('data',o=>{o=ckJoin(ck,o); if(o) guestHandle(o);});}
+    const gone=()=>{if(hostConn&&hostConn._c===conn) hostConn=null; if(started&&!over) scheduleReconnect();};
     conn.on('close',gone); conn.on('error',gone);
   };
   if(!peer||peer.destroyed){
