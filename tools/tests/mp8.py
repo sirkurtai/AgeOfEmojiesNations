@@ -1,0 +1,75 @@
+import asyncio
+from playwright.async_api import async_playwright
+import os
+BASE=os.environ.get('BASE','http://localhost:8766/')
+CH=os.environ.get('CHROME') or ('/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None)
+URL=BASE+'index.html?net=bc'
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path=CH,args=['--no-sandbox'])
+        ctx=await b.new_context(viewport={'width':768,'height':1024})
+        H=await ctx.new_page(); G1=await ctx.new_page(); G2=await ctx.new_page(); errs=[]
+        for pg,n in ((H,'H'),(G1,'G1'),(G2,'G2')): pg.on('pageerror',lambda e,n=n:errs.append(n+': '+str(e)))
+        for pg in (H,G1,G2): await pg.goto(URL)
+        await H.click('#mpBtn'); await H.click('#mpHost'); await H.click('#hostBtn'); await H.wait_for_timeout(300)
+        code=await H.evaluate('window.ROOMCODE'); print('oda',code)
+        for G in (G1,G2): await G.evaluate('localStorage.clear()'); await G.click('#mpBtn'); await G.click('#mpCode'); await G.fill('#codeIn',code); await G.click('#joinBtn'); await G.wait_for_timeout(500)
+        print('lobi kurucu:',await H.evaluate("LOBBY.slots.map(s=>s.type+':T'+(s.team+1)).join(' ')"))
+        print('lobi misafir2 görüyor:',await G2.evaluate("LOBBY.slots.map(s=>s.type+':T'+(s.team+1)).join(' ')"))
+        # Misafir 2 kendi takımını 1'e çevirsin (kurucuyla aynı takım): kendi satırındaki takım düğmesine bas
+        idx=await G2.evaluate("LOBBY.slots.findIndex(s=>s.tok===MYTOK)")
+        row=G2.locator('#slots .slot').nth(idx).locator('.opts select')
+        await row.nth(0).select_option('0'); await G2.wait_for_timeout(200)
+        print('G2 renk 0 seçeneği kapalı mı:',await row.nth(1).locator('option[value="0"]').is_disabled())
+        await G2.evaluate("hostConn.send({type:'pref',col:0})"); await G2.wait_for_timeout(200)
+        print('başkasının rengi reddedildi:',await H.evaluate("LOBBY.slots.map(s=>s.col).join(',')"))
+        await row.nth(1).select_option('5'); await G2.wait_for_timeout(200)
+        await row.nth(2).select_option('greek'); await G2.wait_for_timeout(200)
+        i1=await G1.evaluate("LOBBY.slots.findIndex(s=>s.tok===MYTOK)")
+        await G1.locator('#slots .slot').nth(i1).locator('.opts select').nth(2).select_option('arab'); await G1.wait_for_timeout(200)
+        await G1.locator('#slots input.nameIn').fill('Ayşe'); await G1.wait_for_timeout(900)
+        await H.locator('#slots input.nameIn').fill('Kurucu'); await H.wait_for_timeout(900)
+        await G1.locator('#slots input.nameIn').type('Nur'); await G1.wait_for_timeout(900)
+        print('G1 kutusu:',await G1.locator('#slots input.nameIn').input_value())
+        print('adlar (G2 lobisinde):',await G2.evaluate("[...document.querySelectorAll('#slots .sname')].map(x=>x.textContent).join(' | ')"))
+        print('kurucu lobi:',await H.evaluate("LOBBY.slots.map(s=>s.type+':T'+(s.team+1)+':c'+s.col+':'+s.nat).join(' ')"))
+        await H.click('#addAI'); await H.wait_for_timeout(200)
+        await H.select_option('#gSize','S'); await H.wait_for_timeout(200)
+        print('takım seçiminden sonra:',await H.evaluate("LOBBY.slots.map(s=>s.type+':T'+(s.team+1)).join(' ')"),' düğme:',await H.inner_text('#lobStart'))
+        await H.click('#lobStart'); await H.wait_for_timeout(1200)
+        for n,pg in (('H',H),('G1',G1),('G2',G2)):
+            print(n,'ME',await pg.evaluate('ME'),'NP',await pg.evaluate('NP'),'ALLY',await pg.evaluate('JSON.stringify(ALLY)'),'MW',await pg.evaluate('MW'),'msg:',(await pg.inner_text('#msg'))[:40])
+        for n,pg in (('H',H),('G1',G1),('G2',G2)): print(n,'PL',await pg.evaluate("PL.map(x=>x.col+':'+x.nat).join(' ')"),'PNAME',await pg.evaluate("PNAME[ME]"),'atlas',await pg.evaluate("atlasOK"))
+        # herkes merkezini kursun
+        for pg in (H,G1,G2):
+            await pg.evaluate("()=>{const b=BASES()[ME]; for(let r=0;r<6;r++){for(let a=0;a<12;a++){const sp={tx:Math.round(b.x-1.5+Math.cos(a)*r),ty:Math.round(b.y-1.5+Math.sin(a)*r)}; if(validTC(ME,sp)){tcSpot=sp; buildPanel(true); return;}}}}")
+            await pg.click('#panel button:has-text("Merkezi burada kur")')
+        await H.wait_for_timeout(1500)
+        await H.evaluate("()=>{const t=E.find(e=>e.kind==='tc'&&e.team===1); for(let i=0;i<4;i++) mk({kind:'wall',team:1,tx:t.tx-2+i,ty:t.ty+5,x:t.tx-1.5+i,y:t.ty+5.5,built:true,prog:1}); mk({kind:'wall',team:1,tx:t.tx-2,ty:t.ty+4,x:t.tx-1.5,y:t.ty+4.5,built:true,prog:1});}")
+        await H.wait_for_timeout(800)
+        print('misafirde sur maskeleri:',await G1.evaluate("E.filter(e=>e.kind==='wall').map(e=>e.wm).join(',')"),' kurucuda:',await H.evaluate("E.filter(e=>e.kind==='wall'&&e.team===1).map(e=>e.wm).join(',')"))
+        await H.wait_for_timeout(2500)
+        print('misafirde animasyon durumları:',await G1.evaluate("[...new Set(E.filter(e=>isUnit(e)&&e._st).map(e=>e._st))].join(',')"),' iş bayrağı alan işçi:',await G1.evaluate("E.filter(e=>e.wk).length"))
+        print('merkezler (kurucu):',await H.evaluate("E.filter(e=>e.kind==='tc').map(e=>e.team).sort().join(',')"),' G1 görüyor:',await G1.evaluate("E.filter(e=>e.kind==='tc').map(e=>e.team).sort().join(',')"))
+        print('G1 sis süzgeci: görünen düşman birimi',await G1.evaluate("E.filter(e=>isUnit(e)&&isEnemy(ME,e.team)&&!vis[idxOf(e.x,e.y)]).length"),'/ toplam düşman birimi',await G1.evaluate("E.filter(e=>isUnit(e)&&isEnemy(ME,e.team)).length"))
+        # G1 bağlantısı kopsun (arama gelmiş gibi) 9 sn
+        gt0=await H.evaluate('gt'); await G1.evaluate('window.__bcOff=true'); await G1.wait_for_timeout(9000)
+        print('kopma sırasında: kurucu oyun sürüyor',round(await H.evaluate('gt')-gt0,1),'sn, bitti mi',await H.evaluate('over'),' G1 mesaj:',await G1.inner_text('#msg'))
+        await G1.evaluate('window.__bcOff=false'); await G1.wait_for_timeout(9000)
+        print('döndükten sonra G1: son durum',round((await G1.evaluate('performance.now()-lastSnapAt'))),'ms önce, mesaj:',await G1.inner_text('#msg'),' varlık',await G1.evaluate('E.length'))
+        # G1 köylü üret (komut çalışıyor mu)
+        q0=await H.evaluate("E.find(e=>e.kind==='tc'&&e.team===1).q.length")
+        await G1.evaluate("()=>{sel=[E.find(e=>e.kind==='tc'&&e.team===ME)]; buildPanel(true);}"); await G1.click('#panel button[title^="👷 Köylü 50"]'); await G1.wait_for_timeout(500)
+        print('dönüşten sonra G1 komutu: kuyruk',q0,'->',await H.evaluate("E.find(e=>e.kind==='tc'&&e.team===1).q.length"))
+        # G2 sayfayı yeniden açar ve 'Oyuna dön'
+        me2=await G2.evaluate('ME'); await G2.reload(); await G2.wait_for_timeout(500)
+        print('yeniden açınca dönüş düğmesi:',await G2.inner_text('#resumeBtn'))
+        await G2.click('#resumeBtn'); await G2.wait_for_timeout(1500)
+        print('G2 aynı oyuncu olarak döndü:',await G2.evaluate('ME')==me2,'başladı',await G2.evaluate('started'),'merkez görüyor',await G2.evaluate("E.some(e=>e.kind==='tc'&&e.team===ME)"))
+        # G2 pes etsin
+        await G2.evaluate("()=>{sel=[E.find(e=>e.kind==='tc'&&e.team===ME)]; buildPanel(true);}")
+        await G2.evaluate("()=>{$('settings').style.display='flex'; $('gSurr').click(); $('gSurr').click();}"); await G2.wait_for_timeout(3000)
+        print('PES ET: kurucuda yenildi',await H.evaluate(f"defeated[{me2}]"),' G2 panel:',(await G2.inner_text('#panel'))[:40],' oyun bitti mi (takım arkadaşı kurucu yaşıyor)',await H.evaluate('over'))
+        print('kurucu mesajı:',await H.evaluate('MLOG.map(m=>m.t).slice(0,3).join(" | ")'))
+        print('hatalar',errs); await b.close()
+asyncio.run(main())
