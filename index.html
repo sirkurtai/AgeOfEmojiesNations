@@ -520,7 +520,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.83</div>
+        <div class="hint" id="verTag">Sürüm 1.84</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -670,6 +670,7 @@ const GARR={tc:15,tower:5,house:5};           // içine saklanabilecek işçi sa
 const LV_MAX=5, LV_KINDS=PROD;
 const LV_COST=l=>({w:150*l,s:100*l,f:100*l}), LV_T=l=>25+10*l;
 const lvOf=b=>b&&b.lv||1;
+let MAXLV=[];   // [takım][bina türü] = ulaşılan en yüksek seviye (kalıcı)
 const trainable=(b,k,T)=>{const d=DEF[k], l=lvOf(b); return !!d&&d.trainIn===b.kind&&(!d.nat||d.nat===natOf(T))&&l>=(d.minLv||1)&&l<=(d.maxLv||99);};
 const HOUSE_POP=[5,25,50];                      // ev kademe kapasiteleri
 const HOUSE_UP=[{w:125},{w:1250}];              // 1. kademe: evin 5 katı, 2. kademe: bunun 10 katı
@@ -734,7 +735,8 @@ const isUnit=e=>e.kind==='villager'||SUPP.includes(e.kind)||isMil(e);
 const hasRect=e=>!!DEF[e.kind].size;
 // Taban alanı: Osmanlı'nın geniş görselli 3x3 tesisleri (Merkez hariç) 3 genişlik x 2 derinlik (binalar iç içe geçmesin)
 const FP_WIDE={ottoman:{archery:1,blacksmith:1,techlab:1,barracks:1,stable:1,workshop:1}};
-function fpOf(kind,T){const s=DEF[kind].size||1, w=FP_WIDE[natOf(T)]; return [s,(s===3&&w&&w[kind])?2:s];}
+function fpOf(kind,T){const s=DEF[kind].size||1, w=FP_WIDE.ottoman;   // yerleşim ölçüleri tüm milletlerde Osmanlı ile aynı
+  return [s,(s===3&&w&&w[kind])?2:s];}
 // 3x2 tabanlı binalar: görsel 3x2 alanın dışına taşmayacak boyutta çizilir (atlas içerik yükseklikleri, px/192)
 const CONTH={ottoman:{archery:135,blacksmith:166,techlab:167,barracks:135,stable:145,workshop:121}};
 function bSize(kind,T,w,hh,def){const s=DEF[kind].size||1; if(hh>=w-1) return def; const ch=(CONTH[natOf(T)]||{})[kind]||180; return Math.min(w*0.98,hh*192/ch);}
@@ -767,7 +769,7 @@ const radiusOf=k=>(k==='villager'||SUPP.includes(k)?0.32:k==='cavalry'||k==='hor
 function rectDist(u,b){const sw=SWo(b), sh=SHo(b); const dx=Math.max(b.tx-u.x,0,u.x-(b.tx+sw)), dy=Math.max(b.ty-u.y,0,u.y-(b.ty+sh)); return Math.hypot(dx,dy);}
 function rangeOf(u){return DEF[u.kind].range+(RANGED.includes(u.kind)?(TER[idxOf(u.x,u.y)]===1?1:0)+UPv(u.team,RNGK[u.kind]||''):0);}
 
-function mk(o){const d=DEF[o.kind]; if(d.size&&o.sw==null){[o.sw,o.sh]=fpOf(o.kind,o.team);} o.maxhp=d.hp*(o.team>=0&&UP[o.team]&&MIL.includes(o.kind)?1+0.25*UPv(o.team,'hp_'+UPK(o.kind)):1)*(o.team>=0&&UP[o.team]&&(o.kind==='wall'||o.kind==='gate')&&UP[o.team].wall?2:1); o.hp=(o.hp!==undefined)?o.hp:o.maxhp; o.q=o.q||[]; o.cmd=null; o.dead=false; o.carry=0; o.ct='f'; o.cd=0; o.id=nid++; E.push(o); IDX.set(o.id,o); if(isWall(o)) wallAdd(o); return o;}
+function mk(o){const d=DEF[o.kind]; if(d.size&&o.sw==null){[o.sw,o.sh]=fpOf(o.kind,o.team);} o.maxhp=d.hp*(o.team>=0&&UP[o.team]&&MIL.includes(o.kind)?1+0.25*UPv(o.team,'hp_'+UPK(o.kind)):1)*(o.team>=0&&UP[o.team]&&(o.kind==='wall'||o.kind==='gate')&&UP[o.team].wall?2:1); {const L=o.team>=0&&MAXLV[o.team]&&LV_KINDS.includes(o.kind)?MAXLV[o.team][o.kind]||1:1; if(L>1&&!o.lv){o.lv=L; o.maxhp*=1+0.05*(L-1);}} o.hp=(o.hp!==undefined)?o.hp:o.maxhp; o.q=o.q||[]; o.cmd=null; o.dead=false; o.carry=0; o.ct='f'; o.cd=0; o.id=nid++; E.push(o); IDX.set(o.id,o); if(isWall(o)) wallAdd(o); return o;}
 function say(t,ms=2500){msgEl.textContent=t; msgT=performance.now()+ms; logMsg(t); if(started&&SPEAK.test(t)) speak(t);}
 // Mesaj kutusu (✉️): oyundaki bildirimlerin son 40 tanesi
 const MLOG=[]; let mailSeen=0;
@@ -1712,7 +1714,7 @@ function queueLevel(b){
   pay(b.team,c); (b.rq=b.rq||[]).push({kind:'research',r:'lv',t:LV_T(l),T:LV_T(l),cost:c}); return true;
 }
 function levelUp(b){
-  const l0=lvOf(b), f=(1+0.05*l0)/(1+0.05*(l0-1)); b.lv=l0+1; if(STATS[b.team]) STATS[b.team].lv++; b.maxhp*=f; b.hp*=f;   // her seviye taban canın %5'i
+  const l0=lvOf(b), f=(1+0.05*l0)/(1+0.05*(l0-1)); b.lv=l0+1; {const M=MAXLV[b.team]||(MAXLV[b.team]={}); M[b.kind]=Math.max(M[b.kind]||1,b.lv);} if(STATS[b.team]) STATS[b.team].lv++; b.maxhp*=f; b.hp*=f;   // her seviye taban canın %5'i
   if(b.kind==='workshop') b.q=b.q.filter(it=>{if(trainable(b,it.kind,b.team)) return true; for(const [k,v] of Object.entries(it.cost||{})) res[b.team][k]+=v; return false;});
   tell(b.team,`⬆️ ${DEF[b.kind].name} seviye ${b.lv} oldu (can +%5, üretim +%5)${b.kind==='workshop'&&b.lv===2?' · Topçu açıldı':''}${b.kind==='workshop'&&b.lv===5&&natOf(b.team)==='ottoman'?' · Şahi Topu açıldı':''}`,3000);
 }
@@ -1734,6 +1736,9 @@ function sendEagle(T=ME){
   pay(T,{f:500}); mk({kind:'eagle',team:T,x:tc.x,y:tc.y}); tell(T,'🦅 Kartal karanlık bölgeleri keşfe çıktı'); return true;
 }
 function updEagle(e,dt){
+  if(e.box){const dx=e.tgt.x-e.x, dy=e.tgt.y-e.y, d=Math.hypot(dx,dy), s2=Math.min(DEF.eagle.spd*dt,d);
+    if(d>0.05){e.x+=dx/d*s2; e.y+=dy/d*s2; e.dir=dx<0?-1:1; return;}
+    tcBox[e.team]={x:e.tgt.x,y:e.tgt.y}; e.dead=true; tell(e.team,'📦 Kartal kutuyu bıraktı! Kutuya dokun, Merkezin kurulsun.',6000); return;}
   e.rt=(e.rt||0)-dt;
   const X=EXPL[ALLY[e.team]];
   if(!e.tgt||e.rt<=0||X[e.tgt.i]||Math.hypot(e.tgt.x-e.x,e.tgt.y-e.y)<1){
@@ -1807,10 +1812,11 @@ function update(dt){
   for(const id of [...IDX.keys()]) if(IDX.get(id).dead) IDX.delete(id);
   BL=blOf(ME);
   for(const T of alliances()) COMBATS[T]=COMBATS[T].filter(c=>gt-c.t<5);
+  for(const e of E) if(e.kind==='tc'&&!e.dead) TCPOS[e.team]={x:e.x,y:e.y};
   if(!over) for(let p=0;p<NP;p++) if(!defeated[p]&&!tcPend[p]&&!E.some(e=>e.team===p&&e.kind==='tc')){
     if(!tcLost[p]&&E.some(e=>e.team===p&&!e.dead)){            // ilk yıkılış: bir kez istediği yere yeniden kurabilir
       tcLost[p]=1; tcRe[p]=true;
-      tell(p,'🏚️ Merkezin yıkıldı! Yeni merkezini keşfettiğin herhangi bir yere kur. Bu son hakkın: ikinci kez yıkılırsa oyun biter.',9000);
+      tell(p,'🏚️ Merkezin yıkıldı! 🦅 Kartal kutuyu taşıyacak: haritada keşfettiğin bir yere dokun. Bu son hakkın: ikinci kez yıkılırsa oyun biter.',9000);
       for(let q=0;q<NP;q++) if(q!==p&&isEnemy(q,p)) tell(q,`${PNAME[p]} oyuncunun merkezi yıkıldı!`,3000);
       if(PL[p].kind==='ai') aiRebuildTC(p); else if(p===ME) startRebuildTC();
     } else if(!tcRe[p]||!E.some(e=>e.team===p&&!e.dead)) defeat(p,'tc');
@@ -2730,9 +2736,12 @@ function drawWorld(){
   }
   if(ISO) g.restore();
   drawRally();
+  for(let T=0;T<NP;T++){const b=tcBox[T]; if(!b||isEnemy(ME,T)) continue; const sx=PX(b.x,b.y), sy=PY(b.x,b.y), k=1+0.08*Math.sin(animClock/250);
+    g.fillStyle='rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(sx,sy+4,16,6,0,0,Math.PI*2); g.fill(); drawEmo('📦',sx,sy-12,34*k); if(T===ME){g.font='bold 13px sans-serif'; g.textAlign='center'; g.fillStyle='#ffe08a'; g.strokeStyle='#000'; g.lineWidth=3; g.strokeText('Dokun: Merkez',sx,sy-38); g.fillText('Dokun: Merkez',sx,sy-38);}}
   for(const e of E) if(e.kind==='eagle'&&(!isEnemy(ME,e.team)||vis[idxOf(e.x,e.y)])){
     const sx=PX(e.x,e.y), sy=PY(e.x,e.y);
     g.fillStyle='rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(sx+10,sy+26,14,5,0,0,Math.PI*2); g.fill();
+    if(e.box) drawEmo('📦',sx,sy+30,24);
     if(!drawSpr('eagle',e.team,sx,sy+24,54,e.dir<0)){g.save(); g.translate(sx,sy); if(e.dir>0) g.scale(-1,1); drawEmo('🦅',0,0,34); g.restore();}
   }
   if(placing==='wall'){
@@ -2836,6 +2845,10 @@ function click(sx,sy){
     act({t:'rally',bid:settingRally.id,x:wx,y:wy}); settingRally.rally={x:wx,y:wy};
     mark(wx,wy,'#ffd34d'); settingRally=null; say('Toplanma noktası ayarlandı'); buildPanel(true); return;
   }
+  if(placing==='tcbox'){const b=tcBox[ME];
+    if(b){if(Math.hypot(wx-b.x,wy-b.y)<1.6) act({t:'openbox'}); else say('📦 Merkezi kurmak için kutuya dokun',2000); return;}
+    if(!EXPL[ALLY[ME]][idxOf(wx,wy)]||!REACH[idxOf(wx,wy)]){say('Keşfettiğin, ulaşılabilir bir yere dokun',2000); return;}
+    act({t:'eaglebox',x:wx,y:wy}); mark(wx,wy,'#ffd34d'); buildPanel(true); return;}
   if(placing==='tc'){tcSpot=anchor('tc',wx,wy); buildPanel(true); return;}
   if(placing==='wall'){const c={x:Math.floor(wx),y:Math.floor(wy)}; if(!wallStart) wallStart=c; else ghost={tx:c.x,ty:c.y}; buildPanel(true); return;}
   if(placing){ghost=anchor(placing,wx,wy); buildPanel(true); return;}
@@ -2949,6 +2962,9 @@ function exec(T,c){
     }
     case 'place': doPlace(T,c); break;
     case 'deploy': if((tcPend[T]||tcRe[T])&&validTC(T,c)) deployTC(T,c.tx,c.ty); break;
+    case 'eaglebox': if(tcRe[T]&&!tcBox[T]&&EXPL[ALLY[T]][idxOf(c.x,c.y)]&&REACH[idxOf(c.x,c.y)]){const eg=E.find(e=>e.kind==='eagle'&&e.team===T&&e.box&&!e.dead);
+        if(eg) eg.tgt={x:c.x,y:c.y}; else {const o=TCPOS[T]||BASES()[T]; mk({kind:'eagle',team:T,x:o.x,y:o.y,box:1,tgt:{x:c.x,y:c.y}}); tell(T,'🦅 Kartal kutuyu taşıyor...',3000);}} break;
+    case 'openbox': if(tcRe[T]&&tcBox[T]){const b=tcBox[T]; for(let r=0;r<10;r++){const sp=findSpot('tc',b.x-1.5,b.y-1.5,r,T); if(sp&&validTC(T,sp)){deployTC(T,sp.tx,sp.ty); break;}}} break;
     case 'queue': if(b&&b.built&&trainable(b,c.kind,T)&&!queue(b,c.kind)) tell(T,'Kaynak veya nüfus yetersiz'); break;
     case 'rush': if(b&&b.built&&trainable(b,c.kind,T)&&rush(b,c.kind)) tell(T,`${uName(c.kind,T)} hemen hazır`); break;
     case 'cancel': if(b) cancelQueue(b,c.kind); break;
@@ -3253,6 +3269,8 @@ function panelItems(btn,info,btnTail){
   if(over){btn('Ana menü',()=>{forgetSession(); location.reload();}); return;}
   if(defeated[ME]){info('Yenildin. Oyunu izliyorsun.'); btn('Ana menü',()=>{forgetSession(); location.reload();}); return;}
   if(settingRally){info('Toplanma noktası için haritada bir yere dokun'); btn('İptal',()=>{settingRally=null; buildPanel(true);}); return;}
+  if(placing==='tcbox'){const eg=E.some(e=>e.kind==='eagle'&&e.team===ME&&e.box&&!e.dead);
+    info(tcBox[ME]?'📦 Kutu yerde. Kutuya dokun, Merkezin oraya kurulsun.':eg?'🦅 Kartal kutuyu taşıyor. Yeri değiştirmek için başka yere dokun.':'🏚️ Merkezin yıkıldı! Kartalın kutuyu bırakacağı yere dokun (son hakkın).'); return;}
   if(placing==='tc'){
     info(tcRe[ME]?(tcSpot?(validTC(ME,tcSpot)?'Yeni merkez buraya kurulabilir':'Bu yere kurulamaz: keşfettiğin boş bir yer seç'):'🏚️ Yeni merkezini kurmak istediğin yere dokun (son hakkın)'):tcSpot?(validTC(ME,tcSpot)?'Merkez buraya kurulabilir':'Bu yere kurulamaz: kesik çizgili alanın içinde boş bir yer seç'):'Merkezini kurmak istediğin yere dokun (kesik çizgili alan içinde)');
     btn('✅ Merkezi burada kur',()=>{ghost=null; act({t:'deploy',tx:tcSpot.tx,ty:tcSpot.ty}); placing=null; tcSpot=null; buildPanel(true);},validTC(ME,tcSpot));
@@ -3428,8 +3446,8 @@ function hudUpdate(){
 
 // --- Oyun kurulumu ---------------------------------------------------------------------
 const TC_ZONE=9;
-let tcSpot=null, lastTap=null, tcLost=[], tcRe=[], aiW={};
-function startRebuildTC(){tcSpot=null; ghost=null; sel=[]; menuTab=null; placing='tc'; buildPanel(true);}
+let tcSpot=null, lastTap=null, tcLost=[], tcRe=[], aiW={}, tcBox=[], TCPOS=[];
+function startRebuildTC(){tcSpot=null; ghost=null; sel=[]; menuTab=null; placing='tcbox'; buildPanel(true);}
 function aiRebuildTC(T){       // bilgisayar: en kalabalık birim grubunun yakınına kurar
   const us=E.filter(e=>e.team===T&&!e.dead&&isUnit(e)); const c=us.length?us[0]:E.find(e=>e.team===T&&!e.dead); if(!c) return;
   for(let rr=0;rr<14;rr++){const sp=findSpot('tc',c.x-1.5,c.y-1.5,rr,T); if(sp&&validTC(T,sp)){deployTC(T,sp.tx,sp.ty); return;}}
@@ -3440,7 +3458,7 @@ function resetState(){
   E=[]; FX=[]; IDX=new Map(); WG=new Map(); nid=1; gt=0; over=false; winner=-1; sel=[]; cdT=null; cdShown=null;
   res=Array.from({length:NP},(_,p)=>TEST&&p===ME?{f:1e6,w:1e6,s:1e6,k:100}:{f:200,w:250,s:100,k:0});
   UP=Array.from({length:NP},newUP);
-  defeated=new Array(NP).fill(false); tcLost=new Array(NP).fill(0); tcRe=new Array(NP).fill(false); aiW={};
+  defeated=new Array(NP).fill(false); tcLost=new Array(NP).fill(0); tcRe=new Array(NP).fill(false); aiW={}; MAXLV=[]; tcBox=[];
   COMBATS=new Array(MAXP).fill(null).map(()=>[]); alertT=-1e9;
   VIS=new Array(MAXP).fill(null).map(()=>new Uint8Array(N)); EXPL=new Array(MAXP).fill(null).map(()=>new Uint8Array(N));
   BLS=new Array(MAXP).fill(null).map(()=>new Uint8Array(N));
@@ -3478,7 +3496,7 @@ function init(){
 function validTC(T,sp){const b0=BASES()[T], th=fpOf('tc',T)[1]; if(tcRe[T]) return !!sp&&canPlace('tc',sp.tx,sp.ty,T)&&!!REACH[(sp.ty+1)*MW+sp.tx+1]&&!!EXPL[ALLY[T]][(sp.ty+1)*MW+sp.tx+1]; return !!sp&&canPlace('tc',sp.tx,sp.ty,T)&&!!REACH[(sp.ty+1)*MW+sp.tx+1]&&Math.hypot(sp.tx+1.5-b0.x,sp.ty+th/2-b0.y)<=TC_ZONE;}
 function deployTC(T,tx,ty){
   mk({kind:'tc',team:T,tx,ty,x:tx+1.5,y:ty+fpOf('tc',T)[1]/2,built:true,prog:1});
-  tcPend[T]=false; tcRe[T]=false; buildBlocked();
+  tcPend[T]=false; tcRe[T]=false; tcBox[T]=null; buildBlocked();
   for(const v of E) if(v.team===T&&v.kind==='villager'){v.cmd=null; v.path=null;}
   tell(T,'Merkez kuruldu! İşçiler çalışmaya başlıyor.');
 }
@@ -3520,6 +3538,7 @@ function snapFor(g){
     if(e.maxhp>1){o.h=Math.round(e.hp); o.m=Math.round(e.maxhp);}
     if(hasRect(e)){o.tx=e.tx; o.ty=e.ty;}
     if(isPlot(e)) o.a=e.amt;
+    if(e.box) o.bx=1;
     if(isB(e)){
       o.b=e.built?1:0; if(!e.built) o.p=Math.round(e.prog*1000)/1000;
       if(e.q.length&&e.team===p) o.q=e.q.map(q=>[q.kind,Math.round(q.t*10)/10,q.T,q.r||0]);
@@ -3545,13 +3564,13 @@ function snapFor(g){
   const fx=[];
   for(const f of FX){ if(f.type==='mark') continue; if(!V[idxOf(f.x,f.y)]&&!V[idxOf(f.tx||f.x,f.ty||f.y)]) continue;
     fx.push([f.type,r2(f.x),r2(f.y),r2(f.tx||0),r2(f.ty||0),Math.round(f.t*100)/100,f.T,f.ang||0]); }
-  return {type:'s',cd:cdT,gt,myRes:res[p],myUP:UP[p],over,winner,tcPend,tcRe,def:defeated,...(over||defeated[p]?{ST:STATS}:{}),E:ents,R:resD,rm,FX:fx,C:COMBATS[a]};
+  return {type:'s',cd:cdT,gt,myRes:res[p],myUP:UP[p],over,winner,tcPend,tcRe,tcBox,def:defeated,...(over||defeated[p]?{ST:STATS}:{}),E:ents,R:resD,rm,FX:fx,C:COMBATS[a]};
 }
 function sendSnaps(){for(const [tok,g] of GUESTS) if(g.online&&g.p!=null) sendTo(tok,snapFor(g));}
 function applySnap(s){
   lastSnapAt=performance.now(); hideBanner();
   if(s.cd!==undefined) cdT=s.cd;
-  gt=s.gt; res[ME]=s.myRes; UP[ME]=s.myUP; tcPend=s.tcPend; tcRe=s.tcRe||[]; defeated=s.def; if(s.ST) STATS=s.ST; COMBATS[ALLY[ME]]=s.C||[];
+  gt=s.gt; res[ME]=s.myRes; UP[ME]=s.myUP; tcPend=s.tcPend; tcRe=s.tcRe||[]; tcBox=s.tcBox||[]; defeated=s.def; if(s.ST) STATS=s.ST; COMBATS[ALLY[ME]]=s.C||[];
   const now_=performance.now();
   for(const [id,kind,x,y,amt] of s.R){
     let e=IDX.get(id);
@@ -3568,7 +3587,7 @@ function applySnap(s){
     if(o.tx!=null){e.tx=o.tx; e.ty=o.ty;}
     if(isWall(e)&&!e._wa) wallAdd(e);
     e.lock=!!o.lk;
-    e.amt=o.a;
+    e.amt=o.a; e.box=o.bx|0;
     e.built=!!o.b; e.prog=o.p==null?1:o.p;
     e.q=(o.q||[]).map(([kind,t,T,r])=>({kind,t,T,r:r||undefined})); e.rq=(o.rq||[]).map(([r,t,T])=>({kind:'research',r,t,T}));
     e.garrN=o.g|0; e.up=o.u|0; e.lv=o.lv||1;
@@ -3585,7 +3604,8 @@ function applySnap(s){
   if(settingRally&&IDX.get(settingRally.id)!==settingRally) settingRally=null;
   FX=s.FX.map(([type,x,y,tx,ty,t,T,ang])=>({type,x,y,tx,ty,t,T,ang})).concat(FX.filter(f=>f.type==='mark'));
   sfxFX(FX,true);
-  if(!tcPend[ME]&&!tcRe[ME]&&placing==='tc') placing=null; else if(tcRe[ME]&&placing!=='tc') startRebuildTC();
+  if(!tcPend[ME]&&!tcRe[ME]&&placing==='tc') placing=null; else if(tcRe[ME]&&placing!=='tcbox') startRebuildTC();
+  if(placing==='tcbox'&&!tcRe[ME]){placing=null; buildPanel(true);}
   buildBlocked();
   if(s.over&&!over) endGame(s.winner);
 }
@@ -4238,7 +4258,7 @@ function frame(t){
   } else for(const f of FX) f.t+=dt;
   cdUpdate(); if(TUT&&TUT.on) tutTick();
   if(MODE==='host'&&t-lastSnap>SNAP_MS){sendSnaps(); lastSnap=t;}
-  if(placing==='tc'&&!tcPend[ME]&&!tcRe[ME]){placing=null; tcSpot=null; buildPanel(true);}
+  if((placing==='tc'||placing==='tcbox')&&!tcPend[ME]&&!tcRe[ME]){placing=null; tcSpot=null; buildPanel(true);}
   if(t-fogT>60){fogUpdate(); fogT=t;}
   checkAlerts();
   if(!over&&!bannerOn&&performance.now()>msgT) msgEl.textContent='';
