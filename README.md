@@ -253,3 +253,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 1.82: Ana menüde 🌐 Çok Oyunculu: Oyun Kur (gizli oyun ve parola seçeneği), Lokal Ağ Üzerinden Bağlan (aynı Wi-Fi'deki açık oyunlar listelenir), Oyun Kodu ile Bağlan (her yerden, parola ile)
 - 1.83: Test modu yalnızca ayrı test oyununda (DEV=true, tools/make_dev.py ile üretilir, ayrı oda öneki); asıl oyunda Test modu düğmesi yok
 - 1.84 (test): Binalar ulaşılan en yüksek seviyeyle kurulur (kalıcı, Merkez dahil); yıkılan Merkez için kartal kutu taşır, kutuya dokununca Merkez kurulur; yerleşim ölçüleri tüm milletlerde Osmanlı ile aynı
+- 1.85 (test): Merkez yıkılınca kartal kutuyla gelir, dokunulan yere uçar (keşfeder); "Merkezi burada kur" ile yer seçilir, kutu düşer, köylü belirir, 2 sn sonra Merkez inşaatı başlar (30 sn); İbadethane tüm milletlerde 2×2
