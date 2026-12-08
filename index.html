@@ -520,7 +520,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.87</div>
+        <div class="hint" id="verTag">Sürüm 1.88</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -582,12 +582,14 @@ const fixSize=k=>SIZES[k]?k:'L';
 const mapSide=()=>{const s=SIZES[fixSize(CFG.size)]; return CFG.map==='kingdoms'||CFG.map==='flower'?Math.min(288,s*2):s;};  // Krallıklar ve Çiçek haritası seçilen boyutun 2 katı
 const DIFFS={
   // firstAttack: ilk saldırı (sn) · siegeAt: topçu/mancınık bundan önce üretilmez ve saldırıya katılmaz
-  kolay:{gather:0.75,vill:10,army:14,think:2,towers:0,firstAttack:600,siegeAt:900},    // 10 dk / 15 dk
-  normal:{gather:1,vill:16,army:10,think:1,towers:1,firstAttack:420,siegeAt:600},     // 7 dk / 10 dk
-  zor:{gather:1.35,vill:24,army:8,think:0.5,towers:3,firstAttack:300,siegeAt:420}     // 5 dk / 7 dk
+  // lvc: bina/Verim seviye sınırı · resV/tcV: araştırmaya başlama köylü sayısı · supN: İmam/Şaman sayısı
+  kolay:{gather:0.75,vill:10,army:14,think:2,towers:0,firstAttack:600,siegeAt:900,lvc:2,resV:18,tcV:18,supN:1},    // 10 dk / 15 dk
+  normal:{gather:1,vill:16,army:10,think:1,towers:1,firstAttack:420,siegeAt:600,lvc:3,resV:13,tcV:15,supN:2},     // 7 dk / 10 dk
+  zor:{gather:1.35,vill:24,army:8,think:0.5,towers:3,firstAttack:300,siegeAt:420,lvc:4,resV:13,tcV:12,supN:3},    // 5 dk / 7 dk
+  cokzor:{gather:1.6,vill:30,army:7,think:0.35,towers:4,firstAttack:240,siegeAt:360,lvc:5,resV:10,tcV:10,supN:4}  // 4 dk / 6 dk
 };
 // Dalgalar arası rastgele süre (sn) ve aradaki küçük akınların aralığı
-const WAVES={kolay:{wv:[120,240],har:[45,80]},normal:{wv:[70,160],har:[30,60]},zor:{wv:[45,110],har:[20,40]}
+const WAVES={kolay:{wv:[120,240],har:[45,80]},normal:{wv:[70,160],har:[30,60]},zor:{wv:[45,110],har:[20,40]},cokzor:{wv:[35,90],har:[15,30]}
 };
 let CFG={diff:'normal',size:'L',map:'random'};
 // Arazi: 0 çimen, 1 tepe, 2 dağ (geçilmez), 3 su (geçilmez), 4 köprü (geçilir, bina kurulmaz)
@@ -1914,6 +1916,7 @@ function ai(dt,T){
     if(mine('farm').length<Math.ceil(vill.length/3)) place('farm',millI.x,millI.y,2);
     const wsE=bld('workshop'); if(wsE&&wsE.q.length<1&&mil.filter(m=>SIEGE.includes(m.kind)).length<3){const ks=['sahi','artillery','catapult'].filter(k=>trainable(wsE,k,T)); if(ks.length) queue(wsE,ks[0]);}
     if(vill.length<DIFF.vill&&tc.built&&tc.q.length<1) queue(tc,'villager');
+    if(bld('workshop')) for(const [b,r] of [['mill','yield_f'],['lumber','yield_w']]){const o=bld(b); if(o&&!(o.rq&&o.rq.length)&&UPv(T,r)+resPend(T,r)<DIFF.lvc&&queueResearch(o,r)) break;}
     return;}
   if(encl) return;
   if(vill.length<DIFF.vill&&tc.built&&tc.q.length<2) queue(tc,'villager');
@@ -1941,7 +1944,7 @@ function ai(dt,T){
   for(const bk of mine('barracks').filter(b=>b.built)) if(bk.q.length<qmax) queue(bk,'soldier');
   for(const ar of mine('archery').filter(b=>b.built)) if(ar.q.length<qmax) queue(ar,'archer');
   for(const st of mine('stable').filter(b=>b.built)) if(st.q.length<qmax) queue(st,Math.random()<0.4?'horsearcher':'cavalry');
-  const ws=gt>=DIFF.siegeAt-60&&bld('workshop'); if(ws){ if(rich&&lvOf(ws)<(PL[T].diff==='zor'?5:2)&&!(ws.rq&&ws.rq.length)) queueLevel(ws);
+  const ws=gt>=DIFF.siegeAt-60&&bld('workshop'); if(ws){ if(rich&&lvOf(ws)<DIFF.lvc&&!(ws.rq&&ws.rq.length)) queueLevel(ws);
     if(ws.q.length<(rich?2:1)){const ks=['sahi','artillery','catapult'].filter(k=>trainable(ws,k,T)); if(ks.length) queue(ws,ks[0]);}}
   if(r.w>700){const h=mine('house').find(h=>h.built&&(h.up|0)<2&&canPay(T,HOUSE_UP[h.up|0])); if(h){pay(T,HOUSE_UP[h.up|0]); h.up=(h.up|0)+1;}}
   if(rich&&r.w>500&&vill.length>=16&&mine('barracks').length<2&&place('barracks',tc.x,tc.y,5)) return;
@@ -1949,13 +1952,16 @@ function ai(dt,T){
   if(danger) sendToGarrison(vill.filter(v=>dist(v,tc)<14&&!(v.cmd&&v.cmd.type==='garrison')),T);
   else if(!E.some(e=>isEnemy(T,e.team)&&isMil(e)&&!e.dead&&dist(e,tc)<16)) for(const b of E) if(b.team===T&&b.garr&&b.garr.length) ungarrison(b);
   // İbadethane ve destek birimleri; bina seviyeleri (zorluğa göre)
-  const dk=PL[T].diff, LVC=dk==='kolay'?2:dk==='zor'?5:3, SUPN=dk==='kolay'?1:dk==='zor'?4:2;
+  const LVC=DIFF.lvc, SUPN=DIFF.supN;
   if(bld('barracks')&&vill.length>=12&&!mine('temple').length&&place('temple',tc.x,tc.y,4)) return;
   const tpl=bld('temple'); if(tpl&&tpl.q.length<1&&E.filter(e=>e.team===T&&SUPP.includes(e.kind)&&!e.dead).length<SUPN){const ks=['shaman','priest'].filter(k=>trainable(tpl,k,T)); if(ks.length) queue(tpl,ks[Math.random()<0.5?0:ks.length-1]);}
   for(const u of E) if(u.team===T&&SUPP.includes(u.kind)&&!u.dead&&!u.cmd){let b=null,bd=1e9; for(const m of mil){const d=dist(u,m); if(d<bd){bd=d;b=m;}} if(b&&bd>3){u.cmd={type:'move',x:b.x,y:b.y}; u.path=null;}}
   if(rich&&vill.length>=12) for(const b of [tc,...mine('barracks'),...mine('archery'),...mine('stable'),...mine('temple')]) if(b.built&&lvOf(b)<LVC&&!(b.rq&&b.rq.length)&&queueLevel(b)) break;
-  if(vill.length>=(dk==='kolay'?18:13)) for(const [k,rs] of [['barracks',['atk_soldier','hp_soldier']],['archery',['atk_archer','range_archer','hp_archer']],['tower',['range_tower']],['stable',['atk_cavalry','hp_cavalry']],['workshop',['atk_artillery']]]){const b=bld(k); if(b&&!(b.rq&&b.rq.length)) for(const r of rs) if(queueResearch(b,r)) break;}
-  if(vill.length>=15&&!(tc.rq&&tc.rq.length)) for(const r of ['gather','carry','train','build']) if(queueResearch(tc,r)) break;
+  if(vill.length>=DIFF.resV) for(const [k,rs] of [['barracks',['atk_soldier','hp_soldier']],['archery',['atk_archer','range_archer','hp_archer']],['tower',['range_tower']],['stable',['atk_cavalry','hp_cavalry']],['workshop',['atk_artillery']]]){const b=bld(k); if(b&&!(b.rq&&b.rq.length)) for(const r of rs) if(queueResearch(b,r)) break;}
+  if(vill.length>=DIFF.tcV&&!(tc.rq&&tc.rq.length)) for(const r of ['gather','range_tc','carry','train','build']) if(queueResearch(tc,r)) break;
+  if(vill.length>=DIFF.resV){                             // Verim: en çok tarla/fidanlık/maden kurulan kaynaktan başlar
+    const yl=[['mill','yield_f','farm'],['lumber','yield_w','nursery'],['quarry','yield_s','mine']].map(([b,r,pk])=>({b:bld(b),r,n:mine(pk).length})).filter(o=>o.b&&!(o.b.rq&&o.b.rq.length)&&UPv(T,o.r)+resPend(T,o.r)<LVC).sort((a,b)=>b.n-a.n);
+    for(const o of yl) if(queueResearch(o.b,o.r)) break;}
 
 }
 
@@ -4193,7 +4199,7 @@ function closeSettings(){$('settings').style.display='none'; cancelAnimationFram
 function setAnimQ(q){ANIMQ=q; try{localStorage.setItem('aoen-anim',q);}catch(e){} if($('animQ')) $('animQ').value=q;}
 $('liveT').onchange=()=>{UIO.live=$('liveT').checked; saveUI(); if(UIO.live) setAnimQ(aqPick); showPick();};
 $('optMini').onchange=()=>{UIO.mini=$('optMini').checked; saveUI(); applyUI();};
-{const q0=/[?&]iso=0/.test(location.search); ISO=!q0; SOUTH=!q0&&(UIO.south===true||UIO.iso===false);}   // düz görünüm artık güneyden bakış; eski kare görünüm yalnızca ?iso=0 ile
+{const q0=/[?&]iso=0/.test(location.search); ISO=!q0; SOUTH=!q0&&UIO.south!==false;}   // varsayılan: düz (güneyden) görünüm   // düz görünüm artık güneyden bakış; eski kare görünüm yalnızca ?iso=0 ile
 $('optIso').checked=ISO&&!SOUTH; $('optIso').onchange=()=>{const c=s2w(VW/2,VH/2); const iso=$('optIso').checked; ISO=true; SOUTH=!iso; UIO.iso=true; UIO.south=SOUTH; saveUI(); camTo(c.x,c.y);};
 $('optSfx').onchange=()=>{UIO.sfx=$('optSfx').checked; saveUI();};
 $('optVoice').onchange=()=>{UIO.voice=$('optVoice').checked; saveUI(); if(!UIO.voice) try{speechSynthesis.cancel();}catch(e){}};
@@ -4224,7 +4230,7 @@ function aqPreview(){
 }
 function fillMp(){
   $('mpInfo').textContent=MODE==='single'?'Tek oyunculu oyun: bilgisayara karşı.':MODE==='host'?`Odayı sen kurdun. Oda kodu: ${ROOM||'-'}`:`Odaya katıldın. Oda kodu: ${ROOM||'-'}`;
-  $('mpList').innerHTML=PL.map((p,i)=>`<div><span class="dot" style="background:${PCOL[i]}"></span><b>${i===ME?(UIO.name||'Sen'):p.kind==='ai'?'Bilgisayar ('+(p.diff||'normal')+')':'Oyuncu'}</b> · ${PNAME[i]} · ${NATNAME[p.nat]||''} · Takım ${ALLY[i]+1}${defeated[i]?' · ☠️ yenildi':''}${p.kind==='guest'&&MODE==='host'?(GUESTS.get(p.tok)&&GUESTS.get(p.tok).online?' · 🟢':' · 🔴 bağlantı yok'):''}</div>`).join('');
+  $('mpList').innerHTML=PL.map((p,i)=>`<div><span class="dot" style="background:${PCOL[i]}"></span><b>${i===ME?(UIO.name||'Sen'):p.kind==='ai'?'Bilgisayar ('+(p.diff==='cokzor'?'çok zor':p.diff||'normal')+')':'Oyuncu'}</b> · ${PNAME[i]} · ${NATNAME[p.nat]||''} · Takım ${ALLY[i]+1}${defeated[i]?' · ☠️ yenildi':''}${p.kind==='guest'&&MODE==='host'?(GUESTS.get(p.tok)&&GUESTS.get(p.tok).online?' · 🟢':' · 🔴 bağlantı yok'):''}</div>`).join('');
 }
 function fillAcc(){$('accInfo').innerHTML=PL[ME]?`<span class="dot" style="display:inline-block;width:16px;height:16px;border-radius:50%;background:${PCOL[ME]};border:2px solid #fff"></span> ${PNAME[ME]} · ${NATNAME[PL[ME].nat]||''} · Takım ${ALLY[ME]+1}`:'';}
 // Skor (🏆) ve mesajlar (✉️)
@@ -4282,7 +4288,7 @@ function showLobby(){
     name.textContent=s.name&&(s.type==='me'||s.type==='guest')?s.name+(mine?' (sen)':''):mine?'Sen':s.type==='me'?'Kurucu':s.type==='guest'?(offline?'Oyuncu (bağlantı yok)':'Oyuncu'):s.type==='open'?'Boş yer':'Bilgisayar'; top.appendChild(name);
     // Oyuncu türü: bilgisayar zorluğu, boş yer ya da çıkar
     const human=s.type==='me'||s.type==='guest';
-    const topts=human?[['h','👤 Oyuncu']]:[['ai:kolay','🤖 Kolay'],['ai:normal','🤖 Normal'],['ai:zor','🤖 Zor']].concat(MODE==='host'?[['open','⏳ Boş yer (katılım bekleniyor)']]:[]).concat(LOBBY.slots.length>2?[['del','✖ Çıkar']]:[]);
+    const topts=human?[['h','👤 Oyuncu']]:[['ai:kolay','🤖 Kolay'],['ai:normal','🤖 Normal'],['ai:zor','🤖 Zor'],['ai:cokzor','🤖 Çok zor']].concat(MODE==='host'?[['open','⏳ Boş yer (katılım bekleniyor)']]:[]).concat(LOBBY.slots.length>2?[['del','✖ Çıkar']]:[]);
     const tsel=mkSel(topts,human?'h':s.type==='open'?'open':'ai:'+s.diff,!(editable&&!human),v=>{
       if(v==='del') LOBBY.slots.splice(i,1);
       else LOBBY.slots[i]=v==='open'?{type:'open',team:s.team,col:s.col,nat:s.nat}:{type:'ai',diff:v.slice(3),team:s.team,col:s.col,nat:s.nat};
