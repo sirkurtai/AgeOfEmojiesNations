@@ -521,7 +521,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.89</div>
+        <div class="hint" id="verTag">Sürüm 1.90</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2506,7 +2506,7 @@ function swayed(e,ax,ay,fn){const k=swayOf(e); if(!k) return fn(); g.save(); g.t
 const BSPR=e=>e.kind==='archery'?(natOf(e.team)==='ottoman'?'archery':'barracks'):e.kind==='house'?(e.up===2?'house2':e.up===1?'house1':'house'):e.kind;
 const SX=x=>x*TILE-cam.x, SY=y=>y*TILE-cam.y;
 // --- İzometrik (baklava) görünüm: oyun mantığı kare ızgarada kalır, yalnızca çizim ve dokunma dönüştürülür ---
-let ISO=true, SOUTH=false; const IK=0.8, KS=1.6, KD=0.62;   // SOUTH: düz görünüm = güneyden 30° bakış; karo KS*TILE genişlik, yarısı derinlik (2:1)
+let ISO=true, SOUTH=false; const IK=0.8, KS=1.6, KD=1;   // SOUTH: düz görünüm; karolar kare (KD=1, 1.90). Önceki dikdörtgen karo: KD=0.62
                           // karo ekranda 2*IK*TILE genişlik, IK*TILE yükseklikte baklava
 const WXs=(x,y)=>ISO?(SOUTH?x*TILE*KS:(x-y)*TILE*IK):x*TILE, WYs=(x,y)=>ISO?(SOUTH?y*TILE*KS*KD:(x+y)*TILE*IK/2):y*TILE;   // dünya → ekran (kamera hariç)
 const PX=(x,y)=>WXs(x,y)-cam.x, PY=(x,y)=>WYs(x,y)-cam.y;
