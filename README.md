@@ -250,3 +250,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 1.79: 1.76'daki tarla zemin katmanı geri alındı: baklava görünümünde derinlik sırası yeniden normal (öndeki tarla binanın önünde)
 - 1.80: Tarlanın üzerindeki birimler her zaman o tarladan sonra çiziliyor (başakların altında kaybolmuyor); bina–tarla derinlik sırası korunuyor
 - 1.81: Merkez kurulmadan alt menüye basınca yerleştirme iptal olmuyor (oyunun donması giderildi)
+- 1.82: Ana menüde 🌐 Çok Oyunculu: Oyun Kur (gizli oyun ve parola seçeneği), Lokal Ağ Üzerinden Bağlan (aynı Wi-Fi'deki açık oyunlar listelenir), Oyun Kodu ile Bağlan (her yerden, parola ile)

@@ -81,6 +81,12 @@ select.sel{width:auto;min-width:220px;font-size:16px}
 .mcols{display:flex;gap:14px;width:100%;align-items:stretch}
 .mcol{flex:1;display:flex;flex-direction:column;gap:10px;align-items:stretch;justify-content:center;min-width:0}
 .mcol.card{background:rgba(10,20,44,.45);border:2px solid #3c5b93;border-radius:14px;padding:10px;align-items:center}
+.mpp{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:100%}
+.mpin{font-size:16px;padding:8px;border-radius:10px;border:2px solid #4f74b0;background:#10203a;color:#fff;text-align:center}
+.mpchk{margin:0!important;font-size:14px}.mpchk small{display:block;font-weight:400;opacity:.8;font-size:12px}
+#lanList{display:flex;flex-direction:column;gap:6px;max-height:40vh;overflow-y:auto}
+#lanList button{text-align:left;padding:8px 10px;line-height:1.25}#lanList button small{display:block;opacity:.85;font-weight:400}
+#mpMenu button.big.on{outline:3px solid var(--gold)}
 #menu .big{font-size:clamp(18px,2.6vw,24px)!important;padding:14px 18px!important;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px}
 #menu .big b{font-size:1.4em;filter:drop-shadow(0 2px 1px rgba(0,0,0,.5))}#menu .big small{font-size:.65em;opacity:.85;font-weight:700}
 #menu .big.blue{background:linear-gradient(#4a8af0,#2459bf 55%,#1c4aa3);border-color:#9fd0ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 #0f2c66,0 4px 8px rgba(0,0,0,.35)}
@@ -506,21 +512,50 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <button id="soloBtn" class="big"><b>🤖</b>Tek oyunculu</button>
         <button id="tutBtn" class="big"><b>🎓</b>Eğitim <small>(yeni başlayanlar)</small></button>
         <button id="testBtn" class="big"><b>🧪</b>Test modu <small>(1.000.000 kaynak, anlık)</small></button>
-        <button id="hostBtn" class="big blue"><b>🏠</b>Oda kur <small>(arkadaşlarla)</small></button>
+        <button id="mpBtn" class="big blue"><b>🌐</b>Çok Oyunculu <small>(arkadaşlarla)</small></button>
         <button id="resumeBtn" class="big gold" style="display:none"></button>
       </div>
       <div class="mcol card">
-        <div class="lbl">🌐 Bir odaya katıl</div>
-        <div class="grp"><input id="codeIn" inputmode="numeric" maxlength="4" placeholder="Oda kodu"><button id="joinBtn" class="green">Katıl</button></div>
-        <div id="mpStatus"></div>
         <div class="lbl">🎬 Animasyonlar</div>
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.81</div>
+        <div class="hint" id="verTag">Sürüm 1.82</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
+  </div>
+  <div id="mpMenu" class="screen" style="display:none">
+    <div class="mtitle"><h2>🌐 Çok Oyunculu</h2></div>
+    <div class="mcols">
+      <div class="mcol">
+        <button id="mpHost" class="big blue"><b>🏠</b>Oyun Kur</button>
+        <button id="mpLan" class="big"><b>📶</b>Lokal Ağ Üzerinden Bağlan <small>(aynı Wi-Fi)</small></button>
+        <button id="mpCode" class="big"><b>🔢</b>Oyun Kodu ile Bağlan <small>(her yerden)</small></button>
+        <button id="mpBack" class="gray">↩️ Ana menü</button>
+      </div>
+      <div class="mcol card" id="mpPane">
+        <div id="paneHost" class="mpp" style="display:none">
+          <label class="opt mpchk"><span>🙈 Gizli oyun<small>Wi-Fi listesinde görünmez, yalnızca kodla</small></span><input type="checkbox" id="hostHidden"><span class="tg"></span></label>
+          <input id="hostPw" class="mpin" maxlength="12" placeholder="🔒 Parola (isteğe bağlı)" autocomplete="off">
+          <button id="hostBtn" class="green">🏠 Oyunu kur</button>
+        </div>
+        <div id="paneLan" class="mpp" style="display:none">
+          <div class="lbl">📶 Aynı Wi-Fi'deki oyunlar</div>
+          <div id="lanList"></div>
+          <div id="lanPwRow" class="grp" style="display:none"><input id="lanPw" class="mpin" maxlength="12" placeholder="🔒 Parola" autocomplete="off"><button id="lanJoin" class="green">Katıl</button></div>
+          <button id="lanRef">🔄 Yenile</button>
+        </div>
+        <div id="paneCode" class="mpp" style="display:none">
+          <div class="lbl">🔢 Oyun kodu</div>
+          <input id="codeIn" inputmode="numeric" maxlength="4" placeholder="Oyun kodu">
+          <input id="codePw" class="mpin" maxlength="12" placeholder="🔒 Parola (varsa)" autocomplete="off">
+          <button id="joinBtn" class="green">Katıl</button>
+        </div>
+        <div id="mpHint" class="hint">Bir seçenek seç</div>
+        <div id="mpStatus"></div>
+      </div>
+    </div>
   </div>
   <div id="lobby" class="screen" style="display:none">
     <div class="mtitle"><h2 id="lobTitle"></h2></div>
@@ -3559,8 +3594,9 @@ function interpolate(){
   }
 }
 // --- Kurucu tarafı
-function hostOnHello(tok,send){
+function hostOnHello(tok,send,pw){
   let g=GUESTS.get(tok);
+  if(!g&&ROOMPW&&(pw||'')!==ROOMPW){send({type:'full',why:'🔒 Parola yanlış'}); return;}
   if(g){g.send=send; g.online=true; g.sentRes=new Map();}
   else {
     if(started){send({type:'full',why:'Oyun başladı'}); return;}
@@ -3597,6 +3633,39 @@ function hostOnData(tok,o){
   }
 }
 function initMsg(p){return {type:'init',you:p,NP,ALLY,PL:PL.map(x=>({kind:x.kind,diff:x.diff,col:x.col,nat:x.nat})),PBASE,size:CFG.size,map:CFG.map,TER:Array.from(TER).join(''),REACH:Array.from(REACH).join(''),tcPend,def:defeated};}
+let ROOMPW='', ROOMHID=false, JOINPW='';
+const roomTxt=c=>`Oyun kodu: ${c}`+(ROOMPW?` · 🔒 Parola: ${ROOMPW}`:'')+(ROOMHID?' · 🙈 Gizli':' · 📶 Wi-Fi listesinde');
+// --- Lokal ağ (aynı Wi-Fi): aynı genel IP'yi paylaşan cihazlar aynı 10 ilan yerini kullanır
+const LAN_N=10; let lanPeer=null, lanKeyP=null;
+function lanKey(){if(!lanKeyP) lanKeyP=fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>{let h=5381; for(const c of String(j.ip)) h=((h*33)^c.charCodeAt(0))>>>0; return h.toString(36);}).catch(e=>{lanKeyP=null; throw e;}); return lanKeyP;}
+const lanId=(k,i)=>ROOM_PREFIX+'lan-'+k+'-'+i;
+function lanInfo(){const me=LOBBY.slots.find(x=>x.type==='me')||{}; const nat=(NATS.find(n=>n[0]===me.nat)||NATS[0])[1];
+  return {type:'info',code:ROOM,name:UIO.name||'',nat,size:CFG.size,n:LOBBY.slots.filter(x=>x.type==='me'||x.type==='guest').length,max:LOBBY.slots.filter(x=>x.type!=='ai').length,pw:!!ROOMPW};}
+async function lanAnnounce(){
+  if(TEST_NET||ROOMHID||started) return; let k; try{k=await lanKey();}catch(e){return;}
+  const tryI=i=>{if(i>=LAN_N||started) return; const p=new Peer(lanId(k,i),peerOpts());
+    p.on('open',()=>{lanPeer=p;});
+    p.on('error',e=>{if(e.type==='unavailable-id'){try{p.destroy();}catch(_){} tryI(i+1);}});
+    p.on('connection',c=>{c.on('open',()=>{if(started){try{c.close(); p.destroy();}catch(_){} lanPeer=null; return;} c.send(lanInfo()); setTimeout(()=>{try{c.close();}catch(_){}},1500);});});};
+  tryI(0);
+}
+function lanStop(){if(lanPeer){try{lanPeer.destroy();}catch(_){} lanPeer=null;}}
+let lanSel=null;
+async function lanScan(){
+  const box=$('lanList'); box.innerHTML='<div class="hint">🔎 Aranıyor...</div>'; $('lanPwRow').style.display='none'; lanSel=null;
+  try{await loadPeer();}catch(e){box.innerHTML='<div class="hint">Bağlantı kütüphanesi yüklenemedi. İnterneti kontrol et.</div>'; return;}
+  let k; try{k=await lanKey();}catch(e){box.innerHTML='<div class="hint">Ağ bilgisi alınamadı. İnterneti kontrol et ya da Oyun Kodu ile bağlan.</div>'; return;}
+  const found=new Map(), p=new Peer(peerOpts()); p.on('error',()=>{});
+  p.on('open',()=>{for(let i=0;i<LAN_N;i++){const c=p.connect(lanId(k,i),{reliable:true,serialization:'json'}); c.on('data',o=>{if(o&&o.type==='info'&&/^\d{4}$/.test(o.code)) found.set(o.code,o);});}});
+  setTimeout(()=>{try{p.destroy();}catch(_){}
+    if(!found.size){box.innerHTML='<div class="hint">Aynı Wi-Fi\'de açık oyun bulunamadı. Kuran telefonda oyun açık olmalı. 🔄 Yenile\'ye bas.</div>'; return;}
+    box.innerHTML=''; for(const o of found.values()){const b=document.createElement('button');
+      b.innerHTML=`${o.pw?'🔒 ':''}${esc(o.nat)} ${esc(o.name||'Oyun')} <small>Harita ${esc(o.size)} · Oyuncu ${o.n}/${o.max} · Kod ${o.code}</small>`;
+      b.onclick=()=>{lanSel=o; for(const x of box.children) x.classList.toggle('on',x===b); if(o.pw){$('lanPwRow').style.display=''; $('lanPw').value=''; $('lanPw').focus();} else {$('lanPwRow').style.display='none'; JOINPW=''; joinRoom(o.code);}};
+      box.appendChild(b);}
+  },5000);
+}
+const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 async function hostRoom(){
   MODE='host'; ME=0;
   const code=String(Math.floor(1000+Math.random()*9000)); ROOM=code;
@@ -3605,22 +3674,22 @@ async function hostRoom(){
   if(TEST_NET){
     const ch=new BroadcastChannel('aoe-'+code); window.__ch=ch;
     ch.onmessage=e=>{const m=e.data; if(m.to!=='h'||window.__bcOff) return;
-      if(m.o.type==='hello') hostOnHello(m.from,o=>{if(!window.__bcOff) ch.postMessage({from:'h',to:m.from,o});});
+      if(m.o.type==='hello') hostOnHello(m.from,o=>{if(!window.__bcOff) ch.postMessage({from:'h',to:m.from,o});},m.o.pw);
       else hostOnData(m.from,m.o);
       if(m.o.type==='bye') hostOnClose(m.from);};
-    lobStatus(`Oda kodu: ${code}`); window.ROOMCODE=code; return;
+    lobStatus(roomTxt(code)); window.ROOMCODE=code; return;
   }
   lobStatus('Oda hazırlanıyor...');
   try{await loadPeer();}catch(e){lobStatus('Bağlantı kütüphanesi yüklenemedi. İnternete bağlı olduğundan emin ol.'); return;}
   const open=()=>{
     peer=new Peer(ROOM_PREFIX+code,peerOpts());
-    peer.on('open',()=>{lobStatus(`Oda kodu: ${code}`); window.ROOMCODE=code;});
+    peer.on('open',()=>{lobStatus(roomTxt(code)); window.ROOMCODE=code; if(!ROOMHID) lanAnnounce();});
     peer.on('disconnected',()=>{setTimeout(()=>{if(peer&&peer.disconnected&&!peer.destroyed) try{peer.reconnect();}catch(e){}},1500);});
     peer.on('error',e=>{if(e.type==='unavailable-id'&&!started){peer.destroy(); hostRoom();} else if(!started) lobStatus(netErr(e));});
     peer.on('connection',conn=>{
       let tok=null;
       conn.on('data',o=>{
-        if(o&&o.type==='hello'){tok=o.tok; hostOnHello(tok,m=>conn.send(m)); const g=GUESTS.get(tok); if(g) g._conn=conn;}
+        if(o&&o.type==='hello'){tok=o.tok; hostOnHello(tok,m=>conn.send(m),o.pw); const g=GUESTS.get(tok); if(g) g._conn=conn;}
         else if(tok) hostOnData(tok,o);
       });
       const gone=()=>{if(!tok) return; const g=GUESTS.get(tok); if(g&&g._conn===conn) hostOnClose(tok);};
@@ -3654,7 +3723,7 @@ function guestConnect(){
     const ch=window.__ch||(window.__ch=new BroadcastChannel('aoe-'+ROOM));
     ch.onmessage=e=>{const m=e.data; if(m.to!==MYTOK||window.__bcOff) return; guestHandle(m.o);};
     hostConn={send:o=>{if(!window.__bcOff) ch.postMessage({from:MYTOK,to:'h',o});},close(){}};
-    hostConn.send({type:'hello',tok:MYTOK}); return;
+    hostConn.send({type:'hello',tok:MYTOK,pw:JOINPW}); return;
   }
   const go=()=>{
     if(!started) mpStatus(RELAY?'Oda aranıyor (3/3, aktarma sunucusuyla)...':'Oda aranıyor (3/3)...');
@@ -3666,7 +3735,7 @@ function guestConnect(){
       if(!RELAY){RELAY=true; mpStatus('Doğrudan bağlantı kurulamadı, aktarma sunucusuyla deneniyor...'); guestConnect();}
       else {RELAY=false; mpStatus('Bağlanılamadı. Oda kodunu kontrol et; odayı kuran telefonda oyun açık ve ekranı açık olmalı. Sonra yeniden Katıl\'a bas.');}
     },12000);
-    conn.on('open',()=>{clearTimeout(joinT); hostConn=conn; conn.send({type:'hello',tok:MYTOK}); if(!started) mpStatus('Bağlandı! Lobi açılıyor...');});
+    conn.on('open',()=>{clearTimeout(joinT); hostConn=conn; conn.send({type:'hello',tok:MYTOK,pw:JOINPW}); if(!started) mpStatus('Bağlandı! Lobi açılıyor...');});
     conn.on('data',guestHandle);
     const gone=()=>{if(hostConn===conn) hostConn=null; if(started&&!over) scheduleReconnect();};
     conn.on('close',gone); conn.on('error',gone);
@@ -3708,7 +3777,7 @@ function startGuestGame(o){
   hideMenu(); lastSnapAt=performance.now();
   if(wasStarted&&o.restart){$('endOv').style.display='none'; endShown=null; cdShown=null; GROUPS=[]; startPlacingTC(); say('🔄 Kurucu oyunu yeniden başlattı. Merkezini kur.',5000); buildPanel(true); return;}
   if(wasStarted){cam.x=keepCam.x; cam.y=keepCam.y; placing=tcPend[ME]?'tc':null; hideBanner(); say('Yeniden bağlandın, oyun devam ediyor',3000); return;}
-  started=true; document.body.classList.toggle('test',TEST);
+  started=true; lanStop(); document.body.classList.toggle('test',TEST);
   if(tcPend[ME]) startPlacingTC(); else {const b=BASES()[ME]; camTo(b.x,b.y);}
   say(`${PEMO[ME]} Sen ${PNAME[ME]} oyuncusun. Merkezini kurmak istediğin yere dokun.`,8000); buildPanel(true);
   last=performance.now(); requestAnimationFrame(frame);
@@ -3913,7 +3982,7 @@ function restartGame(){
   setupPlayers(list.map(s=>({kind:s.type,diff:s.diff,tok:s.tok,team:s.team,col:s.col,nat:s.nat})));
   ME=list.findIndex(s=>s.type==='me');
   list.forEach((s,p)=>{if(s.type==='guest'){const g=GUESTS.get(s.tok); if(g) g.p=p;}});
-  init(); started=true; cdShown=null; document.body.classList.toggle('test',TEST);
+  init(); started=true; lanStop(); cdShown=null; document.body.classList.toggle('test',TEST);
   if(MODE==='host') for(const [tok,g] of GUESTS) if(g.p!=null){sendTo(tok,Object.assign(initMsg(g.p),{restart:true})); sendTo(tok,snapFor(g));}
   say('🔄 Oyun yeniden başladı. Merkezini kur.',4000); buildPanel(true);
 }
@@ -4087,7 +4156,7 @@ function mkSel(opts,val,dis,on){
   el.value=String(val); el.disabled=!!dis; el.onchange=()=>on(el.value); return el;
 }
 function showLobby(){
-  $('mainMenu').style.display='none'; $('lobby').style.display='';
+  $('mainMenu').style.display='none'; $('mpMenu').style.display='none'; $('lobby').style.display='';
   const editable=MODE!=='guest';
   if(editable) fixSlots();
   $('lobTitle').textContent=MODE==='single'?'🤖 Tek oyunculu':MODE==='host'?'🏠 Oda':'🌐 Odaya katıldın';
@@ -4145,7 +4214,7 @@ function startFromLobby(){
   setupPlayers(list.map(s=>({kind:s.type,diff:s.diff,tok:s.tok,team:s.team,col:s.col,nat:s.nat})));
   ME=list.findIndex(s=>s.type==='me');
   list.forEach((s,p)=>{if(s.type==='guest'){const g=GUESTS.get(s.tok); if(g) g.p=p;}});
-  hideMenu(); init(); started=true; document.body.classList.toggle('test',TEST);
+  hideMenu(); init(); started=true; lanStop(); document.body.classList.toggle('test',TEST);
   if(MODE==='host') for(const [tok,g] of GUESTS) if(g.p!=null){sendTo(tok,initMsg(g.p)); sendTo(tok,snapFor(g));}
   say(`${PEMO[ME]} Sen ${PNAME[ME]} oyuncusun. Merkezini kurmak istediğin yere dokun, sonra "Merkezi burada kur"a bas.`,8000); buildPanel(true);
   last=performance.now(); requestAnimationFrame(frame);
@@ -4268,8 +4337,16 @@ $('tutBtn').onclick=()=>{TEST=false;
 };
 $('testBtn').onclick=()=>{TEST=true; MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'ottoman'},{type:'ai',diff:'kolay',team:1,col:1,nat:'default'}]}; lobStatus('🧪 Test modu: rakip saldırmaz, her şey anlık'); showLobby();};
 $('soloBtn').onclick=()=>{TEST=false; MODE='single'; ME=0; LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'normal',team:1,col:1,nat:'default'}]}; lobStatus(''); showLobby();};
-$('hostBtn').onclick=()=>{hostRoom();};
-$('joinBtn').onclick=()=>{const c=$('codeIn').value.trim(); const s=loadSession(); joinRoom(c,s&&s.code===c?s.tok:null);};
+$('mpBtn').onclick=()=>{$('mainMenu').style.display='none'; $('mpMenu').style.display='';};
+$('mpBack').onclick=()=>{$('mpMenu').style.display='none'; $('mainMenu').style.display='';};
+function mpPane(k){for(const [id,b] of [['paneHost','mpHost'],['paneLan','mpLan'],['paneCode','mpCode']]){$(id).style.display=id===k?'':'none'; $(b).classList.toggle('on',id===k);} $('mpHint').style.display='none'; mpStatus('');}
+$('mpHost').onclick=()=>mpPane('paneHost');
+$('mpLan').onclick=()=>{mpPane('paneLan'); lanScan();};
+$('mpCode').onclick=()=>{mpPane('paneCode'); $('codeIn').focus();};
+$('lanRef').onclick=lanScan;
+$('lanJoin').onclick=()=>{if(lanSel){JOINPW=$('lanPw').value.trim(); joinRoom(lanSel.code);}};
+$('hostBtn').onclick=()=>{ROOMHID=$('hostHidden').checked; ROOMPW=$('hostPw').value.trim(); $('mpMenu').style.display='none'; hostRoom();};
+$('joinBtn').onclick=()=>{const c=$('codeIn').value.trim(); JOINPW=$('codePw').value.trim(); const s=loadSession(); joinRoom(c,s&&s.code===c?s.tok:null);};
 $('addAI').onclick=()=>{if(LOBBY.slots.length<MAXP){LOBBY.slots.push({type:'ai',diff:'normal',team:LOBBY.slots.length,col:freeCol(-1),nat:'default'}); broadcastLobby();}};
 $('addOpen').onclick=()=>{if(LOBBY.slots.length<MAXP){LOBBY.slots.push({type:'open',team:LOBBY.slots.length,col:freeCol(-1),nat:'default'}); broadcastLobby();}};
 $('ffa').onclick=()=>{LOBBY.slots.forEach((s,i)=>s.team=i); broadcastLobby();};
