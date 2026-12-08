@@ -520,7 +520,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.86</div>
+        <div class="hint" id="verTag">Sürüm 1.87</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1295,12 +1295,23 @@ function nearestDrop(u,ct){
   }
   return best;
 }
+// Bilgisayar: Merkezinden (duvarlar dahil) ulaşabildiği alan; dışarıdaki kaynak ve yerler yok sayılır
+let AIREG=[], SPOTF=null;
+function aiRegion(T,tc){
+  const B=blOf(T), R=new Uint8Array(MW*MH), q=[], s=SWo(tc), sh=SHo(tc);
+  for(let y=tc.ty-1;y<=tc.ty+sh;y++) for(let x=tc.tx-1;x<=tc.tx+s;x++){if(x<0||y<0||x>=MW||y>=MH) continue; const i=y*MW+x; if(!B[i]&&!R[i]){R[i]=1; q.push(i);}}
+  for(let h=0;h<q.length;h++){const c=q[h], cx=c%MW, cy=(c-cx)/MW;
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=cx+dx, y=cy+dy; if(x<0||y<0||x>=MW||y>=MH) continue; const i=y*MW+x; if(R[i]||B[i]) continue; R[i]=1; q.push(i);}}
+  R.n=q.length; return R;}
+function inReg(T,x0,y0,x1,y1){const R=AIREG[T]; if(!R) return true; for(let y=Math.max(0,Math.floor(y0));y<=Math.min(MH-1,Math.floor(y1));y++) for(let x=Math.max(0,Math.floor(x0));x<=Math.min(MW-1,Math.floor(x1));x++) if(R[y*MW+x]) return true; return false;}
+const resOK=(T,e)=>inReg(T,e.x-1.6,e.y-1.6,e.x+1.6,e.y+1.6);
 function pickRes(u,cat,checkOcc,maxD=1e9){
   let best=null,bd=maxD; const t=now();
   for(const e of E){
     if(e.dead||!isRes(e)||e.amt<=0||(cat&&catOf(e)!==cat)) continue;
     if(isPlot(e)&&e.team!==u.team) continue;
     if(u.bad&&u.bad[e.id]>t) continue;
+    if(AIREG[u.team]&&!resOK(u.team,e)) continue;
     if(checkOcc&&(occ.get(e.id)||0)>=(isPlot(e)?1:MAX_PER_RES)) continue;
     const d=dist(u,e); if(d<bd){bd=d;best=e;}
   }
@@ -1856,6 +1867,7 @@ function findSpot(kind,cx,cy,r0=3,team=1){
     let ok=true;
     if(!PLOTS.includes(kind)) for(const e of E) if(isB(e)&&!e.dead){const ew=SWo(e), eh=SHo(e); if(x-1<e.tx+ew&&e.tx<x+s+1&&y-1<e.ty+eh&&e.ty<y+sh+1){ok=false;break;}}
     if(ok&&!REACH[y*MW+x]) ok=false;
+    if(ok&&SPOTF&&!SPOTF(x,y,s,sh)) ok=false;
     if(ok) return {tx:x,ty:y};
   }
   return null;
@@ -1872,20 +1884,45 @@ function ai(dt,T){
   const mil=E.filter(e=>e.team===T&&isMil(e)&&!e.dead);
   const bld=k=>E.find(e=>e.team===T&&e.kind===k&&e.built&&!e.dead);
   for(const e of E) if(e.team===T&&isB(e)&&!e.built&&!e.dead&&gt-(e.born||gt)>90&&e.prog<0.05){e.dead=true; for(const [k,v] of Object.entries(DEF[e.kind].cost)) res[T][k]+=v;}
-  aiWaves(T,tc,mil,DIFF);
+  AIREG[T]=aiRegion(T,tc);
+  const RG=AIREG[T], encl=!E.some(e=>isEnemy(T,e.team)&&!e.dead&&(isB(e)||isUnit(e))&&e.kind!=='eagle'&&!isWall(e)&&(hasRect(e)?inReg(T,e.tx-1,e.ty-1,e.tx+SWo(e),e.ty+SHo(e)):inReg(T,e.x-1,e.y-1,e.x+1,e.y+1)));
+  for(const v of vill) if(v.cmd&&v.cmd.type==='gather'){const r0=byId(v.cmd.id); if(r0&&!resOK(T,r0)){v.cmd=null; v.path=null;}}   // dışarıda kalan kaynaktan vazgeç
+  if(encl){                                              // duvarla kapatıldı: topçular dışarıya açılan duvarı yıkar
+    const walls=E.filter(w=>!w.dead&&isWall(w)&&isEnemy(T,w.team)&&inReg(T,w.x-1.2,w.y-1.2,w.x+1.2,w.y+1.2));
+    const eb=E.find(e=>isEnemy(T,e.team)&&e.kind==='tc'&&!e.dead)||{x:MW/2,y:MH/2};
+    walls.sort((a,b)=>dist(a,eb)-dist(b,eb));
+    for(const sg of mil) if(SIEGE.includes(sg.kind)){const c=sg.cmd, cur=c&&c.type==='attack'&&byId(c.id); if(!cur||cur.dead||!isWall(cur)){if(walls[0]){sg.cmd={type:'attack',id:walls[0].id}; sg.path=null;}}}
+  }
+  if(!encl) aiWaves(T,tc,mil,DIFF);
   const pending=E.some(e=>e.team===T&&isB(e)&&!e.dead&&!e.built);
   const place=(kind,cx,cy,r0)=>{
     if(!canPay(T,DEF[kind].cost)||!vill.length) return false;
-    const p=findSpot(kind,cx,cy,r0,T); if(!p) return false;
+    SPOTF=(x,y,w,h)=>{for(let yy=y;yy<y+h;yy++) for(let xx=x;xx<x+w;xx++) if(!RG[yy*MW+xx]) return false; return true;}; const p=findSpot(kind,cx,cy,r0,T); SPOTF=null; if(!p) return false;
     pay(T,DEF[kind].cost); startBuild(T,kind,p.tx,p.ty,PLOTS.includes(kind)?null:nearestTo({x:p.tx,y:p.ty},vill)); return true;
   };
+  const nearRes=k=>{let b=null,bd=16; for(const e of E) if(e.kind===k&&!e.dead&&resOK(T,e)){const d=dist(e,tc); if(d<bd){bd=d;b=e;}} return b;};
+  if(encl&&E.filter(e=>e.team===T&&isB(e)&&!e.dead&&!e.built).length<3){                       // kapalıyken: tahta için fidanlık, yiyecek için tarla, sonra Tophane ve topçu; ordu/yükseltme bekler
+    const lumI=mine('lumber').find(l=>inReg(T,l.tx-1,l.ty-1,l.tx+SWo(l),l.ty+SHo(l))), millI=mine('mill').find(l=>inReg(T,l.tx-1,l.ty-1,l.tx+SWo(l),l.ty+SHo(l)));
+    const mill=bld('mill'), lum=bld('lumber');
+    if(!lumI){place('lumber',tc.x,tc.y,3); return;}
+    if(mine('nursery').length<Math.max(2,Math.ceil(vill.length/4))){place('nursery',lumI.x,lumI.y,2); if(res[T].w<60) return;}
+    if(!millI){place('mill',tc.x,tc.y,3); return;}
+    if(popUsed(T)+2>=popCap(T)&&!mine('house').some(h=>!h.built)&&place('house',tc.x,tc.y,3)) return;
+    const quaI=mine('quarry').find(l=>inReg(T,l.tx-1,l.ty-1,l.tx+SWo(l),l.ty+SHo(l)));
+    if(res[T].s<200&&!nearRes('stone')){if(!quaI){if(place('quarry',tc.x,tc.y,3)) return;} else if(mine('mine').length<2&&place('mine',quaI.x,quaI.y,2)) return;}
+    if(!mine('workshop').length){if(res[T].w>=DEF.workshop.cost.w) place('workshop',tc.x,tc.y,3); else if(mine('farm').length<2) place('farm',millI.x,millI.y,2); return;}
+    if(mine('farm').length<Math.ceil(vill.length/3)) place('farm',millI.x,millI.y,2);
+    const wsE=bld('workshop'); if(wsE&&wsE.q.length<1&&mil.filter(m=>SIEGE.includes(m.kind)).length<3){const ks=['sahi','artillery','catapult'].filter(k=>trainable(wsE,k,T)); if(ks.length) queue(wsE,ks[0]);}
+    if(vill.length<DIFF.vill&&tc.built&&tc.q.length<1) queue(tc,'villager');
+    return;}
+  if(encl) return;
   if(vill.length<DIFF.vill&&tc.built&&tc.q.length<2) queue(tc,'villager');
   if(popUsed(T)+4>=popCap(T)&&!mine('house').some(h=>!h.built)) place('house',tc.x,tc.y,3);
   if(pending) return;
-  const nearRes=k=>{let b=null,bd=16; for(const e of E) if(e.kind===k&&!e.dead){const d=dist(e,tc); if(d<bd){bd=d;b=e;}} return b;};
-  if(vill.length>=5&&!mine('lumber').length){const t=nearRes('tree'); if(t&&place('lumber',t.x,t.y,1)) return;}
+  if(vill.length>=5&&!mine('lumber').length){const t=nearRes('tree')||(encl?tc:null); if(t&&place('lumber',t.x,t.y,t===tc?3:1)) return;}
   if(vill.length>=7&&!mine('mill').length){const t=nearRes('berry')||tc; if(place('mill',t.x,t.y,1)) return;}
-  if(vill.length>=9&&!mine('quarry').length){const t=nearRes('stone'); if(t&&place('quarry',t.x,t.y,1)) return;}
+  if(vill.length>=(encl?6:9)&&!mine('quarry').length){const t=nearRes('stone')||(encl?tc:null); if(t&&place('quarry',t.x,t.y,t===tc?3:1)) return;}
+  if(encl&&vill.length>=6&&!mine('workshop').length&&place('workshop',tc.x,tc.y,3)) return;
   const mill=bld('mill');
   if(mill&&!nearRes('berry')&&mine('farm').length<Math.ceil(vill.length/3)) place('farm',mill.x,mill.y,2);
   const lum=bld('lumber'); if(lum&&!nearRes('tree')&&mine('nursery').length<Math.ceil(vill.length/4)) place('nursery',lum.x,lum.y,2);
@@ -1894,6 +1931,7 @@ function ai(dt,T){
   if(bld('barracks')&&vill.length>=9&&!mine('archery').length&&place('archery',tc.x,tc.y,4)) return;
   if(bld('barracks')&&vill.length>=10&&!mine('stable').length&&place('stable',tc.x,tc.y,4)) return;
   if(bld('barracks')&&bld('stable')&&vill.length>=12&&gt>=DIFF.siegeAt-180&&!mine('workshop').length&&place('workshop',tc.x,tc.y,4)) return;
+  {const wsE=encl&&bld('workshop'); if(wsE&&wsE.q.length<1&&mil.filter(m=>SIEGE.includes(m.kind)).length<3){const ks=['sahi','artillery','catapult'].filter(k=>trainable(wsE,k,T)); if(ks.length) queue(wsE,ks[0]);}}
   if(mine('tower').length<DIFF.towers&&vill.length>=10){
     const dir={x:(MW/2-tc.x),y:(MH/2-tc.y)}, L=Math.hypot(dir.x,dir.y)||1;
     if(place('tower',tc.x+dir.x/L*6,tc.y+dir.y/L*6,1)) return;
@@ -3497,7 +3535,7 @@ function resetState(){
   E=[]; FX=[]; IDX=new Map(); WG=new Map(); nid=1; gt=0; over=false; winner=-1; sel=[]; cdT=null; cdShown=null;
   res=Array.from({length:NP},(_,p)=>TEST&&p===ME?{f:1e6,w:1e6,s:1e6,k:100}:{f:200,w:250,s:100,k:0});
   UP=Array.from({length:NP},newUP);
-  defeated=new Array(NP).fill(false); tcLost=new Array(NP).fill(0); tcRe=new Array(NP).fill(false); aiW={}; MAXLV=[]; tcBox=[];
+  defeated=new Array(NP).fill(false); tcLost=new Array(NP).fill(0); tcRe=new Array(NP).fill(false); aiW={}; MAXLV=[]; tcBox=[]; AIREG=[];
   COMBATS=new Array(MAXP).fill(null).map(()=>[]); alertT=-1e9;
   VIS=new Array(MAXP).fill(null).map(()=>new Uint8Array(N)); EXPL=new Array(MAXP).fill(null).map(()=>new Uint8Array(N));
   BLS=new Array(MAXP).fill(null).map(()=>new Uint8Array(N));
