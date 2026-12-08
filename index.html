@@ -520,7 +520,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.85</div>
+        <div class="hint" id="verTag">Sürüm 1.86</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1252,6 +1252,10 @@ function groupMove(units,wx,wy){
   BL=blOf(units[0].team);
   const free=i=>!BL[i];
   let tx=clamp(Math.floor(wx),0,MW-1), ty=clamp(Math.floor(wy),0,MH-1), t0=ty*MW+tx;
+  if(!free(t0)){                                   // hedef kayalık/engel: birliklerin geldiği yönden engelin başladığı yere kadar
+    const cx=units.reduce((a,u)=>a+u.x,0)/units.length, cy=units.reduce((a,u)=>a+u.y,0)/units.length, L=Math.hypot(wx-cx,wy-cy);
+    for(let d=0.5;d<L;d+=0.5){const x=wx+(cx-wx)*d/L, y=wy+(cy-wy)*d/L, i=Math.floor(y)*MW+Math.floor(x); if(free(i)){wx=Math.floor(x)+.5; wy=Math.floor(y)+.5; t0=i; tx=Math.floor(x); ty=Math.floor(y); break;}}
+  }
   if(!free(t0)){                                   // hedef engelin üstünde: en yakın boş kare
     let bi=-1, bd=1e9;
     for(let r=1;r<=12&&bi<0;r++) for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){
@@ -1729,6 +1733,14 @@ function applyResearch(t,r){
   if(r==='wall') for(const e of E) if(e.team===t&&isWall(e)){e.maxhp*=2; e.hp*=2;}
   tell(t,`${RESEARCH[r].name} geliştirildi (seviye ${UP[t][r]})`);
 }
+// Kartal: 8 yönlü, 8 karelik kanat çırpma (N,S,E,NE,SE çizimi; batı yönleri aynalanır)
+const EAG8={}; for(const d of ['N','S','E','NE','SE']){const im=new Image(); im.src=`assets/sprites/shared/eagle8/eagle_${d}.webp`; EAG8[d]=im;}
+function drawEagle8(e,x,y,sz){
+  const a=e._ang??0, k=((Math.round(a/(Math.PI/4))%8)+8)%8;          // 0=doğu,1=GD,2=güney,3=GB,4=batı,5=KB,6=kuzey,7=KD (ekran yönü)
+  const [d,fl]=[['E',0],['SE',0],['S',0],['SE',1],['E',1],['NE',1],['N',0],['NE',0]][k], im=EAG8[d];
+  if(!im||!im.complete||!im.naturalWidth) return false;
+  const c=im.naturalHeight, f=Math.floor(animClock/70+e.id)%8;
+  g.save(); g.translate(x,y+Math.sin(animClock/400+e.id)*2); if(fl) g.scale(-1,1); g.drawImage(im,f*c,0,c,c,-sz/2,-sz/2,sz,sz); g.restore(); return true;}
 function sendEagle(T=ME){
   const tc=E.find(e=>e.team===T&&e.kind==='tc'&&!e.dead);
   if(!tc||!canPay(T,{f:500})) return false;
@@ -1898,7 +1910,13 @@ function ai(dt,T){
   const danger=E.some(e=>isEnemy(T,e.team)&&isMil(e)&&!e.dead&&dist(e,tc)<10);
   if(danger) sendToGarrison(vill.filter(v=>dist(v,tc)<14&&!(v.cmd&&v.cmd.type==='garrison')),T);
   else if(!E.some(e=>isEnemy(T,e.team)&&isMil(e)&&!e.dead&&dist(e,tc)<16)) for(const b of E) if(b.team===T&&b.garr&&b.garr.length) ungarrison(b);
-  if(PL[T].diff!=='kolay'&&vill.length>=13) for(const [k,rs] of [['barracks',['atk_soldier','hp_soldier']],['archery',['atk_archer','range_archer','hp_archer']],['tower',['range_tower']],['stable',['atk_cavalry','hp_cavalry']],['workshop',['atk_artillery']]]){const b=bld(k); if(b&&!(b.rq&&b.rq.length)) for(const r of rs) if(queueResearch(b,r)) break;}
+  // İbadethane ve destek birimleri; bina seviyeleri (zorluğa göre)
+  const dk=PL[T].diff, LVC=dk==='kolay'?2:dk==='zor'?5:3, SUPN=dk==='kolay'?1:dk==='zor'?4:2;
+  if(bld('barracks')&&vill.length>=12&&!mine('temple').length&&place('temple',tc.x,tc.y,4)) return;
+  const tpl=bld('temple'); if(tpl&&tpl.q.length<1&&E.filter(e=>e.team===T&&SUPP.includes(e.kind)&&!e.dead).length<SUPN){const ks=['shaman','priest'].filter(k=>trainable(tpl,k,T)); if(ks.length) queue(tpl,ks[Math.random()<0.5?0:ks.length-1]);}
+  for(const u of E) if(u.team===T&&SUPP.includes(u.kind)&&!u.dead&&!u.cmd){let b=null,bd=1e9; for(const m of mil){const d=dist(u,m); if(d<bd){bd=d;b=m;}} if(b&&bd>3){u.cmd={type:'move',x:b.x,y:b.y}; u.path=null;}}
+  if(rich&&vill.length>=12) for(const b of [tc,...mine('barracks'),...mine('archery'),...mine('stable'),...mine('temple')]) if(b.built&&lvOf(b)<LVC&&!(b.rq&&b.rq.length)&&queueLevel(b)) break;
+  if(vill.length>=(dk==='kolay'?18:13)) for(const [k,rs] of [['barracks',['atk_soldier','hp_soldier']],['archery',['atk_archer','range_archer','hp_archer']],['tower',['range_tower']],['stable',['atk_cavalry','hp_cavalry']],['workshop',['atk_artillery']]]){const b=bld(k); if(b&&!(b.rq&&b.rq.length)) for(const r of rs) if(queueResearch(b,r)) break;}
   if(vill.length>=15&&!(tc.rq&&tc.rq.length)) for(const r of ['gather','carry','train','build']) if(queueResearch(tc,r)) break;
 
 }
@@ -1929,7 +1947,7 @@ function aiWaves(T,tc,mil,DIFF){
 // (geliştirme ve tepe bonusu dahil). Yakın dövüşçüler, işçiler, rahip, kartal ve diğer binalar eski görüşünü korur.
 function sightOf(e){
   if(e.kind==='eagle') return 8;
-  if(e.kind==='archer'||e.kind==='horsearcher'||SIEGE.includes(e.kind)||e.kind==='tower') return rangeOf(e);
+  if(e.kind==='archer'||e.kind==='horsearcher'||SIEGE.includes(e.kind)||e.kind==='tower') return Math.ceil(rangeOf(e)-1e-6);   // buçuklu menzil tam kareye yuvarlanır (3,5 → 4)
   if(e.kind==='tc'||e.kind==='house') return Math.max(7,rangeOf(e));
   return isB(e)?7:5;
 }
@@ -1947,6 +1965,12 @@ function fogUpdate(){
       const dy=y+.5-e.y, row=y*MW;
       for(let x=x0;x<=x1;x++){const dx=x+.5-e.x; if(dx*dx+dy*dy<=r*r){V[row+x]=1; X[row+x]=1;}}
     }
+  }
+  for(const b of E){                                       // binanın bir karesi görünüyorsa tamamı görünür
+    if(b.dead||!isB(b)||b.tx==null) continue; const s=SWo(b), sh=SHo(b);
+    for(const a of AL){if(ALLY[b.team]===a) continue; const V=VIS[a], X=EXPL[a]; let seen=false;
+      for(let y=b.ty;y<b.ty+sh&&!seen;y++) for(let x=b.tx;x<b.tx+s;x++) if(V[y*MW+x]){seen=true; break;}
+      if(seen) for(let y=b.ty;y<b.ty+sh;y++) for(let x=b.tx;x<b.tx+s;x++){V[y*MW+x]=1; X[y*MW+x]=1;}}
   }
   vis=VIS[mine]; expl=EXPL[mine];
 }
@@ -2605,8 +2629,9 @@ function drawEnt0(e){
   if(e.wkn>0){const a=0.25+0.08*e.wkn; g.strokeStyle=`rgba(155,60,220,${a+0.3})`; g.lineWidth=2; g.beginPath(); g.ellipse(sx,sy+r*0.7,r*1.15,r*0.5,0,0,7); g.stroke(); drawEmo('🌀',sx-r*0.95,sy-r*1.0,11); g.fillStyle='#e0b0ff'; g.font='bold 10px sans-serif'; g.textAlign='center'; g.fillText('-'+(e.wkn*10)+'%',sx,sy-r-12);}
   hpbar(e,sx-r,sy-r-7,r*2);
 }
-function drawFX(){
+function drawFX(m){
   for(const f of FX){
+    if((f.type==='mark')!==!!m) continue;   // hedef imleci karanlığın üstünde ayrıca çizilir
     if(!ISO){fx1(f); continue;}
     const p=Math.min(1,f.t/f.T), rx=f.type==='heal'||f.type==='curse'?f.tx:(f.type==='arrow'||f.type==='ball')?f.x+(f.tx-f.x)*p:f.x, ry=f.type==='heal'||f.type==='curse'?f.ty:(f.type==='arrow'||f.type==='ball')?f.y+(f.ty-f.y)*p:f.y;
     atPt(rx,ry); try{fx1(f);}finally{g.restore();}
@@ -2746,13 +2771,15 @@ function drawWorld(){
   }
   if(ISO) g.restore();
   drawRally();
+  drawFX(true);
   for(let T=0;T<NP;T++){const b=tcBox[T]; if(!b||isEnemy(ME,T)) continue; const sx=PX(b.x,b.y), sy=PY(b.x,b.y), k=1+0.08*Math.sin(animClock/250);
     g.fillStyle='rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(sx,sy+4,16,6,0,0,Math.PI*2); g.fill(); const fall=Math.max(0,1-(gt-(b.t||0))/0.5); drawEmo('📦',sx,sy-12-fall*70,34*k); if(!fall){g.font='bold 13px sans-serif'; g.textAlign='center'; g.fillStyle='#ffe08a'; g.strokeStyle='#000'; g.lineWidth=3; g.strokeText('📦 açılıyor...',sx,sy-38); g.fillText('📦 açılıyor...',sx,sy-38);}}
   for(const e of E) if(e.kind==='eagle'&&(!isEnemy(ME,e.team)||vis[idxOf(e.x,e.y)])){
     const sx=PX(e.x,e.y), sy=PY(e.x,e.y);
     g.fillStyle='rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(sx+10,sy+26,14,5,0,0,Math.PI*2); g.fill();
-    if(e.box) drawEmo('📦',sx,sy+30,24);
-    if(!drawSpr('eagle',e.team,sx,sy+24,54,e.dir<0)){g.save(); g.translate(sx,sy); if(e.dir>0) g.scale(-1,1); drawEmo('🦅',0,0,34); g.restore();}
+    {const mx=sx-(e._sx??sx), my=sy-(e._sy??sy); if(Math.hypot(mx,my)>0.3) e._ang=Math.atan2(my,mx); e._sx=sx; e._sy=sy;}
+    if(e.box) drawEmo('📦',sx,sy+34,24);
+    if(!drawEagle8(e,sx,sy-6,78)&&!drawSpr('eagle',e.team,sx,sy+24,54,e.dir<0)){g.save(); g.translate(sx,sy); if(e.dir>0) g.scale(-1,1); drawEmo('🦅',0,0,34); g.restore();}
   }
   if(placing==='wall'){
     const cells=wallStart?(ghost?lineCells(wallStart,{x:ghost.tx,y:ghost.ty}):[wallStart]):[];
