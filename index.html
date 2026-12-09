@@ -2113,8 +2113,10 @@ function drawSpr(n,team,cx,by,px,flip){
 }
 // Millete özel tek görselli birimler (sağa bakar)
 // Verim seviyesine göre tarla/fidanlık/taş madeni görselleri (dizide olmayan seviye için en yakın alt görsel)
-const SOUTHV={ottoman:{mill:'assets/sprites/ottoman/south/mill.webp',farm:[0,1,2,3,4].map(i=>`assets/sprites/ottoman/south/farm_${i}.webp`)}}, SOUTHI={};
-function southImg(e){const L=(SOUTHV[natOf(e.team)]||{})[e.kind]; if(!L) return null; const u=Array.isArray(L)?L[Math.min(L.length-1,UPv(e.team,PLOTR[e.kind]))]:L;
+// Düz görünüm kaynak tesisleri: kare görseller (tarla/fidanlık/maden 5 seviye, değirmen/oduncu/taş ocağı). Dosya yoksa eski görsel kullanılır.
+const SV=k=>`assets/sprites/ottoman/south/${k}.webp`, SV5=k=>[0,1,2,3,4].map(i=>SV(k+'_'+i));
+const SOUTHV={ottoman:{mill:SV('mill'),lumber:SV('lumber'),quarry:SV('quarry'),farm:SV5('farm'),nursery:SV5('nursery'),mine:SV5('mine')}}, SOUTHI={};
+function southImg(e){const L=(SOUTHV[natOf(e.team)]||SOUTHV.ottoman)[e.kind]; if(!L) return null; const u=Array.isArray(L)?L[Math.min(L.length-1,UPv(e.team,PLOTR[e.kind]))]:L;
   let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const PLOTV={ottoman:Object.fromEntries(['farm','nursery','mine'].map(k=>[k,[0,1,2,3,4].map(i=>`assets/sprites/ottoman/plots/${k}_${i}.webp`)]))}, PLOTI={}, PLOTR={farm:'yield_f',nursery:'yield_w',mine:'yield_s'};
 function plotImg(e){const L=(PLOTV[natOf(e.team)]||{})[e.kind]; if(!L) return null; const lv=Math.min(L.length-1,UPv(e.team,PLOTR[e.kind])), u=L[lv];
@@ -2539,7 +2541,7 @@ function drawEnt0(e){
   if(isPlot(e)){
     const px=SX(e.tx), py=SY(e.ty), w=2*TILE;
     const full=e.amt>120;   // görsel varsa: yalnız tesis (kare zemin/çerçeve yok)
-    const sim=SOUTH&&ISO?southImg(e):null, pim=sim?null:plotImg(e), ok=sim?(g.drawImage(sim,px,py+w-w*sim.height/sim.width,w,w*sim.height/sim.width),true):pim?(g.drawImage(pim,px+w/2-w*0.49,py+w-3-w*0.98,w*0.98,w*0.98),true):drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98);   // zemin tesisi: gölge ve yapay sallanma yok; Verim seviyesine göre görsel
+    const sim=SOUTH&&ISO?southImg(e):null, pim=sim?null:plotImg(e), ok=sim?(g.drawImage(sim,px,py,w,w),true):pim?(g.drawImage(pim,px+w/2-w*0.49,py+w-3-w*0.98,w*0.98,w*0.98),true):drawSpr(e.kind,e.team,px+w/2,py+w-3,w*0.98);   // zemin tesisi: gölge ve yapay sallanma yok; Verim seviyesine göre görsel
     if(!ok){
       const C={farm:['#7a5a2e','#5e4320'],nursery:['#3d5a25','#2c4219'],mine:['#77716a','#55504a']}[e.kind];
       g.fillStyle=C[0]; g.fillRect(px+2,py+2,w-4,w-4); g.strokeStyle=col; g.lineWidth=2; g.strokeRect(px+2,py+2,w-4,w-4);
