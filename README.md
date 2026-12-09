@@ -261,3 +261,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 1.90 (test): Düz görünümde karolar artık kare (önceden dikdörtgendi)
 - 1.91 (test): Bilgisayar, rakip kendini surla kapattığında artık pasif kalmıyor (ordu üretir, topçuyla suru yıkar). 🔥 Ateş düğmesi: seçili askerler (topçu dahil) yalnızca dokunulan kendi binanı ya da duvarını yıkar (merkez hariç)
 - 1.92 (test): Düz görünümde tarla, değirmen, fidanlık, oduncu, taş madeni ve taş ocağı kare görsellerle tüm karoyu kaplıyor; yan yana tek parça görünüyor
+- 1.93 (test): Mini harita okunur (keşfedilmemiş gri, büyük noktalar, merkez halkası); geri sayım sessiz ve yarı saydam; üretim düğmelerinde güçlü/zayıf simgeleri; son seçilen harita boyutu hatırlanır
