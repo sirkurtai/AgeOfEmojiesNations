@@ -522,7 +522,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.91</div>
+        <div class="hint" id="verTag">Sürüm 1.92</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2483,6 +2483,7 @@ function drawDeath(f){
 // Baca dumanı ve demirci ateşinin yeri her milletin görselinden çıkarıldı (manifest.buildings)
 function drawBuildingFx(e,px,py,w,civ){
   const q=AQ(); if(!MAN||!MAN.buildings) return;
+  if(SOUTH&&ISO&&southImg(e)) return;   // düz görünümün kare görselinde pervane/duman yeri yok
   if(e.kind==='mill'&&civ==='default'&&MAN.vehicles&&MAN.vehicles.mill){     // pervane ayrı katmanda sürekli döner
     const M=MAN.vehicles.mill, im=sheetImg(M.prop);
     if(im.ok){const S=w*(DEF[e.kind].size>1?1.08:1.25), ox=px+w/2-S/2, oy=py+w-2-S, sc=S*M.sizeF/M.pw;
