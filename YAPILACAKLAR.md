@@ -20,11 +20,11 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A2. Başlangıç sayacı: sesli "3-2-1-başla" kalksın; yazı yarı saydam denensin (küçültme kararı sonra) — 1.93
 - [x] A3. Üretim düğmelerinde güçlü/zayıf simgeleri (yeşil: güçlü olduğu birim, kırmızı: zayıf olduğu) — 1.93
 - [x] A4. Harita boyutu: son seçilen boyut hatırlansın (varsayılan oyuncunun tercihi) — 1.93
-- [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan)
+- [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan — soruldu)
 
 ## B. Görsel yenileme (yalnız düz görünüm)
-- [ ] B1. Sanat yönetmeni skill'i: stil rehberi (dönem, kamera, ışık, gölge, ölçek, millet paletleri)
-- [ ] B2. 4 deneme resmi (zemin, Varsayılan kışla, Osmanlı kışla, köylü) → kullanıcı onayı
+- [x] B1. Sanat yönetmeni skill'i: stil rehberi (dönem, kamera, ışık, gölge, ölçek, millet paletleri) — hazırlandı, kaydetmek kullanıcıda
+- [ ] B2. 5 deneme resmi (çim zemin, Varsayılan tarla, Osmanlı kışla A/B kamera, Osmanlı köylü) → kullanıcı onayı (istem verildi, görseller bekleniyor)
 - [ ] B3. Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
 - [ ] B4. Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
 - [ ] B5. Maden yönü: maden bağlı olduğu taş ocağına baksın (5 yön çizilir, 3 yön aynalanır)
