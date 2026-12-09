@@ -320,6 +320,8 @@ body:not(.test) #zoomBar .lyb,body:not(.test) .tonly,body:not(.test) #layBar{dis
 #kill{z-index:7}
 #kill,#grpB{width:52px;height:52px;padding:0!important;border-radius:50%!important;font-size:26px!important;line-height:1}
 #kill{transform:translateX(calc(-100% - 5px))!important}
+#fireB{position:fixed;left:50%;transform:translateX(calc(-200% - 15px));display:none;z-index:7;width:52px;height:52px;padding:0!important;border-radius:50%!important;font-size:26px!important;line-height:1;background:linear-gradient(#a3471a,#6e2a0c);border:2px solid #e08a3c}
+#fireB.on{box-shadow:0 0 0 3px #ffd34d,0 0 14px #ff8a00;background:linear-gradient(#e0661f,#a3471a)}
 #grpB{position:fixed;left:50%;transform:translateX(5px);display:none;z-index:7;background:linear-gradient(#2d4a7e,#1b315c);border:2px solid #557bbb}
 /* pencereler */
 .modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
@@ -420,7 +422,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
 <canvas id="mini" width="110" height="110"></canvas>
 <div id="msg"></div>
 <div id="panel"></div>
-<button id="kill">💀</button><button id="grpB" title="Grupla">🔢</button>
+<button id="kill">💀</button><button id="grpB" title="Grupla">🔢</button><button id="fireB" title="Ateş: kendi binanı ya da duvarını yık">🔥</button>
 <div id="topbar"><div id="topL" class="gx"><div id="badge"><svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 18-17 21C11 41 3 34 3 23z" fill="var(--pc,#2f6fe0)" stroke="#f3c552" stroke-width="3"/><text x="20" y="29" text-anchor="middle" font-size="20" fill="#ffe08a">⚜</text></svg></div><span id="pname">Oyuncu1</span></div>
 <div id="hud"></div><div id="topR" class="gx"><button class="rb" id="setBtn" title="Ayarlar">⚙️</button></div></div>
 <div id="zoomBar" class="ui gx"><button class="sq" id="fs">⛶</button><button class="sq lyb" id="lyM" title="Menü düzeni">🧩<span>Menü</span></button><button class="sq lyb" id="lyD" title="Düğme içi düzen">🔍<span>Düğme</span></button><div id="groups"></div></div>
@@ -520,7 +522,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.90</div>
+        <div class="hint" id="verTag">Sürüm 1.91</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1464,7 +1466,7 @@ function checkAlerts(){
 }
 function splashR(T,src){let lv=1; for(const b of E) if(b.team===T&&b.kind==='workshop'&&!b.dead&&b.built) lv=Math.max(lv,lvOf(b)); return (1+0.25*(lv-1))*(src==='sahi'?1.25:1);}   // Tophane seviyesiyle büyür
 function hit(t,dmg,src,st){
-  if(isWall(t)&&!SIEGE.includes(src)) return; noteCombat(t);
+  if(isWall(t)&&!SIEGE.includes(src)&&st!==t.team) return;   // kendi duvarını (🔥 Ateş) her asker yıkabilir noteCombat(t);
   if(t.kind==='kazan'&&t.built&&t.hp-dmg<=0&&st!=null&&st>=0&&isEnemy(st,t.team)&&!defeated[st]){   // kazan yıkılmaz, ele geçirilir
     const old=t.team; t.team=st; t.hp=t.maxhp*0.4; t.q=[]; t.kt=0;
     for(const u of E) if(u.cmd&&u.cmd.id===t.id&&!isEnemy(u.team,st)) u.cmd=null;
@@ -1606,7 +1608,7 @@ function updUnit(u,dt){
       if(r==='nopath'){
         // Yol duvarla kapalıysa en yakın duvarı ya da kapıyı yık
         // Yalnızca topçu duvarı yıkabilir. Diğerleri bekler, topçu yol açınca saldırır.
-        const w=SIEGE.includes(u.kind)&&nearestTo(u,E.filter(e=>!e.dead&&isEnemy(u.team,e.team)&&isWall(e)&&e.id!==c.id));
+        const w=!c.raze&&SIEGE.includes(u.kind)&&nearestTo(u,E.filter(e=>!e.dead&&isEnemy(u.team,e.team)&&isWall(e)&&e.id!==c.id));
         if(w){c.id=w.id; u.path=null;} else {u.cmd=null; u.npU=now()+8000;}
       }
       return;
@@ -1887,15 +1889,20 @@ function ai(dt,T){
   const bld=k=>E.find(e=>e.team===T&&e.kind===k&&e.built&&!e.dead);
   for(const e of E) if(e.team===T&&isB(e)&&!e.built&&!e.dead&&gt-(e.born||gt)>90&&e.prog<0.05){e.dead=true; for(const [k,v] of Object.entries(DEF[e.kind].cost)) res[T][k]+=v;}
   AIREG[T]=aiRegion(T,tc);
-  const RG=AIREG[T], encl=!E.some(e=>isEnemy(T,e.team)&&!e.dead&&(isB(e)||isUnit(e))&&e.kind!=='eagle'&&!isWall(e)&&(hasRect(e)?inReg(T,e.tx-1,e.ty-1,e.tx+SWo(e),e.ty+SHo(e)):inReg(T,e.x-1,e.y-1,e.x+1,e.y+1)));
+  const RG=AIREG[T], enclAny=!E.some(e=>isEnemy(T,e.team)&&!e.dead&&(isB(e)||isUnit(e))&&e.kind!=='eagle'&&!isWall(e)&&(hasRect(e)?inReg(T,e.tx-1,e.ty-1,e.tx+SWo(e),e.ty+SHo(e)):inReg(T,e.x-1,e.y-1,e.x+1,e.y+1)));
+  // Düşmana yol yoksa ya biz kapatıldık (bölgemiz küçük) ya da düşman kendini surla kapattı (bölgemiz haritanın çoğu).
+  // Düşman kapalıysa normal oynamaya devam eder (ordu, topçu), dalgalar sura saldırır.
+  if(!REACH.n){let n=0; for(let i=0;i<N;i++) if(REACH[i]) n++; REACH.n=n||N;}
+  const encl=enclAny&&RG.n<REACH.n*0.5, foeWalled=enclAny&&!encl;
   for(const v of vill) if(v.cmd&&v.cmd.type==='gather'){const r0=byId(v.cmd.id); if(r0&&!resOK(T,r0)){v.cmd=null; v.path=null;}}   // dışarıda kalan kaynaktan vazgeç
-  if(encl){                                              // duvarla kapatıldı: topçular dışarıya açılan duvarı yıkar
-    const walls=E.filter(w=>!w.dead&&isWall(w)&&isEnemy(T,w.team)&&inReg(T,w.x-1.2,w.y-1.2,w.x+1.2,w.y+1.2));
+  let walls=[];
+  if(enclAny){                                           // yol surla kapalı: topçular araya giren duvarı yıkar
+    walls=E.filter(w=>!w.dead&&isWall(w)&&isEnemy(T,w.team)&&inReg(T,w.x-1.2,w.y-1.2,w.x+1.2,w.y+1.2));
     const eb=E.find(e=>isEnemy(T,e.team)&&e.kind==='tc'&&!e.dead)||{x:MW/2,y:MH/2};
     walls.sort((a,b)=>dist(a,eb)-dist(b,eb));
     for(const sg of mil) if(SIEGE.includes(sg.kind)){const c=sg.cmd, cur=c&&c.type==='attack'&&byId(c.id); if(!cur||cur.dead||!isWall(cur)){if(walls[0]){sg.cmd={type:'attack',id:walls[0].id}; sg.path=null;}}}
   }
-  if(!encl) aiWaves(T,tc,mil,DIFF);
+  if(!encl) aiWaves(T,tc,mil,DIFF,foeWalled?walls[0]:null);
   const pending=E.some(e=>e.team===T&&isB(e)&&!e.dead&&!e.built);
   const place=(kind,cx,cy,r0)=>{
     if(!canPay(T,DEF[kind].cost)||!vill.length) return false;
@@ -1925,7 +1932,7 @@ function ai(dt,T){
   if(vill.length>=5&&!mine('lumber').length){const t=nearRes('tree')||(encl?tc:null); if(t&&place('lumber',t.x,t.y,t===tc?3:1)) return;}
   if(vill.length>=7&&!mine('mill').length){const t=nearRes('berry')||tc; if(place('mill',t.x,t.y,1)) return;}
   if(vill.length>=(encl?6:9)&&!mine('quarry').length){const t=nearRes('stone')||(encl?tc:null); if(t&&place('quarry',t.x,t.y,t===tc?3:1)) return;}
-  if(encl&&vill.length>=6&&!mine('workshop').length&&place('workshop',tc.x,tc.y,3)) return;
+  if(enclAny&&vill.length>=6&&!mine('workshop').length&&place('workshop',tc.x,tc.y,3)) return;
   const mill=bld('mill');
   if(mill&&!nearRes('berry')&&mine('farm').length<Math.ceil(vill.length/3)) place('farm',mill.x,mill.y,2);
   const lum=bld('lumber'); if(lum&&!nearRes('tree')&&mine('nursery').length<Math.ceil(vill.length/4)) place('nursery',lum.x,lum.y,2);
@@ -1934,7 +1941,7 @@ function ai(dt,T){
   if(bld('barracks')&&vill.length>=9&&!mine('archery').length&&place('archery',tc.x,tc.y,4)) return;
   if(bld('barracks')&&vill.length>=10&&!mine('stable').length&&place('stable',tc.x,tc.y,4)) return;
   if(bld('barracks')&&bld('stable')&&vill.length>=12&&gt>=DIFF.siegeAt-180&&!mine('workshop').length&&place('workshop',tc.x,tc.y,4)) return;
-  {const wsE=encl&&bld('workshop'); if(wsE&&wsE.q.length<1&&mil.filter(m=>SIEGE.includes(m.kind)).length<3){const ks=['sahi','artillery','catapult'].filter(k=>trainable(wsE,k,T)); if(ks.length) queue(wsE,ks[0]);}}
+  {const wsE=enclAny&&bld('workshop'); if(wsE&&wsE.q.length<1&&mil.filter(m=>SIEGE.includes(m.kind)).length<3){const ks=['sahi','artillery','catapult'].filter(k=>trainable(wsE,k,T)); if(ks.length) queue(wsE,ks[0]);}}
   if(mine('tower').length<DIFF.towers&&vill.length>=10){
     const dir={x:(MW/2-tc.x),y:(MH/2-tc.y)}, L=Math.hypot(dir.x,dir.y)||1;
     if(place('tower',tc.x+dir.x/L*6,tc.y+dir.y/L*6,1)) return;
@@ -1966,13 +1973,14 @@ function ai(dt,T){
 }
 
 // Bilgisayarın saldırı düzeni: rastgele aralıklı büyük dalgalar, aralarda küçük akınlar
-function aiWaves(T,tc,mil,DIFF){
+function aiWaves(T,tc,mil,DIFF,wallT){
   if(TEST) return;                                  // test modunda rakip saldırmaz
   const WV=WAVES[(PL[T]&&PL[T].diff)||'normal'], rr=([a,b])=>a+Math.random()*(b-a);
   const AW=aiW[T]||(aiW[T]={next:DIFF.firstAttack+Math.random()*60,har:DIFF.firstAttack+rr(WV.har)});
   const idle=mil.filter(m=>!m.cmd&&!(m.npU>now())&&!(SIEGE.includes(m.kind)&&gt<DIFF.siegeAt));
-  const target=pref=>{let tgt=null,bd=1e9; for(const e of E){if(!isEnemy(T,e.team)||e.dead||e.inside||isWall(e)||e.kind==='eagle'||isPlot(e)) continue; if(pref&&!pref(e)) continue; const d=dist(e,tc); if(d<bd){bd=d;tgt=e;}} return tgt;};
+  const target=pref=>{if(wallT&&!pref) return wallT; let tgt=null,bd=1e9; for(const e of E){if(!isEnemy(T,e.team)||e.dead||e.inside||isWall(e)||e.kind==='eagle'||isPlot(e)) continue; if(pref&&!pref(e)) continue; const d=dist(e,tc); if(d<bd){bd=d;tgt=e;}} return tgt;};
   const send=(us,tgt)=>{for(const m of us){m.cmd={type:'attack',id:tgt.id}; m.path=null;}};
+  if(wallT){const sg=idle.filter(m=>SIEGE.includes(m.kind)); if(sg.length) send(sg,wallT);}   // düşman surla kapalı: topçu hep sura
   if(gt>=AW.next){                                   // büyük dalga: rastgele aralıklarla
     const need=gt>AW.next+60?3:Math.ceil(DIFF.army/2), tgt=target();
     if(tgt&&idle.length>=need){send(idle,tgt); AW.next=gt+rr(WV.wv); AW.har=gt+rr(WV.har);
@@ -2932,6 +2940,10 @@ function click(sx,sy){
   if(placing==='tc'){tcSpot=anchor('tc',wx,wy); buildPanel(true); return;}
   if(placing==='wall'){const c={x:Math.floor(wx),y:Math.floor(wy)}; if(!wallStart) wallStart=c; else ghost={tx:c.x,ty:c.y}; buildPanel(true); return;}
   if(placing){ghost=anchor(placing,wx,wy); buildPanel(true); return;}
+  if(fireMode){const h=entityAt(wx,wy), ms=sel.filter(s=>s.team===ME&&isMil(s)&&!s.dead); fireMode=false;   // 🔥 yalnızca dokunulan bina/duvar
+    if(h&&h.team===ME&&isB(h)&&h.kind!=='tc'&&ms.length){act({t:'raze',ids:idsOf(ms),tid:h.id}); mark(h.x,h.y,'#ff8a00'); say(`🔥 ${DEF[h.kind].name} yıkılıyor`);}
+    else say(h&&h.kind==='tc'?'Merkez ateşle yıkılamaz':'🔥 İptal edildi: kendi binana ya da duvarına dokunmalısın');
+    buildPanel(true); return;}
   const hit=entityAt(wx,wy);
   const myU=sel.filter(s=>s.team===ME&&isUnit(s)&&!s.dead);
   const myV=myU.filter(s=>s.kind==='villager');
@@ -3031,6 +3043,7 @@ function exec(T,c){
   const b=c.bid!=null?B(c.bid):null;
   switch(c.t){
     case 'move': {const us=U(c.ids).filter(isUnit); if(us.length) groupMove(us,c.x,c.y); break;}
+    case 'raze': {const t=byId(c.tid); if(!t||t.dead||t.team!==T||!isB(t)||t.kind==='tc') break; U(c.ids).filter(u=>isMil(u)&&!u.dead).forEach(s=>{s.cmd={type:'attack',id:t.id,raze:1}; s.path=null; s.npU=0;}); break;}   // 🔥 kendi binası/duvarı
     case 'attack': {const t=byId(c.tid); if(!t||!isEnemy(T,t.team)) break; U(c.ids).filter(u=>isMil(u)&&(!isWall(t)||SIEGE.includes(u.kind))).forEach(s=>{s.cmd={type:'attack',id:t.id}; s.path=null; s.npU=0;}); break;}
     case 'gather': {const r=byId(c.rid); if(r&&isRes(r)&&(!isPlot(r)||r.team===T)) U(c.ids).filter(v=>v.kind==='villager').forEach(v=>setGather(v,r)); break;}
     case 'build': if(b&&!b.built) U(c.ids).filter(v=>v.kind==='villager').forEach(v=>setBuild(v,b)); break;
@@ -3507,13 +3520,16 @@ function panelItems(btn,info,btnTail){
 }
 
 // 💀 düğmesi: birim seçiliyken ekranın alt ortasında, panelin hemen üstünde
-const killBtn=document.getElementById('kill');
+const killBtn=document.getElementById('kill'), fireB=document.getElementById('fireB'); let fireMode=false;
+fireB.onclick=()=>{fireMode=!fireMode; say(fireMode?'🔥 Yıkmak istediğin kendi binana ya da duvarına dokun':'🔥 İptal edildi');};
 document.getElementById('grpB').onclick=()=>{makeGroup(); buildPanel(true);};
 killBtn.onclick=()=>{const us=sel.filter(s=>s.team===ME&&isUnit(s)&&!s.dead); if(!us.length) return; act({t:'kill',ids:idsOf(us)}); say(us.length>1?`💀 ${us.length} birim öldü`:'💀 Birim öldü'); sel=[]; buildPanel(true);};
 function killUpdate(){
   const n=started&&!over&&!placing&&!settingRally?sel.filter(s=>s.team===ME&&isUnit(s)&&!s.dead).length:0;
   killBtn.style.display=n?'block':'none';
   $('grpB').style.display=n?'block':'none';
+  const nm=n?sel.filter(s=>s.team===ME&&isMil(s)&&!s.dead).length:0; if(!nm) fireMode=false;
+  fireB.style.display=nm?'block':'none'; fireB.classList.toggle('on',fireMode); if(nm) fireB.style.bottom=(panel.offsetHeight+$('nav').offsetHeight+12)+'px';
   if(n){if(killBtn.textContent!=='💀') killBtn.textContent='💀'; killBtn.style.bottom=$('grpB').style.bottom=(panel.offsetHeight+$('nav').offsetHeight+12)+'px';}
 }
 function hudUpdate(){

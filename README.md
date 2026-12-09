@@ -259,3 +259,4 @@ Okçular yeni **Okmeydanı**nda, topçular **Tophane**de (eski Atölye) üretili
 - 1.88 (test): Dört zorluk (Kolay/Normal/Zor/Çok zor; bina ve Verim sınırı 2/3/4/5); bilgisayar Verim ve Merkez Saldırı Menzili araştırır; varsayılan görünüm düz (güneyden)
 - 1.89 (test): Çok oyunculuda büyük mesajlar parçalı gönderilir (S ve üstü haritalarda katılan oyuncu oyuna giremiyordu; 8 oyunculu XL harita denendi). İngiliz, Fransız, Alman, İspanyol, Yunan, Arap ve Mısır birimleri (köylü, asker, okçu, atlı) animasyonlu; 4 yönde yürüyüş
 - 1.90 (test): Düz görünümde karolar artık kare (önceden dikdörtgendi)
+- 1.91 (test): Bilgisayar, rakip kendini surla kapattığında artık pasif kalmıyor (ordu üretir, topçuyla suru yıkar). 🔥 Ateş düğmesi: seçili askerler (topçu dahil) yalnızca dokunulan kendi binanı ya da duvarını yıkar (merkez hariç)
