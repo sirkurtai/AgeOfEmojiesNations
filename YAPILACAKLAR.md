@@ -23,6 +23,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A3. Üretim düğmelerinde güçlü/zayıf simgeleri (yeşil: güçlü olduğu birim, kırmızı: zayıf olduğu) — 1.93
 - [x] A4. Harita boyutu: son seçilen boyut hatırlansın (varsayılan oyuncunun tercihi) — 1.93
 - [x] A10. 2.00: farklı ülkeden bağlanma. Doğrudan bağlantı (WebRTC) 9 sn'de kurulamazsa oyun verisi ücretsiz, hesapsız MQTT sunucularından geçer (EMQX, HiveMQ, Mosquitto). Eski ücretsiz TURN sunucuları çalışmıyordu. Libya–Türkiye denemesi bekleniyor
+- [x] A11. 2.01: kullanıcının düğme düzeni herkes için varsayılan. Anahtarlar millete/dile bağlı değil (u:birim, b:bina, r:araştırma); uzun adlarda yazı küçülür, düğme büyümez. Kazan adı KUDRET MACUNU KAZANI. Not: bazı milletlerin birim resimleri (ör. İngiliz köylü) daha büyük çizilmiş, adın üstüne biniyor; B7 birim yenilemesinde düzelecek
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
 
 ## B. Görsel yenileme (yalnız düz görünüm)
