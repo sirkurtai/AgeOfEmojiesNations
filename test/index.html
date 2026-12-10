@@ -534,7 +534,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.01</div>
+        <div class="hint" id="verTag">Sürüm 2.02</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -806,7 +806,7 @@ let STATS=[], stNext=0;
 function statsReset(){STATS=Array.from({length:8},()=>({vil:0,mil:0,kill:0,lost:0,bb:0,bk:0,bl:0,f:0,w:0,s:0,rs:0,lv:0,conv:0,maxPop:0,tl:[]})); stNext=0;}
 function statsTick(){if(gt<stNext||MODE==='guest') return; stNext=gt+10;
   for(let p=0;p<NP;p++){const S=STATS[p]; if(!S) continue; let pop=0,army=0; for(const e of E) if(e.team===p&&!e.dead&&isUnit(e)){pop++; if(isMil(e)) army++;} S.maxPop=Math.max(S.maxPop,pop); S.tl.push([pop,army]);}}
-function endGame(w){over=true; winner=w; sel=[]; placing=null; say(w===ALLY[ME]?'Kazandın! 🏆':'Kaybettin...',1e9); if(MODE==='host') sendSnaps(true);}
+function endGame(w){over=true; winner=w; try{localStorage.removeItem('aoen-host');}catch(e){} sel=[]; placing=null; say(w===ALLY[ME]?'Kazandın! 🏆':'Kaybettin...',1e9); if(MODE==='host') sendSnaps(true);}
 // Oyuncu yenildi (merkezi yıkıldı ya da pes etti): tüm birim ve binaları kaldırılır
 function defeat(p,why){
   if(defeated[p]) return; defeated[p]=true;
@@ -3689,7 +3689,54 @@ function tell(team,text,ms){if(team===ME) say(text,ms); else if(MODE==='host'){c
 // Oturum: misafir sayfa yeniden açılsa bile aynı oyuncu olarak döner
 function saveSession(){try{localStorage.setItem('aoen-session',JSON.stringify({code:ROOM,tok:MYTOK,t:Date.now()}));}catch(e){}}
 function loadSession(){try{const s=JSON.parse(localStorage.getItem('aoen-session')||'null'); return s&&Date.now()-s.t<3*3600e3?s:null;}catch(e){return null;}}
-function forgetSession(){try{localStorage.removeItem('aoen-session');}catch(e){}}
+function forgetSession(){try{localStorage.removeItem('aoen-session'); localStorage.removeItem('aoen-host');}catch(e){}}
+// --- Oyuna geri dönme (2.02): kurucu ya da tek oyunculu oyun birkaç saniyede bir cihaza kaydedilir ------------------------
+// Sayfa kapanırsa (arama, başka uygulama, Safari sekmeyi atarsa) "Oyuna dön" ile kaldığı yerden sürer; oda aynı kodla açılır, misafirler kendiliğinden bağlanır.
+const u8s=a=>Array.from(a).join(''), su8=(t,n)=>{const a=new Uint8Array(n); for(let i=0;i<n&&i<t.length;i++) a[i]=t.charCodeAt(i)-48; return a;};
+let hostSaveT=0;
+function hostSave(force){
+  if(MODE==='guest'||!started||over||TEST_NET||(TUT&&TUT.on)) return; const now=performance.now(); if(!force&&now-hostSaveT<5000) return; hostSaveT=now;
+  try{const S={v:1,t:Date.now(),MODE,ROOM,ROOMPW,ROOMHID,ME,CFG:{size:CFG.size,map:CFG.map,diff:CFG.diff},NP,ALLY,PL,BASE_ORDER,PBASE,defeated,cdT,tcPend,winner,MW,MH,
+    MAXLV,UP,E,nid,res,gt,TER:u8s(TER),REACH:u8s(REACH),EXPL:EXPL.slice(0,NP).map(u8s),STATS,stNext,tcLost,tcRe,aiW,tcBox,TCPOS,MAPX,
+    G:[...GUESTS].map(([tok,g])=>[tok,g.p]),LOBBY,cam:{x:cam.x,y:cam.y},Z};
+    localStorage.setItem('aoen-host',JSON.stringify(S));}catch(e){}
+}
+function loadHostSave(){try{const S=JSON.parse(localStorage.getItem('aoen-host')||'null'); return S&&S.v===1&&Date.now()-S.t<6*3600e3?S:null;}catch(e){return null;}}
+function resumeHost(S){
+  MODE=S.MODE; ROOM=S.ROOM; ROOMPW=S.ROOMPW||''; ROOMHID=!!S.ROOMHID; ME=S.ME; Object.assign(CFG,S.CFG);
+  NP=S.NP; ALLY=S.ALLY; PL=S.PL; BASE_ORDER=S.BASE_ORDER; applyColors(); LOBBY=S.LOBBY||LOBBY;
+  hideMenu(); resetState();
+  MW=S.MW; MH=S.MH; N=MW*MH; PBASE=S.PBASE; MAPX=S.MAPX;
+  TER=su8(S.TER,N); REACH=su8(S.REACH,N);
+  VIS=new Array(MAXP).fill(null).map(()=>new Uint8Array(N)); BLS=new Array(MAXP).fill(null).map(()=>new Uint8Array(N));
+  EXPL=new Array(MAXP).fill(null).map((_,i)=>S.EXPL[i]?su8(S.EXPL[i],N):new Uint8Array(N)); vis=VIS[ALLY[ME]]; expl=EXPL[ALLY[ME]];
+  E=S.E; nid=S.nid; res=S.res; UP=S.UP; gt=S.gt; defeated=S.defeated; cdT=S.cdT; tcPend=S.tcPend; winner=S.winner; MAXLV=S.MAXLV||[];
+  STATS=S.STATS||STATS; stNext=S.stNext||0; tcLost=S.tcLost; tcRe=S.tcRe; aiW=S.aiW||{}; tcBox=S.tcBox||[]; TCPOS=S.TCPOS||[];
+  IDX=new Map(); WG=new Map(); for(const e of E){IDX.set(e.id,e); if(e._wa){e._wa=0; wallAdd(e);}}
+  buildBlocked(); fogUpdate(); started=true; document.body.classList.toggle('test',TEST);
+  if(S.cam){cam.x=S.cam.x; cam.y=S.cam.y;} if(S.Z) Z=S.Z; if(tcPend[ME]) startPlacingTC();
+  if(MODE==='host'){
+    for(const [tok,p] of S.G||[]) GUESTS.set(tok,{send:()=>{},online:false,p,sentRes:new Map()});
+    mqttHost(ROOM); hostReopen(ROOM,0);
+    say(`Oyuna dönüldü. Oda ${ROOM} yeniden açıldı; diğer oyuncular kendiliğinden bağlanacak.`,6000);
+  } else say('Oyuna dönüldü.',3000);
+  buildPanel(true); last=performance.now(); requestAnimationFrame(frame);
+}
+// Kurucu dönüşte aynı kodu yeniden alır; eşleştirme sunucusu eski kaydı henüz silmediyse bir süre tekrar dener
+async function hostReopen(code,tries){
+  try{await loadPeer();}catch(e){return;}
+  const p=new Peer(ROOM_PREFIX+code,peerOpts()); peer=p;
+  p.on('error',e=>{if(e.type==='unavailable-id'&&tries<30){try{p.destroy();}catch(_){} setTimeout(()=>hostReopen(code,tries+1),5000);}});
+  p.on('disconnected',()=>{setTimeout(()=>{if(peer===p&&p.disconnected&&!p.destroyed) try{p.reconnect();}catch(e){}},1500);});
+  p.on('connection',conn=>{
+    let tok=null; const ck={};
+    conn.on('data',o=>{o=ckJoin(ck,o); if(!o) return;
+      if(o.type==='hello'){tok=o.tok; hostOnHello(tok,m=>bigSend(x=>conn.send(x),m),o.pw); const g=GUESTS.get(tok); if(g) g._conn=conn;}
+      else if(tok) hostOnData(tok,o);});
+    const gone=()=>{if(!tok) return; const g=GUESTS.get(tok); if(g&&g._conn===conn) hostOnClose(tok);};
+    conn.on('close',gone); conn.on('error',gone);
+  });
+}
 
 function snapFor(g){
   const p=g.p, a=ALLY[p], V=VIS[a], X=EXPL[a];
@@ -3736,7 +3783,7 @@ function snapFor(g){
 }
 function sendSnaps(){for(const [tok,g] of GUESTS) if(g.online&&g.p!=null) sendTo(tok,snapFor(g));}
 function applySnap(s){
-  lastSnapAt=performance.now(); hideBanner();
+  lastSnapAt=performance.now(); hideBanner(); reconnN=0;
   if(s.cd!==undefined) cdT=s.cd;
   gt=s.gt; res[ME]=s.myRes; UP[ME]=s.myUP; tcPend=s.tcPend; tcRe=s.tcRe||[]; tcBox=s.tcBox||[]; defeated=s.def; if(s.ST) STATS=s.ST; COMBATS[ALLY[ME]]=s.C||[];
   const now_=performance.now();
@@ -3949,11 +3996,13 @@ function guestConnect(){
 function scheduleReconnect(){
   if(reconnectT) return;
   showBanner('Bağlantı koptu, yeniden bağlanılıyor...');
-  reconnectT=setTimeout(()=>{reconnectT=null; if(hostConn&&performance.now()-lastSnapAt<3000) return; try{hostConn&&hostConn.close&&hostConn.close();}catch(e){} hostConn=null; guestConnect();},2000);
+  reconnectT=setTimeout(()=>{reconnectT=null; if(hostConn&&performance.now()-lastSnapAt<3000) return; try{hostConn&&hostConn.close&&hostConn.close();}catch(e){} hostConn=null;
+    if(++reconnN>1) VIA='mq'; guestConnect();},2000);   // ilk deneme doğrudan, olmazsa sunucu aktarması (2.02)
 }
+let reconnN=0;
 // Uygulamaya dönünce: misafir bağlantıyı tazeler, kurucu sunucuya yeniden kaydolur
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState!=='visible') return;
+  if(document.visibilityState!=='visible'){hostSave(true); return;}
   last=performance.now();
   if(MODE==='guest'&&started&&!over&&performance.now()-lastSnapAt>2500){try{hostConn&&hostConn.close&&hostConn.close();}catch(e){} hostConn=null; guestConnect();}
   if(MODE==='host'&&peer&&peer.disconnected&&!peer.destroyed) try{peer.reconnect();}catch(e){}
@@ -4498,6 +4547,7 @@ function frame(t){
   } else for(const f of FX) f.t+=dt;
   cdUpdate(); if(TUT&&TUT.on) tutTick();
   if(MODE==='host'&&t-lastSnap>SNAP_MS){sendSnaps(); lastSnap=t;}
+  hostSave();
   if((placing==='tc'||placing==='tcbox')&&!tcPend[ME]&&!tcRe[ME]){placing=null; tcSpot=null; buildPanel(true);}
   if(t-fogT>60){fogUpdate(); fogT=t;}
   checkAlerts();
@@ -4619,7 +4669,9 @@ $('twoTeams').onclick=()=>{const n=LOBBY.slots.length; LOBBY.slots.forEach((s,i)
 $('lobStart').onclick=startFromLobby;
 $('animQ').value=ANIMQ; $('animQ').onchange=()=>setAnimQ($('animQ').value);
 $('lobBack').onclick=()=>{forgetSession(); location.reload();};
-(()=>{const s=loadSession(); if(s){const b=$('resumeBtn'); b.style.display=''; b.textContent=`↩️ Oyuna dön (oda ${s.code})`; b.onclick=()=>joinRoom(s.code,s.tok);}})();
+(()=>{const s=loadSession(), h=loadHostSave(), b=$('resumeBtn');
+  if(h&&(!s||h.t>=s.t)){b.style.display=''; b.textContent=h.MODE==='host'?`↩️ Oyuna dön (oda ${h.ROOM})`:'↩️ Oyuna devam et'; b.onclick=()=>resumeHost(h);}
+  else if(s){b.style.display=''; b.textContent=`↩️ Oyuna dön (oda ${s.code})`; b.onclick=()=>joinRoom(s.code,s.tok);}})();
 </script>
 </body>
 </html>
