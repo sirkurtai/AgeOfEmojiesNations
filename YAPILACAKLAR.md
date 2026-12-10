@@ -22,8 +22,11 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A2. Başlangıç sayacı: sesli "3-2-1-başla" kalksın; yazı yarı saydam denensin (küçültme kararı sonra) — 1.93
 - [x] A3. Üretim düğmelerinde güçlü/zayıf simgeleri (yeşil: güçlü olduğu birim, kırmızı: zayıf olduğu) — 1.93
 - [x] A4. Harita boyutu: son seçilen boyut hatırlansın (varsayılan oyuncunun tercihi) — 1.93
-- [x] A10. 2.00: farklı ülkeden bağlanma. Doğrudan bağlantı (WebRTC) 9 sn'de kurulamazsa oyun verisi ücretsiz, hesapsız MQTT sunucularından geçer (EMQX, HiveMQ, Mosquitto). Eski ücretsiz TURN sunucuları çalışmıyordu. Libya–Türkiye denemesi bekleniyor
+- [x] A10. 2.00: farklı ülkeden bağlanma. Doğrudan bağlantı (WebRTC) 9 sn'de kurulamazsa oyun verisi ücretsiz, hesapsız MQTT sunucularından geçer (EMQX, HiveMQ, Mosquitto). Eski ücretsiz TURN sunucuları çalışmıyordu. aynı ağda (Libya) kodla bağlandı; ülkeler arası deneme bekleniyor
 - [x] A11. 2.01: kullanıcının düğme düzeni herkes için varsayılan. Anahtarlar millete/dile bağlı değil (u:birim, b:bina, r:araştırma); uzun adlarda yazı küçülür, düğme büyümez. Kazan adı KUDRET MACUNU KAZANI. Not: bazı milletlerin birim resimleri (ör. İngiliz köylü) daha büyük çizilmiş, adın üstüne biniyor; B7 birim yenilemesinde düzelecek
+- [x] A12. 2.02: oyuna geri dönme. Kurucu ve tek oyunculu oyun 5 sn'de bir cihaza kaydedilir; sayfa kapanıp açılınca "↩️ Oyuna dön" ile kaldığı yerden sürer, oda aynı kodla açılır, misafirler kendiliğinden bağlanır. Misafir oyun içinde koparsa ilk deneme doğrudan, sonra sunucu aktarması
+- [ ] A14. Lokal ağda oyun bulunamadı (aynı Wi-Fi, Libya). Olası neden: arama ortak dış IP adresine göre yapılıyor; iPhone'da iCloud Özel Geçiş (Private Relay) açıksa her telefon farklı adresle görünür. Ayrıca bulma doğrudan bağlantıya (WebRTC) dayanıyor. Öneri: açık odaları sunucu aktarmasından duyurmak (karar bekleniyor)
+- [ ] A13. Varsayılan değirmenin çatısı yarı tahta yarı mavi; takım rengi kırmızıysa sarı-kırmızı görünüyor. Seçenek: çatıyı tamamen mavi yeniden çizdirmek (karar bekleniyor)
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
 
 ## B. Görsel yenileme (yalnız düz görünüm)
