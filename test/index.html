@@ -95,9 +95,11 @@ select.sel{width:auto;min-width:220px;font-size:16px}
 #menu .lbl{color:#ffe7a6!important;font-weight:800;text-shadow:0 1px 2px #000;margin:0!important}
 #menu .hint{color:#cfdcf5!important;opacity:.85}
 #menu select.sel{background-color:#24406f;border:2px solid #4f74b0;border-radius:12px;min-width:200px}
-.cvb{position:absolute;left:4px;top:20px;display:flex;flex-direction:column;gap:4px;pointer-events:none;z-index:2}
-.cvb img{width:17px;height:17px;border-radius:50%;background:rgba(10,30,15,.55);box-shadow:0 0 0 2px #39d26a;object-fit:contain}
-.cvb img.w{background:rgba(40,8,8,.55);box-shadow:0 0 0 2px #ff4d4d}
+.cvb{position:absolute;left:0;top:0;bottom:0;width:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;pointer-events:none;z-index:2;background:rgba(0,0,0,.18);border-right:1px solid rgba(255,255,255,.18)}
+.cvb svg{width:13px;height:13px;color:#46e07a;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+.cvb svg.w{color:#ff5a5a}
+#panel button.ic.hcv{padding-left:17px!important}
+#panel button.ic.dual.hcv{width:110px}
 #cdOv{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 #cdNum{opacity:.45;font-size:min(38vw,220px);font-weight:900;color:#ffd34d;-webkit-text-stroke:5px #6a4a12;text-shadow:0 8px 0 #1c3360,0 14px 30px rgba(0,0,0,.6);line-height:1;animation:cdpop .9s ease-out}
 #cdTxt{margin-top:8px;font-size:clamp(16px,3vw,24px);font-weight:800;text-shadow:0 2px 4px #000;background:rgba(19,33,63,.8);border:2px solid var(--gold);border-radius:14px;padding:6px 16px;text-align:center;max-width:90vw}
@@ -526,7 +528,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.94</div>
+        <div class="hint" id="verTag">Sürüm 1.95</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -712,6 +714,13 @@ let UP=[newUP(),newUP()];
 // Güçlü/zayıf simgeleri (1.93): k'nin üstün geldiği ve k'ye üstün gelen birimler (MULT tablosundan)
 const CVS=k=>{const s=Object.entries(MULT[k]||{}).filter(([,v])=>v>1).sort((a,b)=>b[1]-a[1]).map(([t])=>t).slice(0,1);
   const w=Object.keys(MULT).filter(a=>(MULT[a][k]||0)>1&&a!==k).sort((a,b)=>MULT[b][k]-MULT[a][k]).slice(0,1); return s.length||w.length?{s,w}:null;};
+// Güçlü/zayıf simgeleri (1.95): yeşil = karşısında güçlü, kırmızı = karşısında zayıf. Özgün düz simgeler (çapraz kılıç, yay, mızrak, top)
+const CVI={swords:'<path d="M2.5 2.5l8.2 8.2M13.5 2.5l-8.2 8.2" stroke-width="1.9"/><path d="M8.6 12.6l3.9-3.9M7.4 12.6L3.5 8.7" stroke-width="1.6"/><path d="M11.6 11.6l2.2 2.2M4.4 11.6l-2.2 2.2" stroke-width="2.2"/>',
+  bow:'<path d="M13.6 3.6Q2.6 2.6 3.6 13.6" stroke-width="1.9"/><path d="M13.6 3.6L3.6 13.6" stroke-width=".8"/><path d="M13.6 13.6L4 4" stroke-width="1.4"/><path d="M2 2l4.4.9-3.5 3.5z" fill="currentColor" stroke-width=".6"/><path d="M13.8 13.8l-3-.3M13.8 13.8l-.3-3" stroke-width="1.3"/>',
+  spear:'<path d="M2 14l8.6-8.6" stroke-width="1.6"/><path d="M14.6 1.4C14.2 4.8 12.7 6.9 10.6 7.4L8.6 5.4C9.1 3.3 11.2 1.8 14.6 1.4z" fill="currentColor" stroke-width=".7"/><path d="M7.6 8.4L3.6 7.6 6 10.9z" fill="currentColor" stroke-width=".7"/>',
+  cannon:'<path d="M2.2 9.6l9.8-4.6" stroke-width="3.4"/><path d="M12.4 4.2l1.1 2.4" stroke-width="1.6"/><circle cx="6.5" cy="11" r="2.6" fill="none" stroke-width="1.5"/><circle cx="6.5" cy="11" r=".7" fill="currentColor" stroke="none"/>'};
+const CVK={soldier:'swords',archer:'bow',cavalry:'spear',horsearcher:'spear',artillery:'cannon',catapult:'cannon',sahi:'cannon'};
+const cvIco=(k,cl)=>`<svg viewBox="0 0 16 16" class="${cl}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><title>${DEF[k].name} karşısında ${cl?'zayıf':'güçlü'}</title>${CVI[CVK[k]||'swords']}</svg>`;
 const MULT={cavalry:{soldier:1.3,archer:1.3},horsearcher:{soldier:1.2},soldier:{cavalry:0.8,horsearcher:1.2,artillery:1.5},artillery:{cavalry:3.5,horsearcher:3.5},catapult:{soldier:1.3,archer:1.3},sahi:{cavalry:2.5,horsearcher:2.5,soldier:1.3},archer:{cavalry:0.9}};
 
 const cv=document.getElementById('c'), g=cv.getContext('2d');
@@ -2122,9 +2131,16 @@ function drawSpr(n,team,cx,by,px,flip){
 // Verim seviyesine göre tarla/fidanlık/taş madeni görselleri (dizide olmayan seviye için en yakın alt görsel)
 // Düz görünüm kaynak tesisleri: kare görseller (tarla/fidanlık/maden 5 seviye, değirmen/oduncu/taş ocağı). Dosya yoksa eski görsel kullanılır.
 const SV=k=>`test/south/${k}.webp`, SV5=k=>[0,1,2,3,4].map(i=>SV(k+'_'+i));
-const SOUTHV={ottoman:{mill:SV('mill'),lumber:SV('lumber'),quarry:SV('quarry'),farm:SV5('farm'),nursery:SV5('nursery'),mine:SV5('mine')}}, SOUTHI={};
-function southImg(e){const L=(SOUTHV[natOf(e.team)]||SOUTHV.ottoman)[e.kind]; if(!L) return null; const u=Array.isArray(L)?L[Math.min(L.length-1,UPv(e.team,PLOTR[e.kind]))]:L;
-  let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
+const SVD=k=>`test/south_default/${k}.webp`;   // Varsayılan milletin düz görünüm binaları (1.95): taban genişliği ayak izine oturur, alttan hizalanır
+const SOUTHV={ottoman:{mill:SV('mill'),lumber:SV('lumber'),quarry:SV('quarry'),farm:SV5('farm'),nursery:SV5('nursery'),mine:SV5('mine')},
+  default:Object.assign(Object.fromEntries(['tc','mill','lumber','quarry','barracks','archery','stable','workshop','tower','temple','kazan'].map(k=>[k,SVD(k)])),{house:[0,1,2].map(i=>SVD('house_'+i))})}, SOUTHI={}, SOUTHT={};
+function southImg(e){const nat=natOf(e.team), D=SOUTHV[nat]||{}, own=!!D[e.kind], L=D[e.kind]||SOUTHV.ottoman[e.kind]; if(!L) return null;
+  const u=Array.isArray(L)?L[Math.min(L.length-1,e.kind==='house'?(e.up||0):UPv(e.team,PLOTR[e.kind]))]:L;
+  let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} if(!(im.complete&&im.naturalWidth)) return null;
+  const ci=own&&nat==='default'&&e.team>=0&&PL[e.team]?PL[e.team].col:0;   // takım rengi: mavi alanlar oyuncu rengine boyanır (renk başına bir kez)
+  if(!ci) return im; const k=u+'|'+ci; let c=SOUTHT[k];
+  if(!c){c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext('2d'); x.drawImage(im,0,0); tintBlue(x,c.width,c.height,CPAL[ci]); SOUTHT[k]=c;}
+  return c;}
 const PLOTV={ottoman:Object.fromEntries(['farm','nursery','mine'].map(k=>[k,[0,1,2,3,4].map(i=>`assets/sprites/ottoman/plots/${k}_${i}.webp`)]))}, PLOTI={}, PLOTR={farm:'yield_f',nursery:'yield_w',mine:'yield_s'};
 function plotImg(e){const L=(PLOTV[natOf(e.team)]||{})[e.kind]; if(!L) return null; const lv=Math.min(L.length-1,UPv(e.team,PLOTR[e.kind])), u=L[lv];
   let im=PLOTI[u]; if(!im){im=PLOTI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
@@ -2594,7 +2610,7 @@ function drawEnt0(e){
       if(atlasOK){g.fillStyle='rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(px+w/2,py+hh*0.72,w*0.46,hh*0.3,0,0,7); g.fill();     // kare kutu yok: yumuşak gölge + sahip rengi şerit
         g.globalAlpha=e.built?0.85:0.5; g.fillStyle=col; g.fillRect(px+w*0.3,py+hh-4,w*0.4,3); g.globalAlpha=1;}
       else {g.globalAlpha=e.built?0.45:0.25; g.fillStyle=col; g.fillRect(px+3,py+3,w-6,hh-6); g.globalAlpha=1; g.strokeStyle=col; g.lineWidth=3; g.strokeRect(px+3,py+3,w-6,hh-6);}
-      if(e.kind==='kazan'){
+      if(e.kind==='kazan'&&!(SOUTH&&ISO&&southImg(e))){
         g.globalAlpha=e.built?1:0.5; const cx=px+w/2, cy=py+w*0.62, T_=animClock/1000;
         const gr=g.createRadialGradient(cx,cy,2,cx,cy,w*0.48); gr.addColorStop(0,'rgba(190,90,255,.55)'); gr.addColorStop(1,'rgba(120,40,200,0)'); g.fillStyle=gr; g.beginPath(); g.arc(cx,cy,w*0.48,0,7); g.fill();
         drawEmo('🔥',cx,py+w*0.84,w*0.28);
@@ -3335,7 +3351,7 @@ function reconcilePanel(items,box){
     const lk=it.label+(it.rimg||'')+(it.rimgs?'|4':'')+(it.r2?'|r2'+it.qn:'')+(it.pr!=null?'|'+Math.floor(it.pr*100):'')+(it.split?'|sp'+it.split.upOk:'')+(it.cv?'|cv':'');
     if(el._lab!==lk){
       el._lab=lk; const c=it.b?compactLabel(it.label):null;
-      el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla'].includes(it.label)); el.classList.toggle('mini',/^➖ /.test(it.label)); el.classList.toggle('dual',!!it.r2); el.classList.toggle('done',!!(c&&c.tick)); el.classList.toggle('split',!!it.split); el.classList.toggle('gzb',it.cls2==='gz'); el.classList.toggle('tall',!!it.tall); el.title=c?it.label:'';
+      el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla'].includes(it.label)); el.classList.toggle('mini',/^➖ /.test(it.label)); el.classList.toggle('dual',!!it.r2); el.classList.toggle('hcv',!!(c&&it.cv)); el.classList.toggle('done',!!(c&&c.tick)); el.classList.toggle('split',!!it.split); el.classList.toggle('gzb',it.cls2==='gz'); el.classList.toggle('tall',!!it.tall); el.title=c?it.label:'';
       if(c&&c.n==='sahi'&&!xanim(ME,'sahi')){c.nm=c.nm||DEF.sahi.name; c.n='artillery';}   // Şahi Topu: topçu görseli
       if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
@@ -3350,7 +3366,7 @@ function reconcilePanel(items,box){
         if(it.pr!=null){const pb=document.createElement('span'); pb.className='pbar'; pb.innerHTML=`<i style="width:${Math.round(it.pr*100)}%"></i><em>%${Math.floor(it.pr*100)}</em>`; el.appendChild(pb);}
         if(it.split){const s4=document.createElement('span'); s4.className='spl'; s4.innerHTML=(it.split.up?`<u class="${it.split.upOk?'':'no'}">⬆️<small>Yükselt</small></u>`:'')+(it.split.dn?'<u>⬇️<small>Geri al</small></u>':'<u>🚫<small>İptal</small></u>'); el.appendChild(s4);}
         if(it.cv){const cb=document.createElement('span'); cb.className='cvb';   // yeşil halka: güçlü olduğu, kırmızı: zayıf olduğu birim
-          cb.innerHTML=it.cv.s.map(k=>`<img src="${sprURL(k==='horsearcher'?'cavalry':k,ME,24)}" title="${DEF[k].name} karşısında güçlü">`).join('')+it.cv.w.map(k=>`<img class="w" src="${sprURL(k==='horsearcher'?'cavalry':k==='sahi'?'artillery':k,ME,24)}" title="${DEF[k].name} karşısında zayıf">`).join(''); el.appendChild(cb);}
+          cb.innerHTML=it.cv.s.map(k=>cvIco(k,'')).join('')+it.cv.w.map(k=>cvIco(k,'w')).join(''); el.appendChild(cb);}
         if(it.r2){const s3=document.createElement('span'); s3.className='r3'+(it.qn?'':' off'); s3.textContent='➖'+(it.qn||''); el.appendChild(s3);
           const s2=document.createElement('span'); s2.className='r2'; s2.innerHTML='<b>⚡</b>'+Object.entries(it.r2).map(([k,v])=>`<i>${v}${ICON[k]}</i>`).join(''); el.appendChild(s2);}
       } else {const ic=atlasOK&&it.b?labelSpr(it.label):null;
