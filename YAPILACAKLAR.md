@@ -25,12 +25,14 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 ## B. Görsel yenileme (yalnız düz görünüm)
 - [x] B1. Sanat yönetmeni skill'i: stil rehberi (dönem, kamera, ışık, gölge, ölçek, millet paletleri) — hazırlandı, kaydetmek kullanıcıda
 - [x] B2. Deneme resimleri onaylandı (art/deneme_b2): köylü tamam; çim tamam (3-4 varyasyon); tarla çitsiz; kamera = B, kamera_referans.png açısı (önden-sol çapraz); kışla deneme olarak kullanılabilir ama her millete yeniden tasarlanacak (kubbe/hilal yalnız Müslüman milletlerde)
-- [ ] B3. (Seri 1a istemi verildi; 14 görsel 1.94 ile test oyununda (çim 4 çeşit, tarla/fidanlık 1–5); tarla 1 ve fidanlık 1 5 sıralı yeniden çizdiriliyor) Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
-- [ ] B4. (Seri 1b istemi verildi; 14 bina geldi, oyun ölçeğinde önizleme gönderildi, oyuna koymak için onay bekleniyor) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
+- [ ] B3. (Seri 1a istemi verildi; çim 4 çeşit 1.94'te; tarla/fidanlık 1–5 (1. seviyeler 5 sıralı yeniden çizildi) 1.95'te test oyununda) Kalan: Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
+- [ ] B4. (Seri 1b: 14 bina 1.95'te test oyununda, takım rengine boyanıyor; ahır at nalı simgesiyle yeniden çizildi) Kalan: maden 5 yön (B5) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
 - [ ] B4b. Varsayılan ibadethane dinsiz, nötr bir tapınak (haç yok). Tapınak birimlerinin adları: Rahip → İbadetçi, Şaman → Cinci (teyit edildi)
 - [ ] B5. Maden yönü: maden bağlı olduğu taş ocağına baksın (5 yön çizilir, 3 yön aynalanır)
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
+- [ ] B4c. Kamera açısı farkı: evler (3'ü), değirmen, oduncu, taş ocağı ve ahır örnek görselden (kamera_referans) biraz daha çapraz çizildi. Oyun ölçeğinde az fark ediliyor; şimdilik kalıyor, istenirse yeniden çizdirilecek
+- [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
 - [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
 
 ## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)
