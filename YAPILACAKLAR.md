@@ -31,10 +31,10 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [ ] B5. Maden yönü: maden bağlı olduğu taş ocağına baksın (5 yön çizilir, 3 yön aynalanır)
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
-- [ ] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı kışla/atölye gibi önden açıyla yeniden çizdiriliyor (istem verildi, 1.96). Ahır kalıyor
+- [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
 - [x] A7. 1.96: güç simgeleri adın üstünde küçük satır (düğme genişliği değişmez); menü kutusu sabit boyut (168px); test geri alma düğmeleri menünün dışında; tarla/fidanlık/maden "kalan" yazısı kaldırıldı; başak ve fidanlar 1.2x uzun; binaların içindeki beyaz boşluklar temizlendi
-- [ ] A8. Tarla bildirimi: "tarla sayısı 390" ne demek, kullanıcıya soruldu
+- [x] A8. 1.97: bilgi yazıları (tarla kalan, üretim durumu, seviye) menünün dışında, menünün üstünde 3 sn görünüp kayboluyor; menü yüksekliği içerik kadar (üretim 108px, eskiden 128/168), genişlik sabit
 - [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
 
 ## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)

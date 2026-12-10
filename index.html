@@ -201,8 +201,11 @@ body.notxt #nav button span{display:none}
 #panel button.ic .nm:empty{display:none}
 /* 1.58 sade panel: eşit kutucuklar, tek bilgi satırı, kısa yükseklik */
 #panel{max-height:34vh!important}
-#panel{width:calc(100vw - 2*var(--rb) - 40px)!important;height:var(--panH,168px)!important;max-height:none!important;align-content:center}   /* 1.96: menü kutusu sabit; içerik sığmazsa kaydırılır */
-#tdn{position:fixed;left:8px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + var(--panH,168px) + 8px);z-index:8;display:none;flex-direction:column;gap:5px}
+#panel{width:calc(100vw - 2*var(--rb) - 40px)!important;align-content:center}   /* 1.97: genişlik sabit, yükseklik içerik kadar (bilgi yazıları menünün dışında) */
+#panel.empty{display:none!important}
+#pinfo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(var(--panB,0px), var(--nav) + env(safe-area-inset-bottom)) + 6px);z-index:8;max-width:86vw;padding:4px 12px;border-radius:12px;background:rgba(13,24,48,.88);border:1px solid var(--gold);color:#ffe9a8;font-weight:800;font-size:13px;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
+#pinfo.on{opacity:1}
+#tdn{position:fixed;left:8px;bottom:calc(max(var(--panB,0px), var(--nav) + env(safe-area-inset-bottom)) + 8px);z-index:8;display:none;flex-direction:column;gap:5px}
 #tdn button{font-size:12px;font-weight:800;padding:6px 9px;border-radius:10px;background:#5a1f1f;color:#fff;border:2px solid #ff8a8a}
 #panel .info{font-size:12px!important;line-height:1.25;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #panel button.ic{width:64px;min-width:0!important;height:72px;padding:3px 2px!important}
@@ -530,7 +533,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.96</div>
+        <div class="hint" id="verTag">Sürüm 1.97</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3163,21 +3166,28 @@ function buildPanel(force){
     renderTDN();
     const inf=items.filter(x=>!x.b).map(x=>x.label).filter(Boolean), rest=items.filter(x=>x.b).concat(tail);
     if(PLC){const st=[]; for(const l of PLC){const drop=l[0]==='-', L2=drop?l.slice(1):l, i=rest.findIndex(x=>!x.g&&x.label===L2); if(i<0) continue; const x=rest.splice(i,1)[0]; if(!drop) st.push(x);}
-      const all=(inf.length?[{b:0,label:inf.join(' · ')}]:[]); all.push({g:'line',items:rest.concat(st.length?[{g:'col3',items:st}]:[])});
-      panel.classList.remove('few','vp'); reconcilePanel(all); return;}
+      const all=[]; all.push({g:'line',items:rest.concat(st.length?[{g:'col3',items:st}]:[])}); showPInfo(inf.join(' · '));
+      panel.classList.remove('few','vp'); reconcilePanel(all); panelPos(); return;}
     const take=f=>{const i=rest.findIndex(x=>!x.g&&f(x)); return i>=0?rest.splice(i,1)[0]:null;};
     const gz=take(x=>x.label.startsWith('🦅 Gözcü')), top=take(x=>x.label==='🔔 Alarm: Saklan!'||x.label==='🏠 Saklan'||x.label.startsWith('Sat (')), xb=take(x=>x.label==='Seçimi kaldır');
     const bi=rest.findIndex(x=>x.label==='← Geri'); if(bi>=0) rest.push(rest.splice(bi,1)[0]);   // Geri en sonda
     const bl=[]; if(top||xb) bl.push({g:'stk',items:[top,xb].filter(Boolean)}); if(gz) bl.push(Object.assign({},gz,{cls2:'gz'}));   // Saklan/✖ ikilisinin sağında Gözcü   // sol alt: Gözcü, yanında üstte Saklan/Sat, altta X
     const qi=rest.findIndex(x=>x.g==='quad'), quad=qi>=0?rest.splice(qi,1)[0]:null;
-    const all=(inf.length?[{b:0,label:inf.join(' · ')}]:[]);
+    const all=[]; showPInfo(inf.join(' · '));   // 1.97: bilgi yazısı menüde yer kaplamaz; menünün üstünde kısa süre görünür
     if(!rest.length&&!quad&&!inf.length&&bl.length===1&&bl[0].g==='stk') bl[0]={g:'row',items:bl[0].items};    // yalnızca Sat/✖: yan yana
-    let txt=null; if(inf.length&&!quad&&rest.length<=2&&!rest.some(x=>x.g)){txt={g:'txt',items:inf.flatMap(x=>x.split(/ · |(?<=\.) /)).filter(Boolean).map(l=>({b:0,label:l}))}; all.length=0;}   // açıklama boşlukta alt alta
+    const txt=null;
     if(bl.length) all.push({g:'bl',items:bl}); if(txt) all.push(txt); if(rest.length) all.push({g:'tiles',items:rest}); if(quad) all.push(quad);
     panel.classList.toggle('few',!rest.length&&!quad); panel.classList.toggle('vp',!!quad);
-    reconcilePanel(all);
+    reconcilePanel(all); panel.classList.toggle('empty',!all.length); panelPos();
   }
 }
+// Menü kutusunun üst kenarı: bilgi yazısı ve test düğmeleri bunun hemen üstünde durur
+function panelPos(){const r=panel.getBoundingClientRect(), b=r.height?Math.round(innerHeight-r.top):0; document.documentElement.style.setProperty('--panB',b+'px');}
+addEventListener('resize',()=>setTimeout(panelPos,80));
+let pinfoT=0, pinfoS='';
+function showPInfo(t){let el=document.getElementById('pinfo'); if(!el){el=document.createElement('div'); el.id='pinfo'; document.body.appendChild(el);}
+  if(t===pinfoS) return; pinfoS=t; clearTimeout(pinfoT); if(!t){el.classList.remove('on'); return;}
+  el.textContent=t; el.classList.add('on'); pinfoT=setTimeout(()=>el.classList.remove('on'),3000);}
 // Var olan düğmeleri yerinde günceller; yalnızca yapı değişince düğüm ekler/çıkarır
 // Düğme etiketinin başındaki emojiyi özgün görselle değiştir
 let LBL=null;
@@ -3554,7 +3564,7 @@ function panelItems(btn,info,btnTail){
   {const ni=myUnits.filter(u=>u.kind==='priest').length, ns=myUnits.filter(u=>u.kind==='shaman').length, n=Math.min(ni,ns);
    if(n){const ok=templeLv(ME)>=LV_MAX; btn(`📜 Propaganda ${n} çift`,()=>{if(!ok){say('Propaganda için İbadethane seviye '+LV_MAX+' olmalı',2200); return;} act({t:'prop',ids:idsOf(myUnits)});},ok);}}
   const pl=sel.find(s=>s.team===ME&&isPlot(s)&&!s.dead);
-  if(pl){btn(`🗑️ Kaldır +${costText(halfCost(pl.kind))}`,()=>{act({t:'sell',bid:pl.id}); sel=[]; menuTab=null; buildPanel(true);});}
+  if(pl){info(`${DEF[pl.kind].name}: kalan ${Math.floor(pl.amt||0)}`); btn(`🗑️ Kaldır +${costText(halfCost(pl.kind))}`,()=>{act({t:'sell',bid:pl.id}); sel=[]; menuTab=null; buildPanel(true);});}
   if(sel.length&&!ecoL) btn('Seçimi kaldır',()=>{sel=[]; menuTab=null; buildPanel(true);});
 }
 
