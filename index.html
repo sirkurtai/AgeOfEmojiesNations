@@ -533,7 +533,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.99</div>
+        <div class="hint" id="verTag">Sürüm 2.01</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3263,7 +3263,14 @@ function compactLabel(l){
 let LAY={}, layEdit=false, layMode=null, laySel=null; try{localStorage.removeItem('aoe_layout'); LAY=JSON.parse(localStorage.getItem('aoe_layout2')||'{}');}catch(e){LAY={};}   // eski kayıtlı düzen atılır; düzen yalnızca test modunda uygulanır
 const layKey=l=>String(l||'').replace(/[\d.,⏳✔✖]+/g,'').replace(/\s+/g,' ').trim().slice(0,28);
 function laySave(){try{localStorage.setItem('aoe_layout2',JSON.stringify(LAY));}catch(e){}}
-function layApply(el,label,i){const k=layKey(label), L=(TEST&&LAY[k])||{}; el._lk=TEST?k:null;
+// Herkes için varsayılan düğme düzeni (2.01, kullanıcının test düzeninden). Anahtarlar millete ve dile bağlı değil:
+// u:birim türü, b:bina türü, r:araştırma; diğerleri Türkçe asıl yazıya göre (çeviri eklenirse düğmeye lk ile bu anahtar verilir).
+const DEFLAY={"Seçimi kaldır":{"x":1,"y":0,"parts":{"görsel":{"z":1.6}}},"Sat (+🪵)":{"x":1,"y":0},"u:cavalry":{"w":108,"x":-1,"y":0,"parts":{"güç":{"y":-5},"ad":{"y":-4},"görsel":{"z":1.2,"y":-4}}},"u:horsearcher":{"w":108,"parts":{"güç":{"y":-5},"ad":{"y":-4},"görsel":{"z":1.2,"y":-4}}},"u:sahi":{"w":108,"parts":{"bedel·🪵":{"x":17,"y":-1},"görsel":{"y":-10,"z":1.4},"güç":{"y":-5},"ad":{"y":-4},"bedel·🪨":{"y":9,"x":-37},"bedel·🍞":{"x":18,"y":-1}}},"u:artillery":{"w":108,"parts":{"güç":{"y":-5},"ad":{"y":-4},"görsel":{"y":-6,"z":1.2}}},"u:catapult":{"w":108,"parts":{"güç":{"y":-5},"ad":{"y":-4},"görsel":{"y":-6,"z":1.2}}},"🚩 GİT":{"parts":{"görsel":{"z":1.2,"x":4,"y":0},"iptal":{"y":3,"z":2}}},"u:shaman":{"w":108},"u:priest":{"w":108},"u:archer":{"w":108,"parts":{"güç":{"y":-5},"ad":{"y":-4},"görsel":{"y":-3,"z":1.2}}},"u:soldier":{"w":108,"parts":{"güç":{"y":-5},"ad":{"y":-4},"görsel":{"z":1.2,"y":-4}}},"👷 Doldur ()":{"h":90,"parts":{"ad":{"y":-4},"görsel":{"z":1.7,"y":-10},"bedel":{"y":3}}},"🪨 Taş madeni kur 🪵":{"h":90,"parts":{"görsel":{"y":-7},"ad":{"y":-4},"bedel·🪵":{"y":3}},"n":"Taş Madeni"},"r:yield_f":{"h":90,"parts":{"görsel":{"z":1.2},"ad":{"y":-5,"x":-1},"tik":{"x":3}}},"r:yield_w":{"h":90,"parts":{"görsel":{"z":1.2},"ad":{"y":-5,"x":-1},"tik":{"x":3}}},"r:yield_s":{"h":90,"parts":{"görsel":{"z":1.2},"ad":{"y":-5,"x":-1},"tik":{"x":3}}},"🪨 Çevreye taş madeni kur (\ud83e":{"parts":{"bedel·🪵":{},"bedel":{"y":3},"ad":{"y":-4},"görsel":{"y":-15,"z":1.7}},"h":90},"r:range_tc":{"parts":{"tik":{"x":-11,"y":67},"ad":{"x":3}},"h":90},"r:gather":{"parts":{"ad":{"x":2,"y":0},"tik":{"x":-11,"y":67}},"h":90},"r:carry":{"parts":{"tik":{"x":-11,"y":67},"ad":{"x":3}},"h":90},"r:train":{"parts":{"tik":{"x":-11,"y":67},"ad":{"x":5}},"h":90},"r:build":{"parts":{"tik":{"x":-11,"y":67},"ad":{"x":5}},"h":90},"b:kazan":{"w":66,"parts":{"bedel·🪨":{"y":29,"x":-18},"bedel·🪵":{"x":19,"y":13},"ad":{"y":-24},"görsel":{"y":-7}},"n":"KUDRET MACUNU KAZANI"},"b:house":{"h":84,"parts":{"ad":{},"görsel":{"z":1.4,"y":-11}}},"🏠 Ekonomi binaları":{"h":84,"parts":{"ad":{"y":-5},"görsel":{"z":1.4,"y":-4}}},"⚔️ Askeri binaları":{"h":84,"parts":{"ad":{"y":-5},"görsel":{"z":1.4,"y":-4}}},"🏯 Savunma binaları":{"h":84,"parts":{"ad":{"y":-5},"görsel":{"z":1.4,"y":-4}}},"👷 Boştaki işçiler":{"parts":{"ad":{},"görsel":{"z":1.7,"x":-1,"y":-1},"bedel":{"x":12,"y":-29}}},"⚔️ Tüm ordu":{"parts":{"görsel":{"z":1.2},"ad":{"y":-4}}},"b:mill":{"parts":{"görsel":{"y":-5,"z":1.4}}},"b:quarry":{"parts":{"görsel":{"z":1.3,"y":-4}}},"b:lumber":{"parts":{"görsel":{"z":1.2,"y":-3}}},"b:farm":{"parts":{"görsel":{"y":-17,"z":2}}},"b:nursery":{"parts":{"görsel":{"z":2,"y":-17}}},"b:mine":{"parts":{"görsel":{"z":2,"y":-17}}},"u:villager":{"w":108,"parts":{"ad":{"y":-10},"görsel":{"y":-11,"z":1.8},"bedel·🍞":{"y":3}}},"🦅 Gözcü 🍞":{"parts":{"bedel·🍞":{},"görsel":{"y":-6,"z":1.4,"x":0}}}};
+const layGet=k=>LAY[k]||(LAY[k]=JSON.parse(JSON.stringify(DEFLAY[k]||{})));   // düzenleyici varsayılandan başlar
+function fitName(nm){const t=nm.textContent+'|'+nm.clientWidth; if(nm._fit===t) return; nm._fit=t; nm.style.fontSize='';   // uzun ad: düğme büyümez, yazı küçülür
+  let fs=parseFloat(getComputedStyle(nm).fontSize)||10, lh=fs*1.1;
+  while(fs>6&&(nm.scrollWidth>nm.clientWidth+1||nm.scrollHeight>lh*3+2)){fs-=0.5; lh=fs*1.1; nm.style.setProperty('font-size',fs+'px','important');}}
+function layApply(el,label,i,lk){const k=lk||layKey(label), L=(TEST&&LAY[k])||DEFLAY[k]||{}; el._lk=TEST?k:null;
   el.style.order=L.o?String(i*10+L.o*15):''; el.style.zoom=L.s&&L.s!==1?String(L.s):'';
   el.style.width=L.w?L.w+'px':''; el.style.minWidth=L.w?L.w+'px':''; el.style.height=L.h?L.h+'px':'';
   el.style.transform=(L.x||L.y)?`translate(${L.x||0}px,${L.y||0}px)`:''; el.style.position=(L.x||L.y)?'relative':''; el.style.zIndex=(L.x||L.y)?'5':'';
@@ -3271,7 +3278,7 @@ function layApply(el,label,i){const k=layKey(label), L=(TEST&&LAY[k])||{}; el._l
   for(const c of el.querySelectorAll(':scope>img.bi,:scope>b')){c.style.zoom=L.ic&&L.ic!==1?String(L.ic):''; c.style.marginTop=L.gu?L.gu+'px':'';}   // ad–görsel boşluğu
   for(const c of el.querySelectorAll(':scope>small,:scope>.r2,:scope>.r3,:scope>.bgn')) c.style.zoom=L.nu&&L.nu!==1?String(L.nu):'';
   for(const c of el.querySelectorAll(':scope>small')) c.style.marginTop=L.gd?L.gd+'px':'';   // görsel–rakam boşluğu
-  const nm=el.querySelector(':scope>.nm'); if(nm){if(nm._orig==null) nm._orig=nm.textContent; nm.textContent=L.n!=null&&L.n!==''?L.n:nm._orig; nm.style.zoom=L.tx&&L.tx!==1?String(L.tx):'';}
+  const nm=el.querySelector(':scope>.nm'); if(nm){if(nm._orig==null) nm._orig=nm.textContent; nm.textContent=L.n!=null&&L.n!==''?L.n:nm._orig; nm.style.zoom=L.tx&&L.tx!==1?String(L.tx):''; requestAnimationFrame(()=>fitName(nm));}
   const PS=L.parts||{};                                   // iç parçalar: her biri ayrı taşınır, boyutlanır, gizlenir; sabit yazılar yeniden yazılabilir
   for(const c of el.children){const pk=partKey(c); if(!pk) continue; c.dataset.part=pk; const P=PS[pk]||{};
     c.style.position=(P.x||P.y)&&!/absolute/.test(getComputedStyle(c).position)?'relative':(c.style.position==='relative'?'':c.style.position);
@@ -3294,7 +3301,7 @@ function layPrev(){const box=$('layPrev'); if(!box) return; box.innerHTML=''; if
   c.style.pointerEvents='auto';
   let pd=null;
   c.addEventListener('pointerdown',ev=>{const t=ev.target.closest('[data-part]'); if(!t||!c.contains(t)) return; ev.preventDefault(); ev.stopPropagation(); layPart=t.dataset.part; layInfo(true); try{c.setPointerCapture(ev.pointerId);}catch(e){}
-    const P=((LAY[laySel]||(LAY[laySel]={})).parts||(LAY[laySel].parts={}))[layPart]||(LAY[laySel].parts[layPart]={}); pd={t,x0:ev.clientX,y0:ev.clientY,bx:P.x||0,by:P.y||0,P}; for(const ch of c.querySelectorAll('[data-part]')) ch.classList.toggle('psel',ch===t);});
+    const P=((layGet(laySel)).parts||(LAY[laySel].parts={}))[layPart]||(LAY[laySel].parts[layPart]={}); pd={t,x0:ev.clientX,y0:ev.clientY,bx:P.x||0,by:P.y||0,P}; for(const ch of c.querySelectorAll('[data-part]')) ch.classList.toggle('psel',ch===t);});
   c.addEventListener('pointermove',ev=>{if(!pd) return; ev.preventDefault(); const zz=(parseFloat(el.style.zoom)||1)*z; pd.P.x=Math.round(pd.bx+(ev.clientX-pd.x0)/zz); pd.P.y=Math.round(pd.by+(ev.clientY-pd.y0)/zz); pd.t.style.translate=`${pd.P.x}px ${pd.P.y}px`; if(!/absolute/.test(getComputedStyle(pd.t).position)) pd.t.style.position='relative';});
   const end=()=>{if(!pd) return; pd=null; laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true); layInfo();};
   c.addEventListener('pointerup',end); c.addEventListener('pointercancel',end);}
@@ -3312,7 +3319,7 @@ function layBar(){let b=$('layBar'); if(!b){b=document.createElement('div'); b.i
   <div class="lr"><input id="layName" placeholder="Yeni ad (boş = varsayılan)" maxlength="20"><button data-a="nn">Ad ver</button></div>
   <div class="lr"><button data-a="z">↺ Bu düğmeyi sıfırla</button></div>`;
   b.onclick=ev=>{const a=ev.target.dataset&&ev.target.dataset.a; if(!a) return; if(a==='x'){layOpen(null); return;} if(a==='mm'||a==='md'){layOpen(a==='mm'?'m':'d'); return;}
-    if(!laySel){say('Önce bir düğmeye dokun',1500); return;} const L=LAY[laySel]||(LAY[laySel]={});
+    if(!laySel){say('Önce bir düğmeye dokun',1500); return;} const L=layGet(laySel);
     const el=[...panel.querySelectorAll('button')].find(x=>x._lk===laySel);
     if(LAYOPS[a]){const [f,d]=LAYOPS[a];
       if(f==='gu'||f==='gd') L[f]=Math.max(-40,Math.min(60,(L[f]||0)+d));
@@ -3337,17 +3344,17 @@ function layOpen(m){if(m&&!TEST) return; layMode=m; layEdit=!!m; if(!m){laySel=n
   if(m==='m') say('🧩 Menü düzeni: düğmeye dokun, sürükleyerek taşı',2500); if(m==='d') say('🔍 Düğme içi: düğmeye dokun, büyütülmüş görüntüde parçayı seç',2500);}
 function layGuide(x,y){for(const [id,v,vert] of [['lgX',x,1],['lgY',y,0]]){let g=$(id); if(!g){g=document.createElement('div'); g.id=id; g.className='lguide'+(vert?' v':''); document.body.appendChild(g);}
   g.style.display=v==null?'none':'block'; if(v!=null){if(vert) g.style.left=v+'px'; else g.style.top=v+'px';}}}
-function layInfo(noPrev){const L=LAY[laySel]||{}; if(!noPrev) setTimeout(layPrev,0); if($('layPN')){const P=layPart&&((L.parts||{})[layPart]||{}); $('layPN').textContent=layPart?`Parça: ${partName(layPart)}`+(P.x||P.y?` · ${P.x||0},${P.y||0}`:'')+(P.z?` · ${P.z}×`:'')+(P.h?' · gizli':''):'Büyütülmüş düğmede bir parçaya dokun';} if($('layGap')) $('layGap').textContent=`${L.gu||0} / ${L.gd||0} px`; $('layNm').textContent=`"${laySel}"`+(L.w?` · gen ${L.w}`:'')+(L.s?` · ${L.s}×`:'')+(L.x||L.y?` · taşındı`:''); $('layName').value=L.n||'';}
+function layInfo(noPrev){const L=LAY[laySel]||DEFLAY[laySel]||{}; if(!noPrev) setTimeout(layPrev,0); if($('layPN')){const P=layPart&&((L.parts||{})[layPart]||{}); $('layPN').textContent=layPart?`Parça: ${partName(layPart)}`+(P.x||P.y?` · ${P.x||0},${P.y||0}`:'')+(P.z?` · ${P.z}×`:'')+(P.h?' · gizli':''):'Büyütülmüş düğmede bir parçaya dokun';} if($('layGap')) $('layGap').textContent=`${L.gu||0} / ${L.gd||0} px`; $('layNm').textContent=`"${laySel}"`+(L.w?` · gen ${L.w}`:'')+(L.s?` · ${L.s}×`:'')+(L.x||L.y?` · taşındı`:''); $('layName').value=L.n||'';}
 panel.addEventListener('click',ev=>{if(!layEdit) return; const btn=ev.target.closest('button'); if(!btn||!btn._lk) return; ev.stopPropagation(); ev.preventDefault();
   if(btn._drag){btn._drag=false; return;} if(laySel!==btn._lk) layPart=null; laySel=btn._lk; buildPanel(true); layInfo();},true);
 {let dr=null;                                     // sürükleyerek taşıma
  panel.addEventListener('pointerdown',ev=>{if(!layEdit) return; const btn=ev.target.closest('button'); if(!btn||!btn._lk) return; ev.stopPropagation(); if(layMode!=='m') return;
-   const L=LAY[btn._lk]||{}, z=parseFloat(btn.style.zoom)||1, rc=btn.getBoundingClientRect();
+   const L=LAY[btn._lk]||DEFLAY[btn._lk]||{}, z=parseFloat(btn.style.zoom)||1, rc=btn.getBoundingClientRect();
    const others=[...panel.querySelectorAll('button')].filter(o=>o!==btn&&o.offsetParent).map(o=>o.getBoundingClientRect());
    const pr=panel.getBoundingClientRect(); others.push({left:pr.left+6,right:pr.right-6,top:pr.top+6,bottom:pr.bottom-6,width:pr.width-12,height:pr.height-12,pan:1});
    dr={btn,k:btn._lk,x0:ev.clientX,y0:ev.clientY,bx:L.x||0,by:L.y||0,mv:false,z,rc,others}; try{btn.setPointerCapture(ev.pointerId);}catch(e){}},true);
  panel.addEventListener('pointermove',ev=>{if(!dr) return; const dx=ev.clientX-dr.x0, dy=ev.clientY-dr.y0; if(!dr.mv&&Math.hypot(dx,dy)<8) return;
-   dr.mv=true; ev.preventDefault(); const L=LAY[dr.k]||(LAY[dr.k]={}), z=dr.z, T=10;
+   dr.mv=true; ev.preventDefault(); const L=layGet(dr.k), z=dr.z, T=10;
    // otomatik hizalama: kenarlar ve ortalar komşu düğmelerin kenarlarına/ortalarına 10 px içinde yapışır
    const R={l:dr.rc.left+dx,r:dr.rc.right+dx,t:dr.rc.top+dy,b:dr.rc.bottom+dy}; R.cx=(R.l+R.r)/2; R.cy=(R.t+R.b)/2;
    let sx=0,bx=T+1,gx=null, sy=0,by=T+1,gy=null;
@@ -3397,7 +3404,7 @@ function reconcilePanel(items,box){
         if(ic){el.innerHTML=''; const im=document.createElement('img'); im.className='bi'; im.src=sprURL(ic.n,ME,30); el.appendChild(im); el.appendChild(document.createTextNode(ic.rest));}
         else el.textContent=it.label;}
     }
-    if(it.b) layApply(el,it.label,i);
+    if(it.b) layApply(el,it.label,i,it.lk);
     if(it.b&&it.r2){const en=it.ok||it.ok2; if(el.disabled!==!en) el.disabled=!en; el.classList.toggle('noL',!it.ok); el.classList.toggle('noR',!it.ok2);
       el.onclick=ev=>{const rc=el.getBoundingClientRect(); if(ev.clientX>rc.left+rc.width*0.64){if(ev.clientY<rc.top+rc.height/3){if(it.qn) it.fn3();} else if(it.ok2) it.fn2();} else if(it.ok) it.fn();};}
     else if(it.b){if(el.disabled!==!it.ok) el.disabled=!it.ok; el.onclick=it.fn;}
@@ -3458,7 +3465,7 @@ function panelItems(btn,info,btnTail){
       for(const tab of Object.keys(BUILD_MENU)) btn(`${tab==='Ekonomi'?'🏠':tab==='Askeri'?'⚔️':'🏯'} ${tab} binaları`,()=>{menuTab=tab; buildPanel(true);});
     } else {
       if(menuTab==='Ekonomi'){            // ikili sütunlar: Değirmen/Tarla, Kereste/Fidanlık, Taş ocağı/Taş madeni; sonra uzun Kazan; en sağda Geri/✖
-        const bo=k=>{const d=DEF[k], reqOk=!d.req||hasBuilt(ME,d.req); return {b:1,up:1,label:`${d.emoji||'🧱'} ${d.name} ${costText(d.cost)}`+(reqOk?'':` (${DEF[d.req].name} gerekli)`)+(k==='kazan'&&hasKazan?' (en fazla 1)':''),fn:()=>{placing=k; wallStart=null; ghost=null; buildPanel(true);},ok:reqOk&&canPay(ME,d.cost)&&!(k==='kazan'&&hasKazan)};};
+        const bo=k=>{const d=DEF[k], reqOk=!d.req||hasBuilt(ME,d.req); return {b:1,up:1,lk:'b:'+k,label:`${d.emoji||'🧱'} ${d.name} ${costText(d.cost)}`+(reqOk?'':` (${DEF[d.req].name} gerekli)`)+(k==='kazan'&&hasKazan?' (en fazla 1)':''),fn:()=>{placing=k; wallStart=null; ghost=null; buildPanel(true);},ok:reqOk&&canPay(ME,d.cost)&&!(k==='kazan'&&hasKazan)};};
         const kz=bo('kazan'); kz.tall=1;
         pushI({g:'eco',b:2,items:[{g:'col',items:[bo('mill'),bo('farm')]},{g:'col',items:[bo('lumber'),bo('nursery')]},{g:'col',items:[bo('quarry'),bo('mine')]},kz,
           {g:'col3',items:[{b:1,label:'← Geri',fn:()=>{menuTab=null; buildPanel(true);},ok:true},{b:1,label:'Seçimi kaldır',fn:()=>{sel=[]; menuTab=null; buildPanel(true);},ok:true}]}]});
@@ -3529,14 +3536,14 @@ function panelItems(btn,info,btnTail){
         if(R0.at!==b.kind) continue;
         const lvl=UPv(ME,r), ic=R0.ic||'⚗️';
         if(TEST&&lvl>0&&!resPend(ME,r)&&resPick===r) TDN.push({l:`⬇️ ${R0.name} geri al`,fn:()=>A({t:'resdown',r})});   // test: geri alma menünün dışında
-        if(lvl>=R0.max){const RI=(RIMG[natOf(ME)]||{})[r]; btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{if(TEST){resPick=r; buildPanel(true);}},true,RI?{rimgs:RI}:null); continue;}
+        if(lvl>=R0.max){const RI=(RIMG[natOf(ME)]||{})[r]; btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{if(TEST){resPick=r; buildPanel(true);}},true,Object.assign({lk:'r:'+r},RI?{rimgs:RI}:{})); continue;}
         const pend=resPend(ME,r), L=lvl+pend;
         if(pend&&resPick===r){                                   // araştırılan kart ikiye bölünür: üstte Yükselt, altta İptal
           const up=L<R0.max, cu=up?R0.cost(L):null;
-          pushI({b:1,label:`${ic} ${R0.name} Sv${lvl} · bölünmüş · ${up?costText(cu):''}`,ok:true,split:{up,upOk:up&&canPay(ME,cu||{})},
+          pushI({b:1,lk:'r:'+r,label:`${ic} ${R0.name} Sv${lvl} · bölünmüş · ${up?costText(cu):''}`,ok:true,split:{up,upOk:up&&canPay(ME,cu||{})},
             fn:ev=>{const rc=ev.currentTarget.getBoundingClientRect(); if(up&&ev.clientY<rc.top+rc.height/2){if(canPay(ME,cu)) A({t:'research',r});} else A({t:'cancelr',r}); resPick=null; buildPanel(true);}}); continue;}
         const cur=E.find(x=>x.team===ME&&!x.dead&&x.rq&&x.rq[0]&&x.rq[0].r===r), pr=cur?1-cur.rq[0].t/cur.rq[0].T:null, RI=(RIMG[natOf(ME)]||{})[r];
-        btn(`${ic} ${R0.name} Sv${lvl} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(L))}${pend?' ⏳'+(pend>1?pend:''):''}`,()=>{if(resPend(ME,r)){resPick=r; buildPanel(true);} else {if(TEST) resPick=r; A({t:'research',r});}},pend>0||canPay(ME,R0.cost(L)),Object.assign(pr!=null?{pr}:{},RI?{rimg:RI[Math.min(lvl,RI.length-1)]}:{}));
+        btn(`${ic} ${R0.name} Sv${lvl} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(L))}${pend?' ⏳'+(pend>1?pend:''):''}`,()=>{if(resPend(ME,r)){resPick=r; buildPanel(true);} else {if(TEST) resPick=r; A({t:'research',r});}},pend>0||canPay(ME,R0.cost(L)),Object.assign(pr!=null?{pr}:{},RI?{rimg:RI[Math.min(lvl,RI.length-1)]}:{},{lk:'r:'+r}));
       }
     }
     if(b.built&&PROD.includes(b.kind)&&menuTab==='res'){btn('← Geri',()=>{menuTab=null; buildPanel(true);}); PLC=b.kind==='tc'?['← Geri','🔔 Alarm: Saklan!','-Seçimi kaldır']:['← Geri','Seçimi kaldır'];}
@@ -3544,7 +3551,7 @@ function panelItems(btn,info,btnTail){
       info(b.q.length?`Sırada ${b.q.length}: ${b.q.slice(0,4).map(x=>DEF[x.kind].name).join(', ')}${b.q.length>4?'…':''}`:'Üretim boşta');
       const qc={}; for(const it of b.q) qc[it.kind]=(qc[it.kind]||0)+1;
       const room=popUsed(ME)<popCap(ME), ks=Object.keys(DEF).filter(k=>trainable(b,k,ME));
-      const ub=ks.map(k=>({b:1,label:`${DEF[k].emoji} ${uName(k,ME)} ${costText(DEF[k].cost)}`,fn:()=>A({t:'queue',kind:k}),ok:canPay(ME,DEF[k].cost)&&room,
+      const ub=ks.map(k=>({b:1,lk:'u:'+k,label:`${DEF[k].emoji} ${uName(k,ME)} ${costText(DEF[k].cost)}`,fn:()=>A({t:'queue',kind:k}),ok:canPay(ME,DEF[k].cost)&&room,
         r2:rushCost(k),fn2:()=>A({t:'rush',kind:k}),ok2:canPay(ME,rushCost(k))&&room,qn:qc[k]||0,fn3:()=>A({t:'cancel',kind:k}),cv:MIL.includes(k)?CVS(k):null}));
       const pair={g:'stk',b:2,items:[{b:1,label:'🧹 Temizle',fn:()=>A({t:'clearq'}),ok:b.q.length>0},
         {b:1,label:b.rally?'🚩 GİT ✖':'🚩 GİT',fn:()=>{if(b.rally){A({t:'rally',x:null}); b.rally=null; buildPanel(true);} else {settingRally=b; buildPanel(true);}},ok:true}]};
@@ -3660,7 +3667,7 @@ function deployTC(T,tx,ty){
 // Kurucu oyunu çalıştırır; her misafire yalnızca kendi takımının gördüğünü yollar.
 // Misafir komut gönderir. Bağlantı koparsa (arama, mesaj, uygulamadan çıkma) oyun sürer, misafir dönünce yeniden bağlanır.
 const SNAP_MS=180, ROOM_PREFIX=DEV?'aoenations-dev-':'aoenations-';   // test oyunu ayrı odalar kullanır
-const TEST_NET=new URLSearchParams(location.search).get('net')==='bc';
+const TEST_NET=new URLSearchParams(location.search).get('net')==='bc', NET_MQ=new URLSearchParams(location.search).get('net')==='mq';   // mq: yalnız sunucu aktarması (test)
 let peer=null, hostConn=null, ROOM=null, MYTOK=null, lastSnap=0, lastSnapAt=0, reconnectT=null, netDown=false;
 const GUESTS=new Map();   // tok -> {send, online, p, sentRes:Map, slot}
 const r2=v=>Math.round(v*100)/100;
@@ -3862,11 +3869,12 @@ async function hostRoom(){
       if(m.o.type==='bye') hostOnClose(m.from);};
     lobStatus(roomTxt(code)); window.ROOMCODE=code; return;
   }
+  if(NET_MQ){mqttHost(code); lobStatus(roomTxt(code)); window.ROOMCODE=code; return;}
   lobStatus('Oda hazırlanıyor...');
   try{await loadPeer();}catch(e){lobStatus('Bağlantı kütüphanesi yüklenemedi. İnternete bağlı olduğundan emin ol.'); return;}
   const open=()=>{
     peer=new Peer(ROOM_PREFIX+code,peerOpts());
-    peer.on('open',()=>{lobStatus(roomTxt(code)); window.ROOMCODE=code; if(!ROOMHID) lanAnnounce();});
+    peer.on('open',()=>{lobStatus(roomTxt(code)); window.ROOMCODE=code; if(!ROOMHID) lanAnnounce(); mqttHost(code);});
     peer.on('disconnected',()=>{setTimeout(()=>{if(peer&&peer.disconnected&&!peer.destroyed) try{peer.reconnect();}catch(e){}},1500);});
     peer.on('error',e=>{if(e.type==='unavailable-id'&&!started){peer.destroy(); hostRoom();} else if(!started) lobStatus(netErr(e));});
     peer.on('connection',conn=>{
@@ -3898,11 +3906,12 @@ async function joinRoom(code,tok){
   if(!/^\d{4}$/.test(code)){mpStatus('4 haneli oda kodunu gir'); return;}
   MODE='guest'; ROOM=code; MYTOK=tok||randTok(); saveSession();
   mpStatus('Bağlantı hazırlanıyor (1/3)...');
-  if(!TEST_NET){try{await loadPeer();}catch(e){mpStatus('Bağlantı kütüphanesi yüklenemedi. İnternet bağlantını kontrol et ya da başka bir tarayıcı (Chrome) dene.'); return;}}
+  if(!TEST_NET&&!NET_MQ&&VIA!=='mq'){try{await loadPeer();}catch(e){guestMqtt(); return;}}
   if(!TEST_NET) mpStatus('Sunucuya bağlanılıyor (2/3)...');
   guestConnect();
 }
 function guestConnect(){
+  if(NET_MQ||VIA==='mq'){guestMqtt(); return;}
   if(TEST_NET){
     const ch=window.__ch||(window.__ch=new BroadcastChannel('aoe-'+ROOM));
     const ck={}; ch.onmessage=e=>{const m=e.data; if(m.to!==MYTOK||window.__bcOff) return; const o=ckJoin(ck,m.o); if(o) guestHandle(o);};
@@ -3913,12 +3922,11 @@ function guestConnect(){
     if(!started) mpStatus(RELAY?'Oda aranıyor (3/3, aktarma sunucusuyla)...':'Oda aranıyor (3/3)...');
     const conn=peer.connect(ROOM_PREFIX+ROOM,{reliable:true,serialization:'json'});
     clearTimeout(joinT);
-    if(!started) joinT=setTimeout(()=>{          // 12 sn içinde açılmazsa: önce aktarma (TURN) ile, sonra hata
+    if(!started) joinT=setTimeout(()=>{          // 9 sn içinde açılmazsa: sunucu üzerinden aktarma (2.00)
       if(hostConn&&hostConn._c===conn) return;
       try{conn.close();}catch(e){} try{peer.destroy();}catch(e){} peer=null;
-      if(!RELAY){RELAY=true; mpStatus('Doğrudan bağlantı kurulamadı, aktarma sunucusuyla deneniyor...'); guestConnect();}
-      else {RELAY=false; mpStatus('Bağlanılamadı. Oda kodunu kontrol et; odayı kuran telefonda oyun açık ve ekranı açık olmalı. Sonra yeniden Katıl\'a bas.');}
-    },12000);
+      mpStatus('Doğrudan bağlantı kurulamadı, sunucu üzerinden bağlanılıyor...'); guestMqtt();
+    },9000);
     conn.on('open',()=>{clearTimeout(joinT); hostConn={send:o=>bigSend(x=>conn.send(x),o),close:()=>conn.close(),_c:conn}; conn.send({type:'hello',tok:MYTOK,pw:JOINPW}); if(!started) mpStatus('Bağlandı! Lobi açılıyor...');});
     {const ck={}; conn.on('data',o=>{o=ckJoin(ck,o); if(o) guestHandle(o);});}
     const gone=()=>{if(hostConn&&hostConn._c===conn) hostConn=null; if(started&&!over) scheduleReconnect();};
@@ -3928,10 +3936,10 @@ function guestConnect(){
     peer=new Peer(peerOpts());
     peer.on('open',go);
     clearTimeout(joinT);
-    if(!started) joinT=setTimeout(()=>{if(peer&&!peer.open) mpStatus('Bağlantı sunucusuna ulaşılamıyor. İnternet bağlantını kontrol et.');},10000);
+    if(!started) joinT=setTimeout(()=>{if(peer&&!peer.open){try{peer.destroy();}catch(e){} peer=null; guestMqtt();}},9000);   // eşleştirme sunucusuna ulaşılamazsa da aktarmaya geç
     peer.on('disconnected',()=>{if(started&&!over) scheduleReconnect();});
     peer.on('error',e=>{
-      if(e.type==='peer-unavailable'){clearTimeout(joinT); if(started&&!over){showBanner('Kurucu şu an ulaşılamıyor. Bekleniyor...'); scheduleReconnect();} else mpStatus(netErr(e));}
+      if(e.type==='peer-unavailable'){clearTimeout(joinT); if(started&&!over){showBanner('Kurucu şu an ulaşılamıyor. Bekleniyor...'); scheduleReconnect();} else {try{peer.destroy();}catch(e){} peer=null; guestMqtt();}}
       else if(started&&!over) scheduleReconnect(); else mpStatus(netErr(e));
     });
   } else if(peer.disconnected){try{peer.reconnect(); peer.once('open',go);}catch(e){peer.destroy(); peer=null; scheduleReconnect();}}
@@ -3983,6 +3991,76 @@ async function loadPeer(){
     await new Promise(ok=>{const sc=document.createElement('script'); sc.src=u; sc.onload=ok; sc.onerror=ok; setTimeout(ok,7000); document.head.appendChild(sc);});   // takılan kaynakta 7 sn sonra sıradakine geç
   }
   if(!window.Peer) throw new Error('PeerJS yüklenemedi');
+}
+// --- Sunucu üzerinden aktarma (2.00) ---------------------------------------------------------
+// Doğrudan bağlantı (WebRTC) kurulamazsa oyun verisi herkese açık ücretsiz MQTT sunucularından geçer (WebSocket, 443 benzeri portlar).
+// Hesap, anahtar, kurulum gerekmez. Kurucu odayı açınca bütün sunuculara abone olur; misafir hangisinden cevap gelirse onu kullanır.
+const MQB=(new URLSearchParams(location.search).get('mqb')||'wss://broker.emqx.io:8084/mqtt,wss://broker.hivemq.com:8884/mqtt,wss://test.mosquitto.org:8081/mqtt').split(',');
+const MQT=c=>'aoen1/'+ROOM_PREFIX+c;
+let MQH=null, MQG=null, VIA=null;   // VIA='mq': bu oyunda sunucu aktarması kullanılıyor (yeniden bağlanırken doğrudan buna gider)
+function mqttConn(url,onMsg,onUp){
+  const E8=new TextEncoder(), D8=new TextDecoder(), L={up:false,dead:false,subs:[],ws:null,buf:new Uint8Array(0)};
+  const vlen=n=>{const a=[]; do{let b=n%128; n=Math.floor(n/128); if(n>0) b|=128; a.push(b);}while(n>0); return a;};
+  const str=t=>{const b=E8.encode(t); return [b.length>>8,b.length&255,...b];};
+  const pkt=(h,body)=>new Uint8Array([h,...vlen(body.length),...body]);
+  const tx=u=>{try{if(L.ws&&L.ws.readyState===1) L.ws.send(u);}catch(e){}};
+  const subNow=t=>tx(pkt(0x82,[0,1,...str(t),0]));
+  L.sub=t=>{L.subs.push(t); if(L.up) subNow(t);};
+  L.pub=(t,o)=>{if(!L.up) return; const pl=E8.encode(JSON.stringify(o)); const h=str(t); const b=new Uint8Array(h.length+pl.length); b.set(h); b.set(pl,h.length); tx(new Uint8Array([0x30,...vlen(b.length),...b]));};
+  L.close=()=>{L.dead=true; clearInterval(L.ping); try{L.ws&&L.ws.close();}catch(e){}};
+  const open=()=>{
+    if(L.dead) return; let ws; try{ws=new WebSocket(url,'mqtt');}catch(e){setTimeout(open,4000); return;}
+    L.ws=ws; ws.binaryType='arraybuffer'; L.buf=new Uint8Array(0);
+    ws.onopen=()=>tx(pkt(0x10,[...str('MQTT'),4,2,0,40,...str('aoen'+Math.random().toString(36).slice(2,12))]));
+    ws.onmessage=ev=>{
+      const n=new Uint8Array(ev.data), b=new Uint8Array(L.buf.length+n.length); b.set(L.buf); b.set(n,L.buf.length); L.buf=b;
+      for(;;){
+        const B=L.buf; if(B.length<2) break; let rl=0,m=1,i=1,c; do{if(i>=B.length) return; c=B[i++]; rl+=(c&127)*m; m*=128;}while(c&128);
+        if(B.length<i+rl) break; const t=B[0]>>4, body=B.subarray(i,i+rl); L.buf=B.slice(i+rl);
+        if(t===2){if(body[1]===0){L.up=true; for(const s of L.subs) subNow(s); clearInterval(L.ping); L.ping=setInterval(()=>tx(new Uint8Array([0xC0,0])),20000); onUp&&onUp(L);}}
+        else if(t===3){const tl=(body[0]<<8)|body[1], top=D8.decode(body.subarray(2,2+tl)), q=(B[0]>>1)&3; try{onMsg(top,JSON.parse(D8.decode(body.subarray(2+tl+(q?2:0)))),L);}catch(e){}}
+      }
+    };
+    ws.onclose=()=>{L.up=false; clearInterval(L.ping); if(!L.dead) setTimeout(open,2500);};   // düşerse kendini yeniden kurar
+    ws.onerror=()=>{};
+  };
+  open(); return L;
+}
+function mqttStop(){for(const X of [MQH,MQG]) if(X){clearInterval(X.iv); for(const L of X.links) L.close();} MQH=MQG=null;}
+// Kurucu: odanın konusuna (topic) abone olur; misafir mesajlarını doğrudan bağlantıdan gelmiş gibi işler
+function mqttHost(code){
+  if(MQH&&MQH.code===code) return; if(MQH){clearInterval(MQH.iv); for(const L of MQH.links) L.close();}
+  const T=MQT(code); MQH={code,links:[],seen:new Map()};
+  for(const u of MQB){
+    const L=mqttConn(u,(top,m,L)=>{
+      if(!m||!m.f||top!==T+'/h') return; const tok=String(m.f).slice(0,40), now=performance.now(); let g=MQH.seen.get(tok);
+      const o0=m.o||{};
+      if(o0.type==='hello'){if(g&&g.L!==L&&now-g.t<10000) return; g={L,t:now,ck:{}}; MQH.seen.set(tok,g);
+        hostOnHello(tok,x=>bigSend(y=>L.pub(T+'/g/'+tok,{o:y}),x),o0.pw); return;}
+      if(!g||g.L!==L) return; g.t=now; const o=ckJoin(g.ck,o0); if(!o||o.type==='kp') return;
+      if(o.type==='bye'){MQH.seen.delete(tok); hostOnClose(tok); return;} hostOnData(tok,o);
+    });
+    L.sub(T+'/h'); MQH.links.push(L);
+  }
+  MQH.iv=setInterval(()=>{const now=performance.now(); for(const [tok,g] of MQH.seen) if(now-g.t>15000){MQH.seen.delete(tok); const G=GUESTS.get(tok); if(G&&G.online) hostOnClose(tok);}},3000);
+}
+// Misafir: bütün sunuculara bağlanıp 'merhaba' der; ilk cevap veren sunucuyla devam eder
+function guestMqtt(){
+  if(MQG){clearInterval(MQG.iv); for(const L of MQG.links) L.close();}
+  const T=MQT(ROOM), me=MYTOK, ck={}, t0=performance.now(); MQG={links:[],act:null};
+  if(!started) mpStatus('Sunucu üzerinden bağlanılıyor...');
+  const hello=L=>L.pub(T+'/h',{f:me,o:{type:'hello',tok:me,pw:JOINPW}});
+  for(const u of MQB){
+    const L=mqttConn(u,(top,m,L)=>{
+      if(!MQG||top!==T+'/g/'+me||(MQG.act&&MQG.act!==L)) return;
+      if(!MQG.act){MQG.act=L; VIA='mq'; for(const x of MQG.links) if(x!==L) x.close(); clearTimeout(joinT);
+        hostConn={send:o=>bigSend(y=>L.pub(T+'/h',{f:me,o:y}),o),close(){},_mq:L}; if(!started) mpStatus('Bağlandı! Lobi açılıyor...');}
+      const o=ckJoin(ck,m.o); if(o) guestHandle(o);
+    },L=>{if(MQG&&(!MQG.act||MQG.act===L)) hello(L);});   // her (yeniden) bağlanışta kendini tanıtır
+    L.sub(T+'/g/'+me); MQG.links.push(L);
+  }
+  MQG.iv=setInterval(()=>{const L=MQG&&MQG.act; if(L) L.pub(T+'/h',{f:me,o:{type:'kp'}});
+    else if(!started&&performance.now()-t0>15000){clearInterval(MQG.iv); mpStatus('Bağlanılamadı. Oda kodunu kontrol et; odayı kuran telefonda oyun açık ve ekranı açık olmalı. Sonra yeniden Katıl\'a bas.');}},4000);
 }
 const GH_URL='https://sirkurtai.github.io/AgeOfEmojies/';
 function netErr(e){
@@ -4177,7 +4255,7 @@ function exitGame(){
 $('gRestart').onclick=()=>askTwice($('gRestart'),'🔄<span>Yeniden Başlat</span>','❓<span>Emin misin? Tekrar bas</span>',restartGame);
 $('gLay').onclick=()=>{laySel=null; $('settings').style.display='none'; layOpen('m');};
 $('lyM').onclick=()=>layOpen(layMode==='m'?null:'m'); $('lyD').onclick=()=>layOpen(layMode==='d'?null:'d');
-$('gLayCp').onclick=()=>{const t=JSON.stringify(LAY); try{navigator.clipboard.writeText(t).then(()=>say('📋 Düzen kopyalandı, bana yapıştırabilirsin',2500),()=>prompt('Düzen',t));}catch(e){say(t,8000);}};
+$('gLayCp').onclick=()=>{const t=JSON.stringify(Object.assign({},DEFLAY,LAY)); try{navigator.clipboard.writeText(t).then(()=>say('📋 Düzen kopyalandı, bana yapıştırabilirsin',2500),()=>prompt('Düzen',t));}catch(e){say(t,8000);}};
 $('gLayRs').onclick=()=>askTwice($('gLayRs'),'↺<span>Düzeni sıfırla</span>','❓<span>Emin misin? Tekrar bas</span>',()=>{LAY={}; laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true);});
 $('gSurr').onclick=()=>askTwice($('gSurr'),'🏳️<span>Pes Et</span>','❓<span>Emin misin? Tekrar bas</span>',()=>{if(typeof act==='function'&&!over){act({t:'surrender'}); $('settings').style.display='none';}});
 $('gExit').onclick=()=>askTwice($('gExit'),'🚪<span>Çıkış</span>','❓<span>Emin misin? Tekrar bas</span>',exitGame);
