@@ -27,6 +27,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] B2. Deneme resimleri onaylandı (art/deneme_b2): köylü tamam; çim tamam (3-4 varyasyon); tarla çitsiz; kamera = B, kamera_referans.png açısı (önden-sol çapraz); kışla deneme olarak kullanılabilir ama her millete yeniden tasarlanacak (kubbe/hilal yalnız Müslüman milletlerde)
 - [ ] B3. (Seri 1a istemi verildi) Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
 - [ ] B4. (Seri 1b istemi verildi) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
+- [ ] B4b. Varsayılan ibadethane dinsiz, nötr bir tapınak (haç yok). Tapınak birimlerinin adları: İbadetçi ve Cinci (kullanıcıya teyit soruldu)
 - [ ] B5. Maden yönü: maden bağlı olduğu taş ocağına baksın (5 yön çizilir, 3 yön aynalanır)
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
