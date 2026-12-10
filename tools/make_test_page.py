@@ -15,4 +15,10 @@ s=s.replace("`assets/sprites/ottoman/south/${k}.webp`","`test/south/${k}.webp`")
 open('/tmp/testpage/index.html','w').write(s)
 import glob; os.makedirs('/tmp/testpage/south',exist_ok=True)
 for f in glob.glob('assets/sprites/ottoman/south/*.webp'): shutil.copy(f,'/tmp/testpage/south/')
+# Varsayılan milletin düz görünüm binaları da test sayfasının kendi kopyasından (test/south_default/)
+s=open('/tmp/testpage/index.html').read(); a="`assets/sprites/default/south/${k}.webp`"
+if s.count(a)==1:
+    s=s.replace(a,"`test/south_default/${k}.webp`"); open('/tmp/testpage/index.html','w').write(s)
+    os.makedirs('/tmp/testpage/south_default',exist_ok=True)
+    for f in glob.glob('assets/sprites/default/south/*.webp'): shutil.copy(f,'/tmp/testpage/south_default/')
 print('hazır: /tmp/testpage/ (index.html, manifest.json, south/*.webp) -> ana dalda test/ altına kopyala')

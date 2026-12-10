@@ -1,0 +1,59 @@
+# Age of Emojies Nations — Yapılacaklar
+
+Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
+"Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
+
+Kurallar: önce test oyunu, "aktar" denince ana oyun. Onaysız değişiklik yok.
+Dönem: 1400–1600 (barut çağının başı); güçler mitolojik olabilir.
+Yeni çizimler önce yalnızca düz (kare) görünüm için.
+
+## Tamamlananlar (son)
+- [x] Büyük haritalarda katılamama sorunu (parçalı ağ mesajları) — 1.89
+- [x] 7 milletin animasyonlu birimleri — 1.89
+- [x] Düz görünümde kare karolar — 1.90
+- [x] Bilgisayar, merkez yeniden kurulunca / rakip surla kapanınca pasif kalmıyor — 1.91
+- [x] 🔥 Ateş: kendi binanı/duvarını yıkma — 1.91
+- [x] Kaynak tesisleri kare görsellerle (geçici, 2 boyutlu) — 1.92
+
+## A. Küçük işler
+- [x] A1. Mini harita: keşfedilmemiş yer koyu gri, üs ve birlik noktaları büyük — 1.93
+- [x] A2. Başlangıç sayacı: sesli "3-2-1-başla" kalksın; yazı yarı saydam denensin (küçültme kararı sonra) — 1.93
+- [x] A3. Üretim düğmelerinde güçlü/zayıf simgeleri (yeşil: güçlü olduğu birim, kırmızı: zayıf olduğu) — 1.93
+- [x] A4. Harita boyutu: son seçilen boyut hatırlansın (varsayılan oyuncunun tercihi) — 1.93
+- [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
+
+## B. Görsel yenileme (yalnız düz görünüm)
+- [x] B1. Sanat yönetmeni skill'i: stil rehberi (dönem, kamera, ışık, gölge, ölçek, millet paletleri) — hazırlandı, kaydetmek kullanıcıda
+- [x] B2. Deneme resimleri onaylandı (art/deneme_b2): köylü tamam; çim tamam (3-4 varyasyon); tarla çitsiz; kamera = B, kamera_referans.png açısı (önden-sol çapraz); kışla deneme olarak kullanılabilir ama her millete yeniden tasarlanacak (kubbe/hilal yalnız Müslüman milletlerde)
+- [ ] B3. (Seri 1a istemi verildi; çim 4 çeşit 1.94'te; tarla/fidanlık 1–5 (1. seviyeler 5 sıralı yeniden çizildi) 1.95'te test oyununda) Kalan: Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
+- [ ] B4. (Seri 1b: 14 bina 1.95'te test oyununda, takım rengine boyanıyor; ahır at nalı simgesiyle yeniden çizildi) Kalan: maden 5 yön (B5) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
+- [ ] B4b. Varsayılan ibadethane dinsiz, nötr bir tapınak (haç yok). Tapınak birimlerinin adları: Rahip → İbadetçi, Şaman → Cinci (teyit edildi)
+- [x] B5. Maden yönü (1.99): açık tarafı en yakın kendi taş ocağına bakar; 5 seviye × 8 yön (mevcut = güney, 4 yön çizildi, 3 yön aynalandı); taş ocağı yoksa güney
+- [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
+- [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
+- [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
+- [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
+- [x] A7. 1.96: güç simgeleri adın üstünde küçük satır (düğme genişliği değişmez); menü kutusu sabit boyut (168px); test geri alma düğmeleri menünün dışında; tarla/fidanlık/maden "kalan" yazısı kaldırıldı; başak ve fidanlar 1.2x uzun; binaların içindeki beyaz boşluklar temizlendi
+- [x] A8. 1.97: bilgi yazıları (tarla kalan, üretim durumu, seviye) menünün dışında, menünün üstünde 3 sn görünüp kayboluyor; menü yüksekliği içerik kadar (üretim 108px, eskiden 128/168), genişlik sabit
+- [x] A9. 1.98: fidanlık ve taş madeninde kahverengi toprak kaldırıldı, altta oyunun çimi görünüyor (tarla toprağı kaldı)
+- [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
+
+## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)
+- [ ] C1. Liste onayı (öneri):
+  Osmanlı: Şahi Topu, Şaman, Humbaracı yaylım ateşi ·
+  Arap: Abbasi mancınığı, Derviş, Ebabil kuşları ·
+  Alman: Pumhart von Steyr, Cermen kâhini, Thor'un yıldırımı ·
+  İngiliz: Warwolf mancınığı, Benedikten keşişi, Agincourt ok yağmuru ·
+  Fransız: Bureau bombardası, Jeanne d'Arc sancaktarı, ateşli gülle yağmuru ·
+  İspanyol: Granada lombardası, Fransisken keşişi, Armada bombardımanı ·
+  Yunan (Bizans): Rum ateşi sifonu, Ortodoks keşişi, Zeus'un şimşeği ·
+  Mısır (Memlük): Naft mancınığı, Amon rahibi, Ra'nın güneş ışını ·
+  Varsayılan: sevimli dev top, rahip, meteor yağmuru
+- [ ] C2. "Güç" sistemi (gökten alan saldırısı, yüksek maliyet) — oyun kuralları
+- [ ] C3. Özel birim ve güç görselleri (millet başına)
+
+## D. İleride
+- [ ] D1. Baklava görünüm için yeni çizimler
+- [ ] D2. Demirci ve Teknoloji Kışlası'nı yeniden değerlendir
+- [ ] D3. Milletlerin oynanışı da farklılaşsın (uzun iş)
+- [ ] D4. "Oyun fabrikası" skill zinciri: tarifle benzer oyunu sıfırdan kurma
