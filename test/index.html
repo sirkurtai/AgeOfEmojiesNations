@@ -2141,14 +2141,15 @@ const SVD=k=>`test/south_default/${k}.webp`;   // Varsayılan milletin düz gör
 const SOUTHV={ottoman:{mill:SV('mill'),lumber:SV('lumber'),quarry:SV('quarry'),farm:SV5('farm'),nursery:SV5('nursery'),mine:SV5('mine')},
   default:Object.assign(Object.fromEntries(['tc','mill','lumber','quarry','barracks','archery','stable','workshop','tower','temple','kazan'].map(k=>[k,SVD(k)])),{house:[0,1,2].map(i=>SVD('house_'+i))})}, SOUTHI={}, SOUTHT={};
 // Maden yönü: açık tarafı (paletler, bloklar) en yakın kendi taş ocağına dönük; taş ocağı yoksa güney (eski görsel). 8 yön: 5'i çizildi, 3'ü aynalandı
-const MDIR=new WeakMap(), MDN={0:'E',1:'SE',2:'S',3:'SW',4:'W','-4':'W','-1':'NE','-2':'N','-3':'NW'};
+const MDI={N:0,NE:1,E:2,SE:3,SW:4,W:5,NW:6}, MDIR=new WeakMap(), MDN={0:'E',1:'SE',2:'S',3:'SW',4:'W','-4':'W','-1':'NE','-2':'N','-3':'NW'};
 function mineDir(e){const now=performance.now(), c=MDIR.get(e); if(c&&now-c.t<1500) return c.d;
   let best=null,bd=1e18; for(const q of E) if(q.kind==='quarry'&&q.team===e.team&&!q.dead&&q.built!==false){const d=(q.x-e.x)**2+(q.y-e.y)**2; if(d<bd){bd=d;best=q;}}
   const d=best?MDN[Math.round(Math.atan2(best.y-e.y,best.x-e.x)/(Math.PI/4))]:'S'; MDIR.set(e,{t:now,d}); return d;}
 function southImg(e){const nat=natOf(e.team), D=SOUTHV[nat]||{}, own=!!D[e.kind], L=D[e.kind]||SOUTHV.ottoman[e.kind]; if(!L) return null;
   const li=Array.isArray(L)?Math.min(L.length-1,e.kind==='house'?(e.up||0):UPv(e.team,PLOTR[e.kind])):0, md=e.kind==='mine'?mineDir(e):'S';
-  const u=md!=='S'?SV(`mine_${li}_${md}`):Array.isArray(L)?L[li]:L;   // maden, en yakın kendi taş ocağına bakar (1.99)
+  const u=md!=='S'?SV(`mine_${li}_dirs`):Array.isArray(L)?L[li]:L;   // maden, en yakın kendi taş ocağına bakar (1.99); 7 yön tek şeritte
   let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} if(!(im.complete&&im.naturalWidth)) return null;
+  if(md!=='S'){const k=u+'|'+md; let c=SOUTHT[k]; if(!c){const i=MDI[md], w=im.naturalHeight; c=document.createElement('canvas'); c.width=c.height=w; c.getContext('2d').drawImage(im,i*w,0,w,w,0,0,w,w); SOUTHT[k]=c;} return c;}
   const ci=own&&nat==='default'&&e.team>=0&&PL[e.team]?PL[e.team].col:0;   // takım rengi: mavi alanlar oyuncu rengine boyanır (renk başına bir kez)
   if(!ci) return im; const k=u+'|'+ci; let c=SOUTHT[k];
   if(!c){c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext('2d'); x.drawImage(im,0,0); tintBlue(x,c.width,c.height,CPAL[ci]); SOUTHT[k]=c;}
