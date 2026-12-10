@@ -22,8 +22,10 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A2. Başlangıç sayacı: sesli "3-2-1-başla" kalksın; yazı yarı saydam denensin (küçültme kararı sonra) — 1.93
 - [x] A3. Üretim düğmelerinde güçlü/zayıf simgeleri (yeşil: güçlü olduğu birim, kırmızı: zayıf olduğu) — 1.93
 - [x] A4. Harita boyutu: son seçilen boyut hatırlansın (varsayılan oyuncunun tercihi) — 1.93
-- [x] A10. 2.00: farklı ülkeden bağlanma. Doğrudan bağlantı (WebRTC) 9 sn'de kurulamazsa oyun verisi ücretsiz, hesapsız MQTT sunucularından geçer (EMQX, HiveMQ, Mosquitto). Eski ücretsiz TURN sunucuları çalışmıyordu. Libya–Türkiye denemesi bekleniyor
+- [x] A10. 2.00: farklı ülkeden bağlanma. Doğrudan bağlantı (WebRTC) 9 sn'de kurulamazsa oyun verisi ücretsiz, hesapsız MQTT sunucularından geçer (EMQX, HiveMQ, Mosquitto). Eski ücretsiz TURN sunucuları çalışmıyordu. Libya–Türkiye denemesi: kodla bağlandı (10.12.2026)
 - [x] A11. 2.01: kullanıcının düğme düzeni herkes için varsayılan. Anahtarlar millete/dile bağlı değil (u:birim, b:bina, r:araştırma); uzun adlarda yazı küçülür, düğme büyümez. Kazan adı KUDRET MACUNU KAZANI. Not: bazı milletlerin birim resimleri (ör. İngiliz köylü) daha büyük çizilmiş, adın üstüne biniyor; B7 birim yenilemesinde düzelecek
+- [ ] A12. Kurucu oyundan çıkınca oyun kayboluyor: kurucunun oyunu cihazına düzenli kaydedilsin, dönünce "Oyuna dön" ile aynı odayı aynı kodla açıp kaldığı yerden sürsün; misafirler kendiliğinden bağlansın (öneri, onay bekleniyor)
+- [ ] A13. Varsayılan değirmenin çatısı yarı tahta yarı mavi; takım rengi kırmızıysa sarı-kırmızı görünüyor. Seçenek: çatıyı tamamen mavi yeniden çizdirmek (karar bekleniyor)
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
 
 ## B. Görsel yenileme (yalnız düz görünüm)
