@@ -22,6 +22,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A2. Başlangıç sayacı: sesli "3-2-1-başla" kalksın; yazı yarı saydam denensin (küçültme kararı sonra) — 1.93
 - [x] A3. Üretim düğmelerinde güçlü/zayıf simgeleri (yeşil: güçlü olduğu birim, kırmızı: zayıf olduğu) — 1.93
 - [x] A4. Harita boyutu: son seçilen boyut hatırlansın (varsayılan oyuncunun tercihi) — 1.93
+- [x] A10. 2.00: farklı ülkeden bağlanma. Doğrudan bağlantı (WebRTC) 9 sn'de kurulamazsa oyun verisi ücretsiz, hesapsız MQTT sunucularından geçer (EMQX, HiveMQ, Mosquitto). Eski ücretsiz TURN sunucuları çalışmıyordu. Libya–Türkiye denemesi bekleniyor
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
 
 ## B. Görsel yenileme (yalnız düz görünüm)
