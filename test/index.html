@@ -534,7 +534,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.99</div>
+        <div class="hint" id="verTag">Sürüm 2.00</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3661,7 +3661,7 @@ function deployTC(T,tx,ty){
 // Kurucu oyunu çalıştırır; her misafire yalnızca kendi takımının gördüğünü yollar.
 // Misafir komut gönderir. Bağlantı koparsa (arama, mesaj, uygulamadan çıkma) oyun sürer, misafir dönünce yeniden bağlanır.
 const SNAP_MS=180, ROOM_PREFIX=DEV?'aoenations-dev-':'aoenations-';   // test oyunu ayrı odalar kullanır
-const TEST_NET=new URLSearchParams(location.search).get('net')==='bc';
+const TEST_NET=new URLSearchParams(location.search).get('net')==='bc', NET_MQ=new URLSearchParams(location.search).get('net')==='mq';   // mq: yalnız sunucu aktarması (test)
 let peer=null, hostConn=null, ROOM=null, MYTOK=null, lastSnap=0, lastSnapAt=0, reconnectT=null, netDown=false;
 const GUESTS=new Map();   // tok -> {send, online, p, sentRes:Map, slot}
 const r2=v=>Math.round(v*100)/100;
@@ -3863,11 +3863,12 @@ async function hostRoom(){
       if(m.o.type==='bye') hostOnClose(m.from);};
     lobStatus(roomTxt(code)); window.ROOMCODE=code; return;
   }
+  if(NET_MQ){mqttHost(code); lobStatus(roomTxt(code)); window.ROOMCODE=code; return;}
   lobStatus('Oda hazırlanıyor...');
   try{await loadPeer();}catch(e){lobStatus('Bağlantı kütüphanesi yüklenemedi. İnternete bağlı olduğundan emin ol.'); return;}
   const open=()=>{
     peer=new Peer(ROOM_PREFIX+code,peerOpts());
-    peer.on('open',()=>{lobStatus(roomTxt(code)); window.ROOMCODE=code; if(!ROOMHID) lanAnnounce();});
+    peer.on('open',()=>{lobStatus(roomTxt(code)); window.ROOMCODE=code; if(!ROOMHID) lanAnnounce(); mqttHost(code);});
     peer.on('disconnected',()=>{setTimeout(()=>{if(peer&&peer.disconnected&&!peer.destroyed) try{peer.reconnect();}catch(e){}},1500);});
     peer.on('error',e=>{if(e.type==='unavailable-id'&&!started){peer.destroy(); hostRoom();} else if(!started) lobStatus(netErr(e));});
     peer.on('connection',conn=>{
@@ -3899,11 +3900,12 @@ async function joinRoom(code,tok){
   if(!/^\d{4}$/.test(code)){mpStatus('4 haneli oda kodunu gir'); return;}
   MODE='guest'; ROOM=code; MYTOK=tok||randTok(); saveSession();
   mpStatus('Bağlantı hazırlanıyor (1/3)...');
-  if(!TEST_NET){try{await loadPeer();}catch(e){mpStatus('Bağlantı kütüphanesi yüklenemedi. İnternet bağlantını kontrol et ya da başka bir tarayıcı (Chrome) dene.'); return;}}
+  if(!TEST_NET&&!NET_MQ&&VIA!=='mq'){try{await loadPeer();}catch(e){guestMqtt(); return;}}
   if(!TEST_NET) mpStatus('Sunucuya bağlanılıyor (2/3)...');
   guestConnect();
 }
 function guestConnect(){
+  if(NET_MQ||VIA==='mq'){guestMqtt(); return;}
   if(TEST_NET){
     const ch=window.__ch||(window.__ch=new BroadcastChannel('aoe-'+ROOM));
     const ck={}; ch.onmessage=e=>{const m=e.data; if(m.to!==MYTOK||window.__bcOff) return; const o=ckJoin(ck,m.o); if(o) guestHandle(o);};
@@ -3914,12 +3916,11 @@ function guestConnect(){
     if(!started) mpStatus(RELAY?'Oda aranıyor (3/3, aktarma sunucusuyla)...':'Oda aranıyor (3/3)...');
     const conn=peer.connect(ROOM_PREFIX+ROOM,{reliable:true,serialization:'json'});
     clearTimeout(joinT);
-    if(!started) joinT=setTimeout(()=>{          // 12 sn içinde açılmazsa: önce aktarma (TURN) ile, sonra hata
+    if(!started) joinT=setTimeout(()=>{          // 9 sn içinde açılmazsa: sunucu üzerinden aktarma (2.00)
       if(hostConn&&hostConn._c===conn) return;
       try{conn.close();}catch(e){} try{peer.destroy();}catch(e){} peer=null;
-      if(!RELAY){RELAY=true; mpStatus('Doğrudan bağlantı kurulamadı, aktarma sunucusuyla deneniyor...'); guestConnect();}
-      else {RELAY=false; mpStatus('Bağlanılamadı. Oda kodunu kontrol et; odayı kuran telefonda oyun açık ve ekranı açık olmalı. Sonra yeniden Katıl\'a bas.');}
-    },12000);
+      mpStatus('Doğrudan bağlantı kurulamadı, sunucu üzerinden bağlanılıyor...'); guestMqtt();
+    },9000);
     conn.on('open',()=>{clearTimeout(joinT); hostConn={send:o=>bigSend(x=>conn.send(x),o),close:()=>conn.close(),_c:conn}; conn.send({type:'hello',tok:MYTOK,pw:JOINPW}); if(!started) mpStatus('Bağlandı! Lobi açılıyor...');});
     {const ck={}; conn.on('data',o=>{o=ckJoin(ck,o); if(o) guestHandle(o);});}
     const gone=()=>{if(hostConn&&hostConn._c===conn) hostConn=null; if(started&&!over) scheduleReconnect();};
@@ -3929,10 +3930,10 @@ function guestConnect(){
     peer=new Peer(peerOpts());
     peer.on('open',go);
     clearTimeout(joinT);
-    if(!started) joinT=setTimeout(()=>{if(peer&&!peer.open) mpStatus('Bağlantı sunucusuna ulaşılamıyor. İnternet bağlantını kontrol et.');},10000);
+    if(!started) joinT=setTimeout(()=>{if(peer&&!peer.open){try{peer.destroy();}catch(e){} peer=null; guestMqtt();}},9000);   // eşleştirme sunucusuna ulaşılamazsa da aktarmaya geç
     peer.on('disconnected',()=>{if(started&&!over) scheduleReconnect();});
     peer.on('error',e=>{
-      if(e.type==='peer-unavailable'){clearTimeout(joinT); if(started&&!over){showBanner('Kurucu şu an ulaşılamıyor. Bekleniyor...'); scheduleReconnect();} else mpStatus(netErr(e));}
+      if(e.type==='peer-unavailable'){clearTimeout(joinT); if(started&&!over){showBanner('Kurucu şu an ulaşılamıyor. Bekleniyor...'); scheduleReconnect();} else {try{peer.destroy();}catch(e){} peer=null; guestMqtt();}}
       else if(started&&!over) scheduleReconnect(); else mpStatus(netErr(e));
     });
   } else if(peer.disconnected){try{peer.reconnect(); peer.once('open',go);}catch(e){peer.destroy(); peer=null; scheduleReconnect();}}
@@ -3984,6 +3985,76 @@ async function loadPeer(){
     await new Promise(ok=>{const sc=document.createElement('script'); sc.src=u; sc.onload=ok; sc.onerror=ok; setTimeout(ok,7000); document.head.appendChild(sc);});   // takılan kaynakta 7 sn sonra sıradakine geç
   }
   if(!window.Peer) throw new Error('PeerJS yüklenemedi');
+}
+// --- Sunucu üzerinden aktarma (2.00) ---------------------------------------------------------
+// Doğrudan bağlantı (WebRTC) kurulamazsa oyun verisi herkese açık ücretsiz MQTT sunucularından geçer (WebSocket, 443 benzeri portlar).
+// Hesap, anahtar, kurulum gerekmez. Kurucu odayı açınca bütün sunuculara abone olur; misafir hangisinden cevap gelirse onu kullanır.
+const MQB=(new URLSearchParams(location.search).get('mqb')||'wss://broker.emqx.io:8084/mqtt,wss://broker.hivemq.com:8884/mqtt,wss://test.mosquitto.org:8081/mqtt').split(',');
+const MQT=c=>'aoen1/'+ROOM_PREFIX+c;
+let MQH=null, MQG=null, VIA=null;   // VIA='mq': bu oyunda sunucu aktarması kullanılıyor (yeniden bağlanırken doğrudan buna gider)
+function mqttConn(url,onMsg,onUp){
+  const E8=new TextEncoder(), D8=new TextDecoder(), L={up:false,dead:false,subs:[],ws:null,buf:new Uint8Array(0)};
+  const vlen=n=>{const a=[]; do{let b=n%128; n=Math.floor(n/128); if(n>0) b|=128; a.push(b);}while(n>0); return a;};
+  const str=t=>{const b=E8.encode(t); return [b.length>>8,b.length&255,...b];};
+  const pkt=(h,body)=>new Uint8Array([h,...vlen(body.length),...body]);
+  const tx=u=>{try{if(L.ws&&L.ws.readyState===1) L.ws.send(u);}catch(e){}};
+  const subNow=t=>tx(pkt(0x82,[0,1,...str(t),0]));
+  L.sub=t=>{L.subs.push(t); if(L.up) subNow(t);};
+  L.pub=(t,o)=>{if(!L.up) return; const pl=E8.encode(JSON.stringify(o)); const h=str(t); const b=new Uint8Array(h.length+pl.length); b.set(h); b.set(pl,h.length); tx(new Uint8Array([0x30,...vlen(b.length),...b]));};
+  L.close=()=>{L.dead=true; clearInterval(L.ping); try{L.ws&&L.ws.close();}catch(e){}};
+  const open=()=>{
+    if(L.dead) return; let ws; try{ws=new WebSocket(url,'mqtt');}catch(e){setTimeout(open,4000); return;}
+    L.ws=ws; ws.binaryType='arraybuffer'; L.buf=new Uint8Array(0);
+    ws.onopen=()=>tx(pkt(0x10,[...str('MQTT'),4,2,0,40,...str('aoen'+Math.random().toString(36).slice(2,12))]));
+    ws.onmessage=ev=>{
+      const n=new Uint8Array(ev.data), b=new Uint8Array(L.buf.length+n.length); b.set(L.buf); b.set(n,L.buf.length); L.buf=b;
+      for(;;){
+        const B=L.buf; if(B.length<2) break; let rl=0,m=1,i=1,c; do{if(i>=B.length) return; c=B[i++]; rl+=(c&127)*m; m*=128;}while(c&128);
+        if(B.length<i+rl) break; const t=B[0]>>4, body=B.subarray(i,i+rl); L.buf=B.slice(i+rl);
+        if(t===2){if(body[1]===0){L.up=true; for(const s of L.subs) subNow(s); clearInterval(L.ping); L.ping=setInterval(()=>tx(new Uint8Array([0xC0,0])),20000); onUp&&onUp(L);}}
+        else if(t===3){const tl=(body[0]<<8)|body[1], top=D8.decode(body.subarray(2,2+tl)), q=(B[0]>>1)&3; try{onMsg(top,JSON.parse(D8.decode(body.subarray(2+tl+(q?2:0)))),L);}catch(e){}}
+      }
+    };
+    ws.onclose=()=>{L.up=false; clearInterval(L.ping); if(!L.dead) setTimeout(open,2500);};   // düşerse kendini yeniden kurar
+    ws.onerror=()=>{};
+  };
+  open(); return L;
+}
+function mqttStop(){for(const X of [MQH,MQG]) if(X){clearInterval(X.iv); for(const L of X.links) L.close();} MQH=MQG=null;}
+// Kurucu: odanın konusuna (topic) abone olur; misafir mesajlarını doğrudan bağlantıdan gelmiş gibi işler
+function mqttHost(code){
+  if(MQH&&MQH.code===code) return; if(MQH){clearInterval(MQH.iv); for(const L of MQH.links) L.close();}
+  const T=MQT(code); MQH={code,links:[],seen:new Map()};
+  for(const u of MQB){
+    const L=mqttConn(u,(top,m,L)=>{
+      if(!m||!m.f||top!==T+'/h') return; const tok=String(m.f).slice(0,40), now=performance.now(); let g=MQH.seen.get(tok);
+      const o0=m.o||{};
+      if(o0.type==='hello'){if(g&&g.L!==L&&now-g.t<10000) return; g={L,t:now,ck:{}}; MQH.seen.set(tok,g);
+        hostOnHello(tok,x=>bigSend(y=>L.pub(T+'/g/'+tok,{o:y}),x),o0.pw); return;}
+      if(!g||g.L!==L) return; g.t=now; const o=ckJoin(g.ck,o0); if(!o||o.type==='kp') return;
+      if(o.type==='bye'){MQH.seen.delete(tok); hostOnClose(tok); return;} hostOnData(tok,o);
+    });
+    L.sub(T+'/h'); MQH.links.push(L);
+  }
+  MQH.iv=setInterval(()=>{const now=performance.now(); for(const [tok,g] of MQH.seen) if(now-g.t>15000){MQH.seen.delete(tok); const G=GUESTS.get(tok); if(G&&G.online) hostOnClose(tok);}},3000);
+}
+// Misafir: bütün sunuculara bağlanıp 'merhaba' der; ilk cevap veren sunucuyla devam eder
+function guestMqtt(){
+  if(MQG){clearInterval(MQG.iv); for(const L of MQG.links) L.close();}
+  const T=MQT(ROOM), me=MYTOK, ck={}, t0=performance.now(); MQG={links:[],act:null};
+  if(!started) mpStatus('Sunucu üzerinden bağlanılıyor...');
+  const hello=L=>L.pub(T+'/h',{f:me,o:{type:'hello',tok:me,pw:JOINPW}});
+  for(const u of MQB){
+    const L=mqttConn(u,(top,m,L)=>{
+      if(!MQG||top!==T+'/g/'+me||(MQG.act&&MQG.act!==L)) return;
+      if(!MQG.act){MQG.act=L; VIA='mq'; for(const x of MQG.links) if(x!==L) x.close(); clearTimeout(joinT);
+        hostConn={send:o=>bigSend(y=>L.pub(T+'/h',{f:me,o:y}),o),close(){},_mq:L}; if(!started) mpStatus('Bağlandı! Lobi açılıyor...');}
+      const o=ckJoin(ck,m.o); if(o) guestHandle(o);
+    },L=>{if(MQG&&(!MQG.act||MQG.act===L)) hello(L);});   // her (yeniden) bağlanışta kendini tanıtır
+    L.sub(T+'/g/'+me); MQG.links.push(L);
+  }
+  MQG.iv=setInterval(()=>{const L=MQG&&MQG.act; if(L) L.pub(T+'/h',{f:me,o:{type:'kp'}});
+    else if(!started&&performance.now()-t0>15000){clearInterval(MQG.iv); mpStatus('Bağlanılamadı. Oda kodunu kontrol et; odayı kuran telefonda oyun açık ve ekranı açık olmalı. Sonra yeniden Katıl\'a bas.');}},4000);
 }
 const GH_URL='https://sirkurtai.github.io/AgeOfEmojies/';
 function netErr(e){
