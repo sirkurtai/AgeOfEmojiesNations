@@ -60,3 +60,15 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [ ] D2. Demirci ve Teknoloji Kışlası'nı yeniden değerlendir
 - [ ] D3. Milletlerin oynanışı da farklılaşsın (uzun iş)
 - [ ] D4. "Oyun fabrikası" skill zinciri: tarifle benzer oyunu sıfırdan kurma
+
+## E. Mağazalara yükleme (en son, oyun tamamlanınca)
+- [ ] E1. Yeni oyun adı: "Age of Emojies" Microsoft'un "Age of Empires" markasına çok benziyor; mağaza reddi/kaldırma riski. Ayırt edici bir ad seçilecek (kullanıcı)
+- [ ] E2. Apple Developer Program üyeliği: yıllık 99 USD; iPhone/iPad'deki Apple Developer uygulamasından; iki adımlı doğrulama, gerçek ad. Libya'dan kabul edilip edilmediği başvuruda görülecek (kullanıcı)
+- [ ] E3. Google Play Console hesabı: tek sefer 25 USD; kimlik doğrulama (kullanıcı)
+- [ ] E4. Oyunu uygulama kabuğuna koyma (Capacitor); oyun dosyaları uygulamanın içinde, internetsiz açılır (Claude)
+- [ ] E5. Android derlemesi: GitHub Actions'ta ücretsiz (Claude)
+- [ ] E6. iPhone derlemesi bulutta (Mac yok): GitHub Actions macOS (depo açık, ücretsiz) ya da Codemagic (ayda 500 dk ücretsiz, hesap gerekir). İmza için App Store Connect API anahtarı (kullanıcı iPad'den oluşturur, Claude adım adım anlatır)
+- [ ] E7. Mağaza malzemeleri: simge (1024), ekran görüntüleri, açıklama, gizlilik politikası sayfası (GitHub Pages'te, Claude), yaş sınıflandırması ve veri güvenliği formları (cevapları Claude hazırlar, kullanıcı doldurur)
+- [ ] E8. Google Play kapalı test: en az 12 test kullanıcısı 14 gün kesintisiz (yeni kişisel hesap şartı); sonra yayına çıkma başvurusu
+- [ ] E9. App Store incelemesine gönderme (TestFlight ile önce kendi cihazında dene)
+- Not: Başvurudan önce görsel yenileme ve emojilerin yerine özgün simgeler (B8) bitmiş olmalı; Apple yarım ya da sadece web sitesi açan uygulamaları kabul etmiyor. Ücretsiz ara çözüm: Safari'de "Ana Ekrana Ekle"
