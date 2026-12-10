@@ -28,7 +28,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [ ] B3. (Seri 1a istemi verildi; çim 4 çeşit 1.94'te; tarla/fidanlık 1–5 (1. seviyeler 5 sıralı yeniden çizildi) 1.95'te test oyununda) Kalan: Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
 - [ ] B4. (Seri 1b: 14 bina 1.95'te test oyununda, takım rengine boyanıyor; ahır at nalı simgesiyle yeniden çizildi) Kalan: maden 5 yön (B5) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
 - [ ] B4b. Varsayılan ibadethane dinsiz, nötr bir tapınak (haç yok). Tapınak birimlerinin adları: Rahip → İbadetçi, Şaman → Cinci (teyit edildi)
-- [ ] B5. Maden yönü: maden bağlı olduğu taş ocağına baksın (5 yön çizilir, 3 yön aynalanır)
+- [x] B5. Maden yönü (1.99): açık tarafı en yakın kendi taş ocağına bakar; 5 seviye × 8 yön (mevcut = güney, 4 yön çizildi, 3 yön aynalandı); taş ocağı yoksa güney
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
