@@ -24,7 +24,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 
 ## B. Görsel yenileme (yalnız düz görünüm)
 - [x] B1. Sanat yönetmeni skill'i: stil rehberi (dönem, kamera, ışık, gölge, ölçek, millet paletleri) — hazırlandı, kaydetmek kullanıcıda
-- [ ] B2. 5 deneme resmi (çim zemin, Varsayılan tarla, Osmanlı kışla A/B kamera, Osmanlı köylü = referans beden) → kullanıcı onayı (istem verildi, görseller bekleniyor)
+- [ ] B2. 5 deneme resmi (çim zemin, Varsayılan tarla, Osmanlı kışla A/B kamera, Osmanlı köylü = referans beden) → görseller geldi (art/deneme_b2), oyun ölçeğinde birleştirildi; kamera seçimi bekleniyor
 - [ ] B3. Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
 - [ ] B4. Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
 - [ ] B5. Maden yönü: maden bağlı olduğu taş ocağına baksın (5 yön çizilir, 3 yön aynalanır)
