@@ -525,7 +525,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 1.93</div>
+        <div class="hint" id="verTag">Sürüm 1.94</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2762,9 +2762,11 @@ function drawRally(){
 const EDGE_M=4;                 // haritanın çevresinde gösterilen, oynanamayan kenar şeridi (kare)
 const GRASSC=[]; for(let i=0;i<16;i++){const k=i/15; GRASSC.push(`rgb(${Math.round(68+8*k)},${Math.round(116+10*k)},${Math.round(54+6*k)})`);}
 const gnoise=(x,y)=>0.5+0.25*Math.sin(x*0.37+y*0.21)+0.15*Math.sin(x*0.13-y*0.29+1.7)+0.1*Math.sin((x+y)*0.71);
+const GRASSV=[0,1,2,3].map(i=>SV('grass_'+i)); function grassImg(k){const u=GRASSV[k]; let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const ghash=(x,y)=>(((x*73856093)^(y*19349663))>>>0)%1000/1000;
 function drawTile(x,y){
   const sx=SX(x), sy=SY(y), t=TER[y*MW+x];
+  if(t===0&&SOUTH){const im=grassImg(Math.floor(ghash(x>>2,y>>2)*GRASSV.length)); if(im){const s=im.width/4; g.drawImage(im,(x&3)*s,(y&3)*s,s,s,sx,sy,TILE+1,TILE+1); return;}}   // düz görünüm: 4 çim çeşidi, her biri 4x4 karo; kenarları ortak olduğu için dikişsiz
   if(t===0){g.fillStyle=GRASSC[Math.max(0,Math.min(15,Math.round(gnoise(x,y)*15)))]; g.fillRect(sx,sy,TILE+1,TILE+1);
     const h=ghash(x,y); if(h<0.35&&AQ()>=1){g.strokeStyle='rgba(40,80,30,.35)'; g.lineWidth=1.5; const ox=sx+TILE*(0.2+h*1.6), oy=sy+TILE*(0.3+ghash(y,x)*0.5); g.beginPath(); g.moveTo(ox,oy); g.lineTo(ox-2,oy-5); g.moveTo(ox,oy); g.lineTo(ox+1,oy-6); g.moveTo(ox,oy); g.lineTo(ox+3,oy-4); g.stroke();}}
   else if(t===5){g.fillStyle=(x+y)%2?'#b08a55':'#a9834f'; g.fillRect(sx,sy,TILE+1,TILE+1); g.fillStyle='rgba(90,60,30,.18)'; g.fillRect(sx+TILE*0.2,sy+TILE*0.35,4,3); g.fillRect(sx+TILE*0.65,sy+TILE*0.7,3,3);}
@@ -2825,11 +2827,12 @@ function drawWorld(){
   }
   drawFX();
   if(ISO) isoT();
-  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){
+  const fogP=new Path2D(); for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){
     const i=y*MW+x;
     if(!expl[i]){g.fillStyle='#000'; g.fillRect(SX(x),SY(y),TILE+1,TILE+1);}
-    else if(!vis[i]){g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(SX(x),SY(y),TILE+1,TILE+1);}
+    else if(!vis[i]) fogP.rect(SX(x),SY(y),TILE+1,TILE+1);   // tek yolda birleşir: üst üste binen kenarlar koyu çizgi yapmaz (1.94)
   }
+  g.fillStyle='rgba(0,0,0,.45)'; g.fill(fogP);
   if(ISO) g.restore();
   drawRally();
   drawFX(true);
