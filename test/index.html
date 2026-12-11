@@ -534,7 +534,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.04</div>
+        <div class="hint" id="verTag">Sürüm 2.05</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3212,7 +3212,7 @@ function labelSpr(l){
 // Panel düğmeleri: ad yazısı yerine simge + maliyet. Düğmeye dokununca tam adı ekranda görünür.
 const COSTRE=/\+?\d+\s?(?:🍞|🪵|🪨)/gu;
 const costsOf=l=>(l.match(COSTRE)||[]).join(' ');
-const UNATN={ottoman:{priest:'İmam'}}, uName=(k,T)=>((UNATN[natOf(T)]||{})[k])||DEF[k].name;   // millete özel birim adı
+const UNATN={ottoman:{priest:'İmam'},default:{priest:'İbadetçi',shaman:'Cinci'}}, uName=(k,T)=>((UNATN[natOf(T)]||{})[k])||DEF[k].name;   // millete özel birim adı
 const nameKind=nm=>Object.keys(DEF).find(k=>DEF[k].name===nm)||Object.keys(DEF).find(k=>Object.values(UNATN).some(m=>m[k]===nm));
 const BNAME={archery:'Ok Meydanı',temple:'İbadet',lumber:'Kereste Atölyesi',quarry:'Taş Atölyesi',mine:'Ocak'};   // menülerdeki kısa adlar
 let PLC=null;   // menü düzeni: sağdaki dikey düğme sütunu (sırayla)
