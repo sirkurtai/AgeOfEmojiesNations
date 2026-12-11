@@ -27,6 +27,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A12. 2.02: oyuna geri dönme. Kurucu ve tek oyunculu oyun 5 sn'de bir cihaza kaydedilir; sayfa kapanıp açılınca "↩️ Oyuna dön" ile kaldığı yerden sürer, oda aynı kodla açılır, misafirler kendiliğinden bağlanır. Misafir oyun içinde koparsa ilk deneme doğrudan, sonra sunucu aktarması
 - [x] A14. 2.03: "Açık Oyunlar" listesi. Kurucu lobi açıkken odasını 3 sn'de bir sunucu aktarmasından duyurur (gerçek IP gönderilmez, türetilmiş ağ kodu). Liste: 📶 Aynı ağda üstte, 🌍 Diğer açık oyunlar altta; gizli oda görünmez, parolalı oda 🔒. Oyun başlayınca listeden kalkar. Eski doğrudan arama da paralel çalışır
 - [x] A15. 2.04: Kudret Macunu Kazanı'nın yeni görseli bütün milletlerde (milletten bağımsız)
+- [ ] A16. Surlar (duvar, kapı, kule parçaları) hilal-yıldızlı kalkan taşıyor; Osmanlı dışındaki milletlere uygun değil. Varsayılan için: ChatGPT'den tek bir kalkan simgesi (mavi, zambak) çizdirilip bütün sur parçalarına kodla yerleştirilecek (istem verildi)
 - [ ] A13. Varsayılan değirmenin çatısı yarı tahta yarı mavi; takım rengi kırmızıysa sarı-kırmızı görünüyor. Seçenek: çatıyı tamamen mavi yeniden çizdirmek (karar bekleniyor)
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
 
@@ -35,7 +36,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] B2. Deneme resimleri onaylandı (art/deneme_b2): köylü tamam; çim tamam (3-4 varyasyon); tarla çitsiz; kamera = B, kamera_referans.png açısı (önden-sol çapraz); kışla deneme olarak kullanılabilir ama her millete yeniden tasarlanacak (kubbe/hilal yalnız Müslüman milletlerde)
 - [ ] B3. (Seri 1a istemi verildi; çim 4 çeşit 1.94'te; tarla/fidanlık 1–5 (1. seviyeler 5 sıralı yeniden çizildi) 1.95'te test oyununda) Kalan: Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
 - [ ] B4. (Seri 1b: 14 bina 1.95'te test oyununda, takım rengine boyanıyor; ahır at nalı simgesiyle yeniden çizildi) Kalan: maden 5 yön (B5) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
-- [ ] B4b. Varsayılan ibadethane dinsiz, nötr bir tapınak (haç yok). Tapınak birimlerinin adları: Rahip → İbadetçi, Şaman → Cinci (teyit edildi)
+- [x] B4b. Varsayılan ibadethane nötr tapınak (görsel 1.95). Birim adları 2.05'te: Rahip → İbadetçi, Şaman → Cinci
 - [x] B5. Maden yönü (1.99): açık tarafı en yakın kendi taş ocağına bakar; 5 seviye × 8 yön (mevcut = güney, 4 yön çizildi, 3 yön aynalandı); taş ocağı yoksa güney
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
