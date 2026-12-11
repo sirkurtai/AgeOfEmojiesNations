@@ -27,8 +27,8 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A12. 2.02: oyuna geri dönme. Kurucu ve tek oyunculu oyun 5 sn'de bir cihaza kaydedilir; sayfa kapanıp açılınca "↩️ Oyuna dön" ile kaldığı yerden sürer, oda aynı kodla açılır, misafirler kendiliğinden bağlanır. Misafir oyun içinde koparsa ilk deneme doğrudan, sonra sunucu aktarması
 - [x] A14. 2.03: "Açık Oyunlar" listesi. Kurucu lobi açıkken odasını 3 sn'de bir sunucu aktarmasından duyurur (gerçek IP gönderilmez, türetilmiş ağ kodu). Liste: 📶 Aynı ağda üstte, 🌍 Diğer açık oyunlar altta; gizli oda görünmez, parolalı oda 🔒. Oyun başlayınca listeden kalkar. Eski doğrudan arama da paralel çalışır
 - [x] A15. 2.04: Kudret Macunu Kazanı'nın yeni görseli bütün milletlerde (milletten bağımsız)
-- [ ] A16. Surlar (duvar, kapı, kule parçaları) hilal-yıldızlı kalkan taşıyor; Osmanlı dışındaki milletlere uygun değil. Varsayılan için: ChatGPT'den tek bir kalkan simgesi (mavi, zambak) çizdirilip bütün sur parçalarına kodla yerleştirilecek (istem verildi)
-- [ ] A13. Varsayılan değirmenin çatısı yarı tahta yarı mavi; takım rengi kırmızıysa sarı-kırmızı görünüyor. Seçenek: çatıyı tamamen mavi yeniden çizdirmek (karar bekleniyor)
+- [x] A16. Varsayılan surlarında hilal yerine zambaklı kalkan (takım renginde); tek atlas walls/default_atlas.webp (2.06). Osmanlı hilali, diğer milletler kendi bayrağını korur
+- [ ] A13. Varsayılan değirmenin çatısı yarı tahta yarı mavi; takım rengi kırmızıysa sarı-kırmızı görünüyor. Seçenek: çatıyı tamamen mavi yeniden çizdirmek. 1. deneme (12.12) kullanılmadı: ChatGPT hilalli kubbe ve Türk bayrağı eklemişti
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
 
 ## B. Görsel yenileme (yalnız düz görünüm)

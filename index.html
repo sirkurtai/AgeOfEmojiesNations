@@ -533,7 +533,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.05</div>
+        <div class="hint" id="verTag">Sürüm 2.06</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2189,6 +2189,9 @@ const WIMG={}; let wallsOK=false;
 (function(){let n=0; for(const k of WALL_PIECES){const im=new Image(); im.onload=()=>{if(++n===WALL_PIECES.length) wallsOK=true;}; im.src='walls/'+k+'.png'; WIMG[k]=im;}})();
 // Osmanlı 2. seviye (Duvar güçlendirme) sur parçaları
 let wallsO2=0; for(const k of WALL_PIECES){const im=new Image(); im.onload=()=>{wallsO2++;}; im.src='walls/ottoman2/'+k+'.png'; WIMG['o2_'+k]=im;}
+// Varsayılan millet surları: hilal yerine zambaklı kalkan (tek atlas: 25 parça 9 sütun 166x320, altta dg1/dg2 136x400)
+const DFW=new Image(); let dfwOK=false; DFW.onload=()=>{dfwOK=true;}; DFW.src='walls/default_atlas.webp';
+function dfRect(p){ if(p==='dg1') return [0,960,136,400]; if(p==='dg2') return [136,960,136,400]; const i=WALL_PIECES.indexOf(p); return [(i%9)*166,Math.floor(i/9)*320,166,320]; }
 const WB={}, WC={};
 // Çapraz komşular: [dx,dy] listesi (arada dik sur parçası varsa çapraz çizilmez; o zaman köşe parçası bağlar)
 function wallDiag(e){
@@ -2236,12 +2239,18 @@ function paintFlags(x,w,h,nat,col){
   }catch(e){}
 }
 function wallCanvas(piece,team,pw,WH=WALL_H,GW=WALL_W){
-  const nat=team>=0?natOf(team):'default', col=team>=0&&PL[team]?CPAL[PL[team].col]:CPAL[0], tag=piece.startsWith('o2_')||nat==='ottoman'?'-':nat+col;
+  const nat=team>=0?natOf(team):'default', col=team>=0&&PL[team]?CPAL[PL[team].col]:CPAL[0], tag=piece.startsWith('o2_')||nat==='ottoman'?'-':nat+col+(nat==='default'&&dfwOK?'d':'');
   const k=piece+'|'+tag+'|'+pw; let c=WC[k]; if(c) return c;
   let base=WB[piece+'|'+tag];
   if(!base){
-    const im=WIMG[piece]; base=document.createElement('canvas'); base.width=im.naturalWidth; base.height=im.naturalHeight;
-    const x=base.getContext('2d'); x.drawImage(im,0,0); if(tag!=='-') paintFlags(x,base.width,base.height,nat,col);
+    base=document.createElement('canvas');
+    if(nat==='default'&&dfwOK&&!piece.startsWith('o2_')){
+      const r=dfRect(piece); base.width=r[2]; base.height=r[3];
+      const x=base.getContext('2d'); x.drawImage(DFW,r[0],r[1],r[2],r[3],0,0,r[2],r[3]); tintBlue(x,r[2],r[3],col);
+    } else {
+      const im=WIMG[piece]; base.width=im.naturalWidth; base.height=im.naturalHeight;
+      const x=base.getContext('2d'); x.drawImage(im,0,0); if(tag!=='-') paintFlags(x,base.width,base.height,nat,col);
+    }
     WB[piece+'|'+tag]=base;
   }
   const d=Math.min(3,window.devicePixelRatio||1);
