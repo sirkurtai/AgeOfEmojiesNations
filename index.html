@@ -533,7 +533,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.03</div>
+        <div class="hint" id="verTag">Sürüm 2.04</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2143,6 +2143,7 @@ const MDI={N:0,NE:1,E:2,SE:3,SW:4,W:5,NW:6}, MDIR=new WeakMap(), MDN={0:'E',1:'S
 function mineDir(e){const now=performance.now(), c=MDIR.get(e); if(c&&now-c.t<1500) return c.d;
   let best=null,bd=1e18; for(const q of E) if(q.kind==='quarry'&&q.team===e.team&&!q.dead&&q.built!==false){const d=(q.x-e.x)**2+(q.y-e.y)**2; if(d<bd){bd=d;best=q;}}
   const d=best?MDN[Math.round(Math.atan2(best.y-e.y,best.x-e.x)/(Math.PI/4))]:'S'; MDIR.set(e,{t:now,d}); return d;}
+SOUTHV.ottoman.kazan=SVD('kazan');   // kazan milletten bağımsız: her millette aynı görsel (2.04)
 function southImg(e){const nat=natOf(e.team), D=SOUTHV[nat]||{}, own=!!D[e.kind], L=D[e.kind]||SOUTHV.ottoman[e.kind]; if(!L) return null;
   const li=Array.isArray(L)?Math.min(L.length-1,e.kind==='house'?(e.up||0):UPv(e.team,PLOTR[e.kind])):0, md=e.kind==='mine'?mineDir(e):'S';
   const u=md!=='S'?SV(`mine_${li}_dirs`):Array.isArray(L)?L[li]:L;   // maden, en yakın kendi taş ocağına bakar (1.99); 7 yön tek şeritte
