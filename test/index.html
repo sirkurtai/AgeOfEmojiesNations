@@ -534,7 +534,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.02</div>
+        <div class="hint" id="verTag">Sürüm 2.03</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -544,18 +544,17 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
     <div class="mcols">
       <div class="mcol">
         <button id="mpHost" class="big blue"><b>🏠</b>Oyun Kur</button>
-        <button id="mpLan" class="big"><b>📶</b>Lokal Ağ Üzerinden Bağlan <small>(aynı Wi-Fi)</small></button>
+        <button id="mpLan" class="big"><b>📶</b>Açık Oyunlar <small>(aynı Wi-Fi ve diğer)</small></button>
         <button id="mpCode" class="big"><b>🔢</b>Oyun Kodu ile Bağlan <small>(her yerden)</small></button>
         <button id="mpBack" class="gray">↩️ Ana menü</button>
       </div>
       <div class="mcol card" id="mpPane">
         <div id="paneHost" class="mpp" style="display:none">
-          <label class="opt mpchk"><span>🙈 Gizli oyun<small>Wi-Fi listesinde görünmez, yalnızca kodla</small></span><input type="checkbox" id="hostHidden"><span class="tg"></span></label>
+          <label class="opt mpchk"><span>🙈 Gizli oyun<small>Açık oyunlar listesinde görünmez, yalnızca kodla</small></span><input type="checkbox" id="hostHidden"><span class="tg"></span></label>
           <input id="hostPw" class="mpin" maxlength="12" placeholder="🔒 Parola (isteğe bağlı)" autocomplete="off">
           <button id="hostBtn" class="green">🏠 Oyunu kur</button>
         </div>
         <div id="paneLan" class="mpp" style="display:none">
-          <div class="lbl">📶 Aynı Wi-Fi'deki oyunlar</div>
           <div id="lanList"></div>
           <div id="lanPwRow" class="grp" style="display:none"><input id="lanPw" class="mpin" maxlength="12" placeholder="🔒 Parola" autocomplete="off"><button id="lanJoin" class="green">Katıl</button></div>
           <button id="lanRef">🔄 Yenile</button>
@@ -3872,9 +3871,10 @@ function hostOnData(tok,o){
 }
 function initMsg(p){return {type:'init',you:p,NP,ALLY,PL:PL.map(x=>({kind:x.kind,diff:x.diff,col:x.col,nat:x.nat})),PBASE,size:CFG.size,map:CFG.map,TER:Array.from(TER).join(''),REACH:Array.from(REACH).join(''),tcPend,def:defeated};}
 let ROOMPW='', ROOMHID=false, JOINPW='';
-const roomTxt=c=>`Oyun kodu: ${c}`+(ROOMPW?` · 🔒 Parola: ${ROOMPW}`:'')+(ROOMHID?' · 🙈 Gizli':' · 📶 Wi-Fi listesinde');
+const roomTxt=c=>`Oyun kodu: ${c}`+(ROOMPW?` · 🔒 Parola: ${ROOMPW}`:'')+(ROOMHID?' · 🙈 Gizli (listede görünmez)':' · 📶 Açık oyunlar listesinde');
 // --- Lokal ağ (aynı Wi-Fi): aynı genel IP'yi paylaşan cihazlar aynı 10 ilan yerini kullanır
-const LAN_N=10; let lanPeer=null, lanKeyP=null;
+const LAN_N=10; let lanPeer=null, lanKeyP=null, lanK=null, lanSub=null;
+const LOBBY_T=()=>'aoen1/'+ROOM_PREFIX+'lobby';   // açık odaların duyurulduğu kanal
 function lanKey(){if(!lanKeyP) lanKeyP=fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(j=>{let h=5381; for(const c of String(j.ip)) h=((h*33)^c.charCodeAt(0))>>>0; return h.toString(36);}).catch(e=>{lanKeyP=null; throw e;}); return lanKeyP;}
 const lanId=(k,i)=>ROOM_PREFIX+'lan-'+k+'-'+i;
 function lanInfo(){const me=LOBBY.slots.find(x=>x.type==='me')||{}; const nat=(NATS.find(n=>n[0]===me.nat)||NATS[0])[1];
@@ -3887,21 +3887,34 @@ async function lanAnnounce(){
     p.on('connection',c=>{c.on('open',()=>{if(started){try{c.close(); p.destroy();}catch(_){} lanPeer=null; return;} c.send(lanInfo()); setTimeout(()=>{try{c.close();}catch(_){}},1500);});});};
   tryI(0);
 }
-function lanStop(){if(lanPeer){try{lanPeer.destroy();}catch(_){} lanPeer=null;}}
+function lanStop(){if(lanPeer){try{lanPeer.destroy();}catch(_){} lanPeer=null;} if(MQH&&MODE==='host') for(const L of MQH.links) L.pub(LOBBY_T(),{type:'info',code:ROOM,gone:1});}   // oyun başlayınca listeden hemen kalkar
 let lanSel=null;
-async function lanScan(){
-  const box=$('lanList'); box.innerHTML='<div class="hint">🔎 Aranıyor...</div>'; $('lanPwRow').style.display='none'; lanSel=null;
-  try{await loadPeer();}catch(e){box.innerHTML='<div class="hint">Bağlantı kütüphanesi yüklenemedi. İnterneti kontrol et.</div>'; return;}
-  let k; try{k=await lanKey();}catch(e){box.innerHTML='<div class="hint">Ağ bilgisi alınamadı. İnterneti kontrol et ya da Oyun Kodu ile bağlan.</div>'; return;}
-  const found=new Map(), p=new Peer(peerOpts()); p.on('error',()=>{});
-  p.on('open',()=>{for(let i=0;i<LAN_N;i++){const c=p.connect(lanId(k,i),{reliable:true,serialization:'json'}); c.on('data',o=>{if(o&&o.type==='info'&&/^\d{4}$/.test(o.code)) found.set(o.code,o);});}});
-  setTimeout(()=>{try{p.destroy();}catch(_){}
-    if(!found.size){box.innerHTML='<div class="hint">Aynı Wi-Fi\'de açık oyun bulunamadı. Kuran telefonda oyun açık olmalı. 🔄 Yenile\'ye bas.</div>'; return;}
-    box.innerHTML=''; for(const o of found.values()){const b=document.createElement('button');
-      b.innerHTML=`${o.pw?'🔒 ':''}${esc(o.nat)} ${esc(o.name||'Oyun')} <small>Harita ${esc(o.size)} · Oyuncu ${o.n}/${o.max} · Kod ${o.code}</small>`;
-      b.onclick=()=>{lanSel=o; for(const x of box.children) x.classList.toggle('on',x===b); if(o.pw){$('lanPwRow').style.display=''; $('lanPw').value=''; $('lanPw').focus();} else {$('lanPwRow').style.display='none'; JOINPW=''; joinRoom(o.code);}};
-      box.appendChild(b);}
-  },5000);
+function lanScanStop(){if(lanSub){clearInterval(lanSub.iv); for(const L of lanSub.links) L.close(); try{lanSub.p&&lanSub.p.destroy();}catch(_){} lanSub=null;}}
+function lanScan(){
+  lanScanStop(); const box=$('lanList'); box.innerHTML='<div class="hint">🔎 Aranıyor...</div>'; $('lanPwRow').style.display='none'; lanSel=null;
+  const found=new Map(), t0=Date.now(); let myK=null, sig='';
+  const S=lanSub={links:[],iv:0,p:null};
+  const pick=(o,b)=>{lanSel=o; for(const x of box.querySelectorAll('button')) x.classList.toggle('on',x===b);
+    if(o.pw){$('lanPwRow').style.display=''; $('lanPw').value=''; $('lanPw').focus();} else {$('lanPwRow').style.display='none'; JOINPW=''; joinRoom(o.code);}};
+  const render=()=>{if(lanSub!==S) return; const L=[...found.values()].map(o=>Object.assign({},o,{same:!!(o.same||(myK&&o.k&&o.k===myK))}));
+    const ns=JSON.stringify(L.map(o=>[o.code,o.n,o.max,o.same,o.pw,o.name])); if(ns===sig&&L.length) return; sig=ns;
+    if(!L.length){box.innerHTML=Date.now()-t0<5000?'<div class="hint">🔎 Aranıyor...</div>':'<div class="hint">Açık oyun bulunamadı. Kuran telefonda lobi açık olmalı. 🔄 Yenile\'ye bas ya da Oyun Kodu ile bağlan.</div>'; return;}
+    box.innerHTML='';
+    for(const [ttl,grp] of [['📶 Aynı ağda',L.filter(o=>o.same)],['🌍 Diğer açık oyunlar',L.filter(o=>!o.same)]]){ if(!grp.length) continue;
+      const h=document.createElement('div'); h.className='lbl'; h.textContent=ttl; box.appendChild(h);
+      for(const o of grp){const b=document.createElement('button');
+        b.innerHTML=`${o.pw?'🔒 ':''}${esc(o.nat||'')} ${esc(String(o.name||'Oyun').slice(0,20))} <small>Harita ${esc(o.size||'')} · Oyuncu ${o.n|0}/${o.max|0} · Kod ${o.code}</small>`;
+        if(lanSel&&lanSel.code===o.code) b.classList.add('on'); b.onclick=()=>pick(o,b); box.appendChild(b);}}
+  };
+  lanKey().then(k=>{myK=k; sig=''; render();}).catch(()=>{});
+  for(const u of MQB){const L=mqttConn(u,(top,o)=>{if(top!==LOBBY_T()||!o||!/^\d{4}$/.test(o.code)) return;
+      if(o.gone) found.delete(o.code); else found.set(o.code,Object.assign({},found.get(o.code)||{},o,{seen:Date.now()})); render();});
+    L.sub(LOBBY_T()); S.links.push(L);}
+  (async()=>{if(TEST_NET||NET_MQ) return; try{await loadPeer(); const k=await lanKey(); if(lanSub!==S) return;   // eski yol: aynı genel adres, doğrudan bağlantı
+    const p=S.p=new Peer(peerOpts()); p.on('error',()=>{});
+    p.on('open',()=>{for(let i=0;i<LAN_N;i++){const c=p.connect(lanId(k,i),{reliable:true,serialization:'json'}); c.on('data',o=>{if(o&&o.type==='info'&&/^\d{4}$/.test(o.code)){found.set(o.code,Object.assign({},found.get(o.code)||{},o,{seen:Date.now(),same:1})); render();}});}});
+    setTimeout(()=>{try{p.destroy();}catch(_){}},6000);}catch(e){}})();
+  S.iv=setInterval(()=>{const now=Date.now(); for(const [c,o] of found) if(now-o.seen>10000) found.delete(c); render();},2000);   // kapanan oda 10 sn'de listeden kalkar
 }
 const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 async function hostRoom(){
@@ -3951,6 +3964,7 @@ function guestHandle(o){
 }
 let joinT=null;
 async function joinRoom(code,tok){
+  lanScanStop();
   if(!/^\d{4}$/.test(code)){mpStatus('4 haneli oda kodunu gir'); return;}
   MODE='guest'; ROOM=code; MYTOK=tok||randTok(); saveSession();
   mpStatus('Bağlantı hazırlanıyor (1/3)...');
@@ -4076,10 +4090,10 @@ function mqttConn(url,onMsg,onUp){
   };
   open(); return L;
 }
-function mqttStop(){for(const X of [MQH,MQG]) if(X){clearInterval(X.iv); for(const L of X.links) L.close();} MQH=MQG=null;}
+function mqttStop(){for(const X of [MQH,MQG]) if(X){clearInterval(X.iv); clearInterval(X.ann); for(const L of X.links) L.close();} MQH=MQG=null;}
 // Kurucu: odanın konusuna (topic) abone olur; misafir mesajlarını doğrudan bağlantıdan gelmiş gibi işler
 function mqttHost(code){
-  if(MQH&&MQH.code===code) return; if(MQH){clearInterval(MQH.iv); for(const L of MQH.links) L.close();}
+  if(MQH&&MQH.code===code) return; if(MQH){clearInterval(MQH.iv); clearInterval(MQH.ann); for(const L of MQH.links) L.close();}
   const T=MQT(code); MQH={code,links:[],seen:new Map()};
   for(const u of MQB){
     const L=mqttConn(u,(top,m,L)=>{
@@ -4092,6 +4106,8 @@ function mqttHost(code){
     });
     L.sub(T+'/h'); MQH.links.push(L);
   }
+  lanKey().then(k=>{lanK=k;}).catch(()=>{});
+  MQH.ann=setInterval(()=>{if(!MQH||started||ROOMHID||MODE!=='host') return; const o=Object.assign(lanInfo(),{k:lanK||'',t:Date.now()}); for(const L of MQH.links) L.pub(LOBBY_T(),o);},3000);   // açık oda duyurusu (2.03)
   MQH.iv=setInterval(()=>{const now=performance.now(); for(const [tok,g] of MQH.seen) if(now-g.t>15000){MQH.seen.delete(tok); const G=GUESTS.get(tok); if(G&&G.online) hostOnClose(tok);}},3000);
 }
 // Misafir: bütün sunuculara bağlanıp 'merhaba' der; ilk cevap veren sunucuyla devam eder
@@ -4654,7 +4670,7 @@ const savedSize=()=>{try{return fixSize(localStorage.getItem('aoen-size')||'L')}
 $('soloBtn').onclick=()=>{TEST=false; MODE='single'; ME=0; CFG.size=savedSize(); LOBBY={size:CFG.size,slots:[{type:'me',team:0,col:0,nat:'default'},{type:'ai',diff:'normal',team:1,col:1,nat:'default'}]}; lobStatus(''); showLobby();};
 $('mpBtn').onclick=()=>{$('mainMenu').style.display='none'; $('mpMenu').style.display='';};
 $('mpBack').onclick=()=>{$('mpMenu').style.display='none'; $('mainMenu').style.display='';};
-function mpPane(k){for(const [id,b] of [['paneHost','mpHost'],['paneLan','mpLan'],['paneCode','mpCode']]){$(id).style.display=id===k?'':'none'; $(b).classList.toggle('on',id===k);} $('mpHint').style.display='none'; mpStatus('');}
+function mpPane(k){if(k!=='paneLan') lanScanStop(); for(const [id,b] of [['paneHost','mpHost'],['paneLan','mpLan'],['paneCode','mpCode']]){$(id).style.display=id===k?'':'none'; $(b).classList.toggle('on',id===k);} $('mpHint').style.display='none'; mpStatus('');}
 $('mpHost').onclick=()=>mpPane('paneHost');
 $('mpLan').onclick=()=>{mpPane('paneLan'); lanScan();};
 $('mpCode').onclick=()=>{mpPane('paneCode'); $('codeIn').focus();};
