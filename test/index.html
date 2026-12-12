@@ -21,6 +21,7 @@ html,body{margin:0;height:100%;background:#111;overflow:hidden;overscroll-behavi
 html,body{width:100%;max-width:100%}
 #panel button{max-width:calc(100vw - 20px);white-space:normal}
 #panel button img.bi{width:22px;height:22px;vertical-align:-6px;margin:-4px 0}
+#panel button img.uim,#panel .spl img.uim{border-radius:6px}#panel .spl img.uim{width:28px;height:28px}
 #hud img.hi{width:20px;height:20px;vertical-align:-5px;margin-right:3px}
 #hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:center;padding:8px;z-index:4;min-height:18px;padding-top:calc(8px + env(safe-area-inset-top));background:#111;font-size:15px;font-weight:600;pointer-events:none}
 #msg{position:fixed;top:calc(var(--hud,34px) + 6px);z-index:3;left:0;right:0;text-align:center;font-size:16px;font-weight:700;text-shadow:0 0 6px #000;pointer-events:none;padding:0 120px 0 10px}
@@ -252,7 +253,7 @@ body.notxt #nav button span{display:none}
 #panel button.ic .spl{position:absolute;inset:0;display:flex;flex-direction:column;z-index:4}
 #panel button.ic .spl u{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:20px;line-height:1}
 #panel button.ic .spl u+u{border-top:2px solid rgba(255,255,255,.35)}
-#panel button.ic .spl u small{font-size:10px!important;font-weight:800}
+#panel button.ic .spl u small{font-size:10px!important;font-weight:800;position:static!important;transform:none!important;margin:2px 0 0!important}
 #panel button.ic .spl u.no{opacity:.35}
 #panel .grp.txt{display:flex;flex-direction:column;justify-content:center;gap:2px;order:2;flex:1 1 140px;min-width:0;max-width:260px;padding:0 6px;align-self:center}
 #panel .grp.txt .info{white-space:normal!important;text-align:left;order:0;font-size:12px!important;overflow:visible}
@@ -534,7 +535,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.06</div>
+        <div class="hint" id="verTag">Sürüm 2.07</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3389,7 +3390,7 @@ function reconcilePanel(items,box){
       if(el) box.insertBefore(n,el); else box.appendChild(n); el=n;
     }
     if(it.g){reconcilePanel(it.items,el); continue;}
-    const lk=it.label+(it.rimg||'')+(it.rimgs?'|4':'')+(it.r2?'|r2'+it.qn:'')+(it.pr!=null?'|'+Math.floor(it.pr*100):'')+(it.split?'|sp'+it.split.upOk:'')+(it.r2?'|cv'+(it.cv?1:0):'');
+    const lk=it.label+(it.rimg||'')+(it.uimg?'|u'+it.uimg.length:'')+(it.rimgs?'|4':'')+(it.r2?'|r2'+it.qn:'')+(it.pr!=null?'|'+Math.floor(it.pr*100):'')+(it.split?'|sp'+it.split.upOk:'')+(it.r2?'|cv'+(it.cv?1:0):'');
     if(el._lab!==lk){
       el._lab=lk; const c=it.b?compactLabel(it.label):null;
       el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla'].includes(it.label)); el.classList.toggle('mini',/^➖ /.test(it.label)); el.classList.toggle('dual',!!it.r2); el.classList.toggle('done',!!(c&&c.tick)); el.classList.toggle('split',!!it.split); el.classList.toggle('gzb',it.cls2==='gz'); el.classList.toggle('tall',!!it.tall); el.title=c?it.label:'';
@@ -3403,9 +3404,10 @@ function reconcilePanel(items,box){
         if(c.tick){const s2=document.createElement('span'); s2.className='tick'; s2.textContent='✔'; el.appendChild(s2);}
         if(c.ov){const s2=document.createElement('span'); s2.className='ov'; s2.textContent=c.ov; el.appendChild(s2);}
         if(it.rimg){const old=el.querySelector('b,img.bi'), im=new Image(); im.className='bi rimg'; im.src=it.rimg; if(old) old.replaceWith(im); else el.appendChild(im);}
+        if(it.uimg){const old=el.querySelector('b,img.bi'), im=new Image(); im.className='bi uim'; im.src=it.uimg; if(old) old.replaceWith(im); else el.appendChild(im);}
         if(it.rimgs){const old=el.querySelector('b,img.bi'); if(old) old.remove(); const g4=document.createElement('span'); g4.className='r4'; g4.innerHTML=it.rimgs.map(u=>`<img src="${u}">`).join('')+'<em>✔</em>'; el.appendChild(g4);}
         if(it.pr!=null){const pb=document.createElement('span'); pb.className='pbar'; pb.innerHTML=`<i style="width:${Math.round(it.pr*100)}%"></i><em>%${Math.floor(it.pr*100)}</em>`; el.appendChild(pb);}
-        if(it.split){const s4=document.createElement('span'); s4.className='spl'; s4.innerHTML=(it.split.up?`<u class="${it.split.upOk?'':'no'}">⬆️<small>Yükselt</small></u>`:'')+(it.split.dn?'<u>⬇️<small>Geri al</small></u>':'<u>🚫<small>İptal</small></u>'); el.appendChild(s4);}
+        if(it.split){const s4=document.createElement('span'); s4.className='spl'; s4.innerHTML=(it.split.up?`<u class="${it.split.upOk?'':'no'}">${uiIc('up')?`<img class="uim" src="${uiIc('up')}">`:'⬆️'}<small>Yükselt</small></u>`:'')+(it.split.dn?'<u>⬇️<small>Geri al</small></u>':'<u>🚫<small>İptal</small></u>'); el.appendChild(s4);}
         if(it.r2){const cb=document.createElement('span'); cb.className='cvb';   // adın üstünde: yeşil = güçlü olduğu, kırmızı = zayıf olduğu birim (simgesiz düğmelerde boş satır: adlar hizalı kalır)
           cb.innerHTML=it.cv?it.cv.s.map(k=>cvIco(k,'')).join('')+it.cv.w.map(k=>cvIco(k,'w')).join(''):''; el.insertBefore(cb,el.firstChild);}
         if(it.r2){const s3=document.createElement('span'); s3.className='r3'+(it.qn?'':' off'); s3.textContent='➖'+(it.qn||''); el.appendChild(s3);
@@ -3430,6 +3432,10 @@ panel.addEventListener('pointerdown',e=>{panelTouch=true; audioUnlock(); sfx('cl
 },true);
 ['pointerup','pointercancel','pointerleave'].forEach(t=>panel.addEventListener(t,()=>{setTimeout(()=>{panelTouch=false;},60);},true));
 let surrenderAsk=0, resPick=null, TEST=false;
+// Geliştirme düğmesi simgeleri (2.06): tek atlas, 160px hücreler; n_ tarafsız, o_ Osmanlı (lale çerçeve), lv2..lv5 bina seviyesi
+const UIC=['n_res','n_lv','n_up','lv2','lv3','lv4','lv5','o_res','o_lv','o_dev','o_up'], UIU={};
+(function(){const A=new Image(); A.onload=()=>{UIC.forEach((k,i)=>{const c=document.createElement('canvas'); c.width=c.height=160; c.getContext('2d').drawImage(A,i*160,0,160,160,0,0,160,160); try{UIU[k]=c.toDataURL();}catch(e){}}); try{if(started&&sel.length) buildPanel(true);}catch(e){}}; A.src='assets/sprites/ui/icons.webp';})();
+const uiIc=k=>(natOf(ME)==='ottoman'&&UIU['o_'+k])||UIU['n_'+k]||null;
 const RIMG={ottoman:{range_cavalry:[1,2,3,4].map(i=>`assets/sprites/ottoman/research/range_cavalry_${i}.webp`)}};   // araştırma kartı görselleri (seviyeye göre)
 function panelItems(btn,info,btnTail){
   const pushI=x=>btn(x.label,x.fn,x.ok,x); let ecoL=false;   // hazır düğme/grup nesnesi
@@ -3537,7 +3543,7 @@ function panelItems(btn,info,btnTail){
       const lv=b.up|0;
       info(`Ev kademesi ${lv}: kapasite ${HOUSE_POP[lv]}`);
       if(TEST&&lv>0) TDN.push({l:'⬇️ Kademe düşür',fn:()=>A({t:'housedown'})});
-      if(lv<2) btn(`⬆️ ${lv+1}. kademe: kapasite ${HOUSE_POP[lv]}→${HOUSE_POP[lv+1]} ${costText(HOUSE_UP[lv])}`,()=>A({t:'houseup'}),canPay(ME,HOUSE_UP[lv]));
+      if(lv<2) btn(`⬆️ ${lv+1}. kademe: kapasite ${HOUSE_POP[lv]}→${HOUSE_POP[lv+1]} ${costText(HOUSE_UP[lv])}`,()=>A({t:'houseup'}),canPay(ME,HOUSE_UP[lv]),uiIc('up')?{uimg:uiIc('up')}:undefined);
     }
     if(b.built&&hasRes(b.kind)&&(menuTab==='res'||!PROD.includes(b.kind))){
       const cur=b.rq&&b.rq[0];
@@ -3567,9 +3573,9 @@ function panelItems(btn,info,btnTail){
         {b:1,label:b.rally?'🚩 GİT ✖':'🚩 GİT',fn:()=>{if(b.rally){A({t:'rally',x:null}); b.rally=null; buildPanel(true);} else {settingRally=b; buildPanel(true);}},ok:true}]};
       ub.splice(1,0,pair); for(const x of ub) pushI(x);     // tek birimde sağına, çok birimde ilk ikisinin arasına
       {const l=lvOf(b), up=b.rq&&b.rq.find(x=>x.r==='lv'), st=[];
-       st.push(l<LV_MAX?{b:1,label:`⬆️ Seviye ${l}${up?' ⏳':''} ${costText(LV_COST(l))}`,fn:()=>A({t:'lvup'}),ok:!up&&canPay(ME,LV_COST(l)),pr:up&&b.rq[0]===up?1-up.t/up.T:undefined}:{b:1,label:'⬆️ Seviye ✔',fn:()=>{},ok:true});
+       st.push(l<LV_MAX?{b:1,label:`⬆️ Seviye ${l}${up?' ⏳':''} ${costText(LV_COST(l))}`,fn:()=>A({t:'lvup'}),ok:!up&&canPay(ME,LV_COST(l)),pr:up&&b.rq[0]===up?1-up.t/up.T:undefined,uimg:UIU['lv'+(l+1)]}:{b:1,label:'⬆️ Seviye ✔',fn:()=>{},ok:true,uimg:UIU.lv5});
        if(TEST&&l>1) TDN.push({l:'⬇️ Seviye düşür',fn:()=>A({t:'lvdown'})});
-       if(hasRes(b.kind)) st.push({b:1,label:'⚗️ Araştırmalar',fn:()=>{menuTab='res'; buildPanel(true);},ok:true});
+       if(hasRes(b.kind)) st.push({b:1,label:'⚗️ Araştırmalar',fn:()=>{menuTab='res'; buildPanel(true);},ok:true,uimg:uiIc('res')});
        pushI({g:'stk',b:2,cls:'rt',items:st});                // en sağda: üstte Seviye, altta Araştırma
        info(`Sv ${l}/${LV_MAX}`+(l>1?` (+%${(l-1)*5})`:'')+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':natOf(ME)==='ottoman'&&l<5?' · Sv.5: Şahi Topu':''):''));}
     }
