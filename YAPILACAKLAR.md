@@ -46,6 +46,17 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A8. 1.97: bilgi yazıları (tarla kalan, üretim durumu, seviye) menünün dışında, menünün üstünde 3 sn görünüp kayboluyor; menü yüksekliği içerik kadar (üretim 108px, eskiden 128/168), genişlik sabit
 - [x] A9. 1.98: fidanlık ve taş madeninde kahverengi toprak kaldırıldı, altta oyunun çimi görünüyor (tarla toprağı kaldı)
 - [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
+- [ ] B9. Geliştirme düğmesi görselleri (amblem tarzı, ahşap zemin + altın çerçeve; seviye = rozet rengi: 1 bronz, 2 gümüş, 3 altın, 4 mor, 5 elmas). Osmanlı kullanıcının çizdirdiği lale çerçeveli 4 simgeyi kullanır, diğer milletler tarafsız çerçeve
+  - [ ] B9a. Grup 1 (istem verildi 12.12): 3 genel düğme (Araştırmalar, Seviye, Yükselt) + bina seviyesi Sv2–Sv5 ortak 4 görsel = 7
+  - [ ] B9b. Grup 2: Kışla Saldırı 5 + Zırh 4, Kule Sur 1 + Menzil 4 = 14
+  - [ ] B9c. Grup 3: Ok Meydanı Ok 5 + Zırh 4 + Menzil 4 = 13
+  - [ ] B9d. Grup 4: Ahır Saldırı 5 + Zırh 4 + Menzil 4 = 13
+  - [ ] B9e. Grup 5: Tophane Barut 5 + Zırh 4 + Menzil 4 = 13
+  - [ ] B9f. Grup 6: Merkez Menzil 4 + Toplama 5 = 9
+  - [ ] B9g. Grup 7: Merkez Sepet 2 + Eğitim 4 + İnşaat 4 (kullanıcının çekiç-keski simgesi temel) = 10
+  - [ ] B9h. Grup 8: Değirmen, Kereste, Taş Atölyesi Verim 5'er = 15
+  - [ ] B9i. Ev kademesi 2 görsel
+  - [ ] B9j. Kod: araştırma kartlarında ve seviye düğmesinde emoji yerine seviyeye göre görsel (RIMG sistemi var; Osmanlı Atlı Menzil sahne kartları 4 adet zaten oyunda)
 
 ## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)
 - [ ] C1. Liste onayı (öneri):
