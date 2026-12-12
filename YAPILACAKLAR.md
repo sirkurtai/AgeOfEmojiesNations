@@ -27,7 +27,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A12. 2.02: oyuna geri dönme. Kurucu ve tek oyunculu oyun 5 sn'de bir cihaza kaydedilir; sayfa kapanıp açılınca "↩️ Oyuna dön" ile kaldığı yerden sürer, oda aynı kodla açılır, misafirler kendiliğinden bağlanır. Misafir oyun içinde koparsa ilk deneme doğrudan, sonra sunucu aktarması
 - [x] A14. 2.03: "Açık Oyunlar" listesi. Kurucu lobi açıkken odasını 3 sn'de bir sunucu aktarmasından duyurur (gerçek IP gönderilmez, türetilmiş ağ kodu). Liste: 📶 Aynı ağda üstte, 🌍 Diğer açık oyunlar altta; gizli oda görünmez, parolalı oda 🔒. Oyun başlayınca listeden kalkar. Eski doğrudan arama da paralel çalışır
 - [x] A15. 2.04: Kudret Macunu Kazanı'nın yeni görseli bütün milletlerde (milletten bağımsız)
-- [x] A17. Varsayılan atlı ve atlı okçunun saldırı animasyonu yanlış kesiliyordu (kuyruk ayrı görünüyordu); koçbaşı koşu/saldırı da (2.07)
+- [x] A17. Varsayılan atlının koşu (saldırı da bunu kullanır) ve ölüm sayfalarında komşu kareden taşan kopuk kuyruk parçaları silindi; aynı temizlik inşaatçı ölüm, okçu GB yürüyüş, koçbaşı sayfalarında (2.08, tools/sprites/clean_sheets.py)
 - [x] A16. Varsayılan surlarında hilal yerine zambaklı kalkan (takım renginde); tek atlas walls/default_atlas.webp (2.06). Osmanlı hilali, diğer milletler kendi bayrağını korur
 - [x] A13. Varsayılan değirmenin çatısı tamamen mavi (2.07; mevcut görsel üzerinde düzenletildi)
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
