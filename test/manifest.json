@@ -191,7 +191,7 @@
        "refHeight": 120
       },
       "death": {
-       "file": "default/builder/death.webp",
+       "file": "../../test/sprites/default/builder/death.webp",
        "frameWidth": 154,
        "frameHeight": 128,
        "frameCount": 8,
@@ -458,7 +458,7 @@
          "refHeight": 119
         },
         "SW": {
-         "file": "default/archer/walk_SW.webp",
+         "file": "../../test/sprites/default/archer/walk_SW.webp",
          "frameWidth": 146,
          "frameHeight": 128,
          "frameCount": 5,
@@ -647,7 +647,7 @@
        "refHeight": 120
       },
       "run": {
-       "file": "default/cavalry/run.webp",
+       "file": "../../test/sprites/default/cavalry/run.webp",
        "frameWidth": 304,
        "frameHeight": 128,
        "frameCount": 8,
@@ -833,7 +833,7 @@
        }
       },
       "attack": {
-       "file": "default/cavalry/run.webp",
+       "file": "../../test/sprites/default/cavalry/run.webp",
        "frameWidth": 304,
        "frameHeight": 128,
        "frameCount": 8,
@@ -847,7 +847,7 @@
        "refHeight": 122
       },
       "death": {
-       "file": "default/cavalry/death.webp",
+       "file": "../../test/sprites/default/cavalry/death.webp",
        "frameWidth": 192,
        "frameHeight": 128,
        "frameCount": 8,
@@ -1890,7 +1890,7 @@
      "staticHeight": null,
      "anims": {
       "idle": {
-       "file": "default/ram/idle.webp",
+       "file": "../../test/sprites/default/ram/idle.webp",
        "frameWidth": 92,
        "frameHeight": 128,
        "frameCount": 8,
@@ -1903,7 +1903,7 @@
        "refHeight": 123
       },
       "walk": {
-       "file": "default/ram/walk.webp",
+       "file": "../../test/sprites/default/ram/walk.webp",
        "frameWidth": 280,
        "frameHeight": 128,
        "frameCount": 8,
@@ -1931,7 +1931,7 @@
        }
       },
       "run": {
-       "file": "default/ram/walk.webp",
+       "file": "../../test/sprites/default/ram/walk.webp",
        "frameWidth": 280,
        "frameHeight": 128,
        "frameCount": 8,
@@ -1944,7 +1944,7 @@
        "refHeight": 113
       },
       "attack": {
-       "file": "default/ram/walk.webp",
+       "file": "../../test/sprites/default/ram/walk.webp",
        "frameWidth": 280,
        "frameHeight": 128,
        "frameCount": 8,
@@ -1958,7 +1958,7 @@
        "refHeight": 113
       },
       "death": {
-       "file": "default/ram/death.webp",
+       "file": "../../test/sprites/default/ram/death.webp",
        "frameWidth": 200,
        "frameHeight": 128,
        "frameCount": 8,
