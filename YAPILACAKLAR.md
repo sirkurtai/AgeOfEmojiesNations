@@ -27,8 +27,9 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A12. 2.02: oyuna geri dönme. Kurucu ve tek oyunculu oyun 5 sn'de bir cihaza kaydedilir; sayfa kapanıp açılınca "↩️ Oyuna dön" ile kaldığı yerden sürer, oda aynı kodla açılır, misafirler kendiliğinden bağlanır. Misafir oyun içinde koparsa ilk deneme doğrudan, sonra sunucu aktarması
 - [x] A14. 2.03: "Açık Oyunlar" listesi. Kurucu lobi açıkken odasını 3 sn'de bir sunucu aktarmasından duyurur (gerçek IP gönderilmez, türetilmiş ağ kodu). Liste: 📶 Aynı ağda üstte, 🌍 Diğer açık oyunlar altta; gizli oda görünmez, parolalı oda 🔒. Oyun başlayınca listeden kalkar. Eski doğrudan arama da paralel çalışır
 - [x] A15. 2.04: Kudret Macunu Kazanı'nın yeni görseli bütün milletlerde (milletten bağımsız)
+- [x] A17. Varsayılan atlı ve atlı okçunun saldırı animasyonu yanlış kesiliyordu (kuyruk ayrı görünüyordu); koçbaşı koşu/saldırı da (2.07)
 - [x] A16. Varsayılan surlarında hilal yerine zambaklı kalkan (takım renginde); tek atlas walls/default_atlas.webp (2.06). Osmanlı hilali, diğer milletler kendi bayrağını korur
-- [ ] A13. Varsayılan değirmenin çatısı yarı tahta yarı mavi; takım rengi kırmızıysa sarı-kırmızı görünüyor. Seçenek: çatıyı tamamen mavi yeniden çizdirmek. 1. deneme (12.12) kullanılmadı: ChatGPT hilalli kubbe ve Türk bayrağı eklemişti
+- [x] A13. Varsayılan değirmenin çatısı tamamen mavi (2.07; mevcut görsel üzerinde düzenletildi)
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
 
 ## B. Görsel yenileme (yalnız düz görünüm)
@@ -47,7 +48,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A9. 1.98: fidanlık ve taş madeninde kahverengi toprak kaldırıldı, altta oyunun çimi görünüyor (tarla toprağı kaldı)
 - [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
 - [ ] B9. Geliştirme düğmesi görselleri (amblem tarzı, ahşap zemin + altın çerçeve; seviye = rozet rengi: 1 bronz, 2 gümüş, 3 altın, 4 mor, 5 elmas). Osmanlı kullanıcının çizdirdiği lale çerçeveli 4 simgeyi kullanır, diğer milletler tarafsız çerçeve
-  - [ ] B9a. Grup 1 (istem verildi 12.12): 3 genel düğme (Araştırmalar, Seviye, Yükselt) + bina seviyesi Sv2–Sv5 ortak 4 görsel = 7
+  - [x] B9a. Grup 1 (2.07): Araştırmalar, Seviye (Sv2 bronz, Sv3 gümüş, Sv4 altın, Sv5 elmas), Yükselt (bölünmüş kart ve ev kademesi) görselli; tek atlas assets/sprites/ui/icons.webp. Osmanlı lale çerçeveli simgeleri kullanır
   - [ ] B9b. Grup 2: Kışla Saldırı 5 + Zırh 4, Kule Sur 1 + Menzil 4 = 14
   - [ ] B9c. Grup 3: Ok Meydanı Ok 5 + Zırh 4 + Menzil 4 = 13
   - [ ] B9d. Grup 4: Ahır Saldırı 5 + Zırh 4 + Menzil 4 = 13
