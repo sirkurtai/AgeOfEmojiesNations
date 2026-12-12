@@ -535,7 +535,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.10</div>
+        <div class="hint" id="verTag">Sürüm 2.11</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2981,6 +2981,14 @@ const idsOf=a=>a.map(u=>u.id);
 let ghost=null;                                // yerleştirme önizlemesi
 const anchor=(kind,wx,wy)=>{const [s,sh]=fpOf(kind,ME); return {tx:Math.round(wx-s/2),ty:Math.round(wy-sh/2)};};
 const placeOK=(kind,tx,ty)=>(kind!=='gate'||gateStraight(ME,tx,ty))&&(canPlace(kind,tx,ty)||(kind==='gate'&&!!wallAt(ME,tx,ty)));
+// Yerleştirme başlarken seçili birliğe (yoksa ekran ortasına) en yakın uygun yer önerilir: onay düğmesi hemen parlak olur, başka yere dokunarak değiştirilir (2.11)
+function autoSpot(k){ if(k==='wall'||k==='gate') return null;
+  const o=sel.find(e=>e.team===ME&&!e.dead); let ox,oy; if(o){ox=o.x; oy=o.y;} else {const c=s2w(innerWidth/2,innerHeight/2); ox=c.x; oy=c.y;}
+  for(let r=1;r<=14;r++){ let best=null,bd=1e9;
+    for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r) continue;
+      const a=anchor(k,ox+dx,oy+dy); if(!placeOK(k,a.tx,a.ty)) continue; const d=dx*dx+dy*dy; if(d<bd){bd=d; best=a;} }
+    if(best) return best; }
+  return null; }
 function click(sx,sy){
   const W_=s2w(sx,sy), wx=W_.x, wy=W_.y;
   BL=blOf(ME);
@@ -3477,11 +3485,11 @@ function panelItems(btn,info,btnTail){
   }
   if(vs.length){
     if(!menuTab){
-      {const d=DEF.house; btn(`${d.emoji} ${d.name} ${costText(d.cost)}`,()=>{placing='house'; wallStart=null; ghost=null; buildPanel(true);},canPay(ME,d.cost));}   // Ev: kategorilerle aynı sırada
+      {const d=DEF.house; btn(`${d.emoji} ${d.name} ${costText(d.cost)}`,()=>{placing='house'; wallStart=null; ghost=autoSpot('house'); buildPanel(true);},canPay(ME,d.cost));}   // Ev: kategorilerle aynı sırada
       for(const tab of Object.keys(BUILD_MENU)) btn(`${tab==='Ekonomi'?'🏠':tab==='Askeri'?'⚔️':'🏯'} ${tab} binaları`,()=>{menuTab=tab; buildPanel(true);});
     } else {
       if(menuTab==='Ekonomi'){            // ikili sütunlar: Değirmen/Tarla, Kereste/Fidanlık, Taş ocağı/Taş madeni; sonra uzun Kazan; en sağda Geri/✖
-        const bo=k=>{const d=DEF[k], reqOk=!d.req||hasBuilt(ME,d.req); return {b:1,up:1,lk:'b:'+k,label:`${d.emoji||'🧱'} ${d.name} ${costText(d.cost)}`+(reqOk?'':` (${DEF[d.req].name} gerekli)`)+(k==='kazan'&&hasKazan?' (en fazla 1)':''),fn:()=>{placing=k; wallStart=null; ghost=null; buildPanel(true);},ok:reqOk&&canPay(ME,d.cost)&&!(k==='kazan'&&hasKazan)};};
+        const bo=k=>{const d=DEF[k], reqOk=!d.req||hasBuilt(ME,d.req); return {b:1,up:1,lk:'b:'+k,label:`${d.emoji||'🧱'} ${d.name} ${costText(d.cost)}`+(reqOk?'':` (${DEF[d.req].name} gerekli)`)+(k==='kazan'&&hasKazan?' (en fazla 1)':''),fn:()=>{placing=k; wallStart=null; ghost=autoSpot(k); buildPanel(true);},ok:reqOk&&canPay(ME,d.cost)&&!(k==='kazan'&&hasKazan)};};
         const kz=bo('kazan'); kz.tall=1;
         pushI({g:'eco',b:2,items:[{g:'col',items:[bo('mill'),bo('farm')]},{g:'col',items:[bo('lumber'),bo('nursery')]},{g:'col',items:[bo('quarry'),bo('mine')]},kz,
           {g:'col3',items:[{b:1,label:'← Geri',fn:()=>{menuTab=null; buildPanel(true);},ok:true},{b:1,label:'Seçimi kaldır',fn:()=>{sel=[]; menuTab=null; buildPanel(true);},ok:true}]}]});
@@ -3489,7 +3497,7 @@ function panelItems(btn,info,btnTail){
       } else {
       for(const k of BUILD_MENU[menuTab]){
         const d=DEF[k], reqOk=!d.req||hasBuilt(ME,d.req);
-        btn(`${d.emoji||'🧱'} ${d.name} ${costText(d.cost)}${k==='wall'?'/parça':''}`+(reqOk?'':` (${DEF[d.req].name} gerekli)`)+(k==='kazan'&&hasKazan?' (en fazla 1)':''),()=>{placing=k; wallStart=null; ghost=null; buildPanel(true);},reqOk&&canPay(ME,d.cost)&&!(k==='kazan'&&hasKazan),{up:1});
+        btn(`${d.emoji||'🧱'} ${d.name} ${costText(d.cost)}${k==='wall'?'/parça':''}`+(reqOk?'':` (${DEF[d.req].name} gerekli)`)+(k==='kazan'&&hasKazan?' (en fazla 1)':''),()=>{placing=k; wallStart=null; ghost=autoSpot(k); buildPanel(true);},reqOk&&canPay(ME,d.cost)&&!(k==='kazan'&&hasKazan),{up:1});
       }
       btn('← Geri',()=>{menuTab=null; buildPanel(true);});
       PLC=menuTab==='Savunma'?['← Geri','Seçimi kaldır']:['Seçimi kaldır','← Geri'];
@@ -3507,7 +3515,7 @@ function panelItems(btn,info,btnTail){
       info(`${DEF[b.kind].name}: ${DROP[b.kind].map(k=>ICON[k]).join('')} teslim noktası. ${DEF[pk].name}: ${plots.length} (boş ${empty.length})`);
       btn(`👷 Doldur (${empty.length})`,()=>A({t:'fill'}),empty.length>0);
       btn(`${DEF[pk].emoji} Çevreye ${DEF[pk].name.toLowerCase()} kur (${costText(DEF[pk].cost)} her biri)`,()=>A({t:'autoplots'}),canPay(ME,DEF[pk].cost));
-      btn(`${DEF[pk].emoji} ${DEF[pk].name} kur ${costText(DEF[pk].cost)}`,()=>{placing=pk; ghost=null; buildPanel(true);},canPay(ME,DEF[pk].cost));
+      btn(`${DEF[pk].emoji} ${DEF[pk].name} kur ${costText(DEF[pk].cost)}`,()=>{placing=pk; ghost=autoSpot(pk); buildPanel(true);},canPay(ME,DEF[pk].cost));
     }
     else if(b.kind==='tower') info(`Kule: ${rangeOf(b)} kare menzilde düşman birimlerine ok atar`);
     else if(b.kind==='temple') info(natOf(ME)==='ottoman'?'İmam dostları iyileştirir · Şaman kara büyüyle düşmanı her büyüde biraz zayıflatır (öldürmez)':'İbadethane: rahip yetiştirir. Rahipler 4 kare uzaktan, saniyede 4 can iyileştirir.');
