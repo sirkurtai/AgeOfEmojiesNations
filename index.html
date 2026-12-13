@@ -537,7 +537,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.21</div>
+        <div class="hint" id="verTag">Sürüm 2.22</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2091,7 +2091,11 @@ function emo(ch,px){
   }
   return c;
 }
-function drawEmo(ch,x,y,px){const c=emo(ch,Math.round(px)); g.drawImage(c,x-c.sz/2,y-c.sz/2,c.sz,c.sz);}
+// 2.21: haritadaki ateş ve taşınan yük gibi emojiler varsa resimli simgeyle çizilir
+var MAP_EMO={'🔥':'i_fire','🍞':'i_f','🪵':'i_w','🪨':'i_s','🍆':'i_k','💀':'i_kill'};
+function drawEmo(ch,x,y,px){
+  const k=MAP_EMO[ch]; if(k){let im=null; try{im=uiOK&&UICV[k];}catch(e){} if(im){const s=px*1.2; g.drawImage(im,x-s/2,y-s/2,s,s); return;}}
+  const c=emo(ch,Math.round(px)); g.drawImage(c,x-c.sz/2,y-c.sz/2,c.sz,c.sz);}
 // --- Özgün görseller: her millet için atlas (6x6, 192px). Varsayılan setin mavisi oyuncu rengine boyanır ---
 const SPR_N=['villager','soldier','archer','cavalry','artillery','eagle','tc','house','house1','house2','blacksmith','techlab',
   'mill','lumber','quarry','barracks','stable','workshop','tower','wall','gate','farm','nursery','mine','tree','berry','stone','i_food','i_wood','mountain',
