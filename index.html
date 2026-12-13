@@ -537,7 +537,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.48</div>
+        <div class="hint" id="verTag">Sürüm 2.49</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2219,7 +2219,8 @@ const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp'
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
 // B7: İngiliz köylüsü
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n]={villager:Object.assign({},XANIM.ottoman.villager,{src:`assets/sprites/${n}/extra/villager.webp`})};
-for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].soldier=Object.assign({},XANIM.ottoman.soldier,{src:`assets/sprites/${n}/extra/soldier.webp`});   // millet askerleri (B7b): yeniçeri ızgarası   // millet köylüleri (B7): Osmanlı ızgarası   // 2.31: bütün durumlar (toplama, inşaat, yük, ölüm) Osmanlı ızgarasında
+for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].soldier=Object.assign({},XANIM.ottoman.soldier,{src:`assets/sprites/${n}/extra/soldier.webp`});
+for(const n of ['english']) XANIM[n].archer=Object.assign({},XANIM.ottoman.archer,{src:`assets/sprites/${n}/extra/archer.webp`});   // millet okçuları (B7c)   // millet askerleri (B7b): yeniçeri ızgarası   // millet köylüleri (B7): Osmanlı ızgarası   // 2.31: bütün durumlar (toplama, inşaat, yük, ölüm) Osmanlı ızgarasında
 for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im; if(a.dirs){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}
 const xaImg=(xa,team)=>{if(!xa.tint) return xa.img; const ci=team>=0&&PL[team]?PL[team].col:0; if(!ci) return xa.img; xa.tc=xa.tc||{}; let c=xa.tc[ci];   // takım rengi: kraliyet mavisi alanlar oyuncu rengine
   if(!c){c=xa.tc[ci]=document.createElement('canvas'); c.width=xa.img.naturalWidth; c.height=xa.img.naturalHeight; const x=c.getContext('2d'); x.drawImage(xa.img,0,0); tintBlue(x,c.width,c.height,CPAL[ci]);} return c;};
