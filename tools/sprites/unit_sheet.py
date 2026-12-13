@@ -12,11 +12,27 @@ O = Image.new('RGBA', (fw*8, fh*rows))
 def bbox(a):
     ys, xs = np.nonzero(a); return (ys.min(), ys.max()+1, xs.min(), xs.max()+1) if len(ys) else None
 for r0, f, nr in jobs:
-    r0 = int(r0); nr = int(nr); im = np.array(Image.open(f).convert('RGB')); H, W = im.shape[:2]; ch, cw = H/nr, W/8
+    r0 = int(r0); nr = int(nr); im = np.array(Image.open(f).convert('RGB')); H, W = im.shape[:2]
+    ink = im.min(2) < 238
+    def bands(prof, n, L):   # içerik bantlarını bul; n tanesi çıkmazsa eşit böl
+        on = prof > 0; segs = []; i = 0
+        while i < L:
+            if on[i]:
+                j = i
+                while j < L and on[j]: j += 1
+                segs.append([i, j]); i = j
+            else: i += 1
+        while len(segs) > n:   # en yakın iki bandı birleştir
+            k = min(range(len(segs)-1), key=lambda k: segs[k+1][0]-segs[k][1]); segs[k][1] = segs[k+1][1]; del segs[k+1]
+        if len(segs) != n: return [(int(L*k/n), int(L*(k+1)/n)) for k in range(n)]
+        cuts = [0] + [(segs[k][1]+segs[k+1][0])//2 for k in range(n-1)] + [L]
+        return [(cuts[k], cuts[k+1]) for k in range(n)]
+    RB = bands(nd.binary_opening(ink.sum(1) > 2, iterations=2), nr, H)
     for row in range(nr):
         cells = []
+        y0b, y1b = RB[row]; CB = bands(ink[y0b:y1b].sum(0) > 1, 8, W)
         for c in range(8):
-            t = im[int(row*ch):int((row+1)*ch), int(c*cw):int((c+1)*cw)]
+            t = im[y0b:y1b, CB[c][0]:CB[c][1]]
             wh = t.min(2) > 238; lab, _ = nd.label(wh); b = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1]); b.discard(0)
             m = ~np.isin(lab, list(b)); m = nd.binary_opening(m, iterations=1)
             lab2, k = nd.label(m)
