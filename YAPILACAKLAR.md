@@ -41,7 +41,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [ ] B4. (Seri 1b: 14 bina 1.95'te test oyununda, takım rengine boyanıyor; ahır at nalı simgesiyle yeniden çizildi) Kalan: maden 5 yön (B5) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
 - [x] B4b. Varsayılan ibadethane nötr tapınak (görsel 1.95). Birim adları 2.05'te: Rahip → İbadetçi, Şaman → Cinci
 - [x] B5. Maden yönü (1.99): açık tarafı en yakın kendi taş ocağına bakar; 5 seviye × 8 yön (mevcut = güney, 4 yön çizildi, 3 yön aynalandı); taş ocağı yoksa güney
-- [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
+- [x] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler) — 2.28'de hepsi tamam
   - [x] B6a. Osmanlı (2.23; Merkez büyük resimden, diğerleri ChatGPT'nin katalog resminden kesildi, evler biraz büyütüldü — istenirse büyük tek tek yeniden çizdirilir; Osmanlı'da da mavi sancaklar takım rengine boyanıyor): Merkez, Kışla, Okmeydanı, Ahır, Tophane, Kule, Cami, Ev 1–3. Değirmen/kereste/taş ocağı/tesisler zaten var. Takım rengi: kraliyet mavisi sancak/bayrak → oyun boyar (Osmanlı için de tintBlue açılacak)
   - [x] B6b. İngiliz (2.24; kesme: python3 tools/sprites/building_sheet.py <millet> <resim> adlar...). Değirmen/kereste/taş ocağı kendi çizilene kadar Varsayılan'ınki (Osmanlı'nınki hilalli)
   - [x] B6d. Fransız (2.25; 13 bina, değirmen/kereste/taş ocağı dahil)
@@ -49,7 +49,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B6c. Osmanlı ve İngiliz'e yeni kameralı değirmen, kereste atölyesi, taş ocağı (2.26)
   - [x] B6e. Alman (2.26; 13 bina). Not: Tophane duvarında küçük zambak oyması var (Fransız motifi), istenirse yeniden çizdirilir
   - [x] B6f. İspanyol ve Yunan/Bizans (2.27; 13'er bina). Not: İspanyol kışla, taş ocağı ve değirmenin çan kemerinde küçük haç var
-  - [ ] Kalan: Arap, Mısır (Memluk) (istem verildi 13.12)
+  - [x] B6g. Arap (2.28; 26'lık karma resimden, küçük kaynak: kule ve evler biraz yumuşak, istenirse büyük yeniden çizdirilir) ve Mısır/Memluk (2.28; ikinci denemede Arap'tan farklı: kesme taş, siyah-beyaz ablak, sarkıtlı kapı, katlı minare; binalar uzun)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
