@@ -49,6 +49,9 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A8. 1.97: bilgi yazıları (tarla kalan, üretim durumu, seviye) menünün dışında, menünün üstünde 3 sn görünüp kayboluyor; menü yüksekliği içerik kadar (üretim 108px, eskiden 128/168), genişlik sabit
 - [x] A9. 1.98: fidanlık ve taş madeninde kahverengi toprak kaldırıldı, altta oyunun çimi görünüyor (tarla toprağı kaldı)
 - [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
+  - İstem verildi 13.12: tek istemde 2 resim, çerçevesiz nesne simgeleri, 4x3 ızgara
+  - Resim 1: 1 yiyecek 🍞, 2 odun 🪵, 3 taş 🪨, 4 Kudret Macunu 🍆, 5 Sat 💰, 6 Geri ↩️, 7 Seçimi kaldır ✖️, 8 Saklan 🔔, 9 İşe dön 🔕, 10 Temizle 🧹, 11 İptal 🚫, 12 Kaldır 🗑️
+  - Resim 2: 13 GİT/Toplanma 🚩, 14 Propaganda 📜, 15 Depola 📥, 16 Depodan al/Çıkar 📤, 17 Grupla 🔢, 18 Onar 🔧, 19 Öldür 💀, 20 Ateş 🔥, 21 İnşa Et 🔨, 22 Ekonomi 🪙, 23 Ayarlar ⚙️, 24 Tam ekran ⛶
 - [ ] B9. Geliştirme düğmesi görselleri (2.16: bütün milletler, Osmanlı dahil, aynı ortak simgeleri kullanır; 2.17: mücevherin üstüne oyun seviye renginde rozet ve rakam çizer, ChatGPT istemleri mücevherli kalır) (amblem tarzı, ahşap zemin + altın çerçeve; seviye = rozet rengi: 1 bronz, 2 gümüş, 3 altın, 4 mor, 5 elmas). Osmanlı kullanıcının çizdirdiği lale çerçeveli 4 simgeyi kullanır, diğer milletler tarafsız çerçeve
   - [x] B9a. Grup 1 (2.07): Araştırmalar, Seviye (Sv2 bronz, Sv3 gümüş, Sv4 altın, Sv5 elmas), Yükselt (bölünmüş kart ve ev kademesi) görselli; tek atlas assets/sprites/ui/icons.webp. Osmanlı lale çerçeveli simgeleri kullanır
   - [x] B9b. Grup 2 (2.12): Kışla Saldırı 5 + Zırh 4, Kule Sur 1 + Menzil 4 = 14 (ChatGPT tek resimde ızgara olarak verdi). Resimli kartta soluk rakam ve tik yok; kart bir sonraki seviyenin simgesini gösterir, en üstte son simge. Not: ChatGPT bir mesajda en fazla 6–7 görsel üretiyor, istemler buna göre bölünecek
