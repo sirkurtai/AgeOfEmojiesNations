@@ -534,7 +534,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.11</div>
+        <div class="hint" id="verTag">Sürüm 2.12</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3407,8 +3407,8 @@ function reconcilePanel(items,box){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(it.up&&BNAME[c.n])||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; if(it.up) nm.textContent=nm.textContent.toLocaleUpperCase('tr-TR'); el.appendChild(nm);
         if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
         if(c.sub){const sm=document.createElement('small'); sm.innerHTML=String(c.sub).split(' ').map(t=>{const m=t.match(/^([＋+]?[\d/]+)(\D+)$/u); return m?`<span class="cs" data-r="${m[2]}">${t}</span>`:t;}).join(' '); el.appendChild(sm);}
-        if(c.bg!=null&&!it.uimg){const s2=document.createElement('span'); s2.className='bgn'; s2.textContent=c.bg; el.insertBefore(s2,el.firstChild);}   // soluk seviye rakamı
-        if(c.tick&&!it.uimg){const s2=document.createElement('span'); s2.className='tick'; s2.textContent='✔'; el.appendChild(s2);}
+        if(c.bg!=null&&!it.uimg&&!it.rimg){const s2=document.createElement('span'); s2.className='bgn'; s2.textContent=c.bg; el.insertBefore(s2,el.firstChild);}   // soluk seviye rakamı
+        if(c.tick&&!it.uimg&&!it.rimg){const s2=document.createElement('span'); s2.className='tick'; s2.textContent='✔'; el.appendChild(s2);}
         if(c.ov){const s2=document.createElement('span'); s2.className='ov'; s2.textContent=c.ov; el.appendChild(s2);}
         if(it.rimg){const old=el.querySelector('b,img.bi'), im=new Image(); im.className='bi rimg'; im.src=it.rimg; if(old) old.replaceWith(im); else el.appendChild(im);}
         if(it.uimg){const old=el.querySelector('b,img.bi'), im=new Image(); im.className='bi uim'; im.src=it.uimg; if(old) old.replaceWith(im); else el.appendChild(im);}
@@ -3440,8 +3440,10 @@ panel.addEventListener('pointerdown',e=>{panelTouch=true; audioUnlock(); sfx('cl
 ['pointerup','pointercancel','pointerleave'].forEach(t=>panel.addEventListener(t,()=>{setTimeout(()=>{panelTouch=false;},60);},true));
 let surrenderAsk=0, resPick=null, TEST=false;
 // Geliştirme düğmesi simgeleri (2.06): tek atlas, 160px hücreler; n_ tarafsız, o_ Osmanlı (lale çerçeve), lv2..lv5 bina seviyesi
-const UIC=['n_res','n_lv','n_up','lv2','lv3','lv4','lv5','o_res','o_lv','o_dev','o_up'], UIU={};
+const UIC=['n_res','n_lv','n_up','lv2','lv3','lv4','lv5','o_res','o_lv','o_dev','o_up','atk_soldier_1','atk_soldier_2','atk_soldier_3','atk_soldier_4','atk_soldier_5','hp_soldier_1','hp_soldier_2','hp_soldier_3','hp_soldier_4','wall_1','range_tower_1','range_tower_2','range_tower_3','range_tower_4'], UIU={};
 (function(){const A=new Image(); A.onload=()=>{UIC.forEach((k,i)=>{const c=document.createElement('canvas'); c.width=c.height=160; c.getContext('2d').drawImage(A,i*160,0,160,160,0,0,160,160); try{UIU[k]=c.toDataURL();}catch(e){}}); try{if(started&&sel.length) buildPanel(true);}catch(e){}}; A.src='assets/sprites/ui/icons.webp';})();
+// araştırma kartı görselleri: önce milletin kendi sahne kartları (RIMG), yoksa tarafsız simgeler (r_1..r_max)
+const resImgs=r=>{const RI=(RIMG[natOf(ME)]||{})[r]; if(RI) return RI; const m=RESEARCH[r].max, a=[]; for(let i=1;i<=m;i++){const u=UIU[r+'_'+i]; if(!u) return null; a.push(u);} return a;};
 const uiIc=k=>(natOf(ME)==='ottoman'&&UIU['o_'+k])||UIU['n_'+k]||null;
 const RIMG={ottoman:{range_cavalry:[1,2,3,4].map(i=>`assets/sprites/ottoman/research/range_cavalry_${i}.webp`)}};   // araştırma kartı görselleri (seviyeye göre)
 function panelItems(btn,info,btnTail){
@@ -3559,13 +3561,13 @@ function panelItems(btn,info,btnTail){
         if(R0.at!==b.kind) continue;
         const lvl=UPv(ME,r), ic=R0.ic||'⚗️';
         if(TEST&&lvl>0&&!resPend(ME,r)&&resPick===r) TDN.push({l:`⬇️ ${R0.name} geri al`,fn:()=>A({t:'resdown',r})});   // test: geri alma menünün dışında
-        if(lvl>=R0.max){const RI=(RIMG[natOf(ME)]||{})[r]; btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{if(TEST){resPick=r; buildPanel(true);}},true,Object.assign({lk:'r:'+r},RI?{rimgs:RI}:{})); continue;}
+        if(lvl>=R0.max){const RI=resImgs(r); btn(`${ic} ${R0.name} Sv✔ · en üst seviye`,()=>{if(TEST){resPick=r; buildPanel(true);}},true,Object.assign({lk:'r:'+r},RI?{rimg:RI[RI.length-1]}:{})); continue;}
         const pend=resPend(ME,r), L=lvl+pend;
         if(pend&&resPick===r){                                   // araştırılan kart ikiye bölünür: üstte Yükselt, altta İptal
           const up=L<R0.max, cu=up?R0.cost(L):null;
           pushI({b:1,lk:'r:'+r,label:`${ic} ${R0.name} Sv${lvl} · bölünmüş · ${up?costText(cu):''}`,ok:true,split:{up,upOk:up&&canPay(ME,cu||{})},
             fn:ev=>{const rc=ev.currentTarget.getBoundingClientRect(); if(up&&ev.clientY<rc.top+rc.height/2){if(canPay(ME,cu)) A({t:'research',r});} else A({t:'cancelr',r}); resPick=null; buildPanel(true);}}); continue;}
-        const cur=E.find(x=>x.team===ME&&!x.dead&&x.rq&&x.rq[0]&&x.rq[0].r===r), pr=cur?1-cur.rq[0].t/cur.rq[0].T:null, RI=(RIMG[natOf(ME)]||{})[r];
+        const cur=E.find(x=>x.team===ME&&!x.dead&&x.rq&&x.rq[0]&&x.rq[0].r===r), pr=cur?1-cur.rq[0].t/cur.rq[0].T:null, RI=resImgs(r);
         btn(`${ic} ${R0.name} Sv${lvl} · ${R0.dsc?R0.dsc(lvl):R0.desc} · ${costText(R0.cost(L))}${pend?' ⏳'+(pend>1?pend:''):''}`,()=>{if(resPend(ME,r)){resPick=r; buildPanel(true);} else {if(TEST) resPick=r; A({t:'research',r});}},pend>0||canPay(ME,R0.cost(L)),Object.assign(pr!=null?{pr}:{},RI?{rimg:RI[Math.min(lvl,RI.length-1)]}:{},{lk:'r:'+r}));
       }
     }

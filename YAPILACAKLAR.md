@@ -50,7 +50,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
 - [ ] B9. Geliştirme düğmesi görselleri (amblem tarzı, ahşap zemin + altın çerçeve; seviye = rozet rengi: 1 bronz, 2 gümüş, 3 altın, 4 mor, 5 elmas). Osmanlı kullanıcının çizdirdiği lale çerçeveli 4 simgeyi kullanır, diğer milletler tarafsız çerçeve
   - [x] B9a. Grup 1 (2.07): Araştırmalar, Seviye (Sv2 bronz, Sv3 gümüş, Sv4 altın, Sv5 elmas), Yükselt (bölünmüş kart ve ev kademesi) görselli; tek atlas assets/sprites/ui/icons.webp. Osmanlı lale çerçeveli simgeleri kullanır
-  - [ ] B9b. Grup 2 (istem verildi 12.12): Kışla Saldırı 5 + Zırh 4, Kule Sur 1 + Menzil 4 = 14. Kart resimli olunca soluk rakam ve tik kalkacak
+  - [x] B9b. Grup 2 (2.12): Kışla Saldırı 5 + Zırh 4, Kule Sur 1 + Menzil 4 = 14 (ChatGPT tek resimde ızgara olarak verdi). Resimli kartta soluk rakam ve tik yok; kart bir sonraki seviyenin simgesini gösterir, en üstte son simge. Not: ChatGPT bir mesajda en fazla 6–7 görsel üretiyor, istemler buna göre bölünecek
   - [ ] B9c. Grup 3: Ok Meydanı Ok 5 + Zırh 4 + Menzil 4 = 13
   - [ ] B9d. Grup 4: Ahır Saldırı 5 + Zırh 4 + Menzil 4 = 13
   - [ ] B9e. Grup 5: Tophane Barut 5 + Zırh 4 + Menzil 4 = 13
