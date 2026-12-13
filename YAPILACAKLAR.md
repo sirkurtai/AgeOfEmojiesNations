@@ -44,7 +44,9 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
   - [x] B6a. Osmanlı (2.23; Merkez büyük resimden, diğerleri ChatGPT'nin katalog resminden kesildi, evler biraz büyütüldü — istenirse büyük tek tek yeniden çizdirilir; Osmanlı'da da mavi sancaklar takım rengine boyanıyor): Merkez, Kışla, Okmeydanı, Ahır, Tophane, Kule, Cami, Ev 1–3. Değirmen/kereste/taş ocağı/tesisler zaten var. Takım rengi: kraliyet mavisi sancak/bayrak → oyun boyar (Osmanlı için de tintBlue açılacak)
   - [x] B6b. İngiliz (2.24; kesme: python3 tools/sprites/building_sheet.py <millet> <resim> adlar...). Değirmen/kereste/taş ocağı kendi çizilene kadar Varsayılan'ınki (Osmanlı'nınki hilalli)
-  - [ ] B6c. Her millete değirmen, kereste atölyesi, taş ocağı (yeni kamera). Osmanlı'nınkiler de eski üstten tarzda, yeniden çizilecek
+  - [x] B6d. Fransız (2.25; 13 bina, değirmen/kereste/taş ocağı dahil)
+  - Yöntem (2.25): kaynaklar assets/south_src/<millet>/<ad>.webp; python3 tools/sprites/pack_south.py hepsini assets/sprites/<millet>/south/pack.webp yapar ve index.html SOUTHPACK'e konumları yazar (artifact 512 dosya sınırı). Kendi binası olmayan millet: tarla/fidanlık/maden Osmanlı'nınki, değirmen/kereste/taş ocağı Varsayılan'ınki, diğerleri eski atlas
+  - [ ] B6c. Osmanlı ve İngiliz'e değirmen, kereste atölyesi, taş ocağı (yeni kamera). Osmanlı'nınkiler de eski üstten tarzda, yeniden çizilecek
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
