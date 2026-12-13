@@ -537,7 +537,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.28</div>
+        <div class="hint" id="verTag">Sürüm 2.39</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2215,6 +2215,8 @@ const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp'
   villager:{src:'assets/sprites/ottoman/extra/villager.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},gw:{r:10,fps:10},gs:{r:15,fps:10},gf:{r:20,fps:10},build:{r:25,fps:10},cw:{r:30,fps:10},cs:{r:35,fps:10},cf:{r:40,fps:10}},death:{r:45,n:8},anims:{}},
   sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}},
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
+// B7: İngiliz köylüsü
+for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n]={villager:Object.assign({},XANIM.ottoman.villager,{src:`assets/sprites/${n}/extra/villager.webp`})};   // millet köylüleri (B7): Osmanlı ızgarası   // 2.31: bütün durumlar (toplama, inşaat, yük, ölüm) Osmanlı ızgarasında
 for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im; if(a.dirs){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}
 const xanim=(team,k)=>{const n=team>=0?natOf(team):'default', a=XANIM[n]&&XANIM[n][k]; return a&&a.img.complete&&a.img.naturalWidth?a:null;};
 function scrDir(e,walk){            // ekran yönü (0 Doğu, 1 Güneydoğu … 6 Kuzey, 7 Kuzeydoğu): hedefe ya da yürüme yönüne göre
@@ -2422,7 +2424,15 @@ fetch('assets/sprites/manifest.json').then(r=>r.json()).then(m=>{
   }
 }).catch(()=>{});
 // Bir sayfanın oyuncu rengine boyanmış ve ekran boyuna küçültülmüş kopyası (sayfa+renk+boy başına bir kez)
-function sheetImg(f){let im=SHEETS[f]; if(!im){im=new Image(); im.onload=()=>{im.ok=true;}; im.src='assets/sprites/'+f; SHEETS[f]=im;} return im;}   // her dosya bir kez, ilk gerektiğinde yüklenir
+const PACKI={};   // 2.39: birim sayfaları millet paketlerinde (manifest.packs: dosya -> [paket,x,y,w,h]); sayfa paketten kesilir
+function sheetImg(f){let im=SHEETS[f]; if(im) return im;
+  const P=MAN&&MAN.packs&&MAN.packs[f];
+  if(P){const c=document.createElement('canvas'); c.ok=false; SHEETS[f]=c; let pk=PACKI[P[0]];
+    if(!pk){pk=PACKI[P[0]]=new Image(); pk.src=(MAN.packBase||'assets/sprites/')+P[0];}
+    const cut=()=>{c.width=P[3]; c.height=P[4]; c.naturalWidth=P[3]; c.naturalHeight=P[4]; c.getContext('2d').drawImage(pk,P[1],P[2],P[3],P[4],0,0,P[3],P[4]); c.ok=true;};
+    if(pk.complete&&pk.naturalWidth) cut(); else pk.addEventListener('load',cut);
+    return c;}
+  im=new Image(); im.onload=()=>{im.ok=true;}; im.src='assets/sprites/'+f; SHEETS[f]=im; return im;}   // her dosya bir kez, ilk gerektiğinde yüklenir   // her dosya bir kez, ilk gerektiğinde yüklenir
 function sheetCanvas(a,civ,team,h){
   const im=sheetImg(a.file); if(!im.ok) return null;
   const ci=team>=0&&PL[team]?PL[team].col:0, H=Math.max(8,Math.round(h)), k=a.file+'|'+ci+'|'+H;
@@ -2772,7 +2782,7 @@ function drawEnt0(e){
   g.fillStyle=col; g.globalAlpha=0.85; g.beginPath(); g.arc(sx,sy,r,0,Math.PI*2); g.fill(); g.globalAlpha=1;
   drawEmo(DEF[e.kind].emoji,sx,sy,r*1.8);
   }
-  if(e.carry>0&&!(xanim(e.team,e.kind)||{}).sets) drawEmo(ICON[e.ct],sx+r*0.8,sy-r*0.8,13);   // yük çizimde görünüyorsa simge gerekmez
+  if(e.carry>0&&!((xanim(e.team,e.kind)||{}).sets||{})['c'+e.ct]) drawEmo(ICON[e.ct],sx+r*0.8,sy-r*0.8,13);   // yük çizimde görünüyorsa simge gerekmez
   if(atlasOK&&e.kind==='horsearcher'&&!ximg(e.team,e.kind)) drawEmo('🏹',sx+r*0.95,sy-r*0.2,14);
   if(atlasOK&&e.kind==='shaman'&&!ximg(e.team,e.kind)){g.globalAlpha=0.35; g.fillStyle='#8e44ad'; g.beginPath(); g.arc(sx,sy-r*0.6,r*1.1,0,7); g.fill(); g.globalAlpha=1; drawEmo('🧿',sx+r*0.9,sy-r*0.9,13);}
   if(e.wkn>0){const a=0.25+0.08*e.wkn; g.strokeStyle=`rgba(155,60,220,${a+0.3})`; g.lineWidth=2; g.beginPath(); g.ellipse(sx,sy+r*0.7,r*1.15,r*0.5,0,0,7); g.stroke(); drawEmo('🌀',sx-r*0.95,sy-r*1.0,11); g.fillStyle='#e0b0ff'; g.font='bold 10px sans-serif'; g.textAlign='center'; g.fillText('-'+(e.wkn*10)+'%',sx,sy-r-12);}
@@ -2852,8 +2862,13 @@ const GRASSC=[]; for(let i=0;i<16;i++){const k=i/15; GRASSC.push(`rgb(${Math.rou
 const gnoise=(x,y)=>0.5+0.25*Math.sin(x*0.37+y*0.21)+0.15*Math.sin(x*0.13-y*0.29+1.7)+0.1*Math.sin((x+y)*0.71);
 const GRASSV=[0,1,2,3].map(i=>SV('grass_'+i)); function grassImg(k){const u=GRASSV[k]; let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const ghash=(x,y)=>(((x*73856093)^(y*19349663))>>>0)%1000/1000;
+// 2.29 düz görünüm zemin dokuları (B3): her doku 4x4 karo, 2 çeşit; tepe, dağ zemini, su, yol
+const TEXV={1:['hill_0','hill_1'],2:['rock_0','rock_1'],3:['water_0','water_1'],4:['water_0','water_1'],5:['road_0','road_1']};
+function texDraw(t,x,y,sx,sy){const L=TEXV[t]; if(!L) return false; const u=SV(L[Math.floor(ghash((x>>2)+31*t,y>>2)*L.length)]); let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;}
+  if(!(im.complete&&im.naturalWidth)) return false; const s=im.width/4; g.drawImage(im,(x&3)*s,(y&3)*s,s,s,sx,sy,TILE+1,TILE+1); return true;}
 function drawTile(x,y){
   const sx=SX(x), sy=SY(y), t=TER[y*MW+x];
+  if(SOUTH&&(t===1||t===2||t===5)&&texDraw(t,x,y,sx,sy)) return;
   if(t===0&&SOUTH){const im=grassImg(Math.floor(ghash(x>>2,y>>2)*GRASSV.length)); if(im){const s=im.width/4; g.drawImage(im,(x&3)*s,(y&3)*s,s,s,sx,sy,TILE+1,TILE+1); return;}}   // düz görünüm: 4 çim çeşidi, her biri 4x4 karo; kenarları ortak olduğu için dikişsiz
   if(t===0){g.fillStyle=GRASSC[Math.max(0,Math.min(15,Math.round(gnoise(x,y)*15)))]; g.fillRect(sx,sy,TILE+1,TILE+1);
     const h=ghash(x,y); if(h<0.35&&AQ()>=1){g.strokeStyle='rgba(40,80,30,.35)'; g.lineWidth=1.5; const ox=sx+TILE*(0.2+h*1.6), oy=sy+TILE*(0.3+ghash(y,x)*0.5); g.beginPath(); g.moveTo(ox,oy); g.lineTo(ox-2,oy-5); g.moveTo(ox,oy); g.lineTo(ox+1,oy-6); g.moveTo(ox,oy); g.lineTo(ox+3,oy-4); g.stroke();}}
@@ -2863,8 +2878,8 @@ function drawTile(x,y){
     g.fillStyle='rgba(255,255,255,.08)'; g.beginPath(); g.ellipse(sx+TILE/2,sy+TILE*0.6,TILE*0.42,TILE*0.22,0,Math.PI,0); g.fill();
   } else if(t===3||t===4){
     const T=animClock/1000;
-    g.fillStyle=(x+y)%2?'#2f7fc4':'#2c79bb'; g.fillRect(sx,sy,TILE+1,TILE+1);
-    if(AQ()>=1){g.strokeStyle='rgba(255,255,255,.28)'; g.lineWidth=2; for(let k=0;k<2;k++){const yy=sy+TILE*(0.3+0.4*k)+Math.sin(T*1.6+x*0.9+k)*3; g.beginPath(); g.moveTo(sx+4,yy); g.quadraticCurveTo(sx+TILE/2,yy-4,sx+TILE-4,yy); g.stroke();}}
+    const wt=SOUTH&&texDraw(t,x,y,sx,sy); if(!wt){g.fillStyle=(x+y)%2?'#2f7fc4':'#2c79bb'; g.fillRect(sx,sy,TILE+1,TILE+1);}
+    if(AQ()>=1&&!wt){g.strokeStyle='rgba(255,255,255,.28)'; g.lineWidth=2; for(let k=0;k<2;k++){const yy=sy+TILE*(0.3+0.4*k)+Math.sin(T*1.6+x*0.9+k)*3; g.beginPath(); g.moveTo(sx+4,yy); g.quadraticCurveTo(sx+TILE/2,yy-4,sx+TILE-4,yy); g.stroke();}}
     // kıyı: komşu kara ise açık kenar
     const L=(dx,dy)=>{const nx=x+dx, ny=y+dy; return nx>=0&&ny>=0&&nx<MW&&ny<MH&&(TER[ny*MW+nx]<2||TER[ny*MW+nx]===5);};
     g.fillStyle='rgba(210,190,130,.55)'; if(L(0,-1)) g.fillRect(sx,sy,TILE,4); if(L(0,1)) g.fillRect(sx,sy+TILE-4,TILE,4); if(L(-1,0)) g.fillRect(sx,sy,4,TILE); if(L(1,0)) g.fillRect(sx+TILE-4,sy,4,TILE);

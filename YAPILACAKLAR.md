@@ -1,6 +1,6 @@
 # Age of Emojies Nations — Yapılacaklar
 
-> Ana oyun: 2.28 (13.12.2026 aktarıldı, yedek: yedek-v2.22)
+> Ana oyun: 2.39 (13.12.2026 aktarıldı, yedek: yedek-v2.28)
 
 Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
 "Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
@@ -38,6 +38,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] B1. Sanat yönetmeni skill'i: stil rehberi (dönem, kamera, ışık, gölge, ölçek, millet paletleri) — hazırlandı, kaydetmek kullanıcıda
 - [x] B2. Deneme resimleri onaylandı (art/deneme_b2): köylü tamam; çim tamam (3-4 varyasyon); tarla çitsiz; kamera = B, kamera_referans.png açısı (önden-sol çapraz); kışla deneme olarak kullanılabilir ama her millete yeniden tasarlanacak (kubbe/hilal yalnız Müslüman milletlerde)
 - [ ] B3. (Seri 1a istemi verildi; çim 4 çeşit 1.94'te; tarla/fidanlık 1–5 (1. seviyeler 5 sıralı yeniden çizildi) 1.95'te test oyununda) Kalan: Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
+  - [x] 2.29: tepe, dağ zemini, su, yol dokuları düz görünümde (tools/sprites/ground_tex.py: 2x2 ızgarayı keser, dikişsiz yapar). Kalan: kum, temas gölgesi
   - B3 istemi verildi 13.12: 2 resim, her biri 2x2 dikişsiz doku (tepe çimi x2, kayalık zemin x2, toprak yol x2, su x2). Arazi türleri: 1 tepe, 2 dağ zemini, 3 su, 4 köprü (kodla), 5 yol. Temas gölgesi kodla
 - [ ] B4. (Seri 1b: 14 bina 1.95'te test oyununda, takım rengine boyanıyor; ahır at nalı simgesiyle yeniden çizildi) Kalan: maden 5 yön (B5) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
 - [x] B4b. Varsayılan ibadethane nötr tapınak (görsel 1.95). Birim adları 2.05'te: Rahip → İbadetçi, Şaman → Cinci
@@ -52,6 +53,14 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B6f. İspanyol ve Yunan/Bizans (2.27; 13'er bina). Not: İspanyol kışla, taş ocağı ve değirmenin çan kemerinde küçük haç var
   - [x] B6g. Arap (2.28; 26'lık karma resimden, küçük kaynak: kule ve evler biraz yumuşak, istenirse büyük yeniden çizdirilir) ve Mısır/Memluk (2.28; ikinci denemede Arap'tan farklı: kesme taş, siyah-beyaz ablak, sarkıtlı kapı, katlı minare; binalar uzun)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
+  - [x] B7a sonucu (2.30): ChatGPT 4 sayfa verdi (2 farklı şapka); kasketli takım kullanıldı. Araç: python3 tools/sprites/unit_sheet.py <çıktı> <ref> 100 120 0:<durma> 5:<yürüme> — kareleri Osmanlı karelerinin boyuna ve ayak noktasına hizalar. Kaynaklar assets/unit_src/. Kalan durumlar (toplama, yük taşıma, inşaat, ölüm) şimdilik durma/eski görsel
+  - [x] B7a. İngiliz köylüsü TAMAM (2.31): 10 sayfa (durma, yürüme, 3 toplama, inşaat, 3 yük, ölüm). Yöntem: Osmanlı sayfalarını tek numaralı resimde gönder, 'aynı sohbet, aynı kıyafet' iste; unit_sheet.py ile hizala (ölüm: 45:<resim>:1). Sıradaki: diğer 6 milletin köylüsü, sonra asker/okçu/atlı. Eski not: İngiliz köylüsü durma + yürüme. Referans: Osmanlı köylüsü sayfası assets/sprites/ottoman/extra/villager.webp (100x120 kare, 8 sütun; her durum 5 satır K, KD, D, GD, G; batı aynalanır). ChatGPT aynı ızgarayı yalnız kıyafeti değiştirerek yeniden çizer
+  - [x] Fransız köylüsü (2.33, yürüme dahil; yürürken kazma yok). Araç: python3 tools/sprites/villager_build.py <millet> [idle]
+  - [x] Alman köylüsü (2.34)
+  - [x] İspanyol köylüsü (2.35)
+  - [x] Yunan köylüsü (2.36)
+  - [x] Arap köylüsü (2.37; odun sayfasında kütük var)
+  - [x] Mısır köylüsü (2.38) (her millete ayrı sohbet, tam istem)
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
 - [x] A7. 1.96: güç simgeleri adın üstünde küçük satır (düğme genişliği değişmez); menü kutusu sabit boyut (168px); test geri alma düğmeleri menünün dışında; tarla/fidanlık/maden "kalan" yazısı kaldırıldı; başak ve fidanlar 1.2x uzun; binaların içindeki beyaz boşluklar temizlendi

@@ -9748,5 +9748,2352 @@
    ],
    "sizeF": 0.483
   }
+ },
+ "packs": {
+  "arab/units/archer/attack.webp": [
+   "arab/unitpack.webp",
+   0,
+   0,
+   1056,
+   128
+  ],
+  "arab/units/archer/death.webp": [
+   "arab/unitpack.webp",
+   0,
+   130,
+   1080,
+   128
+  ],
+  "arab/units/archer/idle.webp": [
+   "arab/unitpack.webp",
+   0,
+   260,
+   1024,
+   128
+  ],
+  "arab/units/archer/walk.webp": [
+   "arab/unitpack.webp",
+   1026,
+   260,
+   944,
+   128
+  ],
+  "arab/units/archer/walk_N.webp": [
+   "arab/unitpack.webp",
+   0,
+   390,
+   555,
+   128
+  ],
+  "arab/units/archer/walk_NE.webp": [
+   "arab/unitpack.webp",
+   557,
+   390,
+   525,
+   128
+  ],
+  "arab/units/archer/walk_S.webp": [
+   "arab/unitpack.webp",
+   1084,
+   390,
+   560,
+   128
+  ],
+  "arab/units/archer/walk_SE.webp": [
+   "arab/unitpack.webp",
+   0,
+   520,
+   545,
+   128
+  ],
+  "arab/units/cavalry/death.webp": [
+   "arab/unitpack.webp",
+   547,
+   520,
+   1000,
+   128
+  ],
+  "arab/units/cavalry/idle.webp": [
+   "arab/unitpack.webp",
+   0,
+   650,
+   856,
+   128
+  ],
+  "arab/units/cavalry/run.webp": [
+   "arab/unitpack.webp",
+   858,
+   650,
+   1088,
+   128
+  ],
+  "arab/units/cavalry/walk.webp": [
+   "arab/unitpack.webp",
+   0,
+   780,
+   992,
+   128
+  ],
+  "arab/units/cavalry/walk_N.webp": [
+   "arab/unitpack.webp",
+   994,
+   780,
+   425,
+   128
+  ],
+  "arab/units/cavalry/walk_NE.webp": [
+   "arab/unitpack.webp",
+   1421,
+   780,
+   560,
+   128
+  ],
+  "arab/units/cavalry/walk_S.webp": [
+   "arab/unitpack.webp",
+   0,
+   910,
+   415,
+   128
+  ],
+  "arab/units/cavalry/walk_SE.webp": [
+   "arab/unitpack.webp",
+   417,
+   910,
+   620,
+   128
+  ],
+  "arab/units/soldier/attack.webp": [
+   "arab/unitpack.webp",
+   1039,
+   910,
+   984,
+   128
+  ],
+  "arab/units/soldier/death.webp": [
+   "arab/unitpack.webp",
+   0,
+   1040,
+   992,
+   128
+  ],
+  "arab/units/soldier/idle.webp": [
+   "arab/unitpack.webp",
+   994,
+   1040,
+   840,
+   128
+  ],
+  "arab/units/soldier/walk.webp": [
+   "arab/unitpack.webp",
+   0,
+   1170,
+   856,
+   128
+  ],
+  "arab/units/soldier/walk_N.webp": [
+   "arab/unitpack.webp",
+   858,
+   1170,
+   555,
+   128
+  ],
+  "arab/units/soldier/walk_NE.webp": [
+   "arab/unitpack.webp",
+   1415,
+   1170,
+   550,
+   128
+  ],
+  "arab/units/soldier/walk_S.webp": [
+   "arab/unitpack.webp",
+   0,
+   1300,
+   550,
+   128
+  ],
+  "arab/units/soldier/walk_SE.webp": [
+   "arab/unitpack.webp",
+   552,
+   1300,
+   570,
+   128
+  ],
+  "arab/units/villager/death.webp": [
+   "arab/unitpack.webp",
+   0,
+   1430,
+   936,
+   128
+  ],
+  "arab/units/villager/idle.webp": [
+   "arab/unitpack.webp",
+   938,
+   1430,
+   864,
+   128
+  ],
+  "arab/units/villager/walk.webp": [
+   "arab/unitpack.webp",
+   0,
+   1560,
+   848,
+   128
+  ],
+  "arab/units/villager/walk_N.webp": [
+   "arab/unitpack.webp",
+   850,
+   1560,
+   525,
+   128
+  ],
+  "arab/units/villager/walk_NE.webp": [
+   "arab/unitpack.webp",
+   1377,
+   1560,
+   595,
+   128
+  ],
+  "arab/units/villager/walk_S.webp": [
+   "arab/unitpack.webp",
+   0,
+   1690,
+   540,
+   128
+  ],
+  "arab/units/villager/walk_SE.webp": [
+   "arab/unitpack.webp",
+   542,
+   1690,
+   505,
+   128
+  ],
+  "arab/units/villager/work.webp": [
+   "arab/unitpack.webp",
+   1049,
+   1690,
+   992,
+   128
+  ],
+  "default/archer/attack.webp": [
+   "default/archer/unitpack.webp",
+   0,
+   0,
+   1136,
+   128
+  ],
+  "default/archer/death.webp": [
+   "default/archer/unitpack.webp",
+   0,
+   130,
+   1264,
+   128
+  ],
+  "default/archer/idle.webp": [
+   "default/archer/unitpack.webp",
+   0,
+   260,
+   1088,
+   128
+  ],
+  "default/archer/walk.webp": [
+   "default/archer/unitpack.webp",
+   0,
+   390,
+   1040,
+   128
+  ],
+  "default/archer/walk_N.webp": [
+   "default/archer/unitpack.webp",
+   1042,
+   390,
+   430,
+   128
+  ],
+  "default/archer/walk_NE.webp": [
+   "default/archer/unitpack.webp",
+   1474,
+   390,
+   540,
+   128
+  ],
+  "default/archer/walk_NW.webp": [
+   "default/archer/unitpack.webp",
+   0,
+   520,
+   550,
+   128
+  ],
+  "default/archer/walk_S.webp": [
+   "default/archer/unitpack.webp",
+   552,
+   520,
+   520,
+   128
+  ],
+  "default/archer/walk_SE.webp": [
+   "default/archer/unitpack.webp",
+   1074,
+   520,
+   570,
+   128
+  ],
+  "default/archer/walk_SW.webp": [
+   "default/archer/unitpack.webp",
+   0,
+   650,
+   730,
+   128
+  ],
+  "default/builder/death.webp": [
+   "default/builder/unitpack.webp",
+   0,
+   0,
+   1232,
+   128
+  ],
+  "default/builder/idle.webp": [
+   "default/builder/unitpack.webp",
+   0,
+   130,
+   1120,
+   128
+  ],
+  "default/builder/walk.webp": [
+   "default/builder/unitpack.webp",
+   0,
+   260,
+   1088,
+   128
+  ],
+  "default/builder/walk_N.webp": [
+   "default/builder/unitpack.webp",
+   1090,
+   260,
+   420,
+   128
+  ],
+  "default/builder/walk_NE.webp": [
+   "default/builder/unitpack.webp",
+   1512,
+   260,
+   530,
+   128
+  ],
+  "default/builder/walk_NW.webp": [
+   "default/builder/unitpack.webp",
+   0,
+   390,
+   480,
+   128
+  ],
+  "default/builder/walk_S.webp": [
+   "default/builder/unitpack.webp",
+   482,
+   390,
+   480,
+   128
+  ],
+  "default/builder/walk_SE.webp": [
+   "default/builder/unitpack.webp",
+   964,
+   390,
+   530,
+   128
+  ],
+  "default/builder/walk_SW.webp": [
+   "default/builder/unitpack.webp",
+   0,
+   520,
+   630,
+   128
+  ],
+  "default/builder/work.webp": [
+   "default/builder/unitpack.webp",
+   0,
+   650,
+   1584,
+   128
+  ],
+  "default/catapult/attack.webp": [
+   "default/catapult/unitpack.webp",
+   0,
+   0,
+   1504,
+   128
+  ],
+  "default/catapult/death.webp": [
+   "default/catapult/unitpack.webp",
+   0,
+   130,
+   1152,
+   128
+  ],
+  "default/catapult/idle.webp": [
+   "default/catapult/unitpack.webp",
+   0,
+   260,
+   1136,
+   128
+  ],
+  "default/catapult/walk.webp": [
+   "default/catapult/unitpack.webp",
+   0,
+   390,
+   1120,
+   128
+  ],
+  "default/catapult/walk_N.webp": [
+   "default/catapult/unitpack.webp",
+   1122,
+   390,
+   490,
+   128
+  ],
+  "default/catapult/walk_S.webp": [
+   "default/catapult/unitpack.webp",
+   0,
+   520,
+   500,
+   128
+  ],
+  "default/cavalry/death.webp": [
+   "default/cavalry/unitpack.webp",
+   0,
+   0,
+   1536,
+   128
+  ],
+  "default/cavalry/idle.webp": [
+   "default/cavalry/unitpack.webp",
+   0,
+   130,
+   1008,
+   128
+  ],
+  "default/cavalry/run.webp": [
+   "default/cavalry/unitpack.webp",
+   0,
+   260,
+   2432,
+   128
+  ],
+  "default/cavalry/walk.webp": [
+   "default/cavalry/unitpack.webp",
+   0,
+   390,
+   1136,
+   128
+  ],
+  "default/cavalry/walk_N.webp": [
+   "default/cavalry/unitpack.webp",
+   1138,
+   390,
+   370,
+   128
+  ],
+  "default/cavalry/walk_NE.webp": [
+   "default/cavalry/unitpack.webp",
+   1510,
+   390,
+   450,
+   128
+  ],
+  "default/cavalry/walk_NW.webp": [
+   "default/cavalry/unitpack.webp",
+   0,
+   520,
+   500,
+   128
+  ],
+  "default/cavalry/walk_S.webp": [
+   "default/cavalry/unitpack.webp",
+   502,
+   520,
+   450,
+   128
+  ],
+  "default/cavalry/walk_SE.webp": [
+   "default/cavalry/unitpack.webp",
+   954,
+   520,
+   470,
+   128
+  ],
+  "default/cavalry/walk_SW.webp": [
+   "default/cavalry/unitpack.webp",
+   1426,
+   520,
+   490,
+   128
+  ],
+  "default/farmer/death.webp": [
+   "default/farmer/unitpack.webp",
+   0,
+   0,
+   1376,
+   128
+  ],
+  "default/farmer/idle.webp": [
+   "default/farmer/unitpack.webp",
+   0,
+   130,
+   1264,
+   128
+  ],
+  "default/farmer/walk.webp": [
+   "default/farmer/unitpack.webp",
+   0,
+   260,
+   1312,
+   128
+  ],
+  "default/farmer/walk_N.webp": [
+   "default/farmer/unitpack.webp",
+   1314,
+   260,
+   500,
+   128
+  ],
+  "default/farmer/walk_NE.webp": [
+   "default/farmer/unitpack.webp",
+   0,
+   390,
+   600,
+   128
+  ],
+  "default/farmer/walk_NW.webp": [
+   "default/farmer/unitpack.webp",
+   602,
+   390,
+   520,
+   128
+  ],
+  "default/farmer/walk_S.webp": [
+   "default/farmer/unitpack.webp",
+   1124,
+   390,
+   530,
+   128
+  ],
+  "default/farmer/walk_SE.webp": [
+   "default/farmer/unitpack.webp",
+   0,
+   520,
+   690,
+   128
+  ],
+  "default/farmer/walk_SW.webp": [
+   "default/farmer/unitpack.webp",
+   692,
+   520,
+   550,
+   128
+  ],
+  "default/farmer/work.webp": [
+   "default/farmer/unitpack.webp",
+   0,
+   650,
+   1316,
+   128
+  ],
+  "default/lumberjack/death.webp": [
+   "default/lumberjack/unitpack.webp",
+   0,
+   0,
+   1200,
+   128
+  ],
+  "default/lumberjack/idle.webp": [
+   "default/lumberjack/unitpack.webp",
+   0,
+   130,
+   1120,
+   128
+  ],
+  "default/lumberjack/walk.webp": [
+   "default/lumberjack/unitpack.webp",
+   0,
+   260,
+   928,
+   128
+  ],
+  "default/lumberjack/walk_N.webp": [
+   "default/lumberjack/unitpack.webp",
+   930,
+   260,
+   430,
+   128
+  ],
+  "default/lumberjack/walk_NE.webp": [
+   "default/lumberjack/unitpack.webp",
+   1362,
+   260,
+   580,
+   128
+  ],
+  "default/lumberjack/walk_NW.webp": [
+   "default/lumberjack/unitpack.webp",
+   0,
+   390,
+   520,
+   128
+  ],
+  "default/lumberjack/walk_S.webp": [
+   "default/lumberjack/unitpack.webp",
+   522,
+   390,
+   430,
+   128
+  ],
+  "default/lumberjack/walk_SE.webp": [
+   "default/lumberjack/unitpack.webp",
+   954,
+   390,
+   560,
+   128
+  ],
+  "default/lumberjack/walk_SW.webp": [
+   "default/lumberjack/unitpack.webp",
+   0,
+   520,
+   540,
+   128
+  ],
+  "default/lumberjack/work.webp": [
+   "default/lumberjack/unitpack.webp",
+   0,
+   650,
+   1520,
+   128
+  ],
+  "default/miner/death.webp": [
+   "default/miner/unitpack.webp",
+   0,
+   0,
+   1200,
+   128
+  ],
+  "default/miner/idle.webp": [
+   "default/miner/unitpack.webp",
+   0,
+   130,
+   976,
+   128
+  ],
+  "default/miner/walk.webp": [
+   "default/miner/unitpack.webp",
+   978,
+   130,
+   1024,
+   128
+  ],
+  "default/miner/walk_N.webp": [
+   "default/miner/unitpack.webp",
+   0,
+   260,
+   460,
+   128
+  ],
+  "default/miner/walk_NE.webp": [
+   "default/miner/unitpack.webp",
+   462,
+   260,
+   660,
+   128
+  ],
+  "default/miner/walk_NW.webp": [
+   "default/miner/unitpack.webp",
+   1124,
+   260,
+   560,
+   128
+  ],
+  "default/miner/walk_S.webp": [
+   "default/miner/unitpack.webp",
+   0,
+   390,
+   550,
+   128
+  ],
+  "default/miner/walk_SE.webp": [
+   "default/miner/unitpack.webp",
+   552,
+   390,
+   680,
+   128
+  ],
+  "default/miner/walk_SW.webp": [
+   "default/miner/unitpack.webp",
+   1234,
+   390,
+   660,
+   128
+  ],
+  "default/miner/work.webp": [
+   "default/miner/unitpack.webp",
+   0,
+   520,
+   1648,
+   128
+  ],
+  "default/priest/death.webp": [
+   "default/priest/unitpack.webp",
+   0,
+   0,
+   1008,
+   128
+  ],
+  "default/priest/idle.webp": [
+   "default/priest/unitpack.webp",
+   1010,
+   0,
+   880,
+   128
+  ],
+  "default/priest/walk.webp": [
+   "default/priest/unitpack.webp",
+   0,
+   130,
+   800,
+   128
+  ],
+  "default/priest/walk_N.webp": [
+   "default/priest/unitpack.webp",
+   802,
+   130,
+   420,
+   128
+  ],
+  "default/priest/walk_NE.webp": [
+   "default/priest/unitpack.webp",
+   1224,
+   130,
+   510,
+   128
+  ],
+  "default/priest/walk_NW.webp": [
+   "default/priest/unitpack.webp",
+   0,
+   260,
+   420,
+   128
+  ],
+  "default/priest/walk_S.webp": [
+   "default/priest/unitpack.webp",
+   422,
+   260,
+   430,
+   128
+  ],
+  "default/priest/walk_SE.webp": [
+   "default/priest/unitpack.webp",
+   854,
+   260,
+   590,
+   128
+  ],
+  "default/priest/walk_SW.webp": [
+   "default/priest/unitpack.webp",
+   1446,
+   260,
+   450,
+   128
+  ],
+  "default/priest/work.webp": [
+   "default/priest/unitpack.webp",
+   0,
+   390,
+   800,
+   128
+  ],
+  "default/ram/death.webp": [
+   "default/ram/unitpack.webp",
+   0,
+   0,
+   1600,
+   128
+  ],
+  "default/ram/idle.webp": [
+   "default/ram/unitpack.webp",
+   0,
+   130,
+   736,
+   128
+  ],
+  "default/ram/walk.webp": [
+   "default/ram/unitpack.webp",
+   0,
+   260,
+   2240,
+   128
+  ],
+  "default/ram/walk_S.webp": [
+   "default/ram/unitpack.webp",
+   0,
+   390,
+   610,
+   128
+  ],
+  "default/scout/death.webp": [
+   "default/scout/unitpack.webp",
+   0,
+   0,
+   1328,
+   128
+  ],
+  "default/scout/idle.webp": [
+   "default/scout/unitpack.webp",
+   0,
+   130,
+   1168,
+   128
+  ],
+  "default/scout/look.webp": [
+   "default/scout/unitpack.webp",
+   0,
+   260,
+   1328,
+   128
+  ],
+  "default/scout/walk.webp": [
+   "default/scout/unitpack.webp",
+   0,
+   390,
+   928,
+   128
+  ],
+  "default/scout/walk_N.webp": [
+   "default/scout/unitpack.webp",
+   930,
+   390,
+   410,
+   128
+  ],
+  "default/scout/walk_NE.webp": [
+   "default/scout/unitpack.webp",
+   1342,
+   390,
+   650,
+   128
+  ],
+  "default/scout/walk_NW.webp": [
+   "default/scout/unitpack.webp",
+   0,
+   520,
+   530,
+   128
+  ],
+  "default/scout/walk_S.webp": [
+   "default/scout/unitpack.webp",
+   532,
+   520,
+   520,
+   128
+  ],
+  "default/scout/walk_SE.webp": [
+   "default/scout/unitpack.webp",
+   1054,
+   520,
+   550,
+   128
+  ],
+  "default/scout/walk_SW.webp": [
+   "default/scout/unitpack.webp",
+   0,
+   650,
+   590,
+   128
+  ],
+  "default/spearman/attack.webp": [
+   "default/spearman/unitpack.webp",
+   0,
+   0,
+   1904,
+   128
+  ],
+  "default/spearman/death.webp": [
+   "default/spearman/unitpack.webp",
+   0,
+   130,
+   1472,
+   128
+  ],
+  "default/spearman/idle.webp": [
+   "default/spearman/unitpack.webp",
+   0,
+   260,
+   1040,
+   128
+  ],
+  "default/spearman/walk.webp": [
+   "default/spearman/unitpack.webp",
+   0,
+   390,
+   1440,
+   128
+  ],
+  "default/spearman/walk_N.webp": [
+   "default/spearman/unitpack.webp",
+   1442,
+   390,
+   390,
+   128
+  ],
+  "default/spearman/walk_NE.webp": [
+   "default/spearman/unitpack.webp",
+   0,
+   520,
+   470,
+   128
+  ],
+  "default/spearman/walk_NW.webp": [
+   "default/spearman/unitpack.webp",
+   472,
+   520,
+   430,
+   128
+  ],
+  "default/spearman/walk_S.webp": [
+   "default/spearman/unitpack.webp",
+   904,
+   520,
+   480,
+   128
+  ],
+  "default/spearman/walk_SE.webp": [
+   "default/spearman/unitpack.webp",
+   1386,
+   520,
+   550,
+   128
+  ],
+  "default/spearman/walk_SW.webp": [
+   "default/spearman/unitpack.webp",
+   0,
+   650,
+   420,
+   128
+  ],
+  "default/swordsman/attack.webp": [
+   "default/swordsman/unitpack.webp",
+   0,
+   0,
+   1280,
+   128
+  ],
+  "default/swordsman/death.webp": [
+   "default/swordsman/unitpack.webp",
+   0,
+   130,
+   1184,
+   128
+  ],
+  "default/swordsman/idle.webp": [
+   "default/swordsman/unitpack.webp",
+   0,
+   260,
+   1024,
+   128
+  ],
+  "default/swordsman/walk.webp": [
+   "default/swordsman/unitpack.webp",
+   0,
+   390,
+   1088,
+   128
+  ],
+  "default/swordsman/walk_N.webp": [
+   "default/swordsman/unitpack.webp",
+   1090,
+   390,
+   370,
+   128
+  ],
+  "default/swordsman/walk_NE.webp": [
+   "default/swordsman/unitpack.webp",
+   1462,
+   390,
+   400,
+   128
+  ],
+  "default/swordsman/walk_NW.webp": [
+   "default/swordsman/unitpack.webp",
+   0,
+   520,
+   450,
+   128
+  ],
+  "default/swordsman/walk_S.webp": [
+   "default/swordsman/unitpack.webp",
+   452,
+   520,
+   400,
+   128
+  ],
+  "default/swordsman/walk_SE.webp": [
+   "default/swordsman/unitpack.webp",
+   854,
+   520,
+   550,
+   128
+  ],
+  "default/swordsman/walk_SW.webp": [
+   "default/swordsman/unitpack.webp",
+   1406,
+   520,
+   450,
+   128
+  ],
+  "egyptian/units/archer/attack.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   0,
+   1032,
+   128
+  ],
+  "egyptian/units/archer/death.webp": [
+   "egyptian/unitpack.webp",
+   1034,
+   0,
+   889,
+   128
+  ],
+  "egyptian/units/archer/idle.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   130,
+   872,
+   128
+  ],
+  "egyptian/units/archer/walk.webp": [
+   "egyptian/unitpack.webp",
+   874,
+   130,
+   856,
+   128
+  ],
+  "egyptian/units/archer/walk_N.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   260,
+   475,
+   128
+  ],
+  "egyptian/units/archer/walk_NE.webp": [
+   "egyptian/unitpack.webp",
+   477,
+   260,
+   510,
+   128
+  ],
+  "egyptian/units/archer/walk_S.webp": [
+   "egyptian/unitpack.webp",
+   989,
+   260,
+   505,
+   128
+  ],
+  "egyptian/units/archer/walk_SE.webp": [
+   "egyptian/unitpack.webp",
+   1496,
+   260,
+   535,
+   128
+  ],
+  "egyptian/units/cavalry/death.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   390,
+   920,
+   128
+  ],
+  "egyptian/units/cavalry/idle.webp": [
+   "egyptian/unitpack.webp",
+   922,
+   390,
+   824,
+   128
+  ],
+  "egyptian/units/cavalry/run.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   520,
+   1008,
+   128
+  ],
+  "egyptian/units/cavalry/walk.webp": [
+   "egyptian/unitpack.webp",
+   1010,
+   520,
+   904,
+   128
+  ],
+  "egyptian/units/cavalry/walk_N.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   650,
+   310,
+   128
+  ],
+  "egyptian/units/cavalry/walk_NE.webp": [
+   "egyptian/unitpack.webp",
+   312,
+   650,
+   515,
+   128
+  ],
+  "egyptian/units/cavalry/walk_S.webp": [
+   "egyptian/unitpack.webp",
+   829,
+   650,
+   310,
+   128
+  ],
+  "egyptian/units/cavalry/walk_SE.webp": [
+   "egyptian/unitpack.webp",
+   1141,
+   650,
+   590,
+   128
+  ],
+  "egyptian/units/soldier/attack.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   780,
+   960,
+   128
+  ],
+  "egyptian/units/soldier/death.webp": [
+   "egyptian/unitpack.webp",
+   962,
+   780,
+   903,
+   128
+  ],
+  "egyptian/units/soldier/idle.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   910,
+   832,
+   128
+  ],
+  "egyptian/units/soldier/walk.webp": [
+   "egyptian/unitpack.webp",
+   834,
+   910,
+   832,
+   128
+  ],
+  "egyptian/units/soldier/walk_N.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   1040,
+   435,
+   128
+  ],
+  "egyptian/units/soldier/walk_NE.webp": [
+   "egyptian/unitpack.webp",
+   437,
+   1040,
+   505,
+   128
+  ],
+  "egyptian/units/soldier/walk_S.webp": [
+   "egyptian/unitpack.webp",
+   944,
+   1040,
+   460,
+   128
+  ],
+  "egyptian/units/soldier/walk_SE.webp": [
+   "egyptian/unitpack.webp",
+   1406,
+   1040,
+   545,
+   128
+  ],
+  "egyptian/units/villager/death.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   1170,
+   880,
+   128
+  ],
+  "egyptian/units/villager/idle.webp": [
+   "egyptian/unitpack.webp",
+   882,
+   1170,
+   768,
+   128
+  ],
+  "egyptian/units/villager/walk.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   1300,
+   744,
+   128
+  ],
+  "egyptian/units/villager/walk_N.webp": [
+   "egyptian/unitpack.webp",
+   746,
+   1300,
+   485,
+   128
+  ],
+  "egyptian/units/villager/walk_NE.webp": [
+   "egyptian/unitpack.webp",
+   1233,
+   1300,
+   470,
+   128
+  ],
+  "egyptian/units/villager/walk_S.webp": [
+   "egyptian/unitpack.webp",
+   0,
+   1430,
+   460,
+   128
+  ],
+  "egyptian/units/villager/walk_SE.webp": [
+   "egyptian/unitpack.webp",
+   462,
+   1430,
+   480,
+   128
+  ],
+  "egyptian/units/villager/work.webp": [
+   "egyptian/unitpack.webp",
+   944,
+   1430,
+   912,
+   128
+  ],
+  "english/units/archer/attack.webp": [
+   "english/unitpack.webp",
+   0,
+   0,
+   1080,
+   128
+  ],
+  "english/units/archer/death.webp": [
+   "english/unitpack.webp",
+   0,
+   130,
+   1096,
+   128
+  ],
+  "english/units/archer/idle.webp": [
+   "english/unitpack.webp",
+   0,
+   260,
+   960,
+   128
+  ],
+  "english/units/archer/walk.webp": [
+   "english/unitpack.webp",
+   962,
+   260,
+   936,
+   128
+  ],
+  "english/units/archer/walk_N.webp": [
+   "english/unitpack.webp",
+   0,
+   390,
+   545,
+   128
+  ],
+  "english/units/archer/walk_NE.webp": [
+   "english/unitpack.webp",
+   547,
+   390,
+   600,
+   128
+  ],
+  "english/units/archer/walk_S.webp": [
+   "english/unitpack.webp",
+   1149,
+   390,
+   625,
+   128
+  ],
+  "english/units/archer/walk_SE.webp": [
+   "english/unitpack.webp",
+   0,
+   520,
+   645,
+   128
+  ],
+  "english/units/cavalry/death.webp": [
+   "english/unitpack.webp",
+   647,
+   520,
+   1072,
+   128
+  ],
+  "english/units/cavalry/idle.webp": [
+   "english/unitpack.webp",
+   0,
+   650,
+   928,
+   128
+  ],
+  "english/units/cavalry/run.webp": [
+   "english/unitpack.webp",
+   930,
+   650,
+   1048,
+   128
+  ],
+  "english/units/cavalry/walk.webp": [
+   "english/unitpack.webp",
+   0,
+   780,
+   1000,
+   128
+  ],
+  "english/units/cavalry/walk_N.webp": [
+   "english/unitpack.webp",
+   1002,
+   780,
+   370,
+   128
+  ],
+  "english/units/cavalry/walk_NE.webp": [
+   "english/unitpack.webp",
+   1374,
+   780,
+   530,
+   128
+  ],
+  "english/units/cavalry/walk_S.webp": [
+   "english/unitpack.webp",
+   0,
+   910,
+   405,
+   128
+  ],
+  "english/units/cavalry/walk_SE.webp": [
+   "english/unitpack.webp",
+   407,
+   910,
+   655,
+   128
+  ],
+  "english/units/soldier/attack.webp": [
+   "english/unitpack.webp",
+   1064,
+   910,
+   984,
+   128
+  ],
+  "english/units/soldier/death.webp": [
+   "english/unitpack.webp",
+   0,
+   1040,
+   984,
+   128
+  ],
+  "english/units/soldier/idle.webp": [
+   "english/unitpack.webp",
+   986,
+   1040,
+   808,
+   128
+  ],
+  "english/units/soldier/walk.webp": [
+   "english/unitpack.webp",
+   0,
+   1170,
+   824,
+   128
+  ],
+  "english/units/soldier/walk_N.webp": [
+   "english/unitpack.webp",
+   826,
+   1170,
+   540,
+   128
+  ],
+  "english/units/soldier/walk_NE.webp": [
+   "english/unitpack.webp",
+   1368,
+   1170,
+   590,
+   128
+  ],
+  "english/units/soldier/walk_S.webp": [
+   "english/unitpack.webp",
+   0,
+   1300,
+   525,
+   128
+  ],
+  "english/units/soldier/walk_SE.webp": [
+   "english/unitpack.webp",
+   527,
+   1300,
+   580,
+   128
+  ],
+  "english/units/villager/death.webp": [
+   "english/unitpack.webp",
+   0,
+   1430,
+   976,
+   128
+  ],
+  "english/units/villager/idle.webp": [
+   "english/unitpack.webp",
+   978,
+   1430,
+   880,
+   128
+  ],
+  "english/units/villager/walk.webp": [
+   "english/unitpack.webp",
+   0,
+   1560,
+   856,
+   128
+  ],
+  "english/units/villager/walk_N.webp": [
+   "english/unitpack.webp",
+   858,
+   1560,
+   510,
+   128
+  ],
+  "english/units/villager/walk_NE.webp": [
+   "english/unitpack.webp",
+   1370,
+   1560,
+   550,
+   128
+  ],
+  "english/units/villager/walk_S.webp": [
+   "english/unitpack.webp",
+   0,
+   1690,
+   525,
+   128
+  ],
+  "english/units/villager/walk_SE.webp": [
+   "english/unitpack.webp",
+   527,
+   1690,
+   550,
+   128
+  ],
+  "english/units/villager/work.webp": [
+   "english/unitpack.webp",
+   1079,
+   1690,
+   952,
+   128
+  ],
+  "french/units/archer/attack.webp": [
+   "french/unitpack.webp",
+   0,
+   0,
+   1144,
+   128
+  ],
+  "french/units/archer/death.webp": [
+   "french/unitpack.webp",
+   0,
+   130,
+   3000,
+   128
+  ],
+  "french/units/archer/idle.webp": [
+   "french/unitpack.webp",
+   0,
+   260,
+   1000,
+   128
+  ],
+  "french/units/archer/walk.webp": [
+   "french/unitpack.webp",
+   1002,
+   260,
+   1000,
+   128
+  ],
+  "french/units/archer/walk_N.webp": [
+   "french/unitpack.webp",
+   0,
+   390,
+   640,
+   128
+  ],
+  "french/units/archer/walk_NE.webp": [
+   "french/unitpack.webp",
+   642,
+   390,
+   660,
+   128
+  ],
+  "french/units/archer/walk_S.webp": [
+   "french/unitpack.webp",
+   1304,
+   390,
+   660,
+   128
+  ],
+  "french/units/archer/walk_SE.webp": [
+   "french/unitpack.webp",
+   0,
+   520,
+   705,
+   128
+  ],
+  "french/units/cavalry/death.webp": [
+   "french/unitpack.webp",
+   707,
+   520,
+   1024,
+   128
+  ],
+  "french/units/cavalry/idle.webp": [
+   "french/unitpack.webp",
+   0,
+   650,
+   880,
+   128
+  ],
+  "french/units/cavalry/run.webp": [
+   "french/unitpack.webp",
+   882,
+   650,
+   1000,
+   128
+  ],
+  "french/units/cavalry/walk.webp": [
+   "french/unitpack.webp",
+   0,
+   780,
+   944,
+   128
+  ],
+  "french/units/cavalry/walk_N.webp": [
+   "french/unitpack.webp",
+   946,
+   780,
+   470,
+   128
+  ],
+  "french/units/cavalry/walk_NE.webp": [
+   "french/unitpack.webp",
+   1418,
+   780,
+   575,
+   128
+  ],
+  "french/units/cavalry/walk_S.webp": [
+   "french/unitpack.webp",
+   0,
+   910,
+   470,
+   128
+  ],
+  "french/units/cavalry/walk_SE.webp": [
+   "french/unitpack.webp",
+   472,
+   910,
+   610,
+   128
+  ],
+  "french/units/soldier/attack.webp": [
+   "french/unitpack.webp",
+   0,
+   1040,
+   1016,
+   128
+  ],
+  "french/units/soldier/death.webp": [
+   "french/unitpack.webp",
+   1018,
+   1040,
+   960,
+   128
+  ],
+  "french/units/soldier/idle.webp": [
+   "french/unitpack.webp",
+   0,
+   1170,
+   864,
+   128
+  ],
+  "french/units/soldier/walk.webp": [
+   "french/unitpack.webp",
+   866,
+   1170,
+   856,
+   128
+  ],
+  "french/units/soldier/walk_N.webp": [
+   "french/unitpack.webp",
+   0,
+   1300,
+   470,
+   128
+  ],
+  "french/units/soldier/walk_NE.webp": [
+   "french/unitpack.webp",
+   472,
+   1300,
+   595,
+   128
+  ],
+  "french/units/soldier/walk_S.webp": [
+   "french/unitpack.webp",
+   1069,
+   1300,
+   480,
+   128
+  ],
+  "french/units/soldier/walk_SE.webp": [
+   "french/unitpack.webp",
+   0,
+   1430,
+   605,
+   128
+  ],
+  "french/units/villager/death.webp": [
+   "french/unitpack.webp",
+   607,
+   1430,
+   896,
+   128
+  ],
+  "french/units/villager/idle.webp": [
+   "french/unitpack.webp",
+   0,
+   1560,
+   888,
+   128
+  ],
+  "french/units/villager/walk.webp": [
+   "french/unitpack.webp",
+   890,
+   1560,
+   872,
+   128
+  ],
+  "french/units/villager/walk_N.webp": [
+   "french/unitpack.webp",
+   0,
+   1690,
+   520,
+   128
+  ],
+  "french/units/villager/walk_NE.webp": [
+   "french/unitpack.webp",
+   522,
+   1690,
+   575,
+   128
+  ],
+  "french/units/villager/walk_S.webp": [
+   "french/unitpack.webp",
+   1099,
+   1690,
+   525,
+   128
+  ],
+  "french/units/villager/walk_SE.webp": [
+   "french/unitpack.webp",
+   0,
+   1820,
+   550,
+   128
+  ],
+  "french/units/villager/work.webp": [
+   "french/unitpack.webp",
+   552,
+   1820,
+   1008,
+   128
+  ],
+  "german/units/archer/attack.webp": [
+   "german/unitpack.webp",
+   0,
+   0,
+   992,
+   128
+  ],
+  "german/units/archer/death.webp": [
+   "german/unitpack.webp",
+   0,
+   130,
+   1056,
+   128
+  ],
+  "german/units/archer/idle.webp": [
+   "german/unitpack.webp",
+   1058,
+   130,
+   912,
+   128
+  ],
+  "german/units/archer/walk.webp": [
+   "german/unitpack.webp",
+   0,
+   260,
+   872,
+   128
+  ],
+  "german/units/archer/walk_N.webp": [
+   "german/unitpack.webp",
+   874,
+   260,
+   480,
+   128
+  ],
+  "german/units/archer/walk_NE.webp": [
+   "german/unitpack.webp",
+   1356,
+   260,
+   500,
+   128
+  ],
+  "german/units/archer/walk_S.webp": [
+   "german/unitpack.webp",
+   0,
+   390,
+   535,
+   128
+  ],
+  "german/units/archer/walk_SE.webp": [
+   "german/unitpack.webp",
+   537,
+   390,
+   545,
+   128
+  ],
+  "german/units/cavalry/death.webp": [
+   "german/unitpack.webp",
+   1084,
+   390,
+   928,
+   128
+  ],
+  "german/units/cavalry/idle.webp": [
+   "german/unitpack.webp",
+   0,
+   520,
+   880,
+   128
+  ],
+  "german/units/cavalry/run.webp": [
+   "german/unitpack.webp",
+   882,
+   520,
+   984,
+   128
+  ],
+  "german/units/cavalry/walk.webp": [
+   "german/unitpack.webp",
+   0,
+   650,
+   968,
+   128
+  ],
+  "german/units/cavalry/walk_N.webp": [
+   "german/unitpack.webp",
+   970,
+   650,
+   345,
+   128
+  ],
+  "german/units/cavalry/walk_NE.webp": [
+   "german/unitpack.webp",
+   1317,
+   650,
+   505,
+   128
+  ],
+  "german/units/cavalry/walk_S.webp": [
+   "german/unitpack.webp",
+   0,
+   780,
+   380,
+   128
+  ],
+  "german/units/cavalry/walk_SE.webp": [
+   "german/unitpack.webp",
+   382,
+   780,
+   580,
+   128
+  ],
+  "german/units/soldier/attack.webp": [
+   "german/unitpack.webp",
+   0,
+   910,
+   1144,
+   128
+  ],
+  "german/units/soldier/death.webp": [
+   "german/unitpack.webp",
+   0,
+   1040,
+   931,
+   128
+  ],
+  "german/units/soldier/idle.webp": [
+   "german/unitpack.webp",
+   933,
+   1040,
+   904,
+   128
+  ],
+  "german/units/soldier/walk.webp": [
+   "german/unitpack.webp",
+   0,
+   1170,
+   904,
+   128
+  ],
+  "german/units/soldier/walk_N.webp": [
+   "german/unitpack.webp",
+   906,
+   1170,
+   525,
+   128
+  ],
+  "german/units/soldier/walk_NE.webp": [
+   "german/unitpack.webp",
+   1433,
+   1170,
+   605,
+   128
+  ],
+  "german/units/soldier/walk_S.webp": [
+   "german/unitpack.webp",
+   0,
+   1300,
+   545,
+   128
+  ],
+  "german/units/soldier/walk_SE.webp": [
+   "german/unitpack.webp",
+   547,
+   1300,
+   615,
+   128
+  ],
+  "german/units/villager/death.webp": [
+   "german/unitpack.webp",
+   0,
+   1430,
+   896,
+   128
+  ],
+  "german/units/villager/idle.webp": [
+   "german/unitpack.webp",
+   898,
+   1430,
+   848,
+   128
+  ],
+  "german/units/villager/walk.webp": [
+   "german/unitpack.webp",
+   0,
+   1560,
+   840,
+   128
+  ],
+  "german/units/villager/walk_N.webp": [
+   "german/unitpack.webp",
+   842,
+   1560,
+   540,
+   128
+  ],
+  "german/units/villager/walk_NE.webp": [
+   "german/unitpack.webp",
+   1384,
+   1560,
+   555,
+   128
+  ],
+  "german/units/villager/walk_S.webp": [
+   "german/unitpack.webp",
+   0,
+   1690,
+   540,
+   128
+  ],
+  "german/units/villager/walk_SE.webp": [
+   "german/unitpack.webp",
+   542,
+   1690,
+   495,
+   128
+  ],
+  "german/units/villager/work.webp": [
+   "german/unitpack.webp",
+   1039,
+   1690,
+   976,
+   128
+  ],
+  "greek/units/archer/attack.webp": [
+   "greek/unitpack.webp",
+   0,
+   0,
+   1088,
+   128
+  ],
+  "greek/units/archer/death.webp": [
+   "greek/unitpack.webp",
+   0,
+   130,
+   1096,
+   128
+  ],
+  "greek/units/archer/idle.webp": [
+   "greek/unitpack.webp",
+   0,
+   260,
+   1040,
+   128
+  ],
+  "greek/units/archer/walk.webp": [
+   "greek/unitpack.webp",
+   1042,
+   260,
+   984,
+   128
+  ],
+  "greek/units/archer/walk_N.webp": [
+   "greek/unitpack.webp",
+   0,
+   390,
+   480,
+   128
+  ],
+  "greek/units/archer/walk_NE.webp": [
+   "greek/unitpack.webp",
+   482,
+   390,
+   550,
+   128
+  ],
+  "greek/units/archer/walk_S.webp": [
+   "greek/unitpack.webp",
+   1034,
+   390,
+   565,
+   128
+  ],
+  "greek/units/archer/walk_SE.webp": [
+   "greek/unitpack.webp",
+   0,
+   520,
+   580,
+   128
+  ],
+  "greek/units/cavalry/death.webp": [
+   "greek/unitpack.webp",
+   582,
+   520,
+   936,
+   128
+  ],
+  "greek/units/cavalry/idle.webp": [
+   "greek/unitpack.webp",
+   0,
+   650,
+   864,
+   128
+  ],
+  "greek/units/cavalry/run.webp": [
+   "greek/unitpack.webp",
+   866,
+   650,
+   992,
+   128
+  ],
+  "greek/units/cavalry/walk.webp": [
+   "greek/unitpack.webp",
+   0,
+   780,
+   944,
+   128
+  ],
+  "greek/units/cavalry/walk_N.webp": [
+   "greek/unitpack.webp",
+   946,
+   780,
+   365,
+   128
+  ],
+  "greek/units/cavalry/walk_NE.webp": [
+   "greek/unitpack.webp",
+   1313,
+   780,
+   525,
+   128
+  ],
+  "greek/units/cavalry/walk_S.webp": [
+   "greek/unitpack.webp",
+   0,
+   910,
+   390,
+   128
+  ],
+  "greek/units/cavalry/walk_SE.webp": [
+   "greek/unitpack.webp",
+   392,
+   910,
+   600,
+   128
+  ],
+  "greek/units/soldier/attack.webp": [
+   "greek/unitpack.webp",
+   994,
+   910,
+   936,
+   128
+  ],
+  "greek/units/soldier/death.webp": [
+   "greek/unitpack.webp",
+   0,
+   1040,
+   960,
+   128
+  ],
+  "greek/units/soldier/idle.webp": [
+   "greek/unitpack.webp",
+   962,
+   1040,
+   808,
+   128
+  ],
+  "greek/units/soldier/walk.webp": [
+   "greek/unitpack.webp",
+   0,
+   1170,
+   848,
+   128
+  ],
+  "greek/units/soldier/walk_N.webp": [
+   "greek/unitpack.webp",
+   850,
+   1170,
+   455,
+   128
+  ],
+  "greek/units/soldier/walk_NE.webp": [
+   "greek/unitpack.webp",
+   1307,
+   1170,
+   510,
+   128
+  ],
+  "greek/units/soldier/walk_S.webp": [
+   "greek/unitpack.webp",
+   0,
+   1300,
+   460,
+   128
+  ],
+  "greek/units/soldier/walk_SE.webp": [
+   "greek/unitpack.webp",
+   462,
+   1300,
+   540,
+   128
+  ],
+  "greek/units/villager/death.webp": [
+   "greek/unitpack.webp",
+   1004,
+   1300,
+   920,
+   128
+  ],
+  "greek/units/villager/idle.webp": [
+   "greek/unitpack.webp",
+   0,
+   1430,
+   904,
+   128
+  ],
+  "greek/units/villager/walk.webp": [
+   "greek/unitpack.webp",
+   906,
+   1430,
+   864,
+   128
+  ],
+  "greek/units/villager/walk_N.webp": [
+   "greek/unitpack.webp",
+   0,
+   1560,
+   520,
+   128
+  ],
+  "greek/units/villager/walk_NE.webp": [
+   "greek/unitpack.webp",
+   522,
+   1560,
+   530,
+   128
+  ],
+  "greek/units/villager/walk_S.webp": [
+   "greek/unitpack.webp",
+   1054,
+   1560,
+   555,
+   128
+  ],
+  "greek/units/villager/walk_SE.webp": [
+   "greek/unitpack.webp",
+   0,
+   1690,
+   600,
+   128
+  ],
+  "greek/units/villager/work.webp": [
+   "greek/unitpack.webp",
+   602,
+   1690,
+   1024,
+   128
+  ],
+  "shared/eagle/flap.webp": [
+   "shared/unitpack.webp",
+   0,
+   0,
+   1344,
+   150
+  ],
+  "spanish/units/archer/attack.webp": [
+   "spanish/unitpack.webp",
+   0,
+   0,
+   1000,
+   128
+  ],
+  "spanish/units/archer/death.webp": [
+   "spanish/unitpack.webp",
+   0,
+   130,
+   1883,
+   128
+  ],
+  "spanish/units/archer/idle.webp": [
+   "spanish/unitpack.webp",
+   0,
+   260,
+   920,
+   128
+  ],
+  "spanish/units/archer/walk.webp": [
+   "spanish/unitpack.webp",
+   922,
+   260,
+   888,
+   128
+  ],
+  "spanish/units/archer/walk_N.webp": [
+   "spanish/unitpack.webp",
+   0,
+   390,
+   475,
+   128
+  ],
+  "spanish/units/archer/walk_NE.webp": [
+   "spanish/unitpack.webp",
+   477,
+   390,
+   520,
+   128
+  ],
+  "spanish/units/archer/walk_S.webp": [
+   "spanish/unitpack.webp",
+   999,
+   390,
+   525,
+   128
+  ],
+  "spanish/units/archer/walk_SE.webp": [
+   "spanish/unitpack.webp",
+   0,
+   520,
+   550,
+   128
+  ],
+  "spanish/units/cavalry/death.webp": [
+   "spanish/unitpack.webp",
+   552,
+   520,
+   928,
+   128
+  ],
+  "spanish/units/cavalry/idle.webp": [
+   "spanish/unitpack.webp",
+   0,
+   650,
+   840,
+   128
+  ],
+  "spanish/units/cavalry/run.webp": [
+   "spanish/unitpack.webp",
+   842,
+   650,
+   960,
+   128
+  ],
+  "spanish/units/cavalry/walk.webp": [
+   "spanish/unitpack.webp",
+   0,
+   780,
+   912,
+   128
+  ],
+  "spanish/units/cavalry/walk_N.webp": [
+   "spanish/unitpack.webp",
+   914,
+   780,
+   295,
+   128
+  ],
+  "spanish/units/cavalry/walk_NE.webp": [
+   "spanish/unitpack.webp",
+   1211,
+   780,
+   490,
+   128
+  ],
+  "spanish/units/cavalry/walk_S.webp": [
+   "spanish/unitpack.webp",
+   1703,
+   780,
+   340,
+   128
+  ],
+  "spanish/units/cavalry/walk_SE.webp": [
+   "spanish/unitpack.webp",
+   0,
+   910,
+   525,
+   128
+  ],
+  "spanish/units/soldier/attack.webp": [
+   "spanish/unitpack.webp",
+   527,
+   910,
+   1024,
+   128
+  ],
+  "spanish/units/soldier/death.webp": [
+   "spanish/unitpack.webp",
+   0,
+   1040,
+   1080,
+   128
+  ],
+  "spanish/units/soldier/idle.webp": [
+   "spanish/unitpack.webp",
+   1082,
+   1040,
+   808,
+   128
+  ],
+  "spanish/units/soldier/walk.webp": [
+   "spanish/unitpack.webp",
+   0,
+   1170,
+   848,
+   128
+  ],
+  "spanish/units/soldier/walk_N.webp": [
+   "spanish/unitpack.webp",
+   850,
+   1170,
+   505,
+   128
+  ],
+  "spanish/units/soldier/walk_NE.webp": [
+   "spanish/unitpack.webp",
+   1357,
+   1170,
+   560,
+   128
+  ],
+  "spanish/units/soldier/walk_S.webp": [
+   "spanish/unitpack.webp",
+   0,
+   1300,
+   520,
+   128
+  ],
+  "spanish/units/soldier/walk_SE.webp": [
+   "spanish/unitpack.webp",
+   522,
+   1300,
+   550,
+   128
+  ],
+  "spanish/units/villager/death.webp": [
+   "spanish/unitpack.webp",
+   1074,
+   1300,
+   912,
+   128
+  ],
+  "spanish/units/villager/idle.webp": [
+   "spanish/unitpack.webp",
+   0,
+   1430,
+   872,
+   128
+  ],
+  "spanish/units/villager/walk.webp": [
+   "spanish/unitpack.webp",
+   874,
+   1430,
+   840,
+   128
+  ],
+  "spanish/units/villager/walk_N.webp": [
+   "spanish/unitpack.webp",
+   0,
+   1560,
+   510,
+   128
+  ],
+  "spanish/units/villager/walk_NE.webp": [
+   "spanish/unitpack.webp",
+   512,
+   1560,
+   520,
+   128
+  ],
+  "spanish/units/villager/walk_S.webp": [
+   "spanish/unitpack.webp",
+   1034,
+   1560,
+   510,
+   128
+  ],
+  "spanish/units/villager/walk_SE.webp": [
+   "spanish/unitpack.webp",
+   0,
+   1690,
+   510,
+   128
+  ],
+  "spanish/units/villager/work.webp": [
+   "spanish/unitpack.webp",
+   512,
+   1690,
+   1000,
+   128
+  ]
  }
 }
