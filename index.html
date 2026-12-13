@@ -329,6 +329,9 @@ body:not(.test) #zoomBar .lyb,body:not(.test) .tonly,body:not(.test) #layBar{dis
 #panel .info{color:#ffe7a6!important;text-shadow:0 1px 2px #000;font-weight:700}
 #msg{top:calc(var(--hud,50px) + 6px)!important;padding:0 130px 0 10px!important;z-index:6}
 #kill{z-index:7}
+img.uii{width:1.25em;height:1.25em;object-fit:contain;vertical-align:middle;pointer-events:none}
+img.ri{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-.22em}
+#panel button img.uie{object-fit:contain}
 #kill,#grpB{width:52px;height:52px;padding:0!important;border-radius:50%!important;font-size:26px!important;line-height:1}
 #kill{transform:translateX(calc(-100% - 5px))!important}
 #fireB{position:fixed;left:50%;transform:translateX(calc(-200% - 15px));display:none;z-index:7;width:52px;height:52px;padding:0!important;border-radius:50%!important;font-size:26px!important;line-height:1;background:linear-gradient(#a3471a,#6e2a0c);border:2px solid #e08a3c}
@@ -534,7 +537,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.20</div>
+        <div class="hint" id="verTag">Sürüm 2.21</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3425,7 +3428,7 @@ function reconcilePanel(items,box){
       if(el) box.insertBefore(n,el); else box.appendChild(n); el=n;
     }
     if(it.g){reconcilePanel(it.items,el); continue;}
-    const lk=it.label+(it.rimg||'')+(it.uimg?'|u'+it.uimg.length:'')+(it.rimgs?'|4':'')+(it.r2?'|r2'+it.qn:'')+(it.pr!=null?'|'+Math.floor(it.pr*100):'')+(it.split?'|sp'+it.split.upOk:'')+(it.r2?'|cv'+(it.cv?1:0):'');
+    const lk=(uiOK?'u|':'')+it.label+(it.rimg||'')+(it.uimg?'|u'+it.uimg.length:'')+(it.rimgs?'|4':'')+(it.r2?'|r2'+it.qn:'')+(it.pr!=null?'|'+Math.floor(it.pr*100):'')+(it.split?'|sp'+it.split.upOk:'')+(it.r2?'|cv'+(it.cv?1:0):'');
     if(el._lab!==lk){
       el._lab=lk; const c=it.b?compactLabel(it.label):null;
       el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla'].includes(it.label)); el.classList.toggle('mini',/^➖ /.test(it.label)); el.classList.toggle('dual',!!it.r2); el.classList.toggle('done',!!(c&&c.tick)); el.classList.toggle('split',!!it.split); el.classList.toggle('gzb',it.cls2==='gz'); el.classList.toggle('tall',!!it.tall); el.title=c?it.label:'';
@@ -3433,8 +3436,8 @@ function reconcilePanel(items,box){
       if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(it.up&&BNAME[c.n])||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; if(it.up) nm.textContent=nm.textContent.toLocaleUpperCase('tr-TR'); el.appendChild(nm);
-        if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
-        if(c.sub){const sm=document.createElement('small'); sm.innerHTML=String(c.sub).split(' ').map(t=>{const m=t.match(/^([＋+]?[\d/]+)(\D+)$/u); return m?`<span class="cs" data-r="${m[2]}">${t}</span>`:t;}).join(' '); el.appendChild(sm);}
+        if(c.e&&uiOK&&EMO2IC[c.e]&&UIU[EMO2IC[c.e]]){const im=document.createElement('img'); im.className='bi uie'; im.src=UIU[EMO2IC[c.e]]; el.appendChild(im);} else if(c.e){const b=document.createElement('b'); b.textContent=c.e; el.appendChild(b);} else {const im=document.createElement('img'); im.className='bi'; im.src=sprURL(c.n,ME,48); el.appendChild(im);}
+        if(c.sub){const sm=document.createElement('small'); sm.innerHTML=String(c.sub).split(' ').map(t=>{const m=t.match(/^([＋+]?[\d/]+)(\D+)$/u); return m?`<span class="cs" data-r="${m[2]}">${emoHTML(t)}</span>`:emoHTML(t);}).join(' '); el.appendChild(sm);}
         if(c.bg!=null&&!it.uimg&&!it.rimg){const s2=document.createElement('span'); s2.className='bgn'; s2.textContent=c.bg; el.insertBefore(s2,el.firstChild);}   // soluk seviye rakamı
         if(c.tick&&!it.uimg&&!it.rimg){const s2=document.createElement('span'); s2.className='tick'; s2.textContent='✔'; el.appendChild(s2);}
         if(c.ov){const s2=document.createElement('span'); s2.className='ov'; s2.textContent=c.ov; el.appendChild(s2);}
@@ -3446,7 +3449,7 @@ function reconcilePanel(items,box){
         if(it.r2){const cb=document.createElement('span'); cb.className='cvb';   // adın üstünde: yeşil = güçlü olduğu, kırmızı = zayıf olduğu birim (simgesiz düğmelerde boş satır: adlar hizalı kalır)
           cb.innerHTML=it.cv?it.cv.s.map(k=>cvIco(k,'')).join('')+it.cv.w.map(k=>cvIco(k,'w')).join(''):''; el.insertBefore(cb,el.firstChild);}
         if(it.r2){const s3=document.createElement('span'); s3.className='r3'+(it.qn?'':' off'); s3.textContent='➖'+(it.qn||''); el.appendChild(s3);
-          const s2=document.createElement('span'); s2.className='r2'; s2.innerHTML='<b>⚡</b>'+Object.entries(it.r2).map(([k,v])=>`<i>${v}${ICON[k]}</i>`).join(''); el.appendChild(s2);}
+          const s2=document.createElement('span'); s2.className='r2'; s2.innerHTML='<b>⚡</b>'+Object.entries(it.r2).map(([k,v])=>`<i>${v}${emoHTML(ICON[k])}</i>`).join(''); el.appendChild(s2);}
       } else {const ic=atlasOK&&it.b?labelSpr(it.label):null;
         if(ic){el.innerHTML=''; const im=document.createElement('img'); im.className='bi'; im.src=sprURL(ic.n,ME,30); el.appendChild(im); el.appendChild(document.createTextNode(ic.rest));}
         else el.textContent=it.label;}
@@ -3468,8 +3471,9 @@ panel.addEventListener('pointerdown',e=>{panelTouch=true; audioUnlock(); sfx('cl
 ['pointerup','pointercancel','pointerleave'].forEach(t=>panel.addEventListener(t,()=>{setTimeout(()=>{panelTouch=false;},60);},true));
 let surrenderAsk=0, resPick=null, TEST=false;
 // Geliştirme düğmesi simgeleri (2.06): tek atlas, 16 sütunlu ızgara, 160px hücreler (kaynak assets/ui_src, yapım tools/sprites/build_ui_atlas.py); n_ tarafsız, o_ Osmanlı (lale çerçeve), lv2..lv5 bina seviyesi
-const UIC=['n_res','n_lv','n_up','lv2','lv3','lv4','lv5','o_res','o_lv','o_dev','o_up','atk_soldier_1','atk_soldier_2','atk_soldier_3','atk_soldier_4','atk_soldier_5','hp_soldier_1','hp_soldier_2','hp_soldier_3','hp_soldier_4','wall_1','range_tower_1','range_tower_2','range_tower_3','range_tower_4','atk_archer_1','atk_archer_2','atk_archer_3','atk_archer_4','atk_archer_5','hp_archer_1','hp_archer_2','hp_archer_3','hp_archer_4','range_archer_1','range_archer_2','range_archer_3','range_archer_4','atk_cavalry_1','atk_cavalry_2','atk_cavalry_3','atk_cavalry_4','atk_cavalry_5','hp_cavalry_1','hp_cavalry_2','hp_cavalry_3','hp_cavalry_4','range_cavalry_1','range_cavalry_2','range_cavalry_3','range_cavalry_4','atk_artillery_1','atk_artillery_2','atk_artillery_3','atk_artillery_4','atk_artillery_5','hp_artillery_1','hp_artillery_2','hp_artillery_3','hp_artillery_4','range_artillery_1','range_artillery_2','range_artillery_3','range_artillery_4','gather_1','gather_2','gather_3','gather_4','gather_5','range_tc_1','range_tc_2','range_tc_3','range_tc_4','train_1','train_2','train_3','train_4','build_1','build_2','build_3','build_4','carry_1','carry_2','yield_f_1','yield_f_2','yield_f_3','yield_f_4','yield_f_5','yield_w_1','yield_w_2','yield_w_3','yield_w_4','yield_w_5','yield_s_1','yield_s_2','yield_s_3','yield_s_4','yield_s_5','house_1','house_2'], UIU={}, UICV={};
-(function(){const A=new Image(); A.onload=()=>{UIC.forEach((k,i)=>{const c=document.createElement('canvas'); c.width=c.height=160; c.getContext('2d').drawImage(A,(i%16)*160,Math.floor(i/16)*160,160,160,0,0,160,160); UICV[k]=c; try{UIU[k]=c.toDataURL();}catch(e){}}); try{if(started&&sel.length) buildPanel(true);}catch(e){}}; A.src='assets/sprites/ui/icons.webp';})();
+let uiOK=false;
+const UIC=['n_res','n_lv','n_up','lv2','lv3','lv4','lv5','o_res','o_lv','o_dev','o_up','atk_soldier_1','atk_soldier_2','atk_soldier_3','atk_soldier_4','atk_soldier_5','hp_soldier_1','hp_soldier_2','hp_soldier_3','hp_soldier_4','wall_1','range_tower_1','range_tower_2','range_tower_3','range_tower_4','atk_archer_1','atk_archer_2','atk_archer_3','atk_archer_4','atk_archer_5','hp_archer_1','hp_archer_2','hp_archer_3','hp_archer_4','range_archer_1','range_archer_2','range_archer_3','range_archer_4','atk_cavalry_1','atk_cavalry_2','atk_cavalry_3','atk_cavalry_4','atk_cavalry_5','hp_cavalry_1','hp_cavalry_2','hp_cavalry_3','hp_cavalry_4','range_cavalry_1','range_cavalry_2','range_cavalry_3','range_cavalry_4','atk_artillery_1','atk_artillery_2','atk_artillery_3','atk_artillery_4','atk_artillery_5','hp_artillery_1','hp_artillery_2','hp_artillery_3','hp_artillery_4','range_artillery_1','range_artillery_2','range_artillery_3','range_artillery_4','gather_1','gather_2','gather_3','gather_4','gather_5','range_tc_1','range_tc_2','range_tc_3','range_tc_4','train_1','train_2','train_3','train_4','build_1','build_2','build_3','build_4','carry_1','carry_2','yield_f_1','yield_f_2','yield_f_3','yield_f_4','yield_f_5','yield_w_1','yield_w_2','yield_w_3','yield_w_4','yield_w_5','yield_s_1','yield_s_2','yield_s_3','yield_s_4','yield_s_5','house_1','house_2','i_f','i_w','i_s','i_k','i_sell','i_back','i_desel','i_alarm','i_work','i_broom','i_cancel','i_trash','i_flag','i_scroll','i_dep','i_wd','i_group','i_repair','i_kill','i_fire','i_build','i_eco','i_set','i_fs'], UIU={}, UICV={};
+(function(){const A=new Image(); A.onload=()=>{UIC.forEach((k,i)=>{const c=document.createElement('canvas'); c.width=c.height=160; c.getContext('2d').drawImage(A,(i%16)*160,Math.floor(i/16)*160,160,160,0,0,160,160); UICV[k]=c; try{UIU[k]=c.toDataURL();}catch(e){}}); uiOK=true; try{applyUi();}catch(e){} hudKey=''; try{if(started&&sel.length) buildPanel(true);}catch(e){}}; A.src='assets/sprites/ui/icons.webp';})();
 // 2.17 seviye rozeti: simgenin alt ortasındaki mücevherin üstüne seviye renginde yuvarlak rozet ve rakam çizilir (resmin parçası olur, düzenlemede simgeyle birlikte hareket eder)
 const BADGE_T=[['#7a4317','#e3a160'],['#6d7680','#eef2f6'],['#9a6b08','#ffd84d'],['#4b1d7a','#c47cf5'],['#2a7fb0','#e4f7ff']], BADGE_C=new Map();
 const tierFor=(i,max)=>max>=5?i-1:max===4?[0,1,2,4][i-1]:max===2?[0,2][i-1]:2;
@@ -3482,7 +3486,17 @@ function badgeImg(k,n,t){const key=k+'|'+n+'|'+t; if(BADGE_C.has(key)) return BA
 const lvImg=n=>UICV['lv'+n]?badgeImg('lv'+n,n,[0,1,2,4][n-2]):null;   // bina seviyesi 2..5: bronz, gümüş, altın, elmas
 // araştırma kartı görselleri: ortak simgeler (r_1..r_max); yoksa milletin kendi kartları (RIMG)
 const resImgs=r=>{const m=RESEARCH[r].max, a=[]; for(let i=1;i<=m;i++){if(!UICV[r+'_'+i]){a.length=0; break;} a.push(badgeImg(r+'_'+i,i,tierFor(i,m)));} return a.length?a:((RIMG[natOf(ME)]||{})[r]||null);};   // 2.16: ortak simgeler bütün milletlerde standart (millet kartı yalnız ortak simge yoksa)
-const uiIc=k=>UIU['n_'+k]||null;   // 2.16: Osmanlı da ortak (tarafsız) düğme simgelerini kullanır
+const uiIc=k=>UIU['n_'+k]||null;
+// 2.21 emoji yerine resimli simgeler (B8): kaynaklar, menü düğmeleri, ekran ve alt çubuk düğmeleri
+const RES_EMO={'🍞':'i_f','🪵':'i_w','🪨':'i_s','🍆':'i_k'};
+const EMO2IC={'💰':'i_sell','↩️':'i_back','✖️':'i_desel','🔔':'i_alarm','🔕':'i_work','🧹':'i_broom','🚫':'i_cancel','🗑️':'i_trash','🚩':'i_flag','📜':'i_scroll','📥':'i_dep','📤':'i_wd','🔢':'i_group','🔧':'i_repair','⚗️':'n_res','🏠':'house_1'};
+const uiImg=(k,cls)=>UIU[k]?`<img class="${cls||'uii'}" src="${UIU[k]}" alt="">`:'';
+const emoHTML=t=>uiOK?String(t).replace(/🍞|🪵|🪨|🍆/gu,m=>uiImg(RES_EMO[m],'ri')||m):String(t);
+function applyUi(){
+  const nb=(sel,k)=>{const b=document.querySelector(sel); if(b&&UIU[k]) b.innerHTML=uiImg(k);};
+  nb('#nav [data-nav="build"] b','i_build'); nb('#nav [data-nav="eco"] b','i_eco'); nb('#nav [data-nav="res"] b','n_res');
+  for(const [id,k] of [['setBtn','i_set'],['kill','i_kill'],['grpB','i_group'],['fireB','i_fire'],['fs','i_fs']]){const b=document.getElementById(id); if(b&&UIU[k]) b.innerHTML=uiImg(k);}
+}   // 2.16: Osmanlı da ortak (tarafsız) düğme simgelerini kullanır
 const RIMG={ottoman:{range_cavalry:[1,2,3,4].map(i=>`assets/sprites/ottoman/research/range_cavalry_${i}.webp`)}};   // araştırma kartı görselleri (seviyeye göre)
 function panelItems(btn,info,btnTail){
   const pushI=x=>btn(x.label,x.fn,x.ok,x); let ecoL=false;   // hazır düğme/grup nesnesi
@@ -3656,7 +3670,7 @@ function killUpdate(){
   $('grpB').style.display=n?'block':'none';
   const nm=n?sel.filter(s=>s.team===ME&&isMil(s)&&!s.dead).length:0; if(!nm) fireMode=false;
   fireB.style.display=nm?'block':'none'; fireB.classList.toggle('on',fireMode); if(nm) fireB.style.bottom=(panel.offsetHeight+$('nav').offsetHeight+12)+'px';
-  if(n){if(killBtn.textContent!=='💀') killBtn.textContent='💀'; killBtn.style.bottom=$('grpB').style.bottom=(panel.offsetHeight+$('nav').offsetHeight+12)+'px';}
+  if(n){if(killBtn.textContent!=='💀'&&!killBtn.querySelector('img')) killBtn.innerHTML=uiImg('i_kill')||'💀'; killBtn.style.bottom=$('grpB').style.bottom=(panel.offsetHeight+$('nav').offsetHeight+12)+'px';}
 }
 function hudUpdate(){
   const r=res[ME]; if(!r) return;
@@ -3664,7 +3678,8 @@ function hudUpdate(){
   if(!atlasOK){ if(t!==hudEl.textContent) hudEl.textContent=t; return; }
   if(t===hudKey) return; hudKey=t;
   const I=n=>`<img class="hi" src="${sprURL(n,ME,22)}">`;
-  hudEl.innerHTML=`${PEMO[ME]}&nbsp; ${I('i_food')}${Math.floor(r.f)} &nbsp;${I('i_wood')}${Math.floor(r.w)} &nbsp;${I('stone')}${Math.floor(r.s)} &nbsp;<span class="hk">🍆${r.k|0}</span> &nbsp;${I('villager')}${popUsed(ME)}/${popCap(ME)}`;
+  const J=(k,n)=>uiOK&&UIU[k]?`<img class="hi" src="${UIU[k]}">`:I(n);
+  hudEl.innerHTML=`${PEMO[ME]}&nbsp; ${J('i_f','i_food')}${Math.floor(r.f)} &nbsp;${J('i_w','i_wood')}${Math.floor(r.w)} &nbsp;${J('i_s','stone')}${Math.floor(r.s)} &nbsp;<span class="hk">${uiOK&&UIU.i_k?`<img class="hi" src="${UIU.i_k}">`:'🍆'}${r.k|0}</span> &nbsp;${I('villager')}${popUsed(ME)}/${popCap(ME)}`;
   {hudEl.style.fontSize=''; let fs=parseFloat(getComputedStyle(hudEl).fontSize);   // arma ile ayar düğmesi arasına sığdır
    for(let i=0;i<8&&hudEl.scrollWidth>hudEl.clientWidth+1;i++){fs*=0.92; hudEl.style.fontSize=fs+'px';}}
 }
