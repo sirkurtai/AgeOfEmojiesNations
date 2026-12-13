@@ -56,8 +56,8 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B9d. Grup 4 (2.15; kesme aracı: python3 tools/sprites/ui_sheet.py <resim> ad1 ad2 ...): Ahır Saldırı 5 (mızrak) + Zırh 4 (at başlığı) + Menzil 4 (nal ve ok) = 13. Osmanlı Menzil'de kendi sahne kartlarını korur
   - [x] B9e. Grup 5 (2.16): Tophane Barut 5 (gülle, fıçı) + Zırh 4 (top tekerleği) + Menzil 4 (top ve gülle yayı) = 13
   - [x] B9f. Grup 6 (2.17): Merkez Toplama 5 + Saldırı Menzili 4 = 9
-  - [ ] B9g. Grup 7 (istem verildi 13.12): Merkez Sepet 2 + Eğitim 4 + İnşaat 4 (kullanıcının çekiç-keski simgesi temel) = 10
-  - [ ] B9h. Grup 8: Değirmen, Kereste, Taş Atölyesi Verim 5'er = 15
+  - [x] B9g. Grup 7 (2.18; Eğitim kum saati, İnşaat çekiç ve tuğla, Sepet sepet): Merkez Sepet 2 + Eğitim 4 + İnşaat 4 (kullanıcının çekiç-keski simgesi temel) = 10
+  - [ ] B9h. Grup 8 (istem verildi 13.12): Değirmen, Kereste, Taş Atölyesi Verim 5'er = 15
   - [ ] B9i. Ev kademesi 2 görsel
   - [ ] B9j. Kod: araştırma kartlarında ve seviye düğmesinde emoji yerine seviyeye göre görsel (RIMG sistemi var; Osmanlı Atlı Menzil sahne kartları 4 adet zaten oyunda)
 
