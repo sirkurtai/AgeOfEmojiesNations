@@ -538,7 +538,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.28</div>
+        <div class="hint" id="verTag">Sürüm 2.29</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2853,8 +2853,13 @@ const GRASSC=[]; for(let i=0;i<16;i++){const k=i/15; GRASSC.push(`rgb(${Math.rou
 const gnoise=(x,y)=>0.5+0.25*Math.sin(x*0.37+y*0.21)+0.15*Math.sin(x*0.13-y*0.29+1.7)+0.1*Math.sin((x+y)*0.71);
 const GRASSV=[0,1,2,3].map(i=>SV('grass_'+i)); function grassImg(k){const u=GRASSV[k]; let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const ghash=(x,y)=>(((x*73856093)^(y*19349663))>>>0)%1000/1000;
+// 2.29 düz görünüm zemin dokuları (B3): her doku 4x4 karo, 2 çeşit; tepe, dağ zemini, su, yol
+const TEXV={1:['hill_0','hill_1'],2:['rock_0','rock_1'],3:['water_0','water_1'],4:['water_0','water_1'],5:['road_0','road_1']};
+function texDraw(t,x,y,sx,sy){const L=TEXV[t]; if(!L) return false; const u=SV(L[Math.floor(ghash((x>>2)+31*t,y>>2)*L.length)]); let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;}
+  if(!(im.complete&&im.naturalWidth)) return false; const s=im.width/4; g.drawImage(im,(x&3)*s,(y&3)*s,s,s,sx,sy,TILE+1,TILE+1); return true;}
 function drawTile(x,y){
   const sx=SX(x), sy=SY(y), t=TER[y*MW+x];
+  if(SOUTH&&(t===1||t===2||t===5)&&texDraw(t,x,y,sx,sy)) return;
   if(t===0&&SOUTH){const im=grassImg(Math.floor(ghash(x>>2,y>>2)*GRASSV.length)); if(im){const s=im.width/4; g.drawImage(im,(x&3)*s,(y&3)*s,s,s,sx,sy,TILE+1,TILE+1); return;}}   // düz görünüm: 4 çim çeşidi, her biri 4x4 karo; kenarları ortak olduğu için dikişsiz
   if(t===0){g.fillStyle=GRASSC[Math.max(0,Math.min(15,Math.round(gnoise(x,y)*15)))]; g.fillRect(sx,sy,TILE+1,TILE+1);
     const h=ghash(x,y); if(h<0.35&&AQ()>=1){g.strokeStyle='rgba(40,80,30,.35)'; g.lineWidth=1.5; const ox=sx+TILE*(0.2+h*1.6), oy=sy+TILE*(0.3+ghash(y,x)*0.5); g.beginPath(); g.moveTo(ox,oy); g.lineTo(ox-2,oy-5); g.moveTo(ox,oy); g.lineTo(ox+1,oy-6); g.moveTo(ox,oy); g.lineTo(ox+3,oy-4); g.stroke();}}
@@ -2864,8 +2869,8 @@ function drawTile(x,y){
     g.fillStyle='rgba(255,255,255,.08)'; g.beginPath(); g.ellipse(sx+TILE/2,sy+TILE*0.6,TILE*0.42,TILE*0.22,0,Math.PI,0); g.fill();
   } else if(t===3||t===4){
     const T=animClock/1000;
-    g.fillStyle=(x+y)%2?'#2f7fc4':'#2c79bb'; g.fillRect(sx,sy,TILE+1,TILE+1);
-    if(AQ()>=1){g.strokeStyle='rgba(255,255,255,.28)'; g.lineWidth=2; for(let k=0;k<2;k++){const yy=sy+TILE*(0.3+0.4*k)+Math.sin(T*1.6+x*0.9+k)*3; g.beginPath(); g.moveTo(sx+4,yy); g.quadraticCurveTo(sx+TILE/2,yy-4,sx+TILE-4,yy); g.stroke();}}
+    const wt=SOUTH&&texDraw(t,x,y,sx,sy); if(!wt){g.fillStyle=(x+y)%2?'#2f7fc4':'#2c79bb'; g.fillRect(sx,sy,TILE+1,TILE+1);}
+    if(AQ()>=1&&!wt){g.strokeStyle='rgba(255,255,255,.28)'; g.lineWidth=2; for(let k=0;k<2;k++){const yy=sy+TILE*(0.3+0.4*k)+Math.sin(T*1.6+x*0.9+k)*3; g.beginPath(); g.moveTo(sx+4,yy); g.quadraticCurveTo(sx+TILE/2,yy-4,sx+TILE-4,yy); g.stroke();}}
     // kıyı: komşu kara ise açık kenar
     const L=(dx,dy)=>{const nx=x+dx, ny=y+dy; return nx>=0&&ny>=0&&nx<MW&&ny<MH&&(TER[ny*MW+nx]<2||TER[ny*MW+nx]===5);};
     g.fillStyle='rgba(210,190,130,.55)'; if(L(0,-1)) g.fillRect(sx,sy,TILE,4); if(L(0,1)) g.fillRect(sx,sy+TILE-4,TILE,4); if(L(-1,0)) g.fillRect(sx,sy,4,TILE); if(L(1,0)) g.fillRect(sx+TILE-4,sy,4,TILE);
