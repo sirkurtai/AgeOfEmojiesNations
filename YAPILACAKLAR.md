@@ -63,7 +63,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] Mısır köylüsü (2.38) (her millete ayrı sohbet, tam istem)
   - [x] Birim sayfaları millet paketlerinde (2.39, tools/sprites/pack_units.py): Claude sayfası 512 → 197 dosya
   - [x] B7b. Askerler (piyade; Osmanlı 2.40, İngiliz 2.41, Fransız 2.42, Alman 2.43, İspanyol 2.44, Yunan 2.45, Arap 2.46, Mısır 2.47 HEPSİ TAMAM; tools/sprites/soldier_build.py, mavi kuşak takım rengine boyanır): 4 sayfa (durma, yürüme, saldırı 5×8; ölüm 1×8), köylü ızgarası. Sıra: Osmanlı, İngiliz, Fransız, Alman, İspanyol, Yunan, Arap, Mısır. Kodda XANIM attack seti eklenecek
-  - [ ] B7c. Okçular (Osmanlı 2.48 kırmızı kaftan, İngiliz 2.49, Fransız arbaletçi 2.50, Alman 2.51, İspanyol 2.52 TAMAM; XANIM wu: okun çıktığı an), sonra B7d. Atlılar
+  - [ ] B7c. Okçular (Osmanlı 2.48 kırmızı kaftan, İngiliz 2.49, Fransız arbaletçi 2.50, Alman 2.51, İspanyol 2.52, Yunan 2.53 TAMAM; XANIM wu: okun çıktığı an), sonra B7d. Atlılar
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
 - [x] A7. 1.96: güç simgeleri adın üstünde küçük satır (düğme genişliği değişmez); menü kutusu sabit boyut (168px); test geri alma düğmeleri menünün dışında; tarla/fidanlık/maden "kalan" yazısı kaldırıldı; başak ve fidanlar 1.2x uzun; binaların içindeki beyaz boşluklar temizlendi
