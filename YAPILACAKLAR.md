@@ -56,7 +56,8 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B7a sonucu (2.30): ChatGPT 4 sayfa verdi (2 farklı şapka); kasketli takım kullanıldı. Araç: python3 tools/sprites/unit_sheet.py <çıktı> <ref> 100 120 0:<durma> 5:<yürüme> — kareleri Osmanlı karelerinin boyuna ve ayak noktasına hizalar. Kaynaklar assets/unit_src/. Kalan durumlar (toplama, yük taşıma, inşaat, ölüm) şimdilik durma/eski görsel
   - [x] B7a. İngiliz köylüsü TAMAM (2.31): 10 sayfa (durma, yürüme, 3 toplama, inşaat, 3 yük, ölüm). Yöntem: Osmanlı sayfalarını tek numaralı resimde gönder, 'aynı sohbet, aynı kıyafet' iste; unit_sheet.py ile hizala (ölüm: 45:<resim>:1). Sıradaki: diğer 6 milletin köylüsü, sonra asker/okçu/atlı. Eski not: İngiliz köylüsü durma + yürüme. Referans: Osmanlı köylüsü sayfası assets/sprites/ottoman/extra/villager.webp (100x120 kare, 8 sütun; her durum 5 satır K, KD, D, GD, G; batı aynalanır). ChatGPT aynı ızgarayı yalnız kıyafeti değiştirerek yeniden çizer
   - [x] Fransız köylüsü (2.33, yürüme dahil; yürürken kazma yok). Araç: python3 tools/sprites/villager_build.py <millet> [idle]
-  - [ ] Alman, İspanyol, Yunan, Arap, Mısır köylüleri (tek istemde sırayla, 'continue' ile)
+  - [x] Alman köylüsü (2.34)
+  - [ ] İspanyol, Yunan, Arap, Mısır köylüleri (her millete ayrı sohbet, tam istem)
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
 - [x] A7. 1.96: güç simgeleri adın üstünde küçük satır (düğme genişliği değişmez); menü kutusu sabit boyut (168px); test geri alma düğmeleri menünün dışında; tarla/fidanlık/maden "kalan" yazısı kaldırıldı; başak ve fidanlar 1.2x uzun; binaların içindeki beyaz boşluklar temizlendi
