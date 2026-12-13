@@ -58,7 +58,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B9f. Grup 6 (2.17): Merkez Toplama 5 + Saldırı Menzili 4 = 9
   - [x] B9g. Grup 7 (2.18; Eğitim kum saati, İnşaat çekiç ve tuğla, Sepet sepet): Merkez Sepet 2 + Eğitim 4 + İnşaat 4 (kullanıcının çekiç-keski simgesi temel) = 10
   - [x] B9h. Grup 8 (2.19): Değirmen, Kereste, Taş Atölyesi Verim 5'er = 15
-  - [ ] B9i. Ev kademesi 2 görsel (istem verildi 13.12). Not: kullanıcı simge setlerinin tek istemde, ardışık resimler olarak verilmesini istiyor
+  - [x] B9i. Ev kademesi 2 görsel (2.20; düğme artık simgeli kart: Kademe 1/2). Not: kullanıcı simge setlerinin tek istemde, ardışık resimler olarak verilmesini istiyor
   - [ ] B9j. Kod: araştırma kartlarında ve seviye düğmesinde emoji yerine seviyeye göre görsel (RIMG sistemi var; Osmanlı Atlı Menzil sahne kartları 4 adet zaten oyunda)
 
 ## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)
