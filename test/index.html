@@ -535,7 +535,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.16</div>
+        <div class="hint" id="verTag">Sürüm 2.17</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -3468,10 +3468,20 @@ panel.addEventListener('pointerdown',e=>{panelTouch=true; audioUnlock(); sfx('cl
 ['pointerup','pointercancel','pointerleave'].forEach(t=>panel.addEventListener(t,()=>{setTimeout(()=>{panelTouch=false;},60);},true));
 let surrenderAsk=0, resPick=null, TEST=false;
 // Geliştirme düğmesi simgeleri (2.06): tek atlas, 16 sütunlu ızgara, 160px hücreler (kaynak assets/ui_src, yapım tools/sprites/build_ui_atlas.py); n_ tarafsız, o_ Osmanlı (lale çerçeve), lv2..lv5 bina seviyesi
-const UIC=['n_res','n_lv','n_up','lv2','lv3','lv4','lv5','o_res','o_lv','o_dev','o_up','atk_soldier_1','atk_soldier_2','atk_soldier_3','atk_soldier_4','atk_soldier_5','hp_soldier_1','hp_soldier_2','hp_soldier_3','hp_soldier_4','wall_1','range_tower_1','range_tower_2','range_tower_3','range_tower_4','atk_archer_1','atk_archer_2','atk_archer_3','atk_archer_4','atk_archer_5','hp_archer_1','hp_archer_2','hp_archer_3','hp_archer_4','range_archer_1','range_archer_2','range_archer_3','range_archer_4','atk_cavalry_1','atk_cavalry_2','atk_cavalry_3','atk_cavalry_4','atk_cavalry_5','hp_cavalry_1','hp_cavalry_2','hp_cavalry_3','hp_cavalry_4','range_cavalry_1','range_cavalry_2','range_cavalry_3','range_cavalry_4','atk_artillery_1','atk_artillery_2','atk_artillery_3','atk_artillery_4','atk_artillery_5','hp_artillery_1','hp_artillery_2','hp_artillery_3','hp_artillery_4','range_artillery_1','range_artillery_2','range_artillery_3','range_artillery_4'], UIU={};
-(function(){const A=new Image(); A.onload=()=>{UIC.forEach((k,i)=>{const c=document.createElement('canvas'); c.width=c.height=160; c.getContext('2d').drawImage(A,(i%16)*160,Math.floor(i/16)*160,160,160,0,0,160,160); try{UIU[k]=c.toDataURL();}catch(e){}}); try{if(started&&sel.length) buildPanel(true);}catch(e){}}; A.src='assets/sprites/ui/icons.webp';})();
+const UIC=['n_res','n_lv','n_up','lv2','lv3','lv4','lv5','o_res','o_lv','o_dev','o_up','atk_soldier_1','atk_soldier_2','atk_soldier_3','atk_soldier_4','atk_soldier_5','hp_soldier_1','hp_soldier_2','hp_soldier_3','hp_soldier_4','wall_1','range_tower_1','range_tower_2','range_tower_3','range_tower_4','atk_archer_1','atk_archer_2','atk_archer_3','atk_archer_4','atk_archer_5','hp_archer_1','hp_archer_2','hp_archer_3','hp_archer_4','range_archer_1','range_archer_2','range_archer_3','range_archer_4','atk_cavalry_1','atk_cavalry_2','atk_cavalry_3','atk_cavalry_4','atk_cavalry_5','hp_cavalry_1','hp_cavalry_2','hp_cavalry_3','hp_cavalry_4','range_cavalry_1','range_cavalry_2','range_cavalry_3','range_cavalry_4','atk_artillery_1','atk_artillery_2','atk_artillery_3','atk_artillery_4','atk_artillery_5','hp_artillery_1','hp_artillery_2','hp_artillery_3','hp_artillery_4','range_artillery_1','range_artillery_2','range_artillery_3','range_artillery_4','gather_1','gather_2','gather_3','gather_4','gather_5','range_tc_1','range_tc_2','range_tc_3','range_tc_4'], UIU={}, UICV={};
+(function(){const A=new Image(); A.onload=()=>{UIC.forEach((k,i)=>{const c=document.createElement('canvas'); c.width=c.height=160; c.getContext('2d').drawImage(A,(i%16)*160,Math.floor(i/16)*160,160,160,0,0,160,160); UICV[k]=c; try{UIU[k]=c.toDataURL();}catch(e){}}); try{if(started&&sel.length) buildPanel(true);}catch(e){}}; A.src='assets/sprites/ui/icons.webp';})();
+// 2.17 seviye rozeti: simgenin alt ortasındaki mücevherin üstüne seviye renginde yuvarlak rozet ve rakam çizilir (resmin parçası olur, düzenlemede simgeyle birlikte hareket eder)
+const BADGE_T=[['#7a4317','#e3a160'],['#6d7680','#eef2f6'],['#9a6b08','#ffd84d'],['#4b1d7a','#c47cf5'],['#2a7fb0','#e4f7ff']], BADGE_C=new Map();
+const tierFor=(i,max)=>max>=5?i-1:max===4?[0,1,2,4][i-1]:max===2?[0,2][i-1]:2;
+function badgeImg(k,n,t){const key=k+'|'+n+'|'+t; if(BADGE_C.has(key)) return BADGE_C.get(key); const src=UICV[k]; if(!src) return UIU[k]||null;
+  const c=document.createElement('canvas'); c.width=c.height=160; const x=c.getContext('2d'); x.drawImage(src,0,0);
+  const cx=80, cy=134, r=26, [d,l]=BADGE_T[t]; const gr=x.createRadialGradient(cx-6,cy-8,2,cx,cy,r); gr.addColorStop(0,l); gr.addColorStop(1,d);
+  x.beginPath(); x.arc(cx,cy,r,0,Math.PI*2); x.fillStyle=gr; x.fill(); x.lineWidth=4; x.strokeStyle='#3a2306'; x.stroke();
+  x.font='900 36px system-ui,-apple-system,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.lineJoin='round'; x.lineWidth=6; x.strokeStyle='rgba(30,18,4,.9)'; x.strokeText(String(n),cx,cy+1); x.fillStyle='#fff'; x.fillText(String(n),cx,cy+1);
+  let u=null; try{u=c.toDataURL();}catch(e){u=UIU[k];} BADGE_C.set(key,u); return u;}
+const lvImg=n=>UICV['lv'+n]?badgeImg('lv'+n,n,[0,1,2,4][n-2]):null;   // bina seviyesi 2..5: bronz, gümüş, altın, elmas
 // araştırma kartı görselleri: ortak simgeler (r_1..r_max); yoksa milletin kendi kartları (RIMG)
-const resImgs=r=>{const m=RESEARCH[r].max, a=[]; for(let i=1;i<=m;i++){const u=UIU[r+'_'+i]; if(!u){a.length=0; break;} a.push(u);} return a.length?a:((RIMG[natOf(ME)]||{})[r]||null);};   // 2.16: ortak simgeler bütün milletlerde standart (millet kartı yalnız ortak simge yoksa)
+const resImgs=r=>{const m=RESEARCH[r].max, a=[]; for(let i=1;i<=m;i++){if(!UICV[r+'_'+i]){a.length=0; break;} a.push(badgeImg(r+'_'+i,i,tierFor(i,m)));} return a.length?a:((RIMG[natOf(ME)]||{})[r]||null);};   // 2.16: ortak simgeler bütün milletlerde standart (millet kartı yalnız ortak simge yoksa)
 const uiIc=k=>UIU['n_'+k]||null;   // 2.16: Osmanlı da ortak (tarafsız) düğme simgelerini kullanır
 const RIMG={ottoman:{range_cavalry:[1,2,3,4].map(i=>`assets/sprites/ottoman/research/range_cavalry_${i}.webp`)}};   // araştırma kartı görselleri (seviyeye göre)
 function panelItems(btn,info,btnTail){
@@ -3610,7 +3620,7 @@ function panelItems(btn,info,btnTail){
         {b:1,label:b.rally?'🚩 GİT ✖':'🚩 GİT',fn:()=>{if(b.rally){A({t:'rally',x:null}); b.rally=null; buildPanel(true);} else {settingRally=b; buildPanel(true);}},ok:true}]};
       ub.splice(1,0,pair); for(const x of ub) pushI(x);     // tek birimde sağına, çok birimde ilk ikisinin arasına
       {const l=lvOf(b), up=b.rq&&b.rq.find(x=>x.r==='lv'), st=[];
-       st.push(l<LV_MAX?{b:1,label:`⬆️ Seviye ${l}${up?' ⏳':''} ${costText(LV_COST(l))}`,fn:()=>A({t:'lvup'}),ok:!up&&canPay(ME,LV_COST(l)),pr:up&&b.rq[0]===up?1-up.t/up.T:undefined,uimg:UIU['lv'+(l+1)]}:{b:1,label:'⬆️ Seviye ✔',fn:()=>{},ok:true,uimg:UIU.lv5});
+       st.push(l<LV_MAX?{b:1,label:`⬆️ Seviye ${l}${up?' ⏳':''} ${costText(LV_COST(l))}`,fn:()=>A({t:'lvup'}),ok:!up&&canPay(ME,LV_COST(l)),pr:up&&b.rq[0]===up?1-up.t/up.T:undefined,uimg:lvImg(l+1)}:{b:1,label:'⬆️ Seviye ✔',fn:()=>{},ok:true,uimg:lvImg(5)});
        if(TEST&&l>1) TDN.push({l:'⬇️ Seviye düşür',fn:()=>A({t:'lvdown'})});
        if(hasRes(b.kind)) st.push({b:1,label:'⚗️ Araştırmalar',fn:()=>{menuTab='res'; buildPanel(true);},ok:true,uimg:uiIc('res')});
        pushI({g:'stk',b:2,cls:'rt',items:st});                // en sağda: üstte Seviye, altta Araştırma
