@@ -6,14 +6,14 @@ from PIL import Image
 from scipy import ndimage as nd
 out, ref, fw, fh = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 R = np.array(Image.open(ref).convert('RGBA'))
-jobs = [a.split(':', 1) for a in sys.argv[5:]]
-rows = max(int(r) for r, _ in jobs) + 5
+jobs = [(a.split(':')+['5'])[:3] for a in sys.argv[5:]]   # satır0:resim[:satır sayısı, varsayılan 5]
+rows = max(int(r)+int(n) for r, _, n in jobs)
 O = Image.new('RGBA', (fw*8, fh*rows))
 def bbox(a):
     ys, xs = np.nonzero(a); return (ys.min(), ys.max()+1, xs.min(), xs.max()+1) if len(ys) else None
-for r0, f in jobs:
-    r0 = int(r0); im = np.array(Image.open(f).convert('RGB')); H, W = im.shape[:2]; ch, cw = H/5, W/8
-    for row in range(5):
+for r0, f, nr in jobs:
+    r0 = int(r0); nr = int(nr); im = np.array(Image.open(f).convert('RGB')); H, W = im.shape[:2]; ch, cw = H/nr, W/8
+    for row in range(nr):
         cells = []
         for c in range(8):
             t = im[int(row*ch):int((row+1)*ch), int(c*cw):int((c+1)*cw)]
