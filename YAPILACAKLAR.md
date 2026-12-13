@@ -42,19 +42,20 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] B4b. Varsayılan ibadethane nötr tapınak (görsel 1.95). Birim adları 2.05'te: Rahip → İbadetçi, Şaman → Cinci
 - [x] B5. Maden yönü (1.99): açık tarafı en yakın kendi taş ocağına bakar; 5 seviye × 8 yön (mevcut = güney, 4 yön çizildi, 3 yön aynalandı); taş ocağı yoksa güney
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
+  - [ ] B6a. Osmanlı (istem verildi 13.12, tek istemde 10 resim): Merkez, Kışla, Okmeydanı, Ahır, Tophane, Kule, Cami, Ev 1–3. Değirmen/kereste/taş ocağı/tesisler zaten var. Takım rengi: kraliyet mavisi sancak/bayrak → oyun boyar (Osmanlı için de tintBlue açılacak)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
 - [x] A7. 1.96: güç simgeleri adın üstünde küçük satır (düğme genişliği değişmez); menü kutusu sabit boyut (168px); test geri alma düğmeleri menünün dışında; tarla/fidanlık/maden "kalan" yazısı kaldırıldı; başak ve fidanlar 1.2x uzun; binaların içindeki beyaz boşluklar temizlendi
 - [x] A8. 1.97: bilgi yazıları (tarla kalan, üretim durumu, seviye) menünün dışında, menünün üstünde 3 sn görünüp kayboluyor; menü yüksekliği içerik kadar (üretim 108px, eskiden 128/168), genişlik sabit
 - [x] A9. 1.98: fidanlık ve taş madeninde kahverengi toprak kaldırıldı, altta oyunun çimi görünüyor (tarla toprağı kaldı)
-- [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
+- [x] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
   - [x] 2.21: 24 çerçevesiz simge oyunda (kesme: tools/sprites/ui_grid.py <resim> 4 3 adlar...). Kaynak simgeleri bedellerde ve üst çubukta, menü düğmeleri, alt çubuk, kafatası/ateş/grupla, ayarlar, tam ekran
   - [x] 2.22: haritada taşınan yük ve kazan yedek ateşi resimli (drawEmo eşlemesi MAP_EMO)
   - Bilgi/mesaj yazılarındaki emojiler bilerek bırakıldı
   - Resim 1: 1 yiyecek 🍞, 2 odun 🪵, 3 taş 🪨, 4 Kudret Macunu 🍆, 5 Sat 💰, 6 Geri ↩️, 7 Seçimi kaldır ✖️, 8 Saklan 🔔, 9 İşe dön 🔕, 10 Temizle 🧹, 11 İptal 🚫, 12 Kaldır 🗑️
   - Resim 2: 13 GİT/Toplanma 🚩, 14 Propaganda 📜, 15 Depola 📥, 16 Depodan al/Çıkar 📤, 17 Grupla 🔢, 18 Onar 🔧, 19 Öldür 💀, 20 Ateş 🔥, 21 İnşa Et 🔨, 22 Ekonomi 🪙, 23 Ayarlar ⚙️, 24 Tam ekran ⛶
-- [ ] B9. Geliştirme düğmesi görselleri (2.16: bütün milletler, Osmanlı dahil, aynı ortak simgeleri kullanır; 2.17: mücevherin üstüne oyun seviye renginde rozet ve rakam çizer, ChatGPT istemleri mücevherli kalır) (amblem tarzı, ahşap zemin + altın çerçeve; seviye = rozet rengi: 1 bronz, 2 gümüş, 3 altın, 4 mor, 5 elmas). Osmanlı kullanıcının çizdirdiği lale çerçeveli 4 simgeyi kullanır, diğer milletler tarafsız çerçeve
+- [x] B9. Geliştirme düğmesi görselleri (2.16: bütün milletler, Osmanlı dahil, aynı ortak simgeleri kullanır; 2.17: mücevherin üstüne oyun seviye renginde rozet ve rakam çizer, ChatGPT istemleri mücevherli kalır) (amblem tarzı, ahşap zemin + altın çerçeve; seviye = rozet rengi: 1 bronz, 2 gümüş, 3 altın, 4 mor, 5 elmas). Osmanlı kullanıcının çizdirdiği lale çerçeveli 4 simgeyi kullanır, diğer milletler tarafsız çerçeve
   - [x] B9a. Grup 1 (2.07): Araştırmalar, Seviye (Sv2 bronz, Sv3 gümüş, Sv4 altın, Sv5 elmas), Yükselt (bölünmüş kart ve ev kademesi) görselli; tek atlas assets/sprites/ui/icons.webp. Osmanlı lale çerçeveli simgeleri kullanır
   - [x] B9b. Grup 2 (2.12): Kışla Saldırı 5 + Zırh 4, Kule Sur 1 + Menzil 4 = 14 (ChatGPT tek resimde ızgara olarak verdi). Resimli kartta soluk rakam ve tik yok; kart bir sonraki seviyenin simgesini gösterir, en üstte son simge. Not: ChatGPT bir mesajda en fazla 6–7 görsel üretiyor, istemler buna göre bölünecek
   - [x] B9c. Grup 3 (2.14): Ok Meydanı Ok 5 + Zırh 4 + Menzil 4 = 13. Yöntem: ChatGPT'den TEK resimde ızgara iste (sıra başına 4–5 simge, geniş beyaz boşluk); kaynaklar assets/ui_src/<ad>.webp, atlas: python3 tools/sprites/build_ui_atlas.py
@@ -64,7 +65,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B9g. Grup 7 (2.18; Eğitim kum saati, İnşaat çekiç ve tuğla, Sepet sepet): Merkez Sepet 2 + Eğitim 4 + İnşaat 4 (kullanıcının çekiç-keski simgesi temel) = 10
   - [x] B9h. Grup 8 (2.19): Değirmen, Kereste, Taş Atölyesi Verim 5'er = 15
   - [x] B9i. Ev kademesi 2 görsel (2.20; düğme artık simgeli kart: Kademe 1/2). Not: kullanıcı simge setlerinin tek istemde, ardışık resimler olarak verilmesini istiyor
-  - [ ] B9j. Kod: araştırma kartlarında ve seviye düğmesinde emoji yerine seviyeye göre görsel (RIMG sistemi var; Osmanlı Atlı Menzil sahne kartları 4 adet zaten oyunda)
+  - [x] B9j. Kod: araştırma kartlarında ve seviye düğmesinde emoji yerine seviyeye göre görsel (RIMG sistemi var; Osmanlı Atlı Menzil sahne kartları 4 adet zaten oyunda)
 
 ## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)
 - [ ] C1. Liste onayı (öneri):
