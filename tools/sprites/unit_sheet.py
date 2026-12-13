@@ -1,0 +1,34 @@
+# ChatGPT'nin 8x5 birim sayfalarını referans (Osmanlı) sayfaya hizalar:
+#   python3 tools/sprites/unit_sheet.py <çıktı.webp> <ref.webp> <fw> <fh> <refRow0>:<resim> [<refRow0>:<resim> ...]
+# Her resim 8 sütun x 5 satır. Satır başına tek ölçek (referansın boyuna göre), her kare referans karenin ayak noktası ve yatay merkezine oturur.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+out, ref, fw, fh = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+R = np.array(Image.open(ref).convert('RGBA'))
+jobs = [a.split(':', 1) for a in sys.argv[5:]]
+rows = max(int(r) for r, _ in jobs) + 5
+O = Image.new('RGBA', (fw*8, fh*rows))
+def bbox(a):
+    ys, xs = np.nonzero(a); return (ys.min(), ys.max()+1, xs.min(), xs.max()+1) if len(ys) else None
+for r0, f in jobs:
+    r0 = int(r0); im = np.array(Image.open(f).convert('RGB')); H, W = im.shape[:2]; ch, cw = H/5, W/8
+    for row in range(5):
+        cells = []
+        for c in range(8):
+            t = im[int(row*ch):int((row+1)*ch), int(c*cw):int((c+1)*cw)]
+            wh = t.min(2) > 238; lab, _ = nd.label(wh); b = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1]); b.discard(0)
+            m = ~np.isin(lab, list(b)); m = nd.binary_opening(m, iterations=1)
+            lab2, k = nd.label(m)
+            if k > 1: sz = nd.sum(m, lab2, range(1, k+1)); m = np.isin(lab2, [i+1 for i, z in enumerate(sz) if z > sz.max()*0.03])
+            a = (nd.gaussian_filter(m.astype(float), 0.6)*255).astype(np.uint8)
+            cells.append((np.dstack([t, a]), bbox(m)))
+        rr = r0 + row
+        refs = [bbox(R[rr*fh:(rr+1)*fh, c*fw:(c+1)*fw, 3] > 40) for c in range(8)]
+        s = np.median([(rb[1]-rb[0])/(cb[1]-cb[0]) for (_, cb), rb in zip(cells, refs)])
+        for c, ((t, cb), rb) in enumerate(zip(cells, refs)):
+            y0, y1, x0, x1 = cb; p = Image.fromarray(t[y0:y1, x0:x1]); p = p.resize((max(1, round(p.width*s)), max(1, round(p.height*s))), Image.LANCZOS)
+            cx = (rb[2]+rb[3])/2; foot = rb[1]
+            O.alpha_composite(p, (int(c*fw + cx - p.width/2), int(rr*fh + foot - p.height)))
+    print(f, 'tamam')
+O.save(out, lossless=False, quality=90)

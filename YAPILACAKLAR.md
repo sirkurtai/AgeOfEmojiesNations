@@ -53,6 +53,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B6f. İspanyol ve Yunan/Bizans (2.27; 13'er bina). Not: İspanyol kışla, taş ocağı ve değirmenin çan kemerinde küçük haç var
   - [x] B6g. Arap (2.28; 26'lık karma resimden, küçük kaynak: kule ve evler biraz yumuşak, istenirse büyük yeniden çizdirilir) ve Mısır/Memluk (2.28; ikinci denemede Arap'tan farklı: kesme taş, siyah-beyaz ablak, sarkıtlı kapı, katlı minare; binalar uzun)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
+  - [x] B7a sonucu (2.30): ChatGPT 4 sayfa verdi (2 farklı şapka); kasketli takım kullanıldı. Araç: python3 tools/sprites/unit_sheet.py <çıktı> <ref> 100 120 0:<durma> 5:<yürüme> — kareleri Osmanlı karelerinin boyuna ve ayak noktasına hizalar. Kaynaklar assets/unit_src/. Kalan durumlar (toplama, yük taşıma, inşaat, ölüm) şimdilik durma/eski görsel
   - [ ] B7a. Deneme (istem verildi 13.12): İngiliz köylüsü durma + yürüme. Referans: Osmanlı köylüsü sayfası assets/sprites/ottoman/extra/villager.webp (100x120 kare, 8 sütun; her durum 5 satır K, KD, D, GD, G; batı aynalanır). ChatGPT aynı ızgarayı yalnız kıyafeti değiştirerek yeniden çizer
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
