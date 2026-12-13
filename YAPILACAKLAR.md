@@ -54,7 +54,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B9b. Grup 2 (2.12): Kışla Saldırı 5 + Zırh 4, Kule Sur 1 + Menzil 4 = 14 (ChatGPT tek resimde ızgara olarak verdi). Resimli kartta soluk rakam ve tik yok; kart bir sonraki seviyenin simgesini gösterir, en üstte son simge. Not: ChatGPT bir mesajda en fazla 6–7 görsel üretiyor, istemler buna göre bölünecek
   - [x] B9c. Grup 3 (2.14): Ok Meydanı Ok 5 + Zırh 4 + Menzil 4 = 13. Yöntem: ChatGPT'den TEK resimde ızgara iste (sıra başına 4–5 simge, geniş beyaz boşluk); kaynaklar assets/ui_src/<ad>.webp, atlas: python3 tools/sprites/build_ui_atlas.py
   - [x] B9d. Grup 4 (2.15; kesme aracı: python3 tools/sprites/ui_sheet.py <resim> ad1 ad2 ...): Ahır Saldırı 5 (mızrak) + Zırh 4 (at başlığı) + Menzil 4 (nal ve ok) = 13. Osmanlı Menzil'de kendi sahne kartlarını korur
-  - [ ] B9e. Grup 5: Tophane Barut 5 + Zırh 4 + Menzil 4 = 13
+  - [ ] B9e. Grup 5 (istem verildi 13.12, tek resimde ızgara): Tophane Barut 5 (gülle, fıçı) + Zırh 4 (top tekerleği) + Menzil 4 (top ve gülle yayı) = 13
   - [ ] B9f. Grup 6: Merkez Menzil 4 + Toplama 5 = 9
   - [ ] B9g. Grup 7: Merkez Sepet 2 + Eğitim 4 + İnşaat 4 (kullanıcının çekiç-keski simgesi temel) = 10
   - [ ] B9h. Grup 8: Değirmen, Kereste, Taş Atölyesi Verim 5'er = 15
