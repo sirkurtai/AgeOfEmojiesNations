@@ -834,17 +834,17 @@
       },
       "attack": {
        "file": "default/cavalry/run.webp",
-       "frameWidth": 164,
+       "frameWidth": 304,
        "frameHeight": 128,
        "frameCount": 8,
        "fps": 10,
        "loop": false,
-       "anchorX": 82,
-       "anchorY": 119,
+       "anchorX": 152,
+       "anchorY": 122,
        "direction": "E",
        "eventFrames": [],
        "proc": "lunge",
-       "refHeight": 119
+       "refHeight": 122
       },
       "death": {
        "file": "default/cavalry/death.webp",
@@ -1932,30 +1932,30 @@
       },
       "run": {
        "file": "default/ram/walk.webp",
-       "frameWidth": 200,
+       "frameWidth": 280,
        "frameHeight": 128,
        "frameCount": 8,
        "fps": 12,
        "loop": true,
-       "anchorX": 100,
-       "anchorY": 118,
+       "anchorX": 140,
+       "anchorY": 122,
        "direction": "E",
        "eventFrames": [],
-       "refHeight": 92
+       "refHeight": 113
       },
       "attack": {
        "file": "default/ram/walk.webp",
-       "frameWidth": 200,
+       "frameWidth": 280,
        "frameHeight": 128,
        "frameCount": 8,
        "fps": 10,
        "loop": false,
-       "anchorX": 100,
-       "anchorY": 118,
+       "anchorX": 140,
+       "anchorY": 122,
        "direction": "E",
        "eventFrames": [],
        "proc": "lunge",
-       "refHeight": 92
+       "refHeight": 113
       },
       "death": {
        "file": "default/ram/death.webp",

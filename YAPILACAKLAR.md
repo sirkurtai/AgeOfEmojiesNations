@@ -1,6 +1,6 @@
 # Age of Emojies Nations — Yapılacaklar
 
-> Ana oyun: 2.02 (10.12.2026 aktarıldı, yedek: yedek-v2.01)
+> Ana oyun: 2.22 (13.12.2026 aktarıldı, yedek: yedek-v2.02)
 
 Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
 "Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
@@ -25,8 +25,13 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A10. 2.00: farklı ülkeden bağlanma. Doğrudan bağlantı (WebRTC) 9 sn'de kurulamazsa oyun verisi ücretsiz, hesapsız MQTT sunucularından geçer (EMQX, HiveMQ, Mosquitto). Eski ücretsiz TURN sunucuları çalışmıyordu. aynı ağda (Libya) kodla bağlandı; ülkeler arası deneme bekleniyor
 - [x] A11. 2.01: kullanıcının düğme düzeni herkes için varsayılan. Anahtarlar millete/dile bağlı değil (u:birim, b:bina, r:araştırma); uzun adlarda yazı küçülür, düğme büyümez. Kazan adı KUDRET MACUNU KAZANI. Not: bazı milletlerin birim resimleri (ör. İngiliz köylü) daha büyük çizilmiş, adın üstüne biniyor; B7 birim yenilemesinde düzelecek
 - [x] A12. 2.02: oyuna geri dönme. Kurucu ve tek oyunculu oyun 5 sn'de bir cihaza kaydedilir; sayfa kapanıp açılınca "↩️ Oyuna dön" ile kaldığı yerden sürer, oda aynı kodla açılır, misafirler kendiliğinden bağlanır. Misafir oyun içinde koparsa ilk deneme doğrudan, sonra sunucu aktarması
-- [ ] A14. Lokal ağda oyun bulunamadı (aynı Wi-Fi, Libya). Olası neden: arama ortak dış IP adresine göre yapılıyor; iPhone'da iCloud Özel Geçiş (Private Relay) açıksa her telefon farklı adresle görünür. Ayrıca bulma doğrudan bağlantıya (WebRTC) dayanıyor. Öneri: açık odaları sunucu aktarmasından duyurmak (karar bekleniyor)
-- [ ] A13. Varsayılan değirmenin çatısı yarı tahta yarı mavi; takım rengi kırmızıysa sarı-kırmızı görünüyor. Seçenek: çatıyı tamamen mavi yeniden çizdirmek (karar bekleniyor)
+- [x] A14. 2.03: "Açık Oyunlar" listesi. Kurucu lobi açıkken odasını 3 sn'de bir sunucu aktarmasından duyurur (gerçek IP gönderilmez, türetilmiş ağ kodu). Liste: 📶 Aynı ağda üstte, 🌍 Diğer açık oyunlar altta; gizli oda görünmez, parolalı oda 🔒. Oyun başlayınca listeden kalkar. Eski doğrudan arama da paralel çalışır
+- [x] A15. 2.04: Kudret Macunu Kazanı'nın yeni görseli bütün milletlerde (milletten bağımsız)
+- [x] A19. (2.13) Ev düğmesi çoklu köylü/İnşa Et'te soluk: Merkez'in nüfus dolu Köylü düğmesinden kalan soluk işaret siliniyor. Dağ cebi: birimler iki dağın köşesinden çapraz geçip kapalı cebe girmiyor; cepte kalan birim en yakın dışarı kareye alınıyor. Düz görünümde aynı sıradaki birim dağın önünde çiziliyor
+- [x] A18. Bina kurarken onay düğmesi yer seçilene kadar gri kalıyordu: artık seçili köylüye en yakın uygun yer önerilir, onay hemen parlak (ev, ekonomi, askeri, savunma, tarla/fidanlık/maden; duvar ve kapı hariç) (2.11). Bütün menüler tarandı: diğer gri düğmeler gerçekten kullanılamaz durumda (kilitli bina, boş sıra, işsiz yok)
+- [x] A17. Varsayılan atlının koşu (saldırı da bunu kullanır) ve ölüm sayfalarında komşu kareden taşan kopuk kuyruk parçaları silindi; aynı temizlik inşaatçı ölüm, okçu GB yürüyüş, koçbaşı sayfalarında (2.08, tools/sprites/clean_sheets.py)
+- [x] A16. Varsayılan surlarında hilal yerine zambaklı kalkan (takım renginde); tek atlas walls/default_atlas.webp (2.06). Osmanlı hilali, diğer milletler kendi bayrağını korur
+- [x] A13. Varsayılan değirmenin çatısı tamamen mavi (2.07; mevcut görsel üzerinde düzenletildi)
 - [ ] A5. Kudret Macunu: çok oyunculuda maç başına depodan çekme sınırı (rakam kullanıcıdan) — SONRAYA BIRAKILDI
 
 ## B. Görsel yenileme (yalnız düz görünüm)
@@ -34,7 +39,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] B2. Deneme resimleri onaylandı (art/deneme_b2): köylü tamam; çim tamam (3-4 varyasyon); tarla çitsiz; kamera = B, kamera_referans.png açısı (önden-sol çapraz); kışla deneme olarak kullanılabilir ama her millete yeniden tasarlanacak (kubbe/hilal yalnız Müslüman milletlerde)
 - [ ] B3. (Seri 1a istemi verildi; çim 4 çeşit 1.94'te; tarla/fidanlık 1–5 (1. seviyeler 5 sıralı yeniden çizildi) 1.95'te test oyununda) Kalan: Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
 - [ ] B4. (Seri 1b: 14 bina 1.95'te test oyununda, takım rengine boyanıyor; ahır at nalı simgesiyle yeniden çizildi) Kalan: maden 5 yön (B5) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
-- [ ] B4b. Varsayılan ibadethane dinsiz, nötr bir tapınak (haç yok). Tapınak birimlerinin adları: Rahip → İbadetçi, Şaman → Cinci (teyit edildi)
+- [x] B4b. Varsayılan ibadethane nötr tapınak (görsel 1.95). Birim adları 2.05'te: Rahip → İbadetçi, Şaman → Cinci
 - [x] B5. Maden yönü (1.99): açık tarafı en yakın kendi taş ocağına bakar; 5 seviye × 8 yön (mevcut = güney, 4 yön çizildi, 3 yön aynalandı); taş ocağı yoksa güney
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
@@ -44,6 +49,22 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] A8. 1.97: bilgi yazıları (tarla kalan, üretim durumu, seviye) menünün dışında, menünün üstünde 3 sn görünüp kayboluyor; menü yüksekliği içerik kadar (üretim 108px, eskiden 128/168), genişlik sabit
 - [x] A9. 1.98: fidanlık ve taş madeninde kahverengi toprak kaldırıldı, altta oyunun çimi görünüyor (tarla toprağı kaldı)
 - [ ] B8. Emojiler yerine resimli simgeler (kaynaklar, düğmeler, 🔥🍆 efektleri, Kudret Macunu Kazanı)
+  - [x] 2.21: 24 çerçevesiz simge oyunda (kesme: tools/sprites/ui_grid.py <resim> 4 3 adlar...). Kaynak simgeleri bedellerde ve üst çubukta, menü düğmeleri, alt çubuk, kafatası/ateş/grupla, ayarlar, tam ekran
+  - [x] 2.22: haritada taşınan yük ve kazan yedek ateşi resimli (drawEmo eşlemesi MAP_EMO)
+  - Bilgi/mesaj yazılarındaki emojiler bilerek bırakıldı
+  - Resim 1: 1 yiyecek 🍞, 2 odun 🪵, 3 taş 🪨, 4 Kudret Macunu 🍆, 5 Sat 💰, 6 Geri ↩️, 7 Seçimi kaldır ✖️, 8 Saklan 🔔, 9 İşe dön 🔕, 10 Temizle 🧹, 11 İptal 🚫, 12 Kaldır 🗑️
+  - Resim 2: 13 GİT/Toplanma 🚩, 14 Propaganda 📜, 15 Depola 📥, 16 Depodan al/Çıkar 📤, 17 Grupla 🔢, 18 Onar 🔧, 19 Öldür 💀, 20 Ateş 🔥, 21 İnşa Et 🔨, 22 Ekonomi 🪙, 23 Ayarlar ⚙️, 24 Tam ekran ⛶
+- [ ] B9. Geliştirme düğmesi görselleri (2.16: bütün milletler, Osmanlı dahil, aynı ortak simgeleri kullanır; 2.17: mücevherin üstüne oyun seviye renginde rozet ve rakam çizer, ChatGPT istemleri mücevherli kalır) (amblem tarzı, ahşap zemin + altın çerçeve; seviye = rozet rengi: 1 bronz, 2 gümüş, 3 altın, 4 mor, 5 elmas). Osmanlı kullanıcının çizdirdiği lale çerçeveli 4 simgeyi kullanır, diğer milletler tarafsız çerçeve
+  - [x] B9a. Grup 1 (2.07): Araştırmalar, Seviye (Sv2 bronz, Sv3 gümüş, Sv4 altın, Sv5 elmas), Yükselt (bölünmüş kart ve ev kademesi) görselli; tek atlas assets/sprites/ui/icons.webp. Osmanlı lale çerçeveli simgeleri kullanır
+  - [x] B9b. Grup 2 (2.12): Kışla Saldırı 5 + Zırh 4, Kule Sur 1 + Menzil 4 = 14 (ChatGPT tek resimde ızgara olarak verdi). Resimli kartta soluk rakam ve tik yok; kart bir sonraki seviyenin simgesini gösterir, en üstte son simge. Not: ChatGPT bir mesajda en fazla 6–7 görsel üretiyor, istemler buna göre bölünecek
+  - [x] B9c. Grup 3 (2.14): Ok Meydanı Ok 5 + Zırh 4 + Menzil 4 = 13. Yöntem: ChatGPT'den TEK resimde ızgara iste (sıra başına 4–5 simge, geniş beyaz boşluk); kaynaklar assets/ui_src/<ad>.webp, atlas: python3 tools/sprites/build_ui_atlas.py
+  - [x] B9d. Grup 4 (2.15; kesme aracı: python3 tools/sprites/ui_sheet.py <resim> ad1 ad2 ...): Ahır Saldırı 5 (mızrak) + Zırh 4 (at başlığı) + Menzil 4 (nal ve ok) = 13. Osmanlı Menzil'de kendi sahne kartlarını korur
+  - [x] B9e. Grup 5 (2.16): Tophane Barut 5 (gülle, fıçı) + Zırh 4 (top tekerleği) + Menzil 4 (top ve gülle yayı) = 13
+  - [x] B9f. Grup 6 (2.17): Merkez Toplama 5 + Saldırı Menzili 4 = 9
+  - [x] B9g. Grup 7 (2.18; Eğitim kum saati, İnşaat çekiç ve tuğla, Sepet sepet): Merkez Sepet 2 + Eğitim 4 + İnşaat 4 (kullanıcının çekiç-keski simgesi temel) = 10
+  - [x] B9h. Grup 8 (2.19): Değirmen, Kereste, Taş Atölyesi Verim 5'er = 15
+  - [x] B9i. Ev kademesi 2 görsel (2.20; düğme artık simgeli kart: Kademe 1/2). Not: kullanıcı simge setlerinin tek istemde, ardışık resimler olarak verilmesini istiyor
+  - [ ] B9j. Kod: araştırma kartlarında ve seviye düğmesinde emoji yerine seviyeye göre görsel (RIMG sistemi var; Osmanlı Atlı Menzil sahne kartları 4 adet zaten oyunda)
 
 ## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)
 - [ ] C1. Liste onayı (öneri):
