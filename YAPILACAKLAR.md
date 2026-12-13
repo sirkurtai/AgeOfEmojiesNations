@@ -46,7 +46,9 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B6b. İngiliz (2.24; kesme: python3 tools/sprites/building_sheet.py <millet> <resim> adlar...). Değirmen/kereste/taş ocağı kendi çizilene kadar Varsayılan'ınki (Osmanlı'nınki hilalli)
   - [x] B6d. Fransız (2.25; 13 bina, değirmen/kereste/taş ocağı dahil)
   - Yöntem (2.25): kaynaklar assets/south_src/<millet>/<ad>.webp; python3 tools/sprites/pack_south.py hepsini assets/sprites/<millet>/south/pack.webp yapar ve index.html SOUTHPACK'e konumları yazar (artifact 512 dosya sınırı). Kendi binası olmayan millet: tarla/fidanlık/maden Osmanlı'nınki, değirmen/kereste/taş ocağı Varsayılan'ınki, diğerleri eski atlas
-  - [ ] B6c. Osmanlı ve İngiliz'e değirmen, kereste atölyesi, taş ocağı (yeni kamera). Osmanlı'nınkiler de eski üstten tarzda, yeniden çizilecek
+  - [x] B6c. Osmanlı ve İngiliz'e yeni kameralı değirmen, kereste atölyesi, taş ocağı (2.26)
+  - [x] B6e. Alman (2.26; 13 bina). Not: Tophane duvarında küçük zambak oyması var (Fransız motifi), istenirse yeniden çizdirilir
+  - [ ] Kalan: İspanyol, Yunan (Bizans), Arap, Mısır (Memluk)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
