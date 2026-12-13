@@ -538,7 +538,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.24</div>
+        <div class="hint" id="verTag">Sürüm 2.25</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2172,7 +2172,7 @@ function drawSpr(n,team,cx,by,px,flip){
 const SV=k=>`test/south/${k}.webp`, SV5=k=>[0,1,2,3,4].map(i=>SV(k+'_'+i));
 const SVD=k=>`test/south_default/${k}.webp`;   // Varsayılan milletin düz görünüm binaları (1.95): taban genişliği ayak izine oturur, alttan hizalanır
 const SOUTHV={ottoman:{mill:SV('mill'),lumber:SV('lumber'),quarry:SV('quarry'),farm:SV5('farm'),nursery:SV5('nursery'),mine:SV5('mine'),
-    ...Object.fromEntries(['tc','barracks','archery','stable','workshop','tower','temple'].map(k=>[k,SV(k)])),house:[0,1,2].map(i=>SV('house_'+i))},   // 2.23 Osmanlı binaları (B6a)
+},
   default:Object.assign(Object.fromEntries(['tc','mill','lumber','quarry','barracks','archery','stable','workshop','tower','temple','kazan'].map(k=>[k,SVD(k)])),{house:[0,1,2].map(i=>SVD('house_'+i))})}, SOUTHI={}, SOUTHT={};
 // Maden yönü: açık tarafı (paletler, bloklar) en yakın kendi taş ocağına dönük; taş ocağı yoksa güney (eski görsel). 8 yön: 5'i çizildi, 3'ü aynalandı
 const MDI={N:0,NE:1,E:2,SE:3,SW:4,W:5,NW:6}, MDIR=new WeakMap(), MDN={0:'E',1:'SE',2:'S',3:'SW',4:'W','-4':'W','-1':'NE','-2':'N','-3':'NW'};
@@ -2181,18 +2181,28 @@ function mineDir(e){const now=performance.now(), c=MDIR.get(e); if(c&&now-c.t<15
   const d=best?MDN[Math.round(Math.atan2(best.y-e.y,best.x-e.x)/(Math.PI/4))]:'S'; MDIR.set(e,{t:now,d}); return d;}
 SOUTHV.ottoman.kazan=SVD('kazan');
 // 2.24 millet binaları (B6): her millet kendi klasöründen; değirmen/kereste/taş ocağı/tesisler yoksa Osmanlı'nınki kullanılır
+// 2.25: millet binaları tek dosyada (assets/sprites/<millet>/south/pack.webp); konumları tools/sprites/pack_south.py yazar
+const SOUTHPACK=/*P*/{"english":{"tc":[0,0,512,687],"barracks":[514,0,512,601],"archery":[1028,0,512,521],"stable":[0,689,512,496],"workshop":[514,689,512,625],"tower":[1028,689,384,715],"temple":[1414,689,384,571],"house_0":[0,1406,384,455],"house_1":[386,1406,384,528],"house_2":[772,1406,384,516]},"french":{"tc":[0,0,512,729],"barracks":[514,0,512,548],"archery":[1028,0,512,554],"stable":[0,731,512,536],"workshop":[514,731,512,641],"tower":[1028,731,384,786],"temple":[1414,731,384,655],"house_0":[0,1519,384,488],"house_1":[386,1519,384,540],"house_2":[772,1519,384,569],"mill":[1158,1519,384,435],"lumber":[1544,1519,384,378],"quarry":[0,2090,384,410]},"ottoman":{"tc":[0,0,512,554],"barracks":[514,0,512,435],"archery":[1028,0,512,383],"stable":[0,556,512,338],"workshop":[514,556,512,359],"tower":[1028,556,384,897],"temple":[1414,556,384,689],"house_0":[0,1455,384,476],"house_1":[386,1455,384,538],"house_2":[772,1455,384,530]}}/*P*/;
 const NATB=['tc','barracks','archery','stable','workshop','tower','temple'];
-function addNatSouth(nat){SOUTHV[nat]=Object.assign(SOUTHV[nat]||{},Object.fromEntries(NATB.map(k=>[k,`assets/sprites/${nat}/south/${k}.webp`])),{house:[0,1,2].map(i=>`assets/sprites/${nat}/south/house_${i}.webp`),kazan:SVD('kazan')},
-    Object.fromEntries(['mill','lumber','quarry'].map(k=>[k,SVD(k)])));}   // kendi değirmeni yoksa Varsayılan'ın tarafsız, yeni kameralı olanı (Osmanlı'nınki hilalli)
-['english'].forEach(addNatSouth);   // kazan milletten bağımsız: her millette aynı görsel (2.04)
-function southImg(e){const nat=natOf(e.team), D=SOUTHV[nat]||{}, own=!!D[e.kind], L=D[e.kind]||SOUTHV.ottoman[e.kind]; if(!L) return null;
+function addNatSouth(nat){const P=SOUTHPACK[nat], pk=k=>'pk:'+nat+':'+k, o=SOUTHV[nat]=SOUTHV[nat]||{};
+  for(const k of NATB) if(P[k]) o[k]=pk(k);
+  if(P.house_0) o.house=[0,1,2].map(i=>pk('house_'+(P['house_'+i]?i:0)));
+  for(const k of ['mill','lumber','quarry']) if(P[k]) o[k]=pk(k); else if(nat!=='ottoman') o[k]=SVD(k);   // kendi yoksa Varsayılan'ın tarafsız olanı (Osmanlı'nınki hilalli)
+  if(!o.kazan) o.kazan=SVD('kazan');}
+Object.keys(SOUTHPACK).forEach(addNatSouth);
+function packImg(u){let c=SOUTHI[u]; if(c) return c; const [,nat,k]=u.split(':'), P=SOUTHPACK[nat];
+  let b=SOUTHI['pk:'+nat]; if(!b){b=SOUTHI['pk:'+nat]=new Image(); b.src=`assets/sprites/${nat}/south/pack.webp`;} if(!(b.complete&&b.naturalWidth)) return null;
+  const [x,y,w,h]=P[k]; c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(b,x,y,w,h,0,0,w,h); SOUTHI[u]=c; return c;}   // kazan milletten bağımsız: her millette aynı görsel (2.04)
+// kendi görseli olmayan millet: tarla/fidanlık/maden Osmanlı'nınki, değirmen/kereste/taş ocağı/kazan Varsayılan'ın tarafsız olanı; diğer binalar eski atlas (2.25)
+const SOUTH_SHARED={farm:'ottoman',nursery:'ottoman',mine:'ottoman',mill:'default',lumber:'default',quarry:'default',kazan:'default'};
+function southImg(e){const nat=natOf(e.team), D=SOUTHV[nat]||{}, L=D[e.kind]||(SOUTH_SHARED[e.kind]?SOUTHV[SOUTH_SHARED[e.kind]][e.kind]:null), own=true; if(!L) return null;
   const li=Array.isArray(L)?Math.min(L.length-1,e.kind==='house'?(e.up||0):UPv(e.team,PLOTR[e.kind])):0, md=e.kind==='mine'?mineDir(e):'S';
   const u=md!=='S'?SV(`mine_${li}_dirs`):Array.isArray(L)?L[li]:L;   // maden, en yakın kendi taş ocağına bakar (1.99); 7 yön tek şeritte
-  let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} if(!(im.complete&&im.naturalWidth)) return null;
+  let im; if(u.startsWith('pk:')){im=packImg(u); if(!im) return null;} else {im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} if(!(im.complete&&im.naturalWidth)) return null;}
   if(md!=='S'){const k=u+'|'+md; let c=SOUTHT[k]; if(!c){const i=MDI[md], w=im.naturalHeight; c=document.createElement('canvas'); c.width=c.height=w; c.getContext('2d').drawImage(im,i*w,0,w,w,0,0,w,w); SOUTHT[k]=c;} return c;}
   const ci=own&&e.team>=0&&PL[e.team]?PL[e.team].col:0;   // takım rengi: mavi alanlar oyuncu rengine boyanır (renk başına bir kez)
   if(!ci) return im; const k=u+'|'+ci; let c=SOUTHT[k];
-  if(!c){c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext('2d'); x.drawImage(im,0,0); tintBlue(x,c.width,c.height,CPAL[ci]); SOUTHT[k]=c;}
+  if(!c){c=document.createElement('canvas'); c.width=im.naturalWidth||im.width; c.height=im.naturalHeight||im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); tintBlue(x,c.width,c.height,CPAL[ci]); SOUTHT[k]=c;}
   return c;}
 const PLOTV={ottoman:Object.fromEntries(['farm','nursery','mine'].map(k=>[k,[0,1,2,3,4].map(i=>`assets/sprites/ottoman/plots/${k}_${i}.webp`)]))}, PLOTI={}, PLOTR={farm:'yield_f',nursery:'yield_w',mine:'yield_s'};
 function plotImg(e){const L=(PLOTV[natOf(e.team)]||{})[e.kind]; if(!L) return null; const lv=Math.min(L.length-1,UPv(e.team,PLOTR[e.kind])), u=L[lv];
