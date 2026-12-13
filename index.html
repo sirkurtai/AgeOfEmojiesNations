@@ -537,7 +537,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.22</div>
+        <div class="hint" id="verTag">Sürüm 2.23</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2170,7 +2170,8 @@ function drawSpr(n,team,cx,by,px,flip){
 // Düz görünüm kaynak tesisleri: kare görseller (tarla/fidanlık/maden 5 seviye, değirmen/oduncu/taş ocağı). Dosya yoksa eski görsel kullanılır.
 const SV=k=>`assets/sprites/ottoman/south/${k}.webp`, SV5=k=>[0,1,2,3,4].map(i=>SV(k+'_'+i));
 const SVD=k=>`assets/sprites/default/south/${k}.webp`;   // Varsayılan milletin düz görünüm binaları (1.95): taban genişliği ayak izine oturur, alttan hizalanır
-const SOUTHV={ottoman:{mill:SV('mill'),lumber:SV('lumber'),quarry:SV('quarry'),farm:SV5('farm'),nursery:SV5('nursery'),mine:SV5('mine')},
+const SOUTHV={ottoman:{mill:SV('mill'),lumber:SV('lumber'),quarry:SV('quarry'),farm:SV5('farm'),nursery:SV5('nursery'),mine:SV5('mine'),
+    ...Object.fromEntries(['tc','barracks','archery','stable','workshop','tower','temple'].map(k=>[k,SV(k)])),house:[0,1,2].map(i=>SV('house_'+i))},   // 2.23 Osmanlı binaları (B6a)
   default:Object.assign(Object.fromEntries(['tc','mill','lumber','quarry','barracks','archery','stable','workshop','tower','temple','kazan'].map(k=>[k,SVD(k)])),{house:[0,1,2].map(i=>SVD('house_'+i))})}, SOUTHI={}, SOUTHT={};
 // Maden yönü: açık tarafı (paletler, bloklar) en yakın kendi taş ocağına dönük; taş ocağı yoksa güney (eski görsel). 8 yön: 5'i çizildi, 3'ü aynalandı
 const MDI={N:0,NE:1,E:2,SE:3,SW:4,W:5,NW:6}, MDIR=new WeakMap(), MDN={0:'E',1:'SE',2:'S',3:'SW',4:'W','-4':'W','-1':'NE','-2':'N','-3':'NW'};
@@ -2183,7 +2184,7 @@ function southImg(e){const nat=natOf(e.team), D=SOUTHV[nat]||{}, own=!!D[e.kind]
   const u=md!=='S'?SV(`mine_${li}_dirs`):Array.isArray(L)?L[li]:L;   // maden, en yakın kendi taş ocağına bakar (1.99); 7 yön tek şeritte
   let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;} if(!(im.complete&&im.naturalWidth)) return null;
   if(md!=='S'){const k=u+'|'+md; let c=SOUTHT[k]; if(!c){const i=MDI[md], w=im.naturalHeight; c=document.createElement('canvas'); c.width=c.height=w; c.getContext('2d').drawImage(im,i*w,0,w,w,0,0,w,w); SOUTHT[k]=c;} return c;}
-  const ci=own&&nat==='default'&&e.team>=0&&PL[e.team]?PL[e.team].col:0;   // takım rengi: mavi alanlar oyuncu rengine boyanır (renk başına bir kez)
+  const ci=own&&(nat==='default'||nat==='ottoman')&&e.team>=0&&PL[e.team]?PL[e.team].col:0;   // takım rengi: mavi alanlar oyuncu rengine boyanır (renk başına bir kez)
   if(!ci) return im; const k=u+'|'+ci; let c=SOUTHT[k];
   if(!c){c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext('2d'); x.drawImage(im,0,0); tintBlue(x,c.width,c.height,CPAL[ci]); SOUTHT[k]=c;}
   return c;}

@@ -42,7 +42,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] B4b. Varsayılan ibadethane nötr tapınak (görsel 1.95). Birim adları 2.05'te: Rahip → İbadetçi, Şaman → Cinci
 - [x] B5. Maden yönü (1.99): açık tarafı en yakın kendi taş ocağına bakar; 5 seviye × 8 yön (mevcut = güney, 4 yön çizildi, 3 yön aynalandı); taş ocağı yoksa güney
 - [ ] B6. Diğer 8 milletin binaları kendi mimarileriyle (millet millet paketler)
-  - [ ] B6a. Osmanlı (istem verildi 13.12, tek istemde 10 resim): Merkez, Kışla, Okmeydanı, Ahır, Tophane, Kule, Cami, Ev 1–3. Değirmen/kereste/taş ocağı/tesisler zaten var. Takım rengi: kraliyet mavisi sancak/bayrak → oyun boyar (Osmanlı için de tintBlue açılacak)
+  - [x] B6a. Osmanlı (2.23; Merkez büyük resimden, diğerleri ChatGPT'nin katalog resminden kesildi, evler biraz büyütüldü — istenirse büyük tek tek yeniden çizdirilir; Osmanlı'da da mavi sancaklar takım rengine boyanıyor): Merkez, Kışla, Okmeydanı, Ahır, Tophane, Kule, Cami, Ev 1–3. Değirmen/kereste/taş ocağı/tesisler zaten var. Takım rengi: kraliyet mavisi sancak/bayrak → oyun boyar (Osmanlı için de tintBlue açılacak)
 - [ ] B7. Birlikler: referans beden SABİT kalır; her millete dönemine uygun kıyafet/zırh/silah giydirilir; animasyon sayfaları
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
