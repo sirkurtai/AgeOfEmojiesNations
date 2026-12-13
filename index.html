@@ -537,7 +537,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.38</div>
+        <div class="hint" id="verTag">Sürüm 2.39</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2424,7 +2424,15 @@ fetch('assets/sprites/manifest.json').then(r=>r.json()).then(m=>{
   }
 }).catch(()=>{});
 // Bir sayfanın oyuncu rengine boyanmış ve ekran boyuna küçültülmüş kopyası (sayfa+renk+boy başına bir kez)
-function sheetImg(f){let im=SHEETS[f]; if(!im){im=new Image(); im.onload=()=>{im.ok=true;}; im.src='assets/sprites/'+f; SHEETS[f]=im;} return im;}   // her dosya bir kez, ilk gerektiğinde yüklenir
+const PACKI={};   // 2.39: birim sayfaları millet paketlerinde (manifest.packs: dosya -> [paket,x,y,w,h]); sayfa paketten kesilir
+function sheetImg(f){let im=SHEETS[f]; if(im) return im;
+  const P=MAN&&MAN.packs&&MAN.packs[f];
+  if(P){const c=document.createElement('canvas'); c.ok=false; SHEETS[f]=c; let pk=PACKI[P[0]];
+    if(!pk){pk=PACKI[P[0]]=new Image(); pk.src=(MAN.packBase||'assets/sprites/')+P[0];}
+    const cut=()=>{c.width=P[3]; c.height=P[4]; c.naturalWidth=P[3]; c.naturalHeight=P[4]; c.getContext('2d').drawImage(pk,P[1],P[2],P[3],P[4],0,0,P[3],P[4]); c.ok=true;};
+    if(pk.complete&&pk.naturalWidth) cut(); else pk.addEventListener('load',cut);
+    return c;}
+  im=new Image(); im.onload=()=>{im.ok=true;}; im.src='assets/sprites/'+f; SHEETS[f]=im; return im;}   // her dosya bir kez, ilk gerektiğinde yüklenir   // her dosya bir kez, ilk gerektiğinde yüklenir
 function sheetCanvas(a,civ,team,h){
   const im=sheetImg(a.file); if(!im.ok) return null;
   const ci=team>=0&&PL[team]?PL[team].col:0, H=Math.max(8,Math.round(h)), k=a.file+'|'+ci+'|'+H;
