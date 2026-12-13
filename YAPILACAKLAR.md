@@ -38,6 +38,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] B1. Sanat yönetmeni skill'i: stil rehberi (dönem, kamera, ışık, gölge, ölçek, millet paletleri) — hazırlandı, kaydetmek kullanıcıda
 - [x] B2. Deneme resimleri onaylandı (art/deneme_b2): köylü tamam; çim tamam (3-4 varyasyon); tarla çitsiz; kamera = B, kamera_referans.png açısı (önden-sol çapraz); kışla deneme olarak kullanılabilir ama her millete yeniden tasarlanacak (kubbe/hilal yalnız Müslüman milletlerde)
 - [ ] B3. (Seri 1a istemi verildi; çim 4 çeşit 1.94'te; tarla/fidanlık 1–5 (1. seviyeler 5 sıralı yeniden çizildi) 1.95'te test oyununda) Kalan: Zemin: 3 boyutlu, dikişsiz çim/toprak/kaya/su kenarı/kum dokuları; binalar ve birlikler için temas gölgesi
+  - [x] 2.29: tepe, dağ zemini, su, yol dokuları düz görünümde (tools/sprites/ground_tex.py: 2x2 ızgarayı keser, dikişsiz yapar). Kalan: kum, temas gölgesi
   - B3 istemi verildi 13.12: 2 resim, her biri 2x2 dikişsiz doku (tepe çimi x2, kayalık zemin x2, toprak yol x2, su x2). Arazi türleri: 1 tepe, 2 dağ zemini, 3 su, 4 köprü (kodla), 5 yol. Temas gölgesi kodla
 - [ ] B4. (Seri 1b: 14 bina 1.95'te test oyununda, takım rengine boyanıyor; ahır at nalı simgesiyle yeniden çizildi) Kalan: maden 5 yön (B5) Varsayılan milletin bütün binaları 3 boyutlu, kareye oturan (tarla/fidanlık/maden dahil: çit, yükselen ekin, gölge)
 - [x] B4b. Varsayılan ibadethane nötr tapınak (görsel 1.95). Birim adları 2.05'te: Rahip → İbadetçi, Şaman → Cinci
