@@ -538,7 +538,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.67</div>
+        <div class="hint" id="verTag">Sürüm 2.68</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2209,7 +2209,7 @@ function plotImg(e){const L=(PLOTV[natOf(e.team)]||{})[e.kind]; if(!L) return nu
   let im=PLOTI[u]; if(!im){im=PLOTI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
-const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
+const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:240,fh:200,h:8.0,yo:0.039,n:8,tint:true,wu:0.5,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},attack:{r:10}},death:{r:15,n:8},anims:{}},   // 2.68: topçulu mancınık (B7f); kare 240x200, köylü ölçeğinde
   // Yön satırlı setler: her set 5 satır (K, KD, D, GD, G) × 8 kare; batı tarafı aynalanır. death: tek satır, doğuya bakar
   priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:104,h:3.73,n:8,sets:{walk:{r:0,fps:10},heal:{r:5,n:7,fps:8},idle:{r:10,fps:5}},death:{r:15,n:8},anims:{}},
   shaman:{src:'assets/sprites/ottoman/extra/shaman_anim.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,sets:{walk:{r:0,fps:10},idle:{r:5,fps:5},heal:{r:10,fps:7}},death:{r:15,n:8},anims:{}},   // güçsüzleştirme = 'heal' durumu
