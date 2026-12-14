@@ -19,14 +19,19 @@ def bands(prof, n, L):
         else: i+=1
     while len(segs)>n:
         k=min(range(len(segs)-1), key=lambda k: segs[k+1][0]-segs[k][1]); segs[k][1]=segs[k+1][1]; del segs[k+1]
-    if len(segs)!=n: return [(int(L*k/n), int(L*(k+1)/n)) for k in range(n)]
+    if len(segs)!=n:   # kareler birbirine değiyor: her eşit bölme noktasının yakınındaki en boş sütundan kes
+        pr=nd.uniform_filter1d(prof.astype(float),9); cuts=[0]
+        for k in range(1,n):
+            c=int(L*k/n); w=int(L/(2.5*n)); lo,hi=max(cuts[-1]+5,c-w),min(L-1,c+w)
+            cuts.append(lo+int(np.argmin(pr[lo:hi])))
+        cuts.append(L); return [(cuts[k],cuts[k+1]) for k in range(n)]
     cuts=[0]+[(segs[k][1]+segs[k+1][0])//2 for k in range(n-1)]+[L]
     return [(cuts[k], cuts[k+1]) for k in range(n)]
 def cut(f, nr):
     im=np.array(Image.open(f).convert('RGB')); H,W=im.shape[:2]; ink=im.min(2)<238; rows=[]
     for (y0,y1) in bands(nd.binary_opening(ink.sum(1)>2, iterations=2), nr, H):
         cells=[]
-        for (x0,x1) in bands(ink[y0:y1].sum(0)>1, 8, W):
+        for (x0,x1) in bands(ink[y0:y1].sum(0)*(ink[y0:y1].sum(0)>1), 8, W):
             t=im[y0:y1,x0:x1]; rgba,m=matte(t)   # 2.63: iç beyaz boşluk + kenar halesi
             ys,xs=np.nonzero(m)
             y0b,y1b,x0b,x1b=ys.min(),ys.max()+1,xs.min(),xs.max()+1
