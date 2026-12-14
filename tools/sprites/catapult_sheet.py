@@ -26,6 +26,10 @@ def grid(f, lines, cols=4, pad=0.025):
                 ar=nd.sum(np.ones_like(mn),lb,range(1,n+1)); big=np.isin(lb,1+np.nonzero(ar>=120)[0])
                 big=nd.binary_dilation(big,iterations=1)&(mn>230); rgba[big,3]=0; m=m&~big
             ys,xs=np.nonzero(m)
+            if len(ys):                                                 # yerdeki açık gri gölge (alt %22)
+                yb=ys.min()+int((ys.max()-ys.min())*0.78); sh=(mn>190)&(sp<16)&m; sh[:yb]=False
+                sh=nd.binary_dilation(sh,iterations=1)&(mn>175)&(sp<20); rgba[sh,3]=0; m=m&~sh
+                m=nd.binary_opening(m,iterations=1)|(m&(rgba[...,3]>200)); ys,xs=np.nonzero(m)
             if len(ys)==0: row.append(None); continue
             y0b,y1b,x0b,x1b=ys.min(),ys.max()+1,xs.min(),xs.max()+1
             low=m[y0b+int((y1b-y0b)*0.7):y1b]; lx=np.nonzero(low.any(0))[0]
