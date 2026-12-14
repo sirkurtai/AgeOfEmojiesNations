@@ -7,7 +7,7 @@ import sys, os, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 nat=sys.argv[1]; u=sys.argv[2] if len(sys.argv)>2 else 'cavalry'; D=f'assets/unit_src/{nat}'
-CW, CH, FOOT, T = 220, 200, 194, 131
+CW, CH, FOOT, T = 220, 200, 194, 122
 def bands(prof, n, L):
     on=prof>0; segs=[]; i=0
     while i<L:
@@ -34,16 +34,18 @@ def cut(f, nr):
             y0b,y1b,x0b,x1b=ys.min(),ys.max()+1,xs.min(),xs.max()+1
             low=m[y0b+int((y1b-y0b)*0.6):y1b]; lx=np.nonzero(low.any(0))[0]   # alt %40: at gövdesi ve bacaklar
             cx=(lx.min()+lx.max())/2-x0b if len(lx) else (x1b-x0b)/2
-            cells.append((np.dstack([t,a])[y0b:y1b,x0b:x1b], y1b-y0b, cx))
+            rc=m[y0b:y1b].sum(1); eh=int((rc>rc.max()*0.22).sum())   # mızraksız etkin boy: ince satırlar (mızrak, sorguç) sayılmaz
+            cells.append((np.dstack([t,a])[y0b:y1b,x0b:x1b], eh, cx))
         rows.append(cells)
     return rows
 S=[cut(f'{D}/{u}_{i}.png',5) for i in (1,2,3)]+[cut(f'{D}/{u}_4.png',1)]
 side=lambda rows,r: np.median([h for _,h,_ in rows[r]])
-s=T/side(S[1],2)                                   # yürüme, yan satır
-sd=s*side(S[0],2)/S[3][0][0][1]                    # ölüm 1. kare = durma yan satırı boyu
+s=T/side(S[1],2)                                   # yürüme, yan satır (etkin boy)
+ks=[s*side(S[1],2)/side(S[i],2) for i in range(3)]  # her sayfa kendi çözünürlüğünde: yan satırın etkin boyu eşitlenir
+sd=s*side(S[1],2)/S[3][0][0][1]                    # ölüm 1. kare = yan satır etkin boyu
 O=Image.new('RGBA',(CW*8,CH*16))
 for si,rows in enumerate(S):
-    k=sd if si==3 else s
+    k=sd if si==3 else ks[si]
     for r,cells in enumerate(rows):
         rr=si*5+r
         for c,(t,h,cx) in enumerate(cells):
@@ -51,4 +53,4 @@ for si,rows in enumerate(S):
             x=int(c*CW+CW/2-cx*k); y=int(rr*CH+FOOT-p.height)
             cell=Image.new('RGBA',(CW,CH)); cell.alpha_composite(p,(x-c*CW,y-rr*CH)); O.alpha_composite(cell,(c*CW,rr*CH))
 os.makedirs(f'assets/sprites/{nat}/extra',exist_ok=True); O.save(f'assets/sprites/{nat}/extra/{u}.webp',quality=92)
-print('tamam',nat,u,'ölçek',round(s,3),'ölüm',round(sd,3))
+print('tamam',nat,u,'ölçek',[round(k,3) for k in ks],'ölüm',round(sd,3))
