@@ -1,6 +1,6 @@
 # Age of Emojies Nations — Yapılacaklar
 
-> Ana oyun: 2.39 (13.12.2026 aktarıldı, yedek: yedek-v2.28)
+> Ana oyun: 2.62 (14.12.2026 aktarıldı, yedek: yedek-v2.39)
 
 Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
 "Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
