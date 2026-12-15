@@ -537,7 +537,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.62</div>
+        <div class="hint" id="verTag">Sürüm 2.77</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2100,7 +2100,7 @@ function drawEmo(ch,x,y,px){
 const SPR_N=['villager','soldier','archer','cavalry','artillery','eagle','tc','house','house1','house2','blacksmith','techlab',
   'mill','lumber','quarry','barracks','stable','workshop','tower','wall','gate','farm','nursery','mine','tree','berry','stone','i_food','i_wood','mountain',
   'v_wood','v_stone','v_food','temple','priest','archery'];
-const SPR_S=192, ATLS={}, SPB={}, SPC={}, SPU={}; let atlasOK=false, NEED=['default'], hudKey='';
+const SPR_S=192, ATLS={}, SPB={}, SPC={}, SPU={}; let atlasOK=false, NEED=['default'], hudKey=''; let XAREADY=false;   // 2.67: birim sayfaları yalnız oyundaki milletler için yüklenir
 function atlasFor(nat){
   let a=ATLS[nat]; if(a) return a;
   a=ATLS[nat]=new Image(); a.ok=false;
@@ -2108,7 +2108,7 @@ function atlasFor(nat){
   a.onerror=()=>{if(!a.src.endsWith('.png')) a.src='atlas-'+nat+'.png'; else {a.ok=true; a.bad=true; checkAtlas();}};
   a.src='atlas-'+nat+'.webp'; return a;
 }
-function loadAtlases(list){NEED=[...new Set(['default'].concat(list))]; NEED.forEach(atlasFor); checkAtlas();}
+function loadAtlases(list){NEED=[...new Set(['default'].concat(list))]; NEED.forEach(atlasFor); if(XAREADY) xaLoad(NEED); checkAtlas();}
 function checkAtlas(){
   const ok=NEED.every(n=>ATLS[n]&&ATLS[n].ok&&!ATLS[n].bad);
   if(ok&&!atlasOK){atlasOK=true; for(const k in SPC) delete SPC[k]; hudKey=''; document.querySelectorAll('#panel button').forEach(x=>{x._lab=null;});}
@@ -2208,7 +2208,7 @@ function plotImg(e){const L=(PLOTV[natOf(e.team)]||{})[e.kind]; if(!L) return nu
   let im=PLOTI[u]; if(!im){im=PLOTI[u]=new Image(); im.src=u;} return im.complete&&im.naturalWidth?im:null;}
 const XSPR={ottoman:{horsearcher:'assets/sprites/ottoman/extra/horsearcher.webp',shaman:'assets/sprites/ottoman/extra/shaman.webp'}}, XIMG={};
 for(const [nat,m] of Object.entries(XSPR)) for(const [k,u] of Object.entries(m)){const im=new Image(); im.src=u; XIMG[nat+'|'+k]=im;}
-const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:192,fh:161,h:3.4,anims:{idle:{x0:0,n:3,fps:2},walk:{x0:3,n:6,fps:8},attack:{x0:9,n:9},death:{x0:18,n:3}}},
+const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp',fw:240,fh:200,h:8.0,yo:0.039,n:8,tint:true,wu:0.5,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},attack:{r:10}},death:{r:15,n:8},anims:{}},   // 2.68: topçulu mancınık (B7f); kare 240x200, köylü ölçeğinde
   // Yön satırlı setler: her set 5 satır (K, KD, D, GD, G) × 8 kare; batı tarafı aynalanır. death: tek satır, doğuya bakar
   priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:104,h:3.73,n:8,sets:{walk:{r:0,fps:10},heal:{r:5,n:7,fps:8},idle:{r:10,fps:5}},death:{r:15,n:8},anims:{}},
   shaman:{src:'assets/sprites/ottoman/extra/shaman_anim.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,sets:{walk:{r:0,fps:10},idle:{r:5,fps:5},heal:{r:10,fps:7}},death:{r:15,n:8},anims:{}},   // güçsüzleştirme = 'heal' durumu
@@ -2224,10 +2224,22 @@ for(const n of ['english','french','german','spanish','greek','arab','egypt']) X
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].archer=Object.assign({},XANIM.ottoman.archer,{src:`assets/sprites/${n}/extra/archer.webp`});
 XANIM.french.archer.wu=XANIM.spanish.archer.wu=XANIM.greek.archer.wu=XANIM.arab.archer.wu=0.5; XANIM.egypt.archer.wu=0.65;   // arbalet: ok 4-5. kare arasında çıkar   // millet okçuları (B7c)   // millet askerleri (B7b): yeniçeri ızgarası   // millet köylüleri (B7): Osmanlı ızgarası   // 2.31: bütün durumlar (toplama, inşaat, yük, ölüm) Osmanlı ızgarasında
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].cavalry=Object.assign({},XANIM.ottoman.cavalry,{src:`assets/sprites/${n}/extra/cavalry.webp`});   // millet atlıları (B7d)
-for(const [nat,m] of Object.entries(XANIM)) for(const [k,a] of Object.entries(m)){const im=new Image(); im.src=a.src; a.img=im; if(a.dirs){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}
+for(const n of ['ottoman','english','french','german','spanish','greek','arab','egypt']) XANIM[n].horsearcher=Object.assign({},XANIM.ottoman.cavalry,{src:`assets/sprites/${n}/extra/horsearcher.webp`,wu:0.55});   // atlı okçular (B7e)
+for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].catapult=Object.assign({},XANIM.ottoman.catapult,{src:`assets/sprites/${n}/extra/catapult.webp`,wu:0.42});   // topçulu mancınıklar (B7f); taş 4. karede çıkar
+function xaLoad(nats){for(const nat of nats){const m=XANIM[nat]; if(!m) continue; for(const a of Object.values(m)){if(!a.img){const im=new Image(); im.src=a.src; a.img=im;} if(a.dirs&&!a.dirs.img){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}}}
+// 2.67: Oyunu başlatmadan önce seçili milletlerin resimlerini bekle (ilk açılışta eski/emoji görünümü olmasın)
+function assetsFor(nats){const L=[]; for(const n of nats){if(ATLS[n]) L.push(ATLS[n]); const m=XANIM[n]; if(m) for(const a of Object.values(m)){if(a.img) L.push(a.img); if(a.dirs&&a.dirs.img) L.push(a.dirs.img);}
+  if(typeof SOUTHPACK!=='undefined'&&SOUTHPACK[n]){let b=SOUTHI['pk:'+n]; if(!b){b=SOUTHI['pk:'+n]=new Image(); b.src=`assets/sprites/${n}/south/pack.webp`;} L.push(b);}} return L;}
+function waitAssets(nats,done){const L=assetsFor(nats), t0=performance.now();
+  let ov=document.getElementById('loadOv'); if(!ov){ov=document.createElement('div'); ov.id='loadOv'; ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,20,40,.92);color:#fff;font:bold 20px system-ui;gap:14px'; ov.innerHTML='<div>Yükleniyor…</div><div style="width:70%;height:14px;border-radius:7px;background:#334"><div id="loadBar" style="height:100%;width:0;border-radius:7px;background:#f5c542"></div></div><div id="loadPct" style="font-size:15px;opacity:.8"></div>'; document.body.appendChild(ov);}
+  ov.style.display='flex';
+  const tick=()=>{const ok=L.filter(im=>im.complete).length, f=L.length?ok/L.length:1; document.getElementById('loadBar').style.width=Math.round(f*100)+'%'; document.getElementById('loadPct').textContent=ok+' / '+L.length;
+    if(f>=1||performance.now()-t0>45000){ov.style.display='none'; done();} else setTimeout(tick,150);};
+  tick();}
+XAREADY=true; xaLoad(NEED);
 const xaImg=(xa,team)=>{if(!xa.tint) return xa.img; const ci=team>=0&&PL[team]?PL[team].col:0; if(!ci) return xa.img; xa.tc=xa.tc||{}; let c=xa.tc[ci];   // takım rengi: kraliyet mavisi alanlar oyuncu rengine
   if(!c){c=xa.tc[ci]=document.createElement('canvas'); c.width=xa.img.naturalWidth; c.height=xa.img.naturalHeight; const x=c.getContext('2d'); x.drawImage(xa.img,0,0); tintBlue(x,c.width,c.height,CPAL[ci]);} return c;};
-const xanim=(team,k)=>{const n=team>=0?natOf(team):'default', a=XANIM[n]&&XANIM[n][k]; return a&&a.img.complete&&a.img.naturalWidth?a:null;};
+const xanim=(team,k)=>{const n=team>=0?natOf(team):'default', a=XANIM[n]&&XANIM[n][k]; return a&&a.img&&a.img.complete&&a.img.naturalWidth?a:null;};
 function scrDir(e,walk){            // ekran yönü (0 Doğu, 1 Güneydoğu … 6 Kuzey, 7 Kuzeydoğu): hedefe ya da yürüme yönüne göre
   const tid=e.cmd&&e.cmd.id||e.tg||e.htg, tg=tid&&byId(tid); let vx=0, vy=0;
   if(!walk&&tg){vx=WXs(tg.x,tg.y)-WXs(e.x,e.y); vy=WYs(tg.x,tg.y)-WYs(e.x,e.y);}
@@ -2792,7 +2804,7 @@ function drawEnt0(e){
   drawEmo(DEF[e.kind].emoji,sx,sy,r*1.8);
   }
   if(e.carry>0&&!((xanim(e.team,e.kind)||{}).sets||{})['c'+e.ct]) drawEmo(ICON[e.ct],sx+r*0.8,sy-r*0.8,13);   // yük çizimde görünüyorsa simge gerekmez
-  if(atlasOK&&e.kind==='horsearcher'&&!ximg(e.team,e.kind)) drawEmo('🏹',sx+r*0.95,sy-r*0.2,14);
+  if(atlasOK&&e.kind==='horsearcher'&&!ximg(e.team,e.kind)&&!xanim(e.team,e.kind)) drawEmo('🏹',sx+r*0.95,sy-r*0.2,14);
   if(atlasOK&&e.kind==='shaman'&&!ximg(e.team,e.kind)){g.globalAlpha=0.35; g.fillStyle='#8e44ad'; g.beginPath(); g.arc(sx,sy-r*0.6,r*1.1,0,7); g.fill(); g.globalAlpha=1; drawEmo('🧿',sx+r*0.9,sy-r*0.9,13);}
   if(e.wkn>0){const a=0.25+0.08*e.wkn; g.strokeStyle=`rgba(155,60,220,${a+0.3})`; g.lineWidth=2; g.beginPath(); g.ellipse(sx,sy+r*0.7,r*1.15,r*0.5,0,0,7); g.stroke(); drawEmo('🌀',sx-r*0.95,sy-r*1.0,11); g.fillStyle='#e0b0ff'; g.font='bold 10px sans-serif'; g.textAlign='center'; g.fillText('-'+(e.wkn*10)+'%',sx,sy-r-12);}
   hpbar(e,sx-r,sy-r-7,r*2);
@@ -4664,6 +4676,9 @@ function startFromLobby(){
   setupPlayers(list.map(s=>({kind:s.type,diff:s.diff,tok:s.tok,team:s.team,col:s.col,nat:s.nat})));
   ME=list.findIndex(s=>s.type==='me');
   list.forEach((s,p)=>{if(s.type==='guest'){const g=GUESTS.get(s.tok); if(g) g.p=p;}});
+  waitAssets(NEED,()=>startFromLobby2(list));
+}
+function startFromLobby2(list){
   hideMenu(); init(); started=true; lanStop(); document.body.classList.toggle('test',TEST);
   if(MODE==='host') for(const [tok,g] of GUESTS) if(g.p!=null){sendTo(tok,initMsg(g.p)); sendTo(tok,snapFor(g));}
   say(`${PEMO[ME]} Sen ${PNAME[ME]} oyuncusun. Merkezini kurmak istediğin yere dokun, sonra "Merkezi burada kur"a bas.`,8000); buildPanel(true);

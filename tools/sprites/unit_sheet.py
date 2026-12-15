@@ -1,7 +1,8 @@
 # ChatGPT'nin 8x5 birim sayfalarını referans (Osmanlı) sayfaya hizalar:
 #   python3 tools/sprites/unit_sheet.py <çıktı.webp> <ref.webp> <fw> <fh> <refRow0>:<resim> [<refRow0>:<resim> ...]
 # Her resim 8 sütun x 5 satır. Satır başına tek ölçek (referansın boyuna göre), her kare referans karenin ayak noktası ve yatay merkezine oturur.
-import sys, numpy as np
+import sys, os, numpy as np
+sys.path.insert(0,os.path.dirname(__file__)); from matte import matte
 from PIL import Image
 from scipy import ndimage as nd
 out, ref, fw, fh = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
@@ -33,12 +34,8 @@ for r0, f, nr in jobs:
         y0b, y1b = RB[row]; CB = bands(ink[y0b:y1b].sum(0) > 1, 8, W)
         for c in range(8):
             t = im[y0b:y1b, CB[c][0]:CB[c][1]]
-            wh = t.min(2) > 238; lab, _ = nd.label(wh); b = set(lab[0]) | set(lab[-1]) | set(lab[:, 0]) | set(lab[:, -1]); b.discard(0)
-            m = ~np.isin(lab, list(b)); m = nd.binary_opening(m, iterations=1)
-            lab2, k = nd.label(m)
-            if k > 1: sz = nd.sum(m, lab2, range(1, k+1)); m = np.isin(lab2, [i+1 for i, z in enumerate(sz) if z > sz.max()*0.03])
-            a = (nd.gaussian_filter(m.astype(float), 0.6)*255).astype(np.uint8)
-            cells.append((np.dstack([t, a]), bbox(m)))
+            rgba, m = matte(t)   # 2.63: iç beyaz boşluk + kenar halesi temizliği
+            cells.append((rgba, bbox(m)))
         rr = r0 + row
         refs = [bbox(R[rr*fh:(rr+1)*fh, c*fw:(c+1)*fw, 3] > 40) for c in range(8)]
         s = np.median([(rb[1]-rb[0])/(cb[1]-cb[0]) for (_, cb), rb in zip(cells, refs)])

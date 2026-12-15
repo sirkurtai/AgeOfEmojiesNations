@@ -4,6 +4,7 @@
 # Mızrak boyu değiştiği için ölçek satır satır değil, sayfa başına sabittir: yürüme sayfasının yan satırındaki
 # at+süvari boyu T piksele (köylünün 1.6 katı) getirilir; toynaklar aynı çizgiye, yatay merkez atın alt yarısına oturur.
 import sys, os, numpy as np
+sys.path.insert(0,os.path.dirname(__file__)); from matte import matte
 from PIL import Image
 from scipy import ndimage as nd
 nat=sys.argv[1]; u=sys.argv[2] if len(sys.argv)>2 else 'cavalry'; D=f'assets/unit_src/{nat}'
@@ -18,24 +19,26 @@ def bands(prof, n, L):
         else: i+=1
     while len(segs)>n:
         k=min(range(len(segs)-1), key=lambda k: segs[k+1][0]-segs[k][1]); segs[k][1]=segs[k+1][1]; del segs[k+1]
-    if len(segs)!=n: return [(int(L*k/n), int(L*(k+1)/n)) for k in range(n)]
+    if len(segs)!=n:   # kareler birbirine değiyor: her eşit bölme noktasının yakınındaki en boş sütundan kes
+        pr=nd.uniform_filter1d(prof.astype(float),9); cuts=[0]
+        for k in range(1,n):
+            c=int(L*k/n); w=int(L/(2.5*n)); lo,hi=max(cuts[-1]+5,c-w),min(L-1,c+w)
+            cuts.append(lo+int(np.argmin(pr[lo:hi])))
+        cuts.append(L); return [(cuts[k],cuts[k+1]) for k in range(n)]
     cuts=[0]+[(segs[k][1]+segs[k+1][0])//2 for k in range(n-1)]+[L]
     return [(cuts[k], cuts[k+1]) for k in range(n)]
 def cut(f, nr):
     im=np.array(Image.open(f).convert('RGB')); H,W=im.shape[:2]; ink=im.min(2)<238; rows=[]
     for (y0,y1) in bands(nd.binary_opening(ink.sum(1)>2, iterations=2), nr, H):
         cells=[]
-        for (x0,x1) in bands(ink[y0:y1].sum(0)>1, 8, W):
-            t=im[y0:y1,x0:x1]; wh=t.min(2)>238; lab,_=nd.label(wh)
-            b=set(lab[0])|set(lab[-1])|set(lab[:,0])|set(lab[:,-1]); b.discard(0)
-            m=nd.binary_opening(~np.isin(lab,list(b)), iterations=1); lab2,k=nd.label(m)
-            if k>1: sz=nd.sum(m,lab2,range(1,k+1)); m=np.isin(lab2,[i+1 for i,z in enumerate(sz) if z>sz.max()*0.03])
-            ys,xs=np.nonzero(m); a=(nd.gaussian_filter(m.astype(float),0.6)*255).astype(np.uint8)
+        for (x0,x1) in bands(ink[y0:y1].sum(0)*(ink[y0:y1].sum(0)>1), 8, W):
+            t=im[y0:y1,x0:x1]; rgba,m=matte(t)   # 2.63: iç beyaz boşluk + kenar halesi
+            ys,xs=np.nonzero(m)
             y0b,y1b,x0b,x1b=ys.min(),ys.max()+1,xs.min(),xs.max()+1
             low=m[y0b+int((y1b-y0b)*0.6):y1b]; lx=np.nonzero(low.any(0))[0]   # alt %40: at gövdesi ve bacaklar
             cx=(lx.min()+lx.max())/2-x0b if len(lx) else (x1b-x0b)/2
             rc=m[y0b:y1b].sum(1); eh=int((rc>rc.max()*0.22).sum())   # mızraksız etkin boy: ince satırlar (mızrak, sorguç) sayılmaz
-            cells.append((np.dstack([t,a])[y0b:y1b,x0b:x1b], eh, cx))
+            cells.append((rgba[y0b:y1b,x0b:x1b], eh, cx))
         rows.append(cells)
     return rows
 S=[cut(f'{D}/{u}_{i}.png',5) for i in (1,2,3)]+[cut(f'{D}/{u}_4.png',1)]

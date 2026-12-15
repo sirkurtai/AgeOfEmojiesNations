@@ -1,6 +1,6 @@
 # Age of Emojies Nations — Yapılacaklar
 
-> Ana oyun: 2.39 (13.12.2026 aktarıldı, yedek: yedek-v2.28)
+> Ana oyun: 2.77 (15.12.2026 aktarıldı, yedek: yedek-v2.62)
 
 Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
 "Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
@@ -63,6 +63,11 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] Mısır köylüsü (2.38) (her millete ayrı sohbet, tam istem)
   - [x] Birim sayfaları millet paketlerinde (2.39, tools/sprites/pack_units.py): Claude sayfası 512 → 197 dosya
   - [x] B7b. Askerler (piyade; Osmanlı 2.40, İngiliz 2.41, Fransız 2.42, Alman 2.43, İspanyol 2.44, Yunan 2.45, Arap 2.46, Mısır 2.47 HEPSİ TAMAM; tools/sprites/soldier_build.py, mavi kuşak takım rengine boyanır): 4 sayfa (durma, yürüme, saldırı 5×8; ölüm 1×8), köylü ızgarası. Sıra: Osmanlı, İngiliz, Fransız, Alman, İspanyol, Yunan, Arap, Mısır. Kodda XANIM attack seti eklenecek
+  - [x] 2.63: tools/sprites/matte.py: iç beyaz boşluklar (at bacak arası) ve kenar beyaz halesi temizlenir; bütün birim sayfaları yeniden kuruldu
+  - [x] B7e. Atlı okçular: İngiliz 2.63, Osmanlı 2.64 (eski görünüm), Fransız/Alman 2.65, İspanyol/Yunan/Arap/Mısır 2.66 HEPSİ TAMAM; İspanyol, Yunan, Arap, Mısır bekliyor
+  - [x] B7f. Mancınık (8 millet; topçulu yeni tasarım. 2.70: Osmanlı, İngiliz, Fransız, Alman tamam; 2.71: İspanyol (yıkılış hareketsiz, sonra yenilenebilir). 2.72: Yunan (proje ile, yıkılış hareketli). 2.73: Arap (2.75: atış part 2 yenilendi, tamam). 2.74: Mısır (2.76: atış part 2 yenilendi). 8 millet tamam, ChatGPT Projesi ile millet başına ayrı sohbette yeniden üretilecek)
+  - [x] 2.67: ilk açılışta eski görünüm sorunu: birim sayfaları yalnız oyundaki milletler için yüklenir, Başlat'ta 'Yükleniyor' çubuğu resimler bitene kadar bekler
+  - [x] 2.77: beyaz temizliği yenilendi (matte.py): bacak/ip arası beyaz boşluklar, yer gölgesi ve kenar halesi; 8 milletin bütün birim sayfaları yeniden kuruldu (İngiliz köylüsü dahil)
   - [x] B7c. Okçular (Osmanlı 2.48, İngiliz 2.49, Fransız arbaletçi 2.50, Alman 2.51, İspanyol 2.52, Yunan 2.53, Arap 2.54, Mısır 2.55 HEPSİ TAMAM; XANIM wu: okun çıktığı an), B7d. Atlılar: Osmanlı sipahi 2.56, İngiliz 2.57, Fransız 2.58, Alman 2.59, İspanyol 2.60, Yunan/Arap/Mısır 2.61 HEPSİ TAMAM; 2.62 atlılar %25 büyütüldü (köylünün 1,55 katı); 2.59: sayfa başına ölçek mızraksız etkin boydan (tools/sprites/cavalry_sheet.py, kare 220x200, sayfa başına sabit ölçek)
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
