@@ -93,16 +93,16 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B9j. Kod: araştırma kartlarında ve seviye düğmesinde emoji yerine seviyeye göre görsel (RIMG sistemi var; Osmanlı Atlı Menzil sahne kartları 4 adet zaten oyunda)
 
 ## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)
-- [ ] C1. Liste onayı (öneri):
-  Osmanlı: Şahi Topu, Şaman, Humbaracı yaylım ateşi ·
-  Arap: Abbasi mancınığı, Derviş, Ebabil kuşları ·
-  Alman: Pumhart von Steyr, Cermen kâhini, Thor'un yıldırımı ·
-  İngiliz: Warwolf mancınığı, Benedikten keşişi, Agincourt ok yağmuru ·
-  Fransız: Bureau bombardası, Jeanne d'Arc sancaktarı, ateşli gülle yağmuru ·
-  İspanyol: Granada lombardası, Fransisken keşişi, Armada bombardımanı ·
-  Yunan (Bizans): Rum ateşi sifonu, Ortodoks keşişi, Zeus'un şimşeği ·
-  Mısır (Memlük): Naft mancınığı, Amon rahibi, Ra'nın güneş ışını ·
-  Varsayılan: sevimli dev top, rahip, meteor yağmuru
+- [x] C1. Liste onaylandı (15.12.2026; etkiler her millette aynı: özel top = Şahi Topu, lanetçi = Şaman, güç = gökten alan saldırısı):
+  Osmanlı: Şahi Topu, Şaman, Zümrüdüanka'nın ateş tüyleri ·
+  Mısır (Memlük): Neft mancınığı, Şaman (Kıpçak kökeni), Ra'nın güneş ışını ·
+  Arap: Fas Topu (Saadi, 1578), Remmal (kum falcısı), Rukh kuşu ·
+  Alman: Faule Mette (1411), Hexe (cadı), Vahşi Av (Wilde Jagd) ·
+  İngiliz: Harfleur bombardası (1415), Kurnaz Kadın, Kızıl Ejderha (Tudor) ·
+  Fransız: Bureau bombardası, Simyacı (Flamel), Mélusine'in fırtınası ·
+  İspanyol: Granada lombardası, Toledo büyücüsü, Herkül'ün taşları ·
+  Yunan (Bizans): Rum ateşi sifonu, Bizans müneccimi, Zeus'un yıldırımı ·
+  Varsayılan: sevimli dev top, Cinci, meteor yağmuru
 - [ ] C2. "Güç" sistemi (gökten alan saldırısı, yüksek maliyet) — oyun kuralları
 - [ ] C3. Özel birim ve güç görselleri (millet başına)
 
