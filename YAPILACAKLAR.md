@@ -133,3 +133,15 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] Yunan SIEGE: tek tasarımla (Rum ateşi sifonu arabası) yenilendi, oyunda (2.91). Duruş part 1 gelmedi: hareket part 1'in ilk karesinden durağan yapıldı. Not: GD atışında alev nozülden sola akıyor (çizim hatası)
 - [x] Varsayılan SIEGE: 7 sayfa yenilendi, oyunda (2.90). Not: 6 (atış part 2) KD satırlarında topçu başlıkları sarığa benziyor, 7'de bir topçu krem başlıklı
 - İsteğe bağlı: İspanyol mancınık yıkılışı hareketsiz; İngiliz mancınık duruş part 2 kalkanında hilal
+
+## 2.93 (16.12) kullanıcı listesi
+- [x] Çift dokunuş: topçu, mancınık ve özel top birlikte seçilir (aynı görünüyorlar)
+- [x] Bina yerleştirme ekranın ortasından başlar; yer ekranda değilse kamera oraya gider
+- [x] Eğitimde millet seçimi
+- [x] Alt menü çerçevesi kaldırıldı, düğmeler ortada toplu
+- [x] Kuşatma birimleri dağı yıkar (dağ karosu 3000 can; dağa dokun → kuşatma birimleri gider ve vurur; çok oyunculuda TD ile eşlenir)
+- [x] Duvar yükseltmesi (Sur) duvarda; kulede Menzil + yeni Ok ve Zırh
+- [x] Saldırı uyarısına boru sesi (konuşma sesi iOS'ta güvenilmez)
+- [x] Üst çubuk: uygulama içinde (iframe) 34 px aşağı, uygulamanın bulanık başlığının altında kalmasın. Kullanıcıdan teyit bekleniyor
+- [x] Gözcü düğmesinde kartal resmi
+- [x] "Açık Oyunlar" → "Lokal Oyuna Bağlan"
