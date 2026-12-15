@@ -6,6 +6,9 @@ import sys, os, numpy as np
 from PIL import Image
 nat=sys.argv[1]; FW,FH=288,384
 im=np.array(Image.open(f'assets/unit_src/{nat}/power.png').convert('RGB')).astype(np.float32); H,W=im.shape[:2]
+m=(im.min(2)<246)                                   # çerçeve çizgisi varsa ızgarayı ona göre al
+ry=np.nonzero(m.mean(1)>0.6)[0]; cx=np.nonzero(m.mean(0)>0.6)[0]
+if len(ry)>=2 and len(cx)>=2: im=im[ry.min():ry.max()+1, cx.min():cx.max()+1]; H,W=im.shape[:2]
 O=Image.new('RGBA',(FW*8,FH))
 for k in range(8):
     r,c=divmod(k,4); t=im[H*r//2:H*(r+1)//2, W*c//4:W*(c+1)//4].copy(); h,w=t.shape[:2]; p=max(3,int(min(h,w)*0.012))

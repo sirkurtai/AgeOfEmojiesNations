@@ -539,7 +539,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.81</div>
+        <div class="hint" id="verTag">Sürüm 2.82</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2241,7 +2241,7 @@ const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp'
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
 // B7: İngiliz köylüsü
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n]={villager:Object.assign({},XANIM.ottoman.villager,{src:`assets/sprites/${n}/extra/villager.webp`})};
-const MAGEN=['arab','german','english','french','spanish','greek'], POWN_IMG=['arab','egypt','german','english','french','spanish','greek'];   // 2.80: millete özgü lanetçi sayfaları (C3; asker biçimi: durma, yürüme, büyü, ölüm)
+const MAGEN=['arab','german','english','french','spanish','greek'], POWN_IMG=['ottoman','arab','egypt','german','english','french','spanish','greek'];   // 2.80: millete özgü lanetçi sayfaları (C3; asker biçimi: durma, yürüme, büyü, ölüm)
 for(const n of POWN_IMG) XANIM[n].power={src:`assets/sprites/${n}/extra/power.webp`,fw:288,fh:384,n:8,sets:{}};   // 2.81: güç şeridi (8 kare)
 for(const n of MAGEN) XANIM[n].shaman={src:`assets/sprites/${n}/extra/shaman.webp`,fw:100,fh:120,h:4.3,yo:0.045,n:8,tint:true,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},heal:{r:10,fps:8}},death:{r:15,n:8},anims:{}};
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].soldier=Object.assign({},XANIM.ottoman.soldier,{src:`assets/sprites/${n}/extra/soldier.webp`});

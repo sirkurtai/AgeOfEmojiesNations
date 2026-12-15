@@ -106,7 +106,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] C2. Güç sistemi (2.78): Merkez ve İbadethane 6. seviye (standart bedel); Merkez araştırmaları bitince 5 kartın yerine tek geniş güç düğmesi. Bedel 40.000🍞 40.000🪵 20.000🪨, bekleme 3 dk, 8 karelik alan (yarıçap 4): binalar canının yarısı kadar hasar, düşman birimlerin %80'i ölür, kalan %25 canla kalır. Efekt geçici (millet simgesi gökten düşer)
   - [ ] Yapay zekâ gücü kullanmıyor (istenirse eklenir)
 - [x] C1 kodu (2.79): özel top (Tophane Sv5) ve lanetçi (İbadethane) her millette, adlar millete özgü; görseller gelene kadar topçu/rahip görünümü
-- [ ] C3. Özel birim ve güç görselleri (millet başına; 2.80: Arap Remmal; 2.81: Alman, İngiliz, Fransız, İspanyol, Yunan lanetçileri ve 7 milletin güç efekti (tools/sprites/power_strip.py). Kalan: Osmanlı ve Mısır gücü (Osmanlı POWER, Mısır MAGE), Mısır şamanı, bütün SIEGE): ChatGPT projesi "özel birimler"; her millet 2 sohbet: <MİLLET> SIEGE (7 sayfa), <MİLLET> MAGE (4 sayfa + 1 güç şeridi); Osmanlı yalnız OTTOMAN POWER
+- [ ] C3. Özel birim ve güç görselleri (millet başına; 2.80: Arap Remmal; 2.81: Alman, İngiliz, Fransız, İspanyol, Yunan lanetçileri ve 7 milletin güç efekti (tools/sprites/power_strip.py). 2.82: Osmanlı gücü. Kalan:, Mısır şamanı, bütün SIEGE): ChatGPT projesi "özel birimler"; her millet 2 sohbet: <MİLLET> SIEGE (7 sayfa), <MİLLET> MAGE (4 sayfa + 1 güç şeridi); Osmanlı yalnız OTTOMAN POWER
 
 ## D. İleride
 - [ ] D1. Baklava görünüm için yeni çizimler
