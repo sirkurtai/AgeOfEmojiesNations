@@ -125,3 +125,8 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [ ] E8. Google Play kapalı test: en az 12 test kullanıcısı 14 gün kesintisiz (yeni kişisel hesap şartı); sonra yayına çıkma başvurusu
 - [ ] E9. App Store incelemesine gönderme (TestFlight ile önce kendi cihazında dene)
 - Not: Başvurudan önce görsel yenileme ve emojilerin yerine özgün simgeler (B8) bitmiş olmalı; Apple yarım ya da sadece web sitesi açan uygulamaları kabul etmiyor. Ücretsiz ara çözüm: Safari'de "Ana Ekrana Ekle"
+
+## Bekleyen görsel düzeltmeleri (en sonda tek istemde)
+- İngiliz SIEGE: 3 (hareket part 1: satır düzeni karışık) ve 5 (atış part 1: Osmanlı hilali, yan görünüm sola) yeniden üretilecek. Kaynaklar assets/unit_src/english/sahi_1..7.png hazır
+- Alman SIEGE: 5 (atış part 1: bütün satırlar sola dönük yarı-yan) yeniden üretilecek. Kaynaklar assets/unit_src/german/sahi_1..7.png hazır
+- İsteğe bağlı: İspanyol mancınık yıkılışı hareketsiz; İngiliz mancınık duruş part 2 kalkanında hilal
