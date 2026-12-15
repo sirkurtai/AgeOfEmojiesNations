@@ -546,7 +546,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.93</div>
+        <div class="hint" id="verTag">Sürüm 2.94</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1545,6 +1545,7 @@ function hit(t,dmg,src,st){
 // 2.93: kuşatma birimleri dağı yavaşça yıkar (dağ karosu çimene döner)
 const MTN_HP=3000, MHP=new Map(); let TDIFF=[];
 function mtnHit(i,dmg){if(TER[i]!==2) return; const h=(MHP.has(i)?MHP.get(i):MTN_HP)-dmg; if(h>0){MHP.set(i,h); return;} MHP.delete(i); TER[i]=0; TDIFF.push(i); buildBlocked(); FX.push({type:'boom',x:i%MW+.5,y:Math.floor(i/MW)+.5,tx:1.6,t:0,T:0.7});}
+function mtnBar(i,cx,y){if(!MHP.has(i)) return; const f=Math.max(0,MHP.get(i)/MTN_HP), w=TILE*0.9; g.fillStyle='rgba(0,0,0,.6)'; g.fillRect(cx-w/2-1,y-1,w+2,6); g.fillStyle=f>0.5?'#e0b040':'#e05030'; g.fillRect(cx-w/2,y,w*f,4);}   // dağın kalan canı
 function fireMtn(u,i){const d=DEF[u.kind], tx=i%MW+.5, ty=Math.floor(i/MW)+.5, spd=u.kind==='catapult'?6:7;
   FX.push({type:'ball',sd:0,x:u.x,y:u.y,tx,ty,tid:null,mt:i,dmg:(d.bAtk||d.atk)*atkMul(u.team,u.kind),src:u.kind,st:u.team,t:0,T:Math.max(0.15,Math.hypot(tx-u.x,ty-u.y)/spd)});}
 function fire(u,t){
@@ -2267,7 +2268,7 @@ const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp'
   sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}},
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
 // B7: İngiliz köylüsü
-for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n]={villager:Object.assign({},XANIM.ottoman.villager,{src:`assets/sprites/${n}/extra/villager.webp`})};
+for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n]={villager:Object.assign({},XANIM.ottoman.villager,{src:`assets/sprites/${n}/extra/villager.webp`,fw:100,fh:120})};   // 2.93: Osmanlı köylüsü 3B (240x240); diğerleri eski boyutta
 const MAGEN=['egypt','arab','german','english','french','spanish','greek'], POWN_IMG=['ottoman','arab','egypt','german','english','french','spanish','greek'];   // 2.80: millete özgü lanetçi sayfaları (C3; asker biçimi: durma, yürüme, büyü, ölüm)
 if(!XANIM.default) XANIM.default={};
 const SIEGEN=['egypt','arab','french','spanish','greek','english','german','default'];   // 2.90: varsayılan milletin Dev Topu da sayfadan   // 2.84: millete özgü özel top sayfaları (mancınık biçimi)
@@ -2299,8 +2300,9 @@ XAREADY=true; xaLoad(NEED);
 const xaImg=(xa,team)=>{if(!xa.tint) return xa.img; const ci=team>=0&&PL[team]?PL[team].col:0; if(!ci) return xa.img; xa.tc=xa.tc||{}; let c=xa.tc[ci];   // takım rengi: kraliyet mavisi alanlar oyuncu rengine
   if(!c){c=xa.tc[ci]=document.createElement('canvas'); c.width=xa.img.naturalWidth; c.height=xa.img.naturalHeight; const x=c.getContext('2d'); x.drawImage(xa.img,0,0); tintBlue(x,c.width,c.height,CPAL[ci]);} return c;};
 const xanim=(team,k)=>{const n=team>=0?natOf(team):'default', a=XANIM[n]&&XANIM[n][k]; return a&&a.img&&a.img.complete&&a.img.naturalWidth?a:null;};
+const tgPt=e=>{const tid=e.cmd&&e.cmd.id||e.tg||e.htg, tg=tid&&byId(tid); if(tg) return tg; if(e.cmd&&e.cmd.type==='dig') return {x:e.cmd.tx+.5,y:e.cmd.ty+.5}; if(e.dg) return {x:e.dg[0]+.5,y:e.dg[1]+.5}; return null;};   // 2.93: dağa vuran kuşatma birimi dağa döner
 function scrDir(e,walk){            // ekran yönü (0 Doğu, 1 Güneydoğu … 6 Kuzey, 7 Kuzeydoğu): hedefe ya da yürüme yönüne göre
-  const tid=e.cmd&&e.cmd.id||e.tg||e.htg, tg=tid&&byId(tid); let vx=0, vy=0;
+  const tg=tgPt(e); let vx=0, vy=0;
   if(!walk&&tg){vx=WXs(tg.x,tg.y)-WXs(e.x,e.y); vy=WYs(tg.x,tg.y)-WYs(e.x,e.y);}
   else if(e._psx!==undefined){vx=WXs(e.x,e.y)-e._psx; vy=WYs(e.x,e.y)-e._psy;}
   e._psx=WXs(e.x,e.y); e._psy=WYs(e.x,e.y);
@@ -2556,7 +2558,7 @@ function animState(e){
   else if((e._spd||0)>0.25) st=(e.kind==='cavalry'||e.kind==='horsearcher')&&e._spd>2.6?'run':'walk';
   else {const w=workOf(e); if(w) st=w===1?'gather':w===2?'build':w===3?'repair':'heal';}
   // hedefe dön (saldırı ve çalışma)
-  if(st!=='walk'&&st!=='run'){const tid=e.cmd&&e.cmd.id||e.tg, tg=tid&&byId(tid); if(tg&&Math.abs(tg.x-e.x)>0.05) e._fl=tg.x<e.x;}
+  if(st!=='walk'&&st!=='run'){const tg=tgPt(e); if(tg&&Math.abs(tg.x-e.x)>0.05) e._fl=tg.x<e.x;}
   if(st!==e._st){e._st=st; e._ph=0;}
   return {st,t};
 }
@@ -2829,7 +2831,7 @@ function drawEnt0(e){
       const bob=key==='walk'&&a.n===1?Math.abs(Math.sin(performance.now()/130+e.id))*r*0.12:0;   // tek kareli yürüyüş: tekerlek sarsıntısı
       const D=xa.dirs, by=sy+r*0.95-bob;
       if(D&&D.img.complete&&D.img.naturalWidth){                  // 8 yön: ekran yönüne göre kare seç (Batı tarafı aynalanır)
-        const tid=e.cmd&&e.cmd.id||e.tg, tg=tid&&byId(tid); let vx=0, vy=0;
+        const tg=tgPt(e); let vx=0, vy=0;
         if(key!=='walk'&&tg){vx=WXs(tg.x,tg.y)-WXs(e.x,e.y); vy=WYs(tg.x,tg.y)-WYs(e.x,e.y);}
         else if(e._psx!==undefined){vx=WXs(e.x,e.y)-e._psx; vy=WYs(e.x,e.y)-e._psy;}
         e._psx=WXs(e.x,e.y); e._psy=WYs(e.x,e.y);
@@ -3003,7 +3005,7 @@ function drawWorld(){
   {const M=EDGE_M; g.fillStyle='#000'; g.fillRect(SX(-M),SY(-M),(MW+2*M)*TILE,(MH+2*M)*TILE);}   // harita dışı (oynanamaz) alan siyah
   for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(!ISO||inIso(x+.5,y+.5)) drawTile(x,y);
   if(ISO) g.restore();
-  if(!ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38);}
+  if(!ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38); mtnBar(y*MW+x,x*TILE-cam.x+TILE/2,y*TILE-cam.y);}
   // 2.13 düz görünüm: dağ resmi karosundan geniş; aynı sıradaki birim dağın önünde çizilsin diye dağın sırası karonun üst üçte birinde
   const ord=e=>isPlot(e)?0:isB(e)&&!(isWall(e)&&wallsOK)?1:2;
   const ky=e=>ISO&&SOUTH?(e.mt?e.y-0.2:hasRect(e)?e.ty+SHo(e)-0.01:e.y):ISO?(e.mt?e.x+e.y+0.5:hasRect(e)?e.tx+e.ty+(SWo(e)+SHo(e))/2:e.x+e.y):isWall(e)&&wallsOK?e.ty+(e.kind==='gate'?0.99:0.98):e.y;           // sur: karonun ön kenarı; birim: ayak noktası; baklavada x+y
@@ -3012,7 +3014,7 @@ function drawWorld(){
   const PGM=new Map(); for(const p of E) if(isPlot(p)&&!p.dead) for(let dy=0;dy<2;dy++) for(let dx=0;dx<2;dx++) PGM.set((p.ty+dy)*MW+p.tx+dx,p);
   const KY=new Map(); for(const e of LST){let k=ky(e); if(!e.mt&&!hasRect(e)){const p=PGM.get(Math.floor(e.y)*MW+Math.floor(e.x)); if(p) k=Math.max(k,ky(p)+0.001);} KY.set(e,k);}   // tarla üstündeki birim: tarladan hemen sonra çizilir
   for(const e of LST.sort((a,b)=>(ISO?0:ord(a)-ord(b))||KY.get(a)-KY.get(b)||a.x-b.x)){
-    if(e.mt){const cx=PX(e.x,e.y), by=PY(e.x+.5,e.y+.5); if(!drawSpr('mountain',-1,cx,by+2,TILE*IK*2.1)) drawEmo('⛰️',cx,by-TILE*0.5,38); continue;}
+    if(e.mt){const cx=PX(e.x,e.y), by=PY(e.x+.5,e.y+.5); if(!drawSpr('mountain',-1,cx,by+2,TILE*IK*2.1)) drawEmo('⛰️',cx,by-TILE*0.5,38); mtnBar(Math.floor(e.y)*MW+Math.floor(e.x),cx,by-TILE*1.1); continue;}
     if(e.kind==='eagle') continue;
     if(isEnemy(ME,e.team)&&!vis[idxOf(e.x,e.y)]&&!(isB(e)&&expl[idxOf(e.x,e.y)])) continue;
     if(e.team===-1&&!expl[idxOf(e.x,e.y)]) continue;
@@ -3991,7 +3993,7 @@ function snapFor(g){
     if(isUnit(e)){
       if(e.atL!=null){const ag=(performance.now()-e.atL)/1000; if(ag<1.2) o.at=Math.round(ag*20)/20;}
       const wk=workOf(e); if(wk) o.wk=wk;
-      if(e.cmd&&e.cmd.type==='attack'&&e.team!==p) o.tg=e.cmd.id;
+      if(e.cmd&&e.cmd.type==='attack'&&e.team!==p) o.tg=e.cmd.id; if(e.cmd&&e.cmd.type==='dig') o.dg=[e.cmd.tx,e.cmd.ty];
     }
     ents.push(o);
   }
@@ -3999,13 +4001,13 @@ function snapFor(g){
   const fx=[];
   for(const f of FX){ if(f.type==='mark') continue; if(!V[idxOf(f.x,f.y)]&&!V[idxOf(f.tx||f.x,f.ty||f.y)]) continue;
     fx.push([f.type,r2(f.x),r2(f.y),r2(f.tx||0),r2(f.ty||0),Math.round(f.t*100)/100,f.T,f.ang||0]); }
-  return {type:'s',cd:cdT,gt,myRes:res[p],myUP:UP[p],over,winner,tcPend,tcRe,tcBox,def:defeated,...(over||defeated[p]?{ST:STATS}:{}),E:ents,R:resD,rm,FX:fx,C:COMBATS[a],TD:TDIFF};
+  return {type:'s',cd:cdT,gt,myRes:res[p],myUP:UP[p],over,winner,tcPend,tcRe,tcBox,def:defeated,...(over||defeated[p]?{ST:STATS}:{}),E:ents,R:resD,rm,FX:fx,C:COMBATS[a],TD:TDIFF,MH:[...MHP]};
 }
 function sendSnaps(){for(const [tok,g] of GUESTS) if(g.online&&g.p!=null) sendTo(tok,snapFor(g));}
 function applySnap(s){
   lastSnapAt=performance.now(); hideBanner(); reconnN=0;
   if(s.cd!==undefined) cdT=s.cd;
-  gt=s.gt; res[ME]=s.myRes; UP[ME]=s.myUP; tcPend=s.tcPend; tcRe=s.tcRe||[]; tcBox=s.tcBox||[]; defeated=s.def; if(s.ST) STATS=s.ST; COMBATS[ALLY[ME]]=s.C||[]; if(s.TD&&s.TD.length){let ch=0; for(const i of s.TD) if(TER[i]===2){TER[i]=0; ch=1;} if(ch) buildBlocked();}
+  gt=s.gt; res[ME]=s.myRes; UP[ME]=s.myUP; tcPend=s.tcPend; tcRe=s.tcRe||[]; tcBox=s.tcBox||[]; defeated=s.def; if(s.ST) STATS=s.ST; COMBATS[ALLY[ME]]=s.C||[]; if(s.MH){MHP.clear(); for(const [i,h] of s.MH) MHP.set(i,h);} if(s.TD&&s.TD.length){let ch=0; for(const i of s.TD) if(TER[i]===2){TER[i]=0; ch=1;} if(ch) buildBlocked();}
   const now_=performance.now();
   for(const [id,kind,x,y,amt] of s.R){
     let e=IDX.get(id);
@@ -4030,7 +4032,7 @@ function applySnap(s){
     e.carry=o.c|0; e.ct=o.ct||'f'; e.wkn=o.wn|0;
     e.cmd=o.cm?{type:o.cm[0],id:o.cm[1]}:null;
     e.dir=o.d;
-    e.wk=o.wk|0; e.tg=o.tg||0;
+    e.wk=o.wk|0; e.tg=o.tg||0; e.dg=o.dg||null;
     if(o.at!=null){const L=performance.now()-o.at*1000; if(e.atL==null||Math.abs(e.atL-L)>150) e.atL=L;}
     seen.add(o.i);
   }
