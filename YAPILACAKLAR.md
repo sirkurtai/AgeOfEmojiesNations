@@ -1,6 +1,6 @@
 # Age of Emojies Nations — Yapılacaklar
 
-> Ana oyun: 2.77 (15.12.2026 aktarıldı, yedek: yedek-v2.62)
+> Ana oyun: 2.88 (15.12.2026 aktarıldı, yedek: yedek-v2.77). Ana yapıt 256 dosya sınırında: yeni dosya eklerken eskisini (ör. ottoman/extra/villager.webp) kaldır.
 
 Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
 "Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
