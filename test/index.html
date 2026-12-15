@@ -540,7 +540,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.88</div>
+        <div class="hint" id="verTag">Sürüm 2.89</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2243,14 +2243,14 @@ const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp'
 // B7: İngiliz köylüsü
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n]={villager:Object.assign({},XANIM.ottoman.villager,{src:`assets/sprites/${n}/extra/villager.webp`})};
 const MAGEN=['egypt','arab','german','english','french','spanish','greek'], POWN_IMG=['ottoman','arab','egypt','german','english','french','spanish','greek'];   // 2.80: millete özgü lanetçi sayfaları (C3; asker biçimi: durma, yürüme, büyü, ölüm)
-const SIEGEN=['egypt','arab','french','spanish','greek'];   // 2.84: millete özgü özel top sayfaları (mancınık biçimi)
+const SIEGEN=['egypt','arab','french','spanish','greek','english','german'];   // 2.84: millete özgü özel top sayfaları (mancınık biçimi)
 for(const n of SIEGEN) XANIM[n].sahi=Object.assign({},XANIM.ottoman.catapult,{src:`assets/sprites/${n}/extra/sahi.webp`,h:8.6,wu:0.42});
 for(const n of POWN_IMG) XANIM[n].power={src:`assets/sprites/${n}/extra/power.webp`,fw:288,fh:384,n:8,sets:{}};   // 2.81: güç şeridi (8 kare)
 for(const n of MAGEN) XANIM[n].shaman={src:`assets/sprites/${n}/extra/shaman.webp`,fw:100,fh:120,h:4.3,yo:0.045,n:8,tint:true,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},heal:{r:10,fps:8}},death:{r:15,n:8},anims:{}};
 // 2.88: Osmanlı köylüsü 3B modelden (Meshy) üretildi: 240×240 kare, aynı satır düzeni; araç: tools/sprites/render3d_villager.html
 // 2.87: bütün insansı birimler aynı boyda (insan boyu ≈ 1,1 karo). Piyade sayfalarında insan 120 karede 85 px; atlı, mancınık ve özel topta
 // binici/topçu boyu ölçülüp (araç: /tmp/cal lineup) h millete göre ayarlandı. Çizim boyu = radiusOf*h, bu yüzden h yarıçapa göre bölünür.
-const HUMH={villager:4.85,shaman:4.85,soldier:4.09,archer:4.09,priest:4.16}, HSC={"cavalry":{"ottoman":6.78,"english":6.24,"french":7.37,"german":6.76,"spanish":6.17,"greek":5.8,"arab":6.62,"egypt":6.11},"horsearcher":{"ottoman":4.92,"english":5.82,"french":6.17,"german":6.17,"spanish":6.17,"greek":5.96,"arab":5.57,"egypt":5.29},"catapult":{"ottoman":9.17,"english":8.73,"french":9.19,"german":7.86,"spanish":8.39,"greek":9.49,"arab":8.88,"egypt":8.91},"sahi":{"french":8.33,"spanish":8.65,"greek":8.76,"arab":8.39,"egypt":8.39}};
+const HUMH={villager:4.85,shaman:4.85,soldier:4.09,archer:4.09,priest:4.16}, HSC={"cavalry":{"ottoman":6.78,"english":6.24,"french":7.37,"german":6.76,"spanish":6.17,"greek":5.8,"arab":6.62,"egypt":6.11},"horsearcher":{"ottoman":4.92,"english":5.82,"french":6.17,"german":6.17,"spanish":6.17,"greek":5.96,"arab":5.57,"egypt":5.29},"catapult":{"ottoman":9.17,"english":8.73,"french":9.19,"german":7.86,"spanish":8.39,"greek":9.49,"arab":8.88,"egypt":8.91},"sahi":{"english":8.5,"german":8.5,"french":8.33,"spanish":8.65,"greek":8.76,"arab":8.39,"egypt":8.39}};
 for(const [nat,m] of Object.entries(XANIM)){for(const [k,v] of Object.entries(HUMH)) if(m[k]) m[k].h=v; for(const [k,t] of Object.entries(HSC)) if(m[k]&&t[nat]&&!(nat==='ottoman'&&k==='sahi')) m[k].h=t[nat];}
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].soldier=Object.assign({},XANIM.ottoman.soldier,{src:`assets/sprites/${n}/extra/soldier.webp`});
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].archer=Object.assign({},XANIM.ottoman.archer,{src:`assets/sprites/${n}/extra/archer.webp`});
