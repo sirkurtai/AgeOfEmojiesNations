@@ -9,7 +9,8 @@ from PIL import Image
 from scipy import ndimage as nd
 nat=sys.argv[1]; D=f'assets/unit_src/{nat}'
 FLIP_SE = '--noflip' not in sys.argv
-TMP_N = '--tmpn' in sys.argv          # part 2 hatalıysa: K/KD saldırısı için G/GD satırlarını kullan
+TMP_N = '--tmpn' in sys.argv
+UN = next((a[7:] for a in sys.argv if a.startswith('--unit=')), 'catapult')   # 2.84: --unit=sahi (özel top)          # part 2 hatalıysa: K/KD saldırısı için G/GD satırlarını kullan
 CW, CH, FOOT, T = 240, 200, 194, 133   # T: yan görünüm (bayrak dahil) boyu; topçu ≈ köylü boyu
 def grid(f, lines, cols=4, pad=0.025):
     im=np.array(Image.open(f).convert('RGB')); H,W=im.shape[:2]; out=[]
@@ -43,14 +44,15 @@ def flip(fr): return [[np.ascontiguousarray(t[:,::-1]), h, t.shape[1]-cx] for t,
 med=lambda fr: float(np.median([h for _,h,_ in fr]))
 A={}
 for name,(a,b) in {'idle':(1,2),'walk':(3,4),'attack':(5,6)}.items():
-    p1=dirs(grid(f'{D}/catapult_{a}.png',6)); p2=dirs(grid(f'{D}/catapult_{b}.png',4))
+    p1=dirs(grid(f'{D}/{UN}_{a}.png',6)); p2=dirs(grid(f'{D}/{UN}_{b}.png',4))
     S,SE,E=p1; NE,N=p2
     if FLIP_SE: SE=flip(SE)
     k1=T/med(E); k2=k1*med(S)/med(N)          # part 2 kendi çözünürlüğünde: K satırı = G satırı boyu
     rows=[(N,k2),(NE,k2),(E,k1),(SE,k1),(S,k1)]
     if TMP_N and name=='attack': rows[0]=(S,k1); rows[1]=(SE,k1)
+    if '--katk' in sys.argv and name=='attack': rows=[(fr,A['walk'][i][1]) for i,(fr,k) in enumerate(rows)]   # kaynak ölçeği aynıysa atış ölçeğini yürüyüşten al
     A[name]=rows
-dth=grid(f'{D}/catapult_7.png',2); dth=dth[0]+dth[1]
+dth=grid(f'{D}/{UN}_7.png',2); dth=dth[0]+dth[1]
 kd=T/dth[0][1]
 O=Image.new('RGBA',(CW*8,CH*16))
 def put(rr,c,t,cx,k):
@@ -60,5 +62,5 @@ for si,name in enumerate(['idle','walk','attack']):
     for r,(fr,k) in enumerate(A[name]):
         for c,(t,h,cx) in enumerate(fr): put(si*5+r,c,t,cx,k)
 for c,(t,h,cx) in enumerate(dth): put(15,c,t,cx,kd)
-os.makedirs(f'assets/sprites/{nat}/extra',exist_ok=True); O.save(f'assets/sprites/{nat}/extra/catapult.webp',quality=92)
+os.makedirs(f'assets/sprites/{nat}/extra',exist_ok=True); O.save(f'assets/sprites/{nat}/extra/{UN}.webp',quality=92)
 print('tamam',nat,'ölçek',{n:[round(k,3) for _,k in A[n]] for n in A},'ölüm',round(kd,3))
