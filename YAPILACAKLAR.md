@@ -128,7 +128,8 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - Not: Başvurudan önce görsel yenileme ve emojilerin yerine özgün simgeler (B8) bitmiş olmalı; Apple yarım ya da sadece web sitesi açan uygulamaları kabul etmiyor. Ücretsiz ara çözüm: Safari'de "Ana Ekrana Ekle"
 
 ## Bekleyen görsel düzeltmeleri (en sonda tek istemde)
-- İngiliz SIEGE: 3 (hareket part 1: satır düzeni karışık) ve 5 (atış part 1: Osmanlı hilali, yan görünüm sola) yeniden üretilecek. Kaynaklar assets/unit_src/english/sahi_1..7.png hazır
-- Alman SIEGE: 5 (atış part 1: bütün satırlar sola dönük yarı-yan) yeniden üretilecek. Kaynaklar assets/unit_src/german/sahi_1..7.png hazır
-- Yunan SIEGE: 1 (duruş part 1) panelinde hilal, topçular sarıklı (Rum yerine); 3 (hareket part 1) yalnız 6 kare, sütun düzeni; 6 (atış part 2) 2. satır KD değil
+- [x] İngiliz SIEGE: 3 ve 5 yenilendi, oyunda (2.89)
+- [x] Alman SIEGE: 5 yenilendi, oyunda (2.89). Not: yeni 5'te top kızak üstünde, diğer sayfalarda tekerlekli araba (istenirse 5 yeniden)
+- Yunan SIEGE: 1, 3, 6 yenilendi ama her biri farklı makine; eski 4, 5, 7'de topçular sarıklı. 7 sayfanın hepsi tek tasarımla yeniden (referans: yeni hareket part 1)
+- Varsayılan SIEGE: 7 sayfa yeniden (önceki sette topçular sarıklı)
 - İsteğe bağlı: İspanyol mancınık yıkılışı hareketsiz; İngiliz mancınık duruş part 2 kalkanında hilal
