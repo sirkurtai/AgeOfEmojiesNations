@@ -50,7 +50,8 @@ for name,(a,b) in {'idle':(1,2),'walk':(3,4),'attack':(5,6)}.items():
     k1=T/med(E); k2=k1*med(S)/med(N)          # part 2 kendi çözünürlüğünde: K satırı = G satırı boyu
     rows=[(N,k2),(NE,k2),(E,k1),(SE,k1),(S,k1)]
     if TMP_N and name=='attack': rows[0]=(S,k1); rows[1]=(SE,k1)
-    if '--katk' in sys.argv and name=='attack': rows=[(fr,A['walk'][i][1]) for i,(fr,k) in enumerate(rows)]   # kaynak ölçeği aynıysa atış ölçeğini yürüyüşten al
+    KF=next((float(a[7:]) for a in sys.argv if a.startswith('--katk=')),None)   # part 1 başka ölçekteyse (transpose): yürüyüş ölçeği / KF
+    if ('--katk' in sys.argv or KF) and name=='attack': rows=[(fr,A['walk'][i][1]/(KF if KF and i>=2 else 1)) for i,(fr,k) in enumerate(rows)]   # kaynak ölçeği aynıysa atış ölçeğini yürüyüşten al
     A[name]=rows
 dth=grid(f'{D}/{UN}_7.png',2); dth=dth[0]+dth[1]
 kd=T/dth[0][1]
