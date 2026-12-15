@@ -129,4 +129,5 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 ## Bekleyen görsel düzeltmeleri (en sonda tek istemde)
 - İngiliz SIEGE: 3 (hareket part 1: satır düzeni karışık) ve 5 (atış part 1: Osmanlı hilali, yan görünüm sola) yeniden üretilecek. Kaynaklar assets/unit_src/english/sahi_1..7.png hazır
 - Alman SIEGE: 5 (atış part 1: bütün satırlar sola dönük yarı-yan) yeniden üretilecek. Kaynaklar assets/unit_src/german/sahi_1..7.png hazır
+- Yunan SIEGE: 1 (duruş part 1) panelinde hilal, topçular sarıklı (Rum yerine); 3 (hareket part 1) yalnız 6 kare, sütun düzeni; 6 (atış part 2) 2. satır KD değil
 - İsteğe bağlı: İspanyol mancınık yıkılışı hareketsiz; İngiliz mancınık duruş part 2 kalkanında hilal
