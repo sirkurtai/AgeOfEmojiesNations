@@ -539,7 +539,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.80</div>
+        <div class="hint" id="verTag">Sürüm 2.81</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -1546,7 +1546,7 @@ function updFX(dt){
   if(MODE!=='guest') sfxFX(FX,false);
   for(const f of FX){
     f.t+=dt;
-    if(f.type==='power'&&!f.done&&f.t>=f.T*0.5){f.done=true; if(MODE!=='guest') powHit(f);}
+    if(f.type==='power'&&!f.done&&f.t>=f.T*0.42){f.done=true; if(MODE!=='guest') powHit(f);}
     if(f.type==='arrow'||f.type==='ball'){
       const tg=byId(f.tid);                                 // güdümsüz: nişan alınan noktaya düşer
       if(f.t>=f.T&&!f.done){
@@ -2241,7 +2241,8 @@ const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp'
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
 // B7: İngiliz köylüsü
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n]={villager:Object.assign({},XANIM.ottoman.villager,{src:`assets/sprites/${n}/extra/villager.webp`})};
-const MAGEN=['arab'];   // 2.80: millete özgü lanetçi sayfaları (C3; asker biçimi: durma, yürüme, büyü, ölüm)
+const MAGEN=['arab','german','english','french','spanish','greek'], POWN_IMG=['arab','egypt','german','english','french','spanish','greek'];   // 2.80: millete özgü lanetçi sayfaları (C3; asker biçimi: durma, yürüme, büyü, ölüm)
+for(const n of POWN_IMG) XANIM[n].power={src:`assets/sprites/${n}/extra/power.webp`,fw:288,fh:384,n:8,sets:{}};   // 2.81: güç şeridi (8 kare)
 for(const n of MAGEN) XANIM[n].shaman={src:`assets/sprites/${n}/extra/shaman.webp`,fw:100,fh:120,h:4.3,yo:0.045,n:8,tint:true,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},heal:{r:10,fps:8}},death:{r:15,n:8},anims:{}};
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].soldier=Object.assign({},XANIM.ottoman.soldier,{src:`assets/sprites/${n}/extra/soldier.webp`});
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].archer=Object.assign({},XANIM.ottoman.archer,{src:`assets/sprites/${n}/extra/archer.webp`});
@@ -2859,7 +2860,10 @@ function fx1(f){
       g.globalAlpha=1; return;
     }
     if(f.type==='power'){   // geçici efekt: alan halkası, gökten düşen millet simgesi, parlama (gerçek görseller C3'te)
-      const x=SX(f.x), y=SY(f.y), R=Math.abs(SX(f.x+(f.R||PW_R))-x), hitP=0.5;
+      const x=SX(f.x), y=SY(f.y), R=Math.abs(SX(f.x+(f.R||PW_R))-x), hitP=0.42;
+      {const PA=xanim(f.st,'power'); if(PA){const fi=Math.min(7,Math.floor(p*8)), W=R*2.6, H=W*PA.fh/PA.fw;
+        g.save(); g.globalAlpha=p<hitP?0.25:Math.max(0,0.35-(p-hitP)); g.strokeStyle=f.col; g.lineWidth=2; g.beginPath(); g.arc(x,y,R,0,7); g.stroke(); g.globalAlpha=1;
+        g.drawImage(PA.img,fi*PA.fw,0,PA.fw,PA.fh,x-W/2,y-H*0.78,W,H); g.restore(); return;}}
       g.save(); g.lineWidth=3; g.strokeStyle=f.col; g.globalAlpha=p<hitP?0.35+0.4*Math.sin(p*40)**2:Math.max(0,1-(p-hitP)*2.2); g.beginPath(); g.arc(x,y,R,0,7); g.stroke();
       g.fillStyle=f.col; g.globalAlpha*=0.18; g.fill(); g.globalAlpha=1; g.textAlign='center'; g.textBaseline='middle';
       if(p<hitP){const q=p/hitP; g.font=`${Math.round(R*0.55)}px sans-serif`; for(let k=0;k<5;k++){const a=k*1.26, rr=R*0.55*(k?1:0); g.fillText(f.e,x+Math.cos(a)*rr,y+Math.sin(a)*rr*0.6-(1-q)*R*2.6);}}
