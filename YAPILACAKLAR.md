@@ -68,6 +68,7 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B7f. Mancınık (8 millet; topçulu yeni tasarım. 2.70: Osmanlı, İngiliz, Fransız, Alman tamam; 2.71: İspanyol (yıkılış hareketsiz, sonra yenilenebilir). 2.72: Yunan (proje ile, yıkılış hareketli). 2.73: Arap (2.75: atış part 2 yenilendi, tamam). 2.74: Mısır (2.76: atış part 2 yenilendi). 8 millet tamam, ChatGPT Projesi ile millet başına ayrı sohbette yeniden üretilecek)
   - [x] 2.67: ilk açılışta eski görünüm sorunu: birim sayfaları yalnız oyundaki milletler için yüklenir, Başlat'ta 'Yükleniyor' çubuğu resimler bitene kadar bekler
   - [x] 2.77: beyaz temizliği yenilendi (matte.py): bacak/ip arası beyaz boşluklar, yer gölgesi ve kenar halesi; 8 milletin bütün birim sayfaları yeniden kuruldu (İngiliz köylüsü dahil)
+  - [x] 2.87: bütün insansı birimler aynı boyda (≈1,1 karo): piyade, köylü, lanetçi, İmam aynı ölçek; atlı binicisi ve topçular millete göre ölçülüp ayarlandı (index.html HUMH, HSC). Kafa oranı farkları çizimden, ölçekle düzelmez
   - [x] B7c. Okçular (Osmanlı 2.48, İngiliz 2.49, Fransız arbaletçi 2.50, Alman 2.51, İspanyol 2.52, Yunan 2.53, Arap 2.54, Mısır 2.55 HEPSİ TAMAM; XANIM wu: okun çıktığı an), B7d. Atlılar: Osmanlı sipahi 2.56, İngiliz 2.57, Fransız 2.58, Alman 2.59, İspanyol 2.60, Yunan/Arap/Mısır 2.61 HEPSİ TAMAM; 2.62 atlılar %25 büyütüldü (köylünün 1,55 katı); 2.59: sayfa başına ölçek mızraksız etkin boydan (tools/sprites/cavalry_sheet.py, kare 220x200, sayfa başına sabit ölçek)
 - [x] B4c. Kamera açısı: 3 ev, değirmen, oduncu ve taş ocağı önden açıyla yeniden çizildi (1.97). Ahır olduğu gibi kaldı
 - [x] A6. Güçlü/zayıf göstergesi (1.95): üretim düğmesinin solunda ayrı şerit, resim yerine yeşil/kırmızı özgün simgeler (çapraz kılıç, yay, mızrak, top); görselin üstüne binmiyor
@@ -93,18 +94,20 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   - [x] B9j. Kod: araştırma kartlarında ve seviye düğmesinde emoji yerine seviyeye göre görsel (RIMG sistemi var; Osmanlı Atlı Menzil sahne kartları 4 adet zaten oyunda)
 
 ## C. Milletlerin özel birimi ve gücü (etkiler aynı, görsel ve hikâye millete özgü)
-- [ ] C1. Liste onayı (öneri):
-  Osmanlı: Şahi Topu, Şaman, Humbaracı yaylım ateşi ·
-  Arap: Abbasi mancınığı, Derviş, Ebabil kuşları ·
-  Alman: Pumhart von Steyr, Cermen kâhini, Thor'un yıldırımı ·
-  İngiliz: Warwolf mancınığı, Benedikten keşişi, Agincourt ok yağmuru ·
-  Fransız: Bureau bombardası, Jeanne d'Arc sancaktarı, ateşli gülle yağmuru ·
-  İspanyol: Granada lombardası, Fransisken keşişi, Armada bombardımanı ·
-  Yunan (Bizans): Rum ateşi sifonu, Ortodoks keşişi, Zeus'un şimşeği ·
-  Mısır (Memlük): Naft mancınığı, Amon rahibi, Ra'nın güneş ışını ·
-  Varsayılan: sevimli dev top, rahip, meteor yağmuru
-- [ ] C2. "Güç" sistemi (gökten alan saldırısı, yüksek maliyet) — oyun kuralları
-- [ ] C3. Özel birim ve güç görselleri (millet başına)
+- [x] C1. Liste onaylandı (15.12.2026; etkiler her millette aynı: özel top = Şahi Topu, lanetçi = Şaman, güç = gökten alan saldırısı):
+  Osmanlı: Şahi Topu, Şaman, Zümrüdüanka'nın ateş tüyleri ·
+  Mısır (Memlük): Neft mancınığı, Şaman (Kıpçak kökeni), Ra'nın güneş ışını ·
+  Arap: Fas Topu (Saadi, 1578), Remmal (kum falcısı), Rukh kuşu ·
+  Alman: Faule Mette (1411), Hexe (cadı), Vahşi Av (Wilde Jagd) ·
+  İngiliz: Harfleur bombardası (1415), Kurnaz Kadın, Kızıl Ejderha (Tudor) ·
+  Fransız: Bureau bombardası, Simyacı (Flamel), Mélusine'in fırtınası ·
+  İspanyol: Granada lombardası, Toledo büyücüsü, Herkül'ün taşları ·
+  Yunan (Bizans): Rum ateşi sifonu, Bizans müneccimi, Zeus'un yıldırımı ·
+  Varsayılan: sevimli dev top, Cinci, meteor yağmuru
+- [x] C2. Güç sistemi (2.78): Merkez ve İbadethane 6. seviye (standart bedel); Merkez araştırmaları bitince 5 kartın yerine tek geniş güç düğmesi. Bedel 40.000🍞 40.000🪵 20.000🪨, bekleme 3 dk, 8 karelik alan (yarıçap 4): binalar canının yarısı kadar hasar, düşman birimlerin %80'i ölür, kalan %25 canla kalır. Efekt geçici (millet simgesi gökten düşer)
+  - [ ] Yapay zekâ gücü kullanmıyor (istenirse eklenir)
+- [x] C1 kodu (2.79): özel top (Tophane Sv5) ve lanetçi (İbadethane) her millette, adlar millete özgü; görseller gelene kadar topçu/rahip görünümü
+- [ ] C3. Özel birim ve güç görselleri (millet başına; 2.80: Arap Remmal; 2.81: Alman, İngiliz, Fransız, İspanyol, Yunan lanetçileri ve 7 milletin güç efekti (tools/sprites/power_strip.py). 2.82: Osmanlı gücü. Kalan:, Mısır şamanı, bütün SIEGE): ChatGPT projesi "özel birimler"; her millet 2 sohbet: <MİLLET> SIEGE (7 sayfa), <MİLLET> MAGE (4 sayfa + 1 güç şeridi); Osmanlı yalnız OTTOMAN POWER
 
 ## D. İleride
 - [ ] D1. Baklava görünüm için yeni çizimler
@@ -123,3 +126,9 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [ ] E8. Google Play kapalı test: en az 12 test kullanıcısı 14 gün kesintisiz (yeni kişisel hesap şartı); sonra yayına çıkma başvurusu
 - [ ] E9. App Store incelemesine gönderme (TestFlight ile önce kendi cihazında dene)
 - Not: Başvurudan önce görsel yenileme ve emojilerin yerine özgün simgeler (B8) bitmiş olmalı; Apple yarım ya da sadece web sitesi açan uygulamaları kabul etmiyor. Ücretsiz ara çözüm: Safari'de "Ana Ekrana Ekle"
+
+## Bekleyen görsel düzeltmeleri (en sonda tek istemde)
+- İngiliz SIEGE: 3 (hareket part 1: satır düzeni karışık) ve 5 (atış part 1: Osmanlı hilali, yan görünüm sola) yeniden üretilecek. Kaynaklar assets/unit_src/english/sahi_1..7.png hazır
+- Alman SIEGE: 5 (atış part 1: bütün satırlar sola dönük yarı-yan) yeniden üretilecek. Kaynaklar assets/unit_src/german/sahi_1..7.png hazır
+- Yunan SIEGE: 1 (duruş part 1) panelinde hilal, topçular sarıklı (Rum yerine); 3 (hareket part 1) yalnız 6 kare, sütun düzeni; 6 (atış part 2) 2. satır KD değil
+- İsteğe bağlı: İspanyol mancınık yıkılışı hareketsiz; İngiliz mancınık duruş part 2 kalkanında hilal
