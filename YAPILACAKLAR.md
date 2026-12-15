@@ -147,3 +147,8 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] "Açık Oyunlar" → "Lokal Oyuna Bağlan"
 - [x] 2.94: diğer milletlerin köylüleri küçük ve kaymış çiziliyordu (Osmanlı köylüsünün 240x240 kare boyutunu kopyalıyorlardı) → 100x120
 - [x] 2.94: dağa vuran kuşatma birimi dağa döner; hasarlı dağın üstünde can çubuğu (çok oyunculuda MH ile eşlenir)
+
+## 2.95 (16.12)
+- [x] Merkez yıkılınca oyun durmaz: kale paketi bir köylüde (📦). Köylüyü götürüp "Kaleyi buraya kur" ya da köşedeki 🏰 düğmesiyle yer seç; birim oraya gidip kurar. İlk yeniden kurma bedava, sonrakiler her kaynaktan 10 bin. Bütün birimler ölünce yenilir
+- [x] Nüfus: yaya 1, atlı 2, topçu/mancınık 3, özel top 4, kartal 0
+- [x] Çift dokunuş yine cinse göre; Varsayılan topçusunda takım renkli bayrak (mancınıktan ayırt)

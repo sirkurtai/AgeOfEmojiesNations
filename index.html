@@ -290,6 +290,7 @@ body.notxt #nav button span{display:none}
 #panel button.ic small .cs{display:inline-block}
 #layBar .lr.tabs button.on{background:linear-gradient(#ffd75e,#d49a1a);color:#1b2440}
 body:not(.test) #zoomBar .lyb,body:not(.test) .tonly,body:not(.test) #layBar{display:none!important}
+#zoomBar .tcb{flex-direction:column;align-items:center;justify-content:center;line-height:1;min-width:40px;padding:2px 4px;background:linear-gradient(#e8b437,#b07a12)!important;border-color:#ffe08a!important;animation:tcbP 1.4s ease-in-out infinite}#zoomBar .tcb span{font-size:9px;font-weight:800}@keyframes tcbP{50%{box-shadow:0 0 12px #ffd34d}}
 #zoomBar .lyb{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:auto;min-width:40px;padding:2px 4px}#zoomBar .lyb span{font-size:9px;font-weight:800}#zoomBar .lyb.on{outline:2px solid var(--gold)}
 #layPrev .psel{outline:1px dashed #3ddcff!important;outline-offset:1px!important;background-color:rgba(61,220,255,.18)!important}
 #layBar b{color:#ffe08a;font-size:11px;min-width:54px;text-align:center}
@@ -448,7 +449,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
 <button id="kill">💀</button><button id="grpB" title="Grupla">🔢</button><button id="fireB" title="Ateş: kendi binanı ya da duvarını yık">🔥</button>
 <div id="topbar"><div id="topL" class="gx"><div id="badge"><svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 18-17 21C11 41 3 34 3 23z" fill="var(--pc,#2f6fe0)" stroke="#f3c552" stroke-width="3"/><text x="20" y="29" text-anchor="middle" font-size="20" fill="#ffe08a">⚜</text></svg></div><span id="pname">Oyuncu1</span></div>
 <div id="hud"></div><div id="topR" class="gx"><button class="rb" id="setBtn" title="Ayarlar">⚙️</button></div></div>
-<div id="zoomBar" class="ui gx"><button class="sq" id="fs">⛶</button><button class="sq lyb" id="lyM" title="Menü düzeni">🧩<span>Menü</span></button><button class="sq lyb" id="lyD" title="Düğme içi düzen">🔍<span>Düğme</span></button><div id="groups"></div></div>
+<div id="zoomBar" class="ui gx"><button class="sq" id="fs">⛶</button><button class="sq tcb" id="tcBtn" title="Yeni kale" style="display:none">🏰<span>Kale</span></button><button class="sq lyb" id="lyM" title="Menü düzeni">🧩<span>Menü</span></button><button class="sq lyb" id="lyD" title="Düğme içi düzen">🔍<span>Düğme</span></button><div id="groups"></div></div>
 <div id="cdOv" style="display:none"><b id="cdNum"></b><span id="cdTxt"></span></div>
 <button id="rushBtn" style="display:none"></button>
 <div id="tut" style="display:none"><div class="th"><span id="tutN"></span><button id="tutX" title="Eğitimi kapat">✖</button></div><div id="tutT"></div><div class="tb"><button id="tutPrev">◀</button><button id="tutNext">Devam ▶</button></div></div>
@@ -545,7 +546,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.94</div>
+        <div class="hint" id="verTag">Sürüm 2.95</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -841,9 +842,10 @@ const gcount=e=>e.garr?e.garr.length:(e.garrN|0);
 function canPay(t,cost){return Object.entries(cost).every(([k,v])=>res[t][k]>=v);}
 function pay(t,cost){for(const [k,v] of Object.entries(cost)) res[t][k]-=v;}
 function hasBuilt(t,kind){return E.some(e=>e.team===t&&e.kind===kind&&e.built&&!e.dead);}
-function popUsed(t){let n=0; for(const e of E){if(e.team!==t||e.dead)continue; if(isUnit(e)&&!e.conv)n++; else if(isB(e)){n+=e.q.filter(x=>x.kind!=='research').length; n+=gcount(e);}} return n;}
+const POPW={cavalry:2,horsearcher:2,artillery:3,catapult:3,sahi:4,eagle:0}, popW=k=>POPW[k]??1;   // 2.95: yaya 1, atlı 2, topçu/mancınık 3, özel top 4
+function popUsed(t){let n=0; for(const e of E){if(e.team!==t||e.dead)continue; if(isUnit(e)&&!e.conv)n+=popW(e.kind); else if(isB(e)){for(const x of e.q) if(x.kind!=='research') n+=popW(x.kind); n+=gcount(e);}} return n;}
 function popCap(t){let n=0; for(const e of E){if(e.team===t&&!e.dead&&e.built&&(e.kind==='tc'||e.kind==='house'))n+=e.kind==='house'?HOUSE_POP[e.up|0]:DEF[e.kind].pop;} return Math.min(n,200);}
-function queue(b,kind){const d=DEF[kind], t=b.team; if(!canPay(t,d.cost)||popUsed(t)>=popCap(t)) return false; pay(t,d.cost); b.q.push({kind,t:d.t,T:d.t,cost:d.cost}); return true;}
+function queue(b,kind){const d=DEF[kind], t=b.team; if(!canPay(t,d.cost)||popUsed(t)+popW(kind)>popCap(t)) return false; pay(t,d.cost); b.q.push({kind,t:d.t,T:d.t,cost:d.cost}); return true;}
 
 // --- Harita üretimi (iki taraf için ayna simetrik) --------------------------------
 // Oyuncu üsleri: haritanın çevresinde 8 yuva (köşeler ve kenar ortaları), oyuncu sayısına göre eşit aralıklı
@@ -1707,6 +1709,12 @@ function updUnit(u,dt){
     if(u.cd<=0&&!u.aw){u.cd=d.cd; u.aw={t:windupOf(u),id:t.id}; u.atL=performance.now();}   // hasar, animasyonun vuruş karesinde
     return;
   }
+  if(c.type==='tcgo'){
+    if(!u.pkg){u.cmd=null; return;}
+    const cx=c.tx+1.5, cy=c.ty+1.5;
+    if(Math.hypot(cx-u.x,cy-u.y)>2.6){const r=moveTo(u,cx,cy,dt,2.2,'k'+c.tx+','+c.ty); if(r==='nopath'){tell(u.team,'Kale yerine yol yok, başka yer seç',3000); u.cmd=null;} return;}
+    pkgDeploy(u); return;
+  }
   if(c.type==='dig'){
     const i=c.ty*MW+c.tx; if(TER[i]!==2){u.cmd=null; return;}
     const cx=c.tx+.5, cy=c.ty+.5, reach=Math.hypot(cx-u.x,cy-u.y)-0.5;
@@ -1773,7 +1781,7 @@ const rushCost=k=>Object.fromEntries(Object.entries(DEF[k].cost).map(([a,v])=>[a
 function rush(b,k){
   const c=rushCost(k);
   if(!canPay(b.team,c)){tell(b.team,'Hızlı üretim için kaynak yetersiz'); return false;}
-  if(popUsed(b.team)>=popCap(b.team)){tell(b.team,'Nüfus dolu, ev kur'); return false;}
+  if(popUsed(b.team)+popW(k)>popCap(b.team)){tell(b.team,'Nüfus dolu, ev kur'); return false;}
   pay(b.team,c); buildBlocked(); spawnUnit(b,k); BL=blOf(ME); return true;
 }
 // Teslim binasının bitişiğindeki boş yerlere kaynak yettiği kadar tarla/fidanlık/maden kur
@@ -1949,12 +1957,16 @@ function update(dt){
     tcBox[T]=null; tcRe[T]=false; buildBlocked();
     const v=byId(b.vid); if(v&&!v.dead) setBuild(v,tc); tell(T,'🏗️ Merkez inşaatı başladı!',3000);}
   if(!over) for(let p=0;p<NP;p++) if(!defeated[p]&&!tcPend[p]&&!E.some(e=>e.team===p&&e.kind==='tc')){
-    if(!tcLost[p]&&E.some(e=>e.team===p&&!e.dead)){            // ilk yıkılış: bir kez istediği yere yeniden kurabilir
-      tcLost[p]=1; tcRe[p]=true;
-      tell(p,'🏚️ Merkezin yıkıldı! 🦅 Kartal kutuyu taşıyor: dokunduğun yere uçar ve keşfeder. Yeri seçince "Merkezi burada kur"a bas. Bu son hakkın.',9000);
+    // 2.95: merkez yıkılınca oyun durmaz; kale paketi bir birimde. Birimleri bitince yenilir.
+    if(!E.some(e=>e.team===p&&!e.dead&&isUnit(e)&&e.kind!=='eagle')){defeat(p,'tc'); continue;}
+    if(!tcRe[p]){
+      tcLost[p]=(tcLost[p]|0)+1; tcRe[p]=true;
+      const c=tcCost(p);
+      tell(p,'🏚️ Merkezin yıkıldı! 📦 Kale paketi bir köylünde. Köylüyü istediğin yere götürüp "Kaleyi kur"a bas ya da köşedeki 🏰 düğmesiyle yer seç.'+(c?` Yeni kale ${costText(c)} ister.`:''),9000);
       for(let q=0;q<NP;q++) if(q!==p&&isEnemy(q,p)) tell(q,`${PNAME[p]} oyuncunun merkezi yıkıldı!`,3000);
-      if(PL[p].kind==='ai') aiRebuildTC(p); else {const o=TCPOS[p]||BASES()[p]; mk({kind:'eagle',team:p,x:o.x,y:o.y,box:1,tgt:null}); if(p===ME) startRebuildTC();}
-    } else if(!tcRe[p]||!E.some(e=>e.team===p&&!e.dead)) defeat(p,'tc');
+      if(PL[p].kind==='ai') aiRebuildTC(p);
+    }
+    if(PL[p].kind!=='ai') pkgCarrier(p);
   }
 }
 
@@ -2865,6 +2877,8 @@ function drawEnt0(e){
   }
   if(e.carry>0&&!((xanim(e.team,e.kind)||{}).sets||{})['c'+e.ct]) drawEmo(ICON[e.ct],sx+r*0.8,sy-r*0.8,13);   // yük çizimde görünüyorsa simge gerekmez
   if(atlasOK&&e.kind==='horsearcher'&&!ximg(e.team,e.kind)&&!xanim(e.team,e.kind)) drawEmo('🏹',sx+r*0.95,sy-r*0.2,14);
+  if(e.kind==='artillery'&&!xanim(e.team,e.kind)){const px=sx-r*0.5, py=sy-r*2.3; g.strokeStyle='#5a3a1a'; g.lineWidth=Math.max(1.5,r*0.12); g.beginPath(); g.moveTo(px,sy-r*0.4); g.lineTo(px,py); g.stroke(); g.fillStyle=PCOL[e.team]||'#3266D6'; g.beginPath(); g.moveTo(px,py); g.lineTo(px+r*1.1,py+r*0.3); g.lineTo(px,py+r*0.65); g.closePath(); g.fill(); g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=1; g.stroke();}   // 2.95: topçunun bayrağı (mancınıktan ayırt)
+  if(e.pkg) drawEmo('📦',sx+r*0.2,sy-r*2.4,16);   // kale paketini taşıyan birim
   if(atlasOK&&e.kind==='shaman'&&!ximg(e.team,e.kind)&&!xanim(e.team,e.kind)){g.globalAlpha=0.35; g.fillStyle='#8e44ad'; g.beginPath(); g.arc(sx,sy-r*0.6,r*1.1,0,7); g.fill(); g.globalAlpha=1; drawEmo('🧿',sx+r*0.9,sy-r*0.9,13);}
   if(e.wkn>0){const a=0.25+0.08*e.wkn; g.strokeStyle=`rgba(155,60,220,${a+0.3})`; g.lineWidth=2; g.beginPath(); g.ellipse(sx,sy+r*0.7,r*1.15,r*0.5,0,0,7); g.stroke(); drawEmo('🌀',sx-r*0.95,sy-r*1.0,11); g.fillStyle='#e0b0ff'; g.font='bold 10px sans-serif'; g.textAlign='center'; g.fillText('-'+(e.wkn*10)+'%',sx,sy-r-12);}
   hpbar(e,sx-r,sy-r-7,r*2);
@@ -3138,7 +3152,7 @@ let ghost=null;                                // yerleştirme önizlemesi
 const anchor=(kind,wx,wy)=>{const [s,sh]=fpOf(kind,ME); return {tx:Math.round(wx-s/2),ty:Math.round(wy-sh/2)};};
 const placeOK=(kind,tx,ty)=>(kind!=='gate'||gateStraight(ME,tx,ty))&&(canPlace(kind,tx,ty)||(kind==='gate'&&!!wallAt(ME,tx,ty)));
 // Yerleştirme başlarken seçili birliğe (yoksa ekran ortasına) en yakın uygun yer önerilir: onay düğmesi hemen parlak olur, başka yere dokunarak değiştirilir (2.11)
-const tapGrp=k=>SIEGE.includes(k)?'siege':k;   // 2.93: çift dokunuşta topçu, mancınık ve özel top birlikte seçilir (aynı görünüyorlar)
+const tapGrp=k=>k;   // 2.95: çift dokunuş cinse göre (Varsayılan topçusu bayrakla ayrılır)
 function autoSpot(k){ if(k==='wall'||k==='gate') return null;
   const c=s2w(VW/2,VH*0.45), ox=c.x, oy=c.y;   // 2.93: hep ekranın ortasından (seçili köylünün yanından değil)
   for(let r=1;r<=14;r++){ let best=null,bd=1e9;
@@ -3155,9 +3169,7 @@ function click(sx,sy){
     act({t:'rally',bid:settingRally.id,x:wx,y:wy}); settingRally.rally={x:wx,y:wy};
     mark(wx,wy,'#ffd34d'); settingRally=null; say('Toplanma noktası ayarlandı'); buildPanel(true); return;
   }
-  if(placing==='tcbox'){const eg=E.find(e=>e.kind==='eagle'&&e.team===ME&&e.box&&!e.dead);
-    if(tcBox[ME]||!eg||eg.drop) return;                     // kutu yola çıktı/indi: yer değişmez
-    act({t:'eaglego',x:wx,y:wy}); tcSpot=anchor('tc',wx,wy); mark(wx,wy,'#ffd34d'); buildPanel(true); return;}
+  if(placing==='tcbox'){tcSpot=anchor('tc',wx,wy); mark(wx,wy,'#ffd34d'); buildPanel(true); return;}   // 2.95: kale yeri seçimi
   if(placing==='tc'){tcSpot=anchor('tc',wx,wy); buildPanel(true); return;}
   if(placing==='wall'){const c={x:Math.floor(wx),y:Math.floor(wy)}; if(!wallStart) wallStart=c; else ghost={tx:c.x,ty:c.y}; buildPanel(true); return;}
   if(placing){ghost=anchor(placing,wx,wy); buildPanel(true); return;}
@@ -3278,7 +3290,8 @@ function exec(T,c){
       break;
     }
     case 'place': doPlace(T,c); break;
-    case 'deploy': if((tcPend[T]||tcRe[T])&&validTC(T,c)) deployTC(T,c.tx,c.ty); break;
+    case 'deploy': if(tcPend[T]&&validTC(T,c)) deployTC(T,c.tx,c.ty); break;
+    case 'tcpkg': {if(!tcRe[T]||!validTC(T,c)) break; const u=pkgCarrier(T); if(u){u.cmd={type:'tcgo',tx:c.tx,ty:c.ty}; u.path=null;} break;}
     case 'eaglego': {const eg=E.find(e=>e.kind==='eagle'&&e.team===T&&e.box&&!e.dead); if(tcRe[T]&&eg&&!eg.drop) eg.tgt={x:clamp(c.x,0,MW-0.01),y:clamp(c.y,0,MH-0.01)}; break;}
     case 'eaglebox': {const eg=E.find(e=>e.kind==='eagle'&&e.team===T&&e.box&&!e.dead); if(tcRe[T]&&eg&&!eg.drop&&validTC(T,c)){eg.drop={tx:c.tx,ty:c.ty}; eg.tgt={x:c.tx+1.5,y:c.ty+fpOf('tc',T)[1]/2};} break;}
     case 'queue': if(b&&b.built&&trainable(b,c.kind,T)&&!queue(b,c.kind)) tell(T,'Kaynak veya nüfus yetersiz'); break;
@@ -3644,11 +3657,14 @@ function panelItems(btn,info,btnTail){
   if(defeated[ME]){info('Yenildin. Oyunu izliyorsun.'); btn('Ana menü',()=>{forgetSession(); location.reload();}); return;}
   if(powerMode){const P=powOf(ME); info(`${P.e} ${P.n}: hedef için haritada bir yere dokun`); btn('İptal',()=>{powerMode=false; buildPanel(true);}); return;}
   if(settingRally){info('Toplanma noktası için haritada bir yere dokun'); btn('İptal',()=>{settingRally=null; buildPanel(true);}); return;}
-  if(placing==='tcbox'){const eg=E.find(e=>e.kind==='eagle'&&e.team===ME&&e.box&&!e.dead);
-    if(tcBox[ME]){info('📦 Kutu indi, köylü açıyor. Merkez inşaatı birazdan başlar.'); return;}
-    if(eg&&eg.drop){info('🦅 Kartal kutuyu bırakmaya gidiyor...'); return;}
-    info(!tcSpot?'🦅 Kartalı yönlendirmek için haritaya dokun (keşfetmediğin yerlere de uçar). Yeri seçince Merkezi burada kur.':validTC(ME,tcSpot)?'Kutu buraya bırakılabilir':'Buraya kurulamaz: keşfedilmiş boş bir yer seç (kartalla keşfedebilirsin)');
-    btn('✅ Merkezi burada kur',()=>{act({t:'eaglebox',tx:tcSpot.tx,ty:tcSpot.ty}); buildPanel(true);},!!tcSpot&&validTC(ME,tcSpot)); return;}
+  if(placing==='tcbox'){const c=tcCost(ME);
+    info(!tcSpot?'🏰 Yeni kalenin yerine dokun (keşfettiğin boş bir yer)':validTC(ME,tcSpot)?'📦 Paketi taşıyan birim buraya gidip kaleyi kuracak':'Buraya kurulamaz: keşfedilmiş boş bir yer seç');
+    btn(`✅ Kaleyi burada kur${c?' '+costText(c):''}`,()=>{act({t:'tcpkg',tx:tcSpot.tx,ty:tcSpot.ty}); placing=null; tcSpot=null; buildPanel(true);},!!tcSpot&&validTC(ME,tcSpot)&&(!c||canPay(ME,c)));
+    btn('İptal',()=>{placing=null; tcSpot=null; buildPanel(true);}); return;}
+  if(!placing&&tcRe[ME]&&sel.length===1&&sel[0].pkg&&sel[0].team===ME){const u=sel[0], sp=anchor('tc',u.x,u.y), c=tcCost(ME);   // paketi taşıyan birim seçili
+    btn(`📦 Kaleyi buraya kur${c?' '+costText(c):''}`,()=>{act({t:'tcpkg',tx:sp.tx,ty:sp.ty}); buildPanel(true);},validTC(ME,sp)&&(!c||canPay(ME,c)));
+    btn('🏰 Kale yeri seç',()=>{placing='tcbox'; tcSpot=null; buildPanel(true);}); btn('Seçimi kaldır',()=>{sel=[]; buildPanel(true);});
+    info(validTC(ME,sp)?'📦 Bu köylü kale paketini taşıyor. Buraya kurabilir ya da başka yer seç.':'📦 Bu köylü kale paketini taşıyor. Köylüyü boş bir yere götür ya da "Kale yeri seç".'); return;}
   if(placing==='tc'){
     info(tcRe[ME]?(tcSpot?(validTC(ME,tcSpot)?'Yeni merkez buraya kurulabilir':'Bu yere kurulamaz: keşfettiğin boş bir yer seç'):'🏚️ Yeni merkezini kurmak istediğin yere dokun (son hakkın)'):tcSpot?(validTC(ME,tcSpot)?'Merkez buraya kurulabilir':'Bu yere kurulamaz: kesik çizgili alanın içinde boş bir yer seç'):'Merkezini kurmak istediğin yere dokun (kesik çizgili alan içinde)');
     btn('✅ Merkezi burada kur',()=>{ghost=null; act({t:'deploy',tx:tcSpot.tx,ty:tcSpot.ty}); placing=null; tcSpot=null; buildPanel(true);},validTC(ME,tcSpot));
@@ -3772,8 +3788,8 @@ function panelItems(btn,info,btnTail){
       info(b.q.length?`Sırada ${b.q.length}: ${b.q.slice(0,4).map(x=>DEF[x.kind].name).join(', ')}${b.q.length>4?'…':''}`:'Üretim boşta');
       const qc={}; for(const it of b.q) qc[it.kind]=(qc[it.kind]||0)+1;
       const room=popUsed(ME)<popCap(ME), ks=Object.keys(DEF).filter(k=>trainable(b,k,ME));
-      const ub=ks.map(k=>({b:1,lk:'u:'+k,label:`${DEF[k].emoji} ${uName(k,ME)} ${costText(DEF[k].cost)}`,fn:()=>A({t:'queue',kind:k}),ok:canPay(ME,DEF[k].cost)&&room,
-        r2:rushCost(k),fn2:()=>A({t:'rush',kind:k}),ok2:canPay(ME,rushCost(k))&&room,qn:qc[k]||0,fn3:()=>A({t:'cancel',kind:k}),cv:MIL.includes(k)?CVS(k):null}));
+      const ub=ks.map(k=>({b:1,lk:'u:'+k,label:`${DEF[k].emoji} ${uName(k,ME)} ${costText(DEF[k].cost)}`,fn:()=>A({t:'queue',kind:k}),ok:canPay(ME,DEF[k].cost)&&popUsed(ME)+popW(k)<=popCap(ME),
+        r2:rushCost(k),fn2:()=>A({t:'rush',kind:k}),ok2:canPay(ME,rushCost(k))&&popUsed(ME)+popW(k)<=popCap(ME),qn:qc[k]||0,fn3:()=>A({t:'cancel',kind:k}),cv:MIL.includes(k)?CVS(k):null}));
       const pair={g:'stk',b:2,items:[{b:1,label:'🧹 Temizle',fn:()=>A({t:'clearq'}),ok:b.q.length>0},
         {b:1,label:b.rally?'🚩 GİT ✖':'🚩 GİT',fn:()=>{if(b.rally){A({t:'rally',x:null}); b.rally=null; buildPanel(true);} else {settingRally=b; buildPanel(true);}},ok:true}]};
       ub.splice(1,0,pair); for(const x of ub) pushI(x);     // tek birimde sağına, çok birimde ilk ikisinin arasına
@@ -3831,10 +3847,26 @@ function hudUpdate(){
 // --- Oyun kurulumu ---------------------------------------------------------------------
 const TC_ZONE=9;
 let tcSpot=null, lastTap=null, tcLost=[], tcRe=[], aiW={}, tcBox=[], TCPOS=[];
+function tcBtnUpd(){const b=document.getElementById('tcBtn'); if(!b) return; const on=started&&!over&&!defeated[ME]&&!!tcRe[ME]; if((b.style.display!=='none')!==on) b.style.display=on?'flex':'none';}   // 2.95: köşedeki kale düğmesi
 function startRebuildTC(){tcSpot=null; ghost=null; sel=[]; menuTab=null; placing='tcbox'; buildPanel(true);}
+const tcCost=p=>(tcLost[p]|0)>=2?{f:10000,w:10000,s:10000}:null;   // 2.95: ilk yeniden kurma bedava, sonrakiler her kaynaktan 10 bin
+function pkgCarrier(p){   // kale paketini taşıyan birimi bul ya da ata (köylü öncelikli)
+  let c=E.find(e=>e.team===p&&!e.dead&&e.pkg); if(c) return c;
+  const o=TCPOS[p]||BASES()[p], us=E.filter(e=>e.team===p&&!e.dead&&isUnit(e)&&e.kind!=='eagle'&&!e.inside); if(!us.length) return null;
+  const vs=us.filter(e=>e.kind==='villager'), L=vs.length?vs:us; c=L.reduce((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)<=Math.hypot(b.x-o.x,b.y-o.y)?a:b); c.pkg=1; return c;}
+function pkgDeploy(u){   // paket taşıyan birim yere vardı: kale inşaatı başlar
+  const T=u.team, c=u.cmd, sp={tx:c.tx,ty:c.ty}, cost=tcCost(T);
+  if(!tcRe[T]||!validTC(T,sp)){tell(T,'Bu yere kale kurulamaz, başka yer seç',3000); u.cmd=null; return;}
+  if(cost&&!canPay(T,cost)){tell(T,`Kale için kaynak yetersiz (${costText(cost)})`,3000); u.cmd=null; return;}
+  if(cost) pay(T,cost);
+  const tc=mk({kind:'tc',team:T,tx:sp.tx,ty:sp.ty,x:sp.tx+1.5,y:sp.ty+fpOf('tc',T)[1]/2,built:false,prog:0,hp:1,bt:30});
+  tcRe[T]=false; tcBox[T]=null; u.pkg=0; buildBlocked();
+  let v=u.kind==='villager'?u:null; if(!v){v=mk({kind:'villager',team:T,x:u.x+0.4,y:u.y+0.4}); v.idle=0;}
+  setBuild(v,tc); tell(T,'🏗️ Kale inşaatı başladı!',3000);}
 function aiRebuildTC(T){       // bilgisayar: en kalabalık birim grubunun yakınına kurar
+  {const c=tcCost(T); if(c){if(!canPay(T,c)) return; }}
   const us=E.filter(e=>e.team===T&&!e.dead&&isUnit(e)); const c=us.length?us[0]:E.find(e=>e.team===T&&!e.dead); if(!c) return;
-  for(let rr=0;rr<14;rr++){const sp=findSpot('tc',c.x-1.5,c.y-1.5,rr,T); if(sp&&validTC(T,sp)){deployTC(T,sp.tx,sp.ty); return;}}
+  for(let rr=0;rr<14;rr++){const sp=findSpot('tc',c.x-1.5,c.y-1.5,rr,T); if(sp&&validTC(T,sp)){const cc=tcCost(T); if(cc) pay(T,cc); deployTC(T,sp.tx,sp.ty); return;}}
 }
 function resetState(){
   statsReset();
@@ -3992,7 +4024,7 @@ function snapFor(g){
     if(isUnit(e)){
       if(e.atL!=null){const ag=(performance.now()-e.atL)/1000; if(ag<1.2) o.at=Math.round(ag*20)/20;}
       const wk=workOf(e); if(wk) o.wk=wk;
-      if(e.cmd&&e.cmd.type==='attack'&&e.team!==p) o.tg=e.cmd.id; if(e.cmd&&e.cmd.type==='dig') o.dg=[e.cmd.tx,e.cmd.ty];
+      if(e.cmd&&e.cmd.type==='attack'&&e.team!==p) o.tg=e.cmd.id; if(e.cmd&&e.cmd.type==='dig') o.dg=[e.cmd.tx,e.cmd.ty]; if(e.pkg) o.pk=1;
     }
     ents.push(o);
   }
@@ -4031,7 +4063,7 @@ function applySnap(s){
     e.carry=o.c|0; e.ct=o.ct||'f'; e.wkn=o.wn|0;
     e.cmd=o.cm?{type:o.cm[0],id:o.cm[1]}:null;
     e.dir=o.d;
-    e.wk=o.wk|0; e.tg=o.tg||0; e.dg=o.dg||null;
+    e.wk=o.wk|0; e.tg=o.tg||0; e.dg=o.dg||null; e.pkg=o.pk|0;
     if(o.at!=null){const L=performance.now()-o.at*1000; if(e.atL==null||Math.abs(e.atL-L)>150) e.atL=L;}
     seen.add(o.i);
   }
@@ -4040,7 +4072,7 @@ function applySnap(s){
   if(settingRally&&IDX.get(settingRally.id)!==settingRally) settingRally=null;
   FX=s.FX.map(([type,x,y,tx,ty,t,T,ang])=>({type,x,y,tx,ty,t,T,ang})).concat(FX.filter(f=>f.type==='mark'));
   sfxFX(FX,true);
-  if(!tcPend[ME]&&!tcRe[ME]&&placing==='tc') placing=null; else if(tcRe[ME]&&placing!=='tcbox') startRebuildTC();
+  if(!tcPend[ME]&&!tcRe[ME]&&placing==='tc') placing=null;   // 2.95: paket varken oyun kilitlenmez
   if(placing==='tcbox'&&!tcRe[ME]){placing=null; buildPanel(true);}
   buildBlocked();
   if(s.over&&!over) endGame(s.winner);
@@ -4543,6 +4575,7 @@ function exitGame(){
 }
 $('gRestart').onclick=()=>askTwice($('gRestart'),'🔄<span>Yeniden Başlat</span>','❓<span>Emin misin? Tekrar bas</span>',restartGame);
 $('gLay').onclick=()=>{laySel=null; $('settings').style.display='none'; layOpen('m');};
+$('tcBtn').onclick=()=>{if(!tcRe[ME]) return; sel=[]; menuTab=null; placing='tcbox'; tcSpot=null; const u=E.find(e=>e.team===ME&&!e.dead&&e.pkg); if(u) camTo(u.x,u.y); buildPanel(true);};
 $('lyM').onclick=()=>layOpen(layMode==='m'?null:'m'); $('lyD').onclick=()=>layOpen(layMode==='d'?null:'d');
 $('gLayCp').onclick=()=>{const t=JSON.stringify(Object.assign({},DEFLAY,LAY)); try{navigator.clipboard.writeText(t).then(()=>say('📋 Düzen kopyalandı, bana yapıştırabilirsin',2500),()=>prompt('Düzen',t));}catch(e){say(t,8000);}};
 $('gLayRs').onclick=()=>askTwice($('gLayRs'),'↺<span>Düzeni sıfırla</span>','❓<span>Emin misin? Tekrar bas</span>',()=>{LAY={}; laySave(); for(const e of panel.querySelectorAll('button')) e._lab=null; buildPanel(true);});
@@ -4796,7 +4829,7 @@ function frame(t){
   if(!over&&!bannerOn&&performance.now()>msgT) msgEl.textContent='';
   animTick(); draw(); hudUpdate();
   rushUpdate();
-  if(t-panelT>120){buildPanel(false); killUpdate(); navUpdate(); uiPlayerUpdate(); endCheck(); groupsRender(); panelT=t;}
+  if(t-panelT>120){tcBtnUpd(); buildPanel(false); killUpdate(); navUpdate(); uiPlayerUpdate(); endCheck(); groupsRender(); panelT=t;}
   if(t-sizeT>500){sizeT=t; const r=cv.getBoundingClientRect(); if(Math.round(r.width)!==VW||Math.round(r.height)!==VH||document.getElementById('topbar').offsetHeight+'px'!==document.documentElement.style.getPropertyValue('--hud')) resize();}
   if(t-miniT>(COMBATS[ALLY[ME]].length?120:400)){drawMini(); miniT=t;}
   requestAnimationFrame(frame);
