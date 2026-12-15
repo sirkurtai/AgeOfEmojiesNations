@@ -538,7 +538,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.73</div>
+        <div class="hint" id="verTag">Sürüm 2.74</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2226,7 +2226,7 @@ for(const n of ['english','french','german','spanish','greek','arab','egypt']) X
 XANIM.french.archer.wu=XANIM.spanish.archer.wu=XANIM.greek.archer.wu=XANIM.arab.archer.wu=0.5; XANIM.egypt.archer.wu=0.65;   // arbalet: ok 4-5. kare arasında çıkar   // millet okçuları (B7c)   // millet askerleri (B7b): yeniçeri ızgarası   // millet köylüleri (B7): Osmanlı ızgarası   // 2.31: bütün durumlar (toplama, inşaat, yük, ölüm) Osmanlı ızgarasında
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].cavalry=Object.assign({},XANIM.ottoman.cavalry,{src:`assets/sprites/${n}/extra/cavalry.webp`});   // millet atlıları (B7d)
 for(const n of ['ottoman','english','french','german','spanish','greek','arab','egypt']) XANIM[n].horsearcher=Object.assign({},XANIM.ottoman.cavalry,{src:`assets/sprites/${n}/extra/horsearcher.webp`,wu:0.55});   // atlı okçular (B7e)
-for(const n of ['english','french','german','spanish','greek','arab']) XANIM[n].catapult=Object.assign({},XANIM.ottoman.catapult,{src:`assets/sprites/${n}/extra/catapult.webp`,wu:0.42});   // topçulu mancınıklar (B7f); taş 4. karede çıkar
+for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].catapult=Object.assign({},XANIM.ottoman.catapult,{src:`assets/sprites/${n}/extra/catapult.webp`,wu:0.42});   // topçulu mancınıklar (B7f); taş 4. karede çıkar
 function xaLoad(nats){for(const nat of nats){const m=XANIM[nat]; if(!m) continue; for(const a of Object.values(m)){if(!a.img){const im=new Image(); im.src=a.src; a.img=im;} if(a.dirs&&!a.dirs.img){const d=new Image(); d.src=a.dirs.src; a.dirs.img=d;}}}}
 // 2.67: Oyunu başlatmadan önce seçili milletlerin resimlerini bekle (ilk açılışta eski/emoji görünümü olmasın)
 function assetsFor(nats){const L=[]; for(const n of nats){if(ATLS[n]) L.push(ATLS[n]); const m=XANIM[n]; if(m) for(const a of Object.values(m)){if(a.img) L.push(a.img); if(a.dirs&&a.dirs.img) L.push(a.dirs.img);}
