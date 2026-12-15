@@ -103,7 +103,8 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   İspanyol: Granada lombardası, Toledo büyücüsü, Herkül'ün taşları ·
   Yunan (Bizans): Rum ateşi sifonu, Bizans müneccimi, Zeus'un yıldırımı ·
   Varsayılan: sevimli dev top, Cinci, meteor yağmuru
-- [ ] C2. "Güç" sistemi (gökten alan saldırısı, yüksek maliyet) — oyun kuralları
+- [x] C2. Güç sistemi (2.78): Merkez ve İbadethane 6. seviye (standart bedel); Merkez araştırmaları bitince 5 kartın yerine tek geniş güç düğmesi. Bedel 40.000🍞 40.000🪵 20.000🪨, bekleme 3 dk, 8 karelik alan (yarıçap 4): binalar canının yarısı kadar hasar, düşman birimlerin %80'i ölür, kalan %25 canla kalır. Efekt geçici (millet simgesi gökten düşer)
+  - [ ] Yapay zekâ gücü kullanmıyor (istenirse eklenir)
 - [ ] C3. Özel birim ve güç görselleri (millet başına)
 
 ## D. İleride
