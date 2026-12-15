@@ -539,7 +539,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.79</div>
+        <div class="hint" id="verTag">Sürüm 2.80</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2241,6 +2241,8 @@ const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp'
     dirs:{src:'assets/sprites/ottoman/extra/sahi_dirs.webp',cw:200,ch:170,base:167,f:{SE:{i:0,m:[0.877,0.435]},S:{i:1,m:[0.496,0.587]},N:{i:2,m:[0.499,0.15]},NE:{i:3,m:[0.855,0.123]}}}}}};
 // B7: İngiliz köylüsü
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n]={villager:Object.assign({},XANIM.ottoman.villager,{src:`assets/sprites/${n}/extra/villager.webp`})};
+const MAGEN=['arab'];   // 2.80: millete özgü lanetçi sayfaları (C3; asker biçimi: durma, yürüme, büyü, ölüm)
+for(const n of MAGEN) XANIM[n].shaman={src:`assets/sprites/${n}/extra/shaman.webp`,fw:100,fh:120,h:4.3,yo:0.045,n:8,tint:true,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},heal:{r:10,fps:8}},death:{r:15,n:8},anims:{}};
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].soldier=Object.assign({},XANIM.ottoman.soldier,{src:`assets/sprites/${n}/extra/soldier.webp`});
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].archer=Object.assign({},XANIM.ottoman.archer,{src:`assets/sprites/${n}/extra/archer.webp`});
 XANIM.french.archer.wu=XANIM.spanish.archer.wu=XANIM.greek.archer.wu=XANIM.arab.archer.wu=0.5; XANIM.egypt.archer.wu=0.65;   // arbalet: ok 4-5. kare arasında çıkar   // millet okçuları (B7c)   // millet askerleri (B7b): yeniçeri ızgarası   // millet köylüleri (B7): Osmanlı ızgarası   // 2.31: bütün durumlar (toplama, inşaat, yük, ölüm) Osmanlı ızgarasında
@@ -2826,7 +2828,7 @@ function drawEnt0(e){
   }
   if(e.carry>0&&!((xanim(e.team,e.kind)||{}).sets||{})['c'+e.ct]) drawEmo(ICON[e.ct],sx+r*0.8,sy-r*0.8,13);   // yük çizimde görünüyorsa simge gerekmez
   if(atlasOK&&e.kind==='horsearcher'&&!ximg(e.team,e.kind)&&!xanim(e.team,e.kind)) drawEmo('🏹',sx+r*0.95,sy-r*0.2,14);
-  if(atlasOK&&e.kind==='shaman'&&!ximg(e.team,e.kind)){g.globalAlpha=0.35; g.fillStyle='#8e44ad'; g.beginPath(); g.arc(sx,sy-r*0.6,r*1.1,0,7); g.fill(); g.globalAlpha=1; drawEmo('🧿',sx+r*0.9,sy-r*0.9,13);}
+  if(atlasOK&&e.kind==='shaman'&&!ximg(e.team,e.kind)&&!xanim(e.team,e.kind)){g.globalAlpha=0.35; g.fillStyle='#8e44ad'; g.beginPath(); g.arc(sx,sy-r*0.6,r*1.1,0,7); g.fill(); g.globalAlpha=1; drawEmo('🧿',sx+r*0.9,sy-r*0.9,13);}
   if(e.wkn>0){const a=0.25+0.08*e.wkn; g.strokeStyle=`rgba(155,60,220,${a+0.3})`; g.lineWidth=2; g.beginPath(); g.ellipse(sx,sy+r*0.7,r*1.15,r*0.5,0,0,7); g.stroke(); drawEmo('🌀',sx-r*0.95,sy-r*1.0,11); g.fillStyle='#e0b0ff'; g.font='bold 10px sans-serif'; g.textAlign='center'; g.fillText('-'+(e.wkn*10)+'%',sx,sy-r-12);}
   hpbar(e,sx-r,sy-r-7,r*2);
 }
