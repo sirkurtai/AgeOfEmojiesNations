@@ -105,7 +105,8 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
   Varsayılan: sevimli dev top, Cinci, meteor yağmuru
 - [x] C2. Güç sistemi (2.78): Merkez ve İbadethane 6. seviye (standart bedel); Merkez araştırmaları bitince 5 kartın yerine tek geniş güç düğmesi. Bedel 40.000🍞 40.000🪵 20.000🪨, bekleme 3 dk, 8 karelik alan (yarıçap 4): binalar canının yarısı kadar hasar, düşman birimlerin %80'i ölür, kalan %25 canla kalır. Efekt geçici (millet simgesi gökten düşer)
   - [ ] Yapay zekâ gücü kullanmıyor (istenirse eklenir)
-- [ ] C3. Özel birim ve güç görselleri (millet başına)
+- [x] C1 kodu (2.79): özel top (Tophane Sv5) ve lanetçi (İbadethane) her millette, adlar millete özgü; görseller gelene kadar topçu/rahip görünümü
+- [ ] C3. Özel birim ve güç görselleri (millet başına): ChatGPT projesi "özel birimler"; her millet 2 sohbet: <MİLLET> SIEGE (7 sayfa), <MİLLET> MAGE (4 sayfa + 1 güç şeridi); Osmanlı yalnız OTTOMAN POWER
 
 ## D. İleride
 - [ ] D1. Baklava görünüm için yeni çizimler

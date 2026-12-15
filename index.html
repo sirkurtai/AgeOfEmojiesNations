@@ -539,7 +539,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.78</div>
+        <div class="hint" id="verTag">Sürüm 2.79</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -666,11 +666,11 @@ const DEF={
   horsearcher:{name:'Atlı Okçu',emoji:'🏹',hp:65,spd:3.6,range:4,atk:5,cd:1.3,t:16,cost:{f:70,w:60},trainIn:'stable'},
   artillery:{name:'Topçu',emoji:'💣',hp:80,spd:1.3,range:5,atk:12,bAtk:30,cd:3,t:20,cost:{f:100,w:80},trainIn:'workshop',minLv:2},
   catapult:{name:'Mancınık',emoji:'🪨',hp:90,spd:1.1,range:7,atk:9,bAtk:45,cd:4,t:24,cost:{w:150,s:60},trainIn:'workshop',maxLv:1},
-  sahi:{name:'Şahi Topu',emoji:'💥',hp:170,spd:0.8,range:8,atk:20,bAtk:90,cd:5,t:36,cost:{f:250,w:200,s:200},trainIn:'workshop',minLv:5,nat:'ottoman'},
+  sahi:{name:'Şahi Topu',emoji:'💥',hp:170,spd:0.8,range:8,atk:20,bAtk:90,cd:5,t:36,cost:{f:250,w:200,s:200},trainIn:'workshop',minLv:5},   // 2.79: her milletin özel topu (ad UNATN'de)
   kazan:{name:'Kudret Macunu Kazanı',emoji:'🍆',size:2,hp:300,buildT:40,cost:{w:200,s:150}},
   temple:{name:'İbadethane',emoji:'⛪',size:2,hp:350,buildT:35,cost:{w:150,s:150},req:'barracks'},
   priest:{name:'Rahip',emoji:'🙏',hp:35,spd:1.8,range:4,heal:4,hcd:1,t:22,cost:{f:150,s:60},trainIn:'temple'},
-  shaman:{name:'Şaman',emoji:'🧿',hp:35,spd:1.8,range:4.5,hcd:2,t:24,cost:{f:150,s:60},trainIn:'temple',nat:'ottoman'},
+  shaman:{name:'Şaman',emoji:'🧿',hp:35,spd:1.8,range:4.5,hcd:2,t:24,cost:{f:150,s:60},trainIn:'temple'},   // 2.79: her milletin lanetçisi (ad UNATN'de)
   tree:{emoji:'🌳',hp:1}, berry:{emoji:'🫐',hp:1}, stone:{emoji:'🪨',hp:1}
 };
 for(const k in DEF) if(DEF[k].size&&DEF[k].hp>1) DEF[k].hp=Math.round(DEF[k].hp*1.8);   // binalar ve surlar %80 daha dayanıklı
@@ -1807,7 +1807,7 @@ function queueLevel(b){
 function levelUp(b){
   const l0=lvOf(b), f=(1+0.05*l0)/(1+0.05*(l0-1)); b.lv=l0+1; {const M=MAXLV[b.team]||(MAXLV[b.team]={}); M[b.kind]=Math.max(M[b.kind]||1,b.lv);} if(STATS[b.team]) STATS[b.team].lv++; b.maxhp*=f; b.hp*=f;   // her seviye taban canın %5'i
   if(b.kind==='workshop') b.q=b.q.filter(it=>{if(trainable(b,it.kind,b.team)) return true; for(const [k,v] of Object.entries(it.cost||{})) res[b.team][k]+=v; return false;});
-  tell(b.team,`⬆️ ${DEF[b.kind].name} seviye ${b.lv} oldu (can +%5, üretim +%5)${b.kind==='workshop'&&b.lv===2?' · Topçu açıldı':''}${b.kind==='workshop'&&b.lv===5&&natOf(b.team)==='ottoman'?' · Şahi Topu açıldı':''}`,3000);
+  tell(b.team,`⬆️ ${DEF[b.kind].name} seviye ${b.lv} oldu (can +%5, üretim +%5)${b.kind==='workshop'&&b.lv===2?' · Topçu açıldı':''}${b.kind==='workshop'&&b.lv===5?' · '+uName('sahi',b.team)+' açıldı':''}`,3000);
 }
 const resName=r=>r==='lv'?'Seviye':RESEARCH[r].name;
 const resPend=(t,r)=>{let n=0; for(const b of E) if(b.team===t&&!b.dead&&b.rq) for(const x of b.rq) if(x.r===r) n++; return n;};
@@ -3349,7 +3349,9 @@ function labelSpr(l){
 // Panel düğmeleri: ad yazısı yerine simge + maliyet. Düğmeye dokununca tam adı ekranda görünür.
 const COSTRE=/\+?\d+\s?(?:🍞|🪵|🪨)/gu;
 const costsOf=l=>(l.match(COSTRE)||[]).join(' ');
-const UNATN={ottoman:{priest:'İmam'},default:{priest:'İbadetçi',shaman:'Cinci'}}, uName=(k,T)=>((UNATN[natOf(T)]||{})[k])||DEF[k].name;   // millete özel birim adı
+const UNATN={ottoman:{priest:'İmam'},default:{priest:'İbadetçi',shaman:'Cinci',sahi:'Dev Top'},   // 2.79: C1 listesi
+  egypt:{sahi:'Neft Mancınığı',shaman:'Şaman'},arab:{sahi:'Fas Topu',shaman:'Remmal'},german:{sahi:'Faule Mette',shaman:'Hexe'},english:{sahi:'Harfleur Bombardası',shaman:'Kurnaz Kadın'},
+  french:{sahi:'Bureau Bombardası',shaman:'Simyacı'},spanish:{sahi:'Granada Lombardası',shaman:'Toledo Büyücüsü'},greek:{sahi:'Rum Ateşi Sifonu',shaman:'Bizans Müneccimi'}}, uName=(k,T)=>((UNATN[natOf(T)]||{})[k])||DEF[k].name;   // millete özel birim adı
 const nameKind=nm=>Object.keys(DEF).find(k=>DEF[k].name===nm)||Object.keys(DEF).find(k=>Object.values(UNATN).some(m=>m[k]===nm));
 const BNAME={archery:'Ok Meydanı',temple:'İbadet',lumber:'Kereste Atölyesi',quarry:'Taş Atölyesi',mine:'Ocak'};   // menülerdeki kısa adlar
 let PLC=null;   // menü düzeni: sağdaki dikey düğme sütunu (sırayla)
@@ -3522,7 +3524,7 @@ function reconcilePanel(items,box){
     if(el._lab!==lk){
       el._lab=lk; const c=it.b?compactLabel(it.label):null;
       el.classList.toggle('ic',!!c); el.classList.toggle('rc',!!c&&/ Sv(\d+|✔) · /.test(it.label)); el.classList.toggle('pw',!!it.pw); el.classList.toggle('back',it.label==='← Geri'); el.classList.toggle('ctl',['← Geri','Seçimi kaldır','🔢 Grupla'].includes(it.label)); el.classList.toggle('mini',/^➖ /.test(it.label)); el.classList.toggle('dual',!!it.r2); el.classList.toggle('done',!!(c&&c.tick)); el.classList.toggle('split',!!it.split); el.classList.toggle('gzb',it.cls2==='gz'); el.classList.toggle('tall',!!it.tall); el.title=c?it.label:'';
-      if(c&&c.n==='sahi'&&!xanim(ME,'sahi')){c.nm=c.nm||DEF.sahi.name; c.n='artillery';}   // Şahi Topu: topçu görseli
+      if(c&&c.n==='sahi'&&!xanim(ME,'sahi')){c.nm=c.nm||uName('sahi',ME); c.n='artillery';}   // Şahi Topu: topçu görseli
       if(c&&c.n&&!SPR_N.includes(c.n)&&!ximg(ME,c.n)&&!xanim(ME,c.n)&&DEF[c.n]&&DEF[c.n].emoji){c.e=DEF[c.n].emoji; c.nm=c.nm||DEF[c.n].name;}
       if(c&&(c.e||atlasOK&&(SPR_N.includes(c.n)||ximg(ME,c.n)||xanim(ME,c.n)))){
         el.innerHTML=''; const nm=document.createElement('span'); nm.className='nm'; nm.textContent=c.nm||(it.up&&BNAME[c.n])||(c.n&&DEF[c.n]&&DEF[c.n].name)||''; if(it.up) nm.textContent=nm.textContent.toLocaleUpperCase('tr-TR'); el.appendChild(nm);
@@ -3662,7 +3664,7 @@ function panelItems(btn,info,btnTail){
       btn(`${DEF[pk].emoji} ${DEF[pk].name} kur ${costText(DEF[pk].cost)}`,()=>{placing=pk; ghost=autoSpot(pk); buildPanel(true);},canPay(ME,DEF[pk].cost));
     }
     else if(b.kind==='tower') info(`Kule: ${rangeOf(b)} kare menzilde düşman birimlerine ok atar`);
-    else if(b.kind==='temple') info(natOf(ME)==='ottoman'?'İmam dostları iyileştirir · Şaman kara büyüyle düşmanı her büyüde biraz zayıflatır (öldürmez)':'İbadethane: rahip yetiştirir. Rahipler 4 kare uzaktan, saniyede 4 can iyileştirir.');
+    else if(b.kind==='temple') info(`${uName('priest',ME)} dostları iyileştirir · ${uName('shaman',ME)} büyüyle düşmanı her seferinde biraz zayıflatır (öldürmez)`);
     if(b.built&&b.kind==='kazan'){
       const k=res[ME].k|0, bk=bankGet();
       info(`${b.kind==='kazan'?`Kudret Macunu Kazanı: ${KAZAN_T} sn'de 1🍆 üretir. Düşman yıkarsa onun olur. `:''}Elinde ${k}🍆 · Depoda ${bk}🍆`);
@@ -3733,7 +3735,7 @@ function panelItems(btn,info,btnTail){
        if(TEST&&l>1) TDN.push({l:'⬇️ Seviye düşür',fn:()=>A({t:'lvdown'})});
        if(hasRes(b.kind)) st.push({b:1,label:'⚗️ Araştırmalar',fn:()=>{menuTab='res'; buildPanel(true);},ok:true,uimg:uiIc('res')});
        pushI({g:'stk',b:2,cls:'rt',items:st});                // en sağda: üstte Seviye, altta Araştırma
-       info(`Sv ${l}/${LVM(b.kind)}`+(b.kind==='tc'||b.kind==='temple'?(l<6?' · Sv.6: Güç':''):'')+(l>1?` (+%${(l-1)*5})`:'')+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':natOf(ME)==='ottoman'&&l<5?' · Sv.5: Şahi Topu':''):''));}
+       info(`Sv ${l}/${LVM(b.kind)}`+(b.kind==='tc'||b.kind==='temple'?(l<6?' · Sv.6: Güç':''):'')+(l>1?` (+%${(l-1)*5})`:'')+(b.kind==='workshop'?(l<2?' · Sv.2: Topçu':l<5?' · Sv.5: '+uName('sahi',ME):''):''));}
     }
     if(b.kind!=='tc') btn(`Sat (+${costText(halfCost(b.kind))})`,()=>{A({t:'sell'}); sel=[]; buildPanel(true);});
   }
