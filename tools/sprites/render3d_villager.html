@@ -1,0 +1,107 @@
+<!doctype html><body style="margin:0;background:transparent">
+<canvas id=c width=400 height=480></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const P=new URLSearchParams(location.search);
+const OUT=+(P.get('out')||0.026), EL=+(P.get('el')||22);
+const R=new T.WebGLRenderer({canvas:document.getElementById('c'),alpha:true,antialias:true,preserveDrawingBuffer:true});
+R.setClearColor(0,0);R.outputColorSpace=T.SRGBColorSpace;
+const S=new T.Scene();
+S.add(new T.HemisphereLight(0xfff4e6,0x7a6a58,1.7));
+const L=new T.DirectionalLight(0xfff0dd,2.4);S.add(L);
+const g=await new GLTFLoader().loadAsync('/w/anim.glb');
+const m=g.scene; const clips={};g.animations.forEach(a=>clips[a.name]=a);
+const mix=new T.AnimationMixer(m);
+const bb=new T.Box3().setFromObject(m);const sc=2/(bb.max.y-bb.min.y);m.scale.setScalar(sc);
+bb.setFromObject(m);m.position.y-=bb.min.y;m.position.x-=(bb.max.x+bb.min.x)/2;m.position.z-=(bb.max.z+bb.min.z)/2;
+const fall=new T.Group();fall.add(m);const pivot=new T.Group();pivot.add(fall);S.add(pivot);
+const cam=new T.OrthographicCamera(-1.5,1.5,1.8,-1.8,0.1,50);
+const el=EL*Math.PI/180;cam.position.set(0,Math.sin(el)*10+0.9,Math.cos(el)*10);cam.lookAt(0,0.9,0);
+L.position.set(-5,9,5); // sol üst
+// kenar çizgisi (ters kabuk)
+const OC=new T.Color(0x2a1a10);
+function olMat(t){const mt=new T.MeshBasicMaterial({color:OC,side:T.BackSide});mt.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed += normalize(normal)*'+t.toFixed(4)+';');};return mt;}
+const skm=[];m.traverse(o=>{if(o.isSkinnedMesh)skm.push(o);});
+for(const o of skm){const ol=new T.SkinnedMesh(o.geometry,olMat(OUT/sc));ol.bind(o.skeleton,o.bindMatrix);ol.position.copy(o.position);ol.quaternion.copy(o.quaternion);ol.scale.copy(o.scale);o.parent.add(ol);}
+const B={};m.traverse(o=>{if(o.isBone)B[o.name.replace(/^mixamorig:?/,'')]=o;});
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+function aim(b,c,dir){b.updateWorldMatrix(true,false);c.updateWorldMatrix(true,false);
+  const bp=V(0,0,0).setFromMatrixPosition(b.matrixWorld),cp=V(0,0,0).setFromMatrixPosition(c.matrixWorld);
+  const q=new T.Quaternion().setFromUnitVectors(cp.sub(bp).normalize(),dir.clone().normalize());
+  const bw=b.getWorldQuaternion(new T.Quaternion()),pw=b.parent.getWorldQuaternion(new T.Quaternion());
+  b.quaternion.copy(pw.invert().multiply(q.multiply(bw)));b.updateWorldMatrix(false,true);}
+const D2R=Math.PI/180;
+const sag=(th,x)=>V(x,-Math.cos(th*D2R),Math.sin(th*D2R));
+function arm(side,up,fore){const s=side==='R'?'Right':'Left';aim(B[s+'Arm'],B[s+'ForeArm'],up);aim(B[s+'ForeArm'],B[s+'Hand'],fore);}
+// malzemeler
+const M=(c,r=0.7,mt=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:mt});
+const wood=M(0x8a5a2b),iron=M(0x9aa3ab,0.4,0.5),stone=M(0x8d8a86,0.9),sack=M(0xd8c290,0.95),wheat=M(0xe0b441,0.8),logc=M(0x7a4d26);
+function withOL(mesh){const o=new T.Mesh(mesh.geometry,olMat(OUT));o.position.copy(mesh.position);o.quaternion.copy(mesh.quaternion);o.scale.copy(mesh.scale);const g=new T.Group();g.add(mesh,o);return g;}
+const box=(w,h,d,mt)=>withOL(new T.Mesh(new T.BoxGeometry(w,h,d),mt));
+const cyl=(r,l,mt)=>withOL(new T.Mesh(new T.CylinderGeometry(r,r,l,12),mt));
+function tool(kind){const t=new T.Group();const tt=new T.Group();tt.scale.setScalar(1.3);t.add(tt);const _t=t;
+  // sap +Z yönünde (önkol doğrultusu), tutuş noktası orijinde
+  const h=cyl(0.028,0.62,wood);h.rotation.x=Math.PI/2;h.position.z=0.24;tt.add(h);
+  const z=0.53;
+  if(kind==='pick'){const a=box(0.05,0.07,0.42,iron);a.rotation.x=Math.PI/2;a.position.set(0,0,z);
+    const p1=box(0.045,0.26,0.05,iron);p1.position.set(0,-0.13,z+0.02);p1.rotation.x=-0.35;
+    const p2=box(0.045,0.2,0.05,iron);p2.position.set(0,0.1,z+0.01);p2.rotation.x=0.3;tt.add(p1,p2);}
+  if(kind==='axe'){const b=box(0.03,0.22,0.17,iron);b.position.set(0,-0.08,z);tt.add(b);}
+  if(kind==='hammer'){const b=box(0.1,0.22,0.1,iron);b.position.set(0,0,z);tt.add(b);}
+  if(kind==='sickle'){h.scale.y=0.55;h.position.z=0.14;const k=withOL(new T.Mesh(new T.TorusGeometry(0.13,0.018,6,16,Math.PI*1.15),iron));k.position.set(0,0.1,0.34);k.rotation.y=Math.PI/2;tt.add(k);}
+  return t;}
+mix.clipAction(clips.Walking).play();mix.setTime(0);const HQ={n:B.Neck.quaternion.clone(),h:B.Head.quaternion.clone()};mix.stopAllAction();
+// başlangıç pozu: kol ileri yatay, alet önkol doğrultusunda
+mix.clipAction(clips.Idle).play();mix.setTime(0);m.updateMatrixWorld(true);
+arm('R',sag(90,-0.2),sag(90,0));
+const TOOLS={};const hand=B.RightHand;hand.updateWorldMatrix(true,false);
+const hp=V(0,0,0).setFromMatrixPosition(B.RightHandMiddle1.matrixWorld);
+for(const k of ['pick','axe','hammer','sickle']){const t=tool(k);t.position.copy(hp).sub(V(0,0,0.03));S.add(t);t.updateMatrixWorld(true);hand.attach(t);t.userData.q0=t.quaternion.clone();t.visible=false;TOOLS[k]=t;}
+// taşınan yükler: göğse bağlı
+const sp=B.Spine2;sp.updateWorldMatrix(true,false);const cp=V(0,0,0).setFromMatrixPosition(sp.matrixWorld);
+const LOAD={};
+{const g=new T.Group();for(const [x,y] of [[0,0],[0,0.12],[0.0,0.24]]){const c=cyl(0.07,0.5,logc);c.rotation.z=Math.PI/2;c.position.set(x+(y?0.03:0),y,0);g.add(c);}LOAD.cw=g;}
+{const g=new T.Group();const b=box(0.34,0.26,0.26,stone);g.add(b);LOAD.cs=g;}
+{const g=new T.Group();const s=withOL(new T.Mesh(new T.SphereGeometry(0.19,14,10),sack));s.scale.set(1,1.15,0.9);g.add(s);for(const a of[-0.25,0,0.25]){const w=cyl(0.012,0.3,wheat);w.position.set(a*0.3,0.3,0);w.rotation.z=a;g.add(w);}LOAD.cf=g;}
+for(const [k,g] of Object.entries(LOAD)){g.scale.setScalar(1.45);g.position.set(cp.x,cp.y-0.18,cp.z+0.32);S.add(g);g.updateMatrixWorld(true);sp.attach(g);g.visible=false;}
+// satır tanımları
+const SW=[[50,100],[80,150],[100,190],[105,200],[90,140],[60,80],[40,45],[45,70]];
+const SIK=[[45,70,-0.5],[55,80,-0.3],[60,90,0.0],[60,90,0.3],[50,70,0.45],[45,60,0.2],[45,60,-0.1],[45,65,-0.4]];
+function hold(){arm('R',sag(18,-0.3),sag(85,-0.15));HOLD=true;}let HOLD=false;
+function carry(){arm('R',sag(40,0.05),sag(90,0.55));arm('L',sag(40,-0.05),sag(90,-0.55));}
+const ROWS=[
+ ['idle','Idle',{tool:'pick',pose:hold}],
+ ['walk','Walking',{tool:'pick',pose:hold}],
+ ['gw','Idle',{tool:'axe',sw:SW}],
+ ['gs','Idle',{tool:'pick',sw:SW}],
+ ['gf','Idle',{tool:'sickle',sk:SIK}],
+ ['build','Idle',{tool:'hammer',sw:SW}],
+ ['cw','Walking',{load:'cw',pose:carry}],
+ ['cs','Walking',{load:'cs',pose:carry}],
+ ['cf','Walking',{load:'cf',pose:carry}],
+];
+const DIR=[4,3,2,1,0]; // K,KD,D,GD,G
+window.shots=[];window.ref=null;
+function render(row,di,f){pivot.position.x=0;const [nm,cl,o]=row;mix.stopAllAction();const a=mix.clipAction(clips[cl]);a.reset().play();
+  const c=clips[cl];mix.setTime(cl==='Idle'?0.6*(1-Math.cos(Math.PI*f/4))*0.5*2*0.6:(c.duration*f/8)%c.duration);
+  pivot.rotation.y=0;fall.rotation.x=0;m.updateMatrixWorld(true);
+  for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;
+  if(o.tool)TOOLS[o.tool].visible=true; if(o.load)LOAD[o.load].visible=true;
+  HOLD=false;if(o.pose)o.pose();if(o.tool){const T0=TOOLS[o.tool];T0.quaternion.copy(T0.userData.q0);if(HOLD)T0.quaternion.multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),-1.35));}
+  if(cl==='Idle'){B.Neck.quaternion.copy(HQ.n);B.Head.quaternion.copy(HQ.h);m.updateMatrixWorld(true);}
+  if(o.sw){const [u,fo]=o.sw[f];arm('R',sag(u,-0.22),sag(fo,-0.05));}
+  if(o.sk){const [u,fo,x]=o.sk[f];arm('R',sag(u,x-0.2),sag(fo,x));}
+  pivot.rotation.y=di*Math.PI/4;S.updateMatrixWorld(true);R.render(S,cam);return R.domElement.toDataURL('image/png');}
+const only=P.get('rows');const sel=only?ROWS.filter(r=>only.split(',').includes(r[0])):ROWS;
+for(const row of sel){for(const di of DIR){for(let f=0;f<8;f++)window.shots.push([row[0],di,f,render(row,di,f)]);}}
+// ölüm: doğuya bakar, öne düşer
+if(!only||only.includes('death')){const ang=[0,6,16,32,52,72,86,90];
+ for(let f=0;f<8;f++){mix.stopAllAction();mix.clipAction(clips.Idle).reset().play();mix.setTime(0);pivot.rotation.y=0;fall.rotation.x=0;m.updateMatrixWorld(true);
+  for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;TOOLS.pick.visible=true;hold();TOOLS.pick.quaternion.copy(TOOLS.pick.userData.q0).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),-1.35));B.Neck.quaternion.copy(HQ.n);B.Head.quaternion.copy(HQ.h);
+  fall.rotation.x=ang[f]*D2R;pivot.rotation.y=2*Math.PI/4;pivot.position.x=-Math.sin(ang[f]*D2R)*0.95;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push(['death',2,f,R.domElement.toDataURL('image/png')]);}}
+// referans: aletsiz, Idle G kare 0
+{pivot.position.x=0;mix.stopAllAction();mix.clipAction(clips.Idle).reset().play();mix.setTime(0);fall.rotation.x=0;pivot.rotation.y=0;for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;S.updateMatrixWorld(true);R.render(S,cam);window.ref=R.domElement.toDataURL('image/png');}
+window.done=true;
+</script>
