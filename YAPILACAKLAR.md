@@ -145,3 +145,5 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] Üst çubuk: uygulama içinde (iframe) 34 px aşağı, uygulamanın bulanık başlığının altında kalmasın. Kullanıcıdan teyit bekleniyor
 - [x] Gözcü düğmesinde kartal resmi
 - [x] "Açık Oyunlar" → "Lokal Oyuna Bağlan"
+- [x] 2.94: diğer milletlerin köylüleri küçük ve kaymış çiziliyordu (Osmanlı köylüsünün 240x240 kare boyutunu kopyalıyorlardı) → 100x120
+- [x] 2.94: dağa vuran kuşatma birimi dağa döner; hasarlı dağın üstünde can çubuğu (çok oyunculuda MH ile eşlenir)
