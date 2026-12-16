@@ -1,6 +1,6 @@
 # Age of Emojies Nations — Yapılacaklar
 
-> Ana oyun: 2.77 (15.12.2026 aktarıldı, yedek: yedek-v2.62)
+> Ana oyun: 2.88 (15.12.2026 aktarıldı, yedek: yedek-v2.77). Ana yapıt 256 dosya sınırında: yeni dosya eklerken eskisini (ör. ottoman/extra/villager.webp) kaldır.
 
 Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
 "Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
@@ -128,7 +128,27 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - Not: Başvurudan önce görsel yenileme ve emojilerin yerine özgün simgeler (B8) bitmiş olmalı; Apple yarım ya da sadece web sitesi açan uygulamaları kabul etmiyor. Ücretsiz ara çözüm: Safari'de "Ana Ekrana Ekle"
 
 ## Bekleyen görsel düzeltmeleri (en sonda tek istemde)
-- İngiliz SIEGE: 3 (hareket part 1: satır düzeni karışık) ve 5 (atış part 1: Osmanlı hilali, yan görünüm sola) yeniden üretilecek. Kaynaklar assets/unit_src/english/sahi_1..7.png hazır
-- Alman SIEGE: 5 (atış part 1: bütün satırlar sola dönük yarı-yan) yeniden üretilecek. Kaynaklar assets/unit_src/german/sahi_1..7.png hazır
-- Yunan SIEGE: 1 (duruş part 1) panelinde hilal, topçular sarıklı (Rum yerine); 3 (hareket part 1) yalnız 6 kare, sütun düzeni; 6 (atış part 2) 2. satır KD değil
+- [x] İngiliz SIEGE: 3 ve 5 yenilendi, oyunda (2.89)
+- [x] Alman SIEGE: 5 tekerlekli arabayla yenilendi, oyunda (2.92)
+- [x] Yunan SIEGE: tek tasarımla (Rum ateşi sifonu arabası) yenilendi, oyunda (2.91). Duruş part 1 gelmedi: hareket part 1'in ilk karesinden durağan yapıldı. Not: GD atışında alev nozülden sola akıyor (çizim hatası)
+- [x] Varsayılan SIEGE: 7 sayfa yenilendi, oyunda (2.90). Not: 6 (atış part 2) KD satırlarında topçu başlıkları sarığa benziyor, 7'de bir topçu krem başlıklı
 - İsteğe bağlı: İspanyol mancınık yıkılışı hareketsiz; İngiliz mancınık duruş part 2 kalkanında hilal
+
+## 2.93 (16.12) kullanıcı listesi
+- [x] Çift dokunuş: topçu, mancınık ve özel top birlikte seçilir (aynı görünüyorlar)
+- [x] Bina yerleştirme ekranın ortasından başlar; yer ekranda değilse kamera oraya gider
+- [x] Eğitimde millet seçimi
+- [x] Alt menü çerçevesi kaldırıldı, düğmeler ortada toplu
+- [x] Kuşatma birimleri dağı yıkar (dağ karosu 3000 can; dağa dokun → kuşatma birimleri gider ve vurur; çok oyunculuda TD ile eşlenir)
+- [x] Duvar yükseltmesi (Sur) duvarda; kulede Menzil + yeni Ok ve Zırh
+- [x] Saldırı uyarısına boru sesi (konuşma sesi iOS'ta güvenilmez)
+- [x] Üst çubuk: uygulama içinde (iframe) 34 px aşağı, uygulamanın bulanık başlığının altında kalmasın. Kullanıcıdan teyit bekleniyor
+- [x] Gözcü düğmesinde kartal resmi
+- [x] "Açık Oyunlar" → "Lokal Oyuna Bağlan"
+- [x] 2.94: diğer milletlerin köylüleri küçük ve kaymış çiziliyordu (Osmanlı köylüsünün 240x240 kare boyutunu kopyalıyorlardı) → 100x120
+- [x] 2.94: dağa vuran kuşatma birimi dağa döner; hasarlı dağın üstünde can çubuğu (çok oyunculuda MH ile eşlenir)
+
+## 2.95 (16.12)
+- [x] Merkez yıkılınca oyun durmaz: kale paketi bir köylüde (📦). Köylüyü götürüp "Kaleyi buraya kur" ya da köşedeki 🏰 düğmesiyle yer seç; birim oraya gidip kurar. İlk yeniden kurma bedava, sonrakiler her kaynaktan 10 bin. Bütün birimler ölünce yenilir
+- [x] Nüfus: yaya 1, atlı 2, topçu/mancınık 3, özel top 4, kartal 0
+- [x] Çift dokunuş yine cinse göre; Varsayılan topçusunda takım renkli bayrak (mancınıktan ayırt)
