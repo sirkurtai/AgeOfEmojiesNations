@@ -77,6 +77,18 @@ for(const k of ['pick','axe','hammer','sickle','sword']){const t=tool(k);t.posit
   const kn=withOL(new T.Mesh(new T.SphereGeometry(0.04,12,8),gold));kn.position.y=0.6;st.add(kn);
   const cr=withOL(new T.Mesh(new T.TorusGeometry(0.075,0.02,8,20,Math.PI*1.45),gold));cr.position.y=0.71;cr.rotation.z=-Math.PI/2-Math.PI*0.725+Math.PI;st.add(cr);
   st.position.copy(hp);S.add(st);st.updateMatrixWorld(true);hand.attach(st);st.visible=false;TOOLS.staff=st;st.userData.q0=st.quaternion.clone();st.userData.up=true;}
+{ // 3.00: şaman asası (hilal içinde yıldız, kırmızı sargı, boncuk ve tüy)
+  const st=new T.Group();const gold=M(0xe2b23a,0.35,0.6),red=M(0xc0262a,0.6),crm=M(0xf3ead6,0.8);
+  const sh=cyl(0.024,1.2,M(0x5a3518));sh.position.y=-0.03;st.add(sh);
+  const wr=cyl(0.03,0.12,red);wr.position.y=0.42;st.add(wr);
+  const cp=cyl(0.032,0.05,gold);cp.position.y=0.56;st.add(cp);
+  const kn=withOL(new T.Mesh(new T.SphereGeometry(0.042,12,8),gold));kn.position.y=0.61;st.add(kn);
+  const cr=withOL(new T.Mesh(new T.TorusGeometry(0.09,0.028,8,24,Math.PI*1.3),gold));cr.position.y=0.74;cr.rotation.z=Math.PI*0.35;st.add(cr);
+  const sp=new T.Shape();for(let i=0;i<16;i++){const a=Math.PI/2+i*Math.PI/8,r=i%2?0.022:0.052;i?sp.lineTo(Math.cos(a)*r,Math.sin(a)*r):sp.moveTo(Math.cos(a)*r,Math.sin(a)*r);}
+  const sg=new T.ExtrudeGeometry(sp,{depth:0.014,bevelEnabled:false});sg.translate(0,0,-0.007);const sm=withOL(new T.Mesh(sg,gold));sm.position.set(0.03,0.74,0);st.add(sm);
+  [[0.05,[red,gold,red]],[0.075,[gold,red,gold]]].forEach(([x,ms],k)=>{ms.forEach((m,i)=>{const b=new T.Mesh(new T.SphereGeometry(0.014,8,6),m);b.position.set(x,0.6-i*0.03-k*0.015,0);st.add(b);});
+    const f=withOL(new T.Mesh(new T.ConeGeometry(0.02,0.1,8),crm));f.rotation.z=Math.PI;f.position.set(x,0.6-3*0.03-k*0.015-0.05,0);st.add(f);});
+  st.position.copy(hp);S.add(st);st.updateMatrixWorld(true);hand.attach(st);st.visible=false;TOOLS.sstaff=st;st.userData.q0=st.quaternion.clone();st.userData.up=true;}
 // taşınan yükler: göğse bağlı
 const sp=B.Spine2;sp.updateWorldMatrix(true,false);const cp=V(0,0,0).setFromMatrixPosition(sp.matrixWorld);
 const LOAD={};
@@ -90,7 +102,11 @@ const SIK=[[45,70,-0.5],[55,80,-0.3],[60,90,0.0],[60,90,0.3],[50,70,0.45],[45,60
 function hold(){arm('R',sag(18,-0.3),sag(85,-0.15));HOLD=true;}let HOLD=false;
 function carry(){arm('R',sag(40,0.05),sag(90,0.55));arm('L',sag(40,-0.05),sag(90,-0.55));}
 if(P.get('prev')){window.shots=[];for(const nm of Object.keys(clips)){const c=clips[nm];for(let f=0;f<16;f++){mix.stopAllAction();const a=mix.clipAction(c);a.reset().play();mix.setTime(c.duration*f/16);for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;pivot.rotation.y=2*Math.PI/4;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push([nm,2,f,R.domElement.toDataURL('image/png')]);}}window.ref=window.shots[0][3];window.done=true;throw 'prev';}
-const ROWS=P.get('unit')==='priest'?[
+const ROWS=P.get('unit')==='shaman'?[
+ ['idle','Idle',{tool:'sstaff',pose:hold,win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'sstaff',pose:hold}],
+ ['heal',P.get('ac')||'Charged_Spell_Cast',{tool:'sstaff'}],
+]:P.get('unit')==='priest'?[
  ['idle','Idle',{tool:'staff',pose:hold,win:[0,0.22],pp:1}],
  ['walk','Casual_Walk',{tool:'staff',pose:hold}],
  ['heal',P.get('ac')||'mage_soell_cast',{tool:'staff'}],
