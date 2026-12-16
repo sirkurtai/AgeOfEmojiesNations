@@ -546,7 +546,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 3.04</div>
+        <div class="hint" id="verTag">Sürüm 3.05</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2308,7 +2308,7 @@ function waitAssets(nats,done){const L=assetsFor(nats), t0=performance.now();
   let ov=document.getElementById('loadOv'); if(!ov){ov=document.createElement('div'); ov.id='loadOv'; ov.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,20,40,.92);color:#fff;font:bold 20px system-ui;gap:14px'; ov.innerHTML='<div>Yükleniyor…</div><div style="width:70%;height:14px;border-radius:7px;background:#334"><div id="loadBar" style="height:100%;width:0;border-radius:7px;background:#f5c542"></div></div><div id="loadPct" style="font-size:15px;opacity:.8"></div>'; document.body.appendChild(ov);}
   ov.style.display='flex';
   const tick=()=>{const ok=L.filter(im=>im.complete).length, f=L.length?ok/L.length:1; document.getElementById('loadBar').style.width=Math.round(f*100)+'%'; document.getElementById('loadPct').textContent=ok+' / '+L.length;
-    if(f>=1||performance.now()-t0>45000){ov.style.display='none'; done();} else setTimeout(tick,150);};
+    if(f>=1||performance.now()-t0>10000){ov.style.display='none'; done();} else setTimeout(tick,150);};
   tick();}
 XAREADY=true; xaLoad(NEED);
 const xaImg=(xa,team)=>{if(!xa.tint) return xa.img; const ci=team>=0&&PL[team]?PL[team].col:0; if(!ci) return xa.img; xa.tc=xa.tc||{}; let c=xa.tc[ci];   // takım rengi: kraliyet mavisi alanlar oyuncu rengine
