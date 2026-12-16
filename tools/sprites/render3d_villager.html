@@ -64,6 +64,14 @@ arm('R',sag(90,-0.2),sag(90,0));
 const TOOLS={};const hand=B.RightHand;hand.updateWorldMatrix(true,false);
 let hp;if(B.RightHandMiddle1)hp=V(0,0,0).setFromMatrixPosition(B.RightHandMiddle1.matrixWorld);else{const h0=V(0,0,0).setFromMatrixPosition(B.RightHand.matrixWorld),f0=V(0,0,0).setFromMatrixPosition(B.RightForeArm.matrixWorld);hp=h0.clone().add(h0.clone().sub(f0).normalize().multiplyScalar(0.07));}
 for(const k of ['pick','axe','hammer','sickle','sword']){const t=tool(k);t.position.copy(hp).sub(V(0,0,0.03));S.add(t);t.updateMatrixWorld(true);hand.attach(t);t.userData.q0=t.quaternion.clone();t.visible=false;TOOLS[k]=t;}
+{ // 2.98: yay sol elde (kol ileri yatay pozda yerleştirilir)
+  arm('L',sag(90,0.2),sag(90,0));const lh=B.LeftHand;lh.updateWorldMatrix(true,false);
+  const g0=V(0,0,0).setFromMatrixPosition(lh.matrixWorld),f0=V(0,0,0).setFromMatrixPosition(B.LeftForeArm.matrixWorld);const gp=g0.clone().add(g0.clone().sub(f0).normalize().multiplyScalar(0.05));
+  const bw=new T.Group();const R=0.5,ARC=2.0;const tg=new T.TorusGeometry(R,0.03,6,20,ARC);const lim=new T.Mesh(tg,M(0x9a6a33));lim.rotation.z=-ARC/2;const lg=new T.Group();lg.add(lim);lg.rotation.y=-Math.PI/2;lg.position.z=-R;bw.add(withOL(new T.Mesh(new T.BoxGeometry(0.001,0.001,0.001),wood)));
+  const lw=withOL(lim);lg.add(lw);
+  const st=new T.Mesh(new T.CylinderGeometry(0.004,0.004,2*R*Math.sin(ARC/2),4),M(0xeeeeee));st.position.z=-R+R*Math.cos(ARC/2);bw.add(lg,st);
+  bw.position.copy(gp);S.add(bw);bw.updateMatrixWorld(true);lh.attach(bw);bw.visible=false;TOOLS.bow=bw;bw.userData.q0=bw.quaternion.clone();
+}
 // taşınan yükler: göğse bağlı
 const sp=B.Spine2;sp.updateWorldMatrix(true,false);const cp=V(0,0,0).setFromMatrixPosition(sp.matrixWorld);
 const LOAD={};
@@ -77,7 +85,11 @@ const SIK=[[45,70,-0.5],[55,80,-0.3],[60,90,0.0],[60,90,0.3],[50,70,0.45],[45,60
 function hold(){arm('R',sag(18,-0.3),sag(85,-0.15));HOLD=true;}let HOLD=false;
 function carry(){arm('R',sag(40,0.05),sag(90,0.55));arm('L',sag(40,-0.05),sag(90,-0.55));}
 if(P.get('prev')){window.shots=[];for(const nm of Object.keys(clips)){const c=clips[nm];for(let f=0;f<16;f++){mix.stopAllAction();const a=mix.clipAction(c);a.reset().play();mix.setTime(c.duration*f/16);for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;pivot.rotation.y=2*Math.PI/4;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push([nm,2,f,R.domElement.toDataURL('image/png')]);}}window.ref=window.shots[0][3];window.done=true;throw 'prev';}
-const ROWS=P.get('unit')==='soldier'?[
+const ROWS=P.get('unit')==='archer'?[
+ ['idle','Idle',{tool:'bow',win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'bow'}],
+ ['attack',P.get('ac')||'Archery_Shot_1',{tool:'bow',win:P.get('aw')?P.get('aw').split(',').map(Number):null,yaw:+(P.get('ay')||0)}],
+]:P.get('unit')==='soldier'?[
  ['idle','Idle',{tool:'sword',win:[0,0.22],pp:1}],
  ['walk','Casual_Walk',{tool:'sword'}],
  ['attack','Right_Hand_Sword_Slash',{tool:'sword',yaw:+(P.get('ay')||0)}],
