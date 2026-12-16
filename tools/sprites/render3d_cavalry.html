@@ -56,17 +56,45 @@ function placeSpear(mode){const h=RB.RightHand,f=RB.RightForeArm;Rd.updateMatrix
 // spG sahnede; pivot dönüşünü elle uygula
 function spearToPivot(){const m=new T.Matrix4().compose(spG.position,spG.quaternion,V(1,1,1));const pm=pivot.matrixWorld.clone().multiply(fall.matrix);return m.premultiply(pm);}
 const spOut=new T.Group();S.add(spOut);S.remove(spG);spOut.add(sp);
-const ROWS=[['idle','horse_Idle',null,'up'],['walk',P.get('hw')||'horse_Walk',null,'up'],['attack','horse_Idle',P.get('ac')||null,'thr']];
+
+// 3.04: atlı okçu — sol elde yay (dünyaya göre dik), sağ el kirişi çeker
+const UNIT=P.get('unit')||'cav';
+const bw=new T.Group(),bwOut=new T.Group();S.add(bwOut);bwOut.add(bw);bw.visible=bwOut.visible=UNIT==='ha';
+const BR=0.34,ARC=2.1;{const lim=withOL(new T.Mesh(new T.TorusGeometry(BR,0.022,6,24,ARC),M(0x7a4a22)));const lg=new T.Group();lim.rotation.z=-ARC/2;lg.add(lim);lg.rotation.y=-Math.PI/2;lg.position.z=-BR;bw.add(lg);
+ const gr=new T.Mesh(new T.CylinderGeometry(0.03,0.03,0.09,8),M(0xc0262a,0.6));bw.add(gr);
+ for(const sy of [1,-1]){const tp=new T.Mesh(new T.SphereGeometry(0.025,8,6),M(0xe2b23a,0.35,0.6));tp.position.set(0,sy*BR*Math.sin(ARC/2),-BR+BR*Math.cos(ARC/2));bw.add(tp);}}
+const TIP=[V(0,BR*Math.sin(ARC/2),-BR+BR*Math.cos(ARC/2)),V(0,-BR*Math.sin(ARC/2),-BR+BR*Math.cos(ARC/2))];
+const strM=M(0xf2efe6,0.9);const strs=[0,1].map(()=>{const c=new T.Mesh(new T.CylinderGeometry(0.006,0.006,1,4),strM);bw.add(c);return c;});
+const arrow=new T.Group();{const sh=new T.Mesh(new T.CylinderGeometry(0.009,0.009,0.7,5),M(0x8a5a2b));sh.position.y=0.35;arrow.add(sh);const tp=new T.Mesh(new T.ConeGeometry(0.022,0.07,6),M(0xc8ced4,0.3,0.7));tp.position.y=0.73;arrow.add(tp);const fl=new T.Mesh(new T.BoxGeometry(0.04,0.1,0.004),M(0xf3ead6));fl.position.y=0.06;arrow.add(fl);}bw.add(arrow);
+function seg(c,a,b){const d=b.clone().sub(a);c.position.copy(a.clone().add(b).multiplyScalar(0.5));c.scale.set(1,d.length(),1);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());}
+const SH=[ // [sol üst kol, sağ üst kol, sağ ön kol, çekiş(0..1), ok var mı]
+ [V(0.35,-0.8,0.45),V(-0.3,-0.9,0.3),V(0,-0.3,1),0,0],
+ [V(0.2,-0.1,1),V(-0.25,-0.35,0.9),V(0.35,0,1),0,1],
+ [V(0.2,0,1),V(-0.3,-0.2,0.9),V(0.4,0.05,1),0.05,1],
+ [V(0.2,0.02,1),V(-0.75,0,0.1),V(0.55,0.08,0.8),0.6,1],
+ [V(0.2,0.02,1),V(-0.8,0.05,-0.3),V(0.6,0.1,0.75),1,1],
+ [V(0.2,0.02,1),V(-0.8,0.05,-0.3),V(0.6,0.1,0.75),1,1],
+ [V(0.2,0.02,1),V(-0.85,0.15,-0.5),V(0.2,0.3,-0.2),0,0],
+ [V(0.3,-0.5,0.8),V(-0.4,-0.7,0.2),V(0.1,-0.3,1),0,0]];
+const REST=0;let SHOOT=null;
+function bowPose(f){const sh=SH[f==null?REST:f];if(f!=null){aim(RB.LeftArm,RB.LeftForeArm,sh[0]);aim(RB.LeftForeArm,RB.LeftHand,V(0.1,0.02,1));aim(RB.RightArm,RB.RightForeArm,sh[1]);aim(RB.RightForeArm,RB.RightHand,sh[2]);}
+  Rd.updateMatrixWorld(true);const lh=WP(RB.LeftHand),lf=WP(RB.LeftForeArm);const gp=lh.clone().add(lh.clone().sub(lf).normalize().multiplyScalar(0.05));
+  bw.position.copy(gp);bw.quaternion.identity();bw.updateMatrixWorld(true);
+  const nock=TIP[0].clone().add(TIP[1]).multiplyScalar(0.5);let sp=nock.clone();
+  if(sh[3]>0){const rh=WP(RB.RightHand);const loc=rh.clone().sub(gp);sp=nock.clone().lerp(loc,sh[3]);}
+  seg(strs[0],TIP[0],sp);seg(strs[1],sp,TIP[1]);
+  arrow.visible=!!sh[4];if(sh[4]){arrow.position.copy(sp);arrow.quaternion.setFromUnitVectors(V(0,1,0),V(0,0,1));}}
+const ROWS=UNIT==='ha'?[['idle','horse_Idle',null,'bow'],['walk',P.get('hw')||'horse_Walk',null,'bow'],['attack','horse_Idle',null,'shoot']]:[['idle','horse_Idle',null,'up'],['walk',P.get('hw')||'horse_Walk',null,'up'],['attack','horse_Idle',P.get('ac')||null,'thr']];
 const DIR=[4,3,2,1,0];window.shots=[];
 function render(row,di,f,extra){const [nm,hc,ac,sm]=row;pivot.rotation.y=0;fall.rotation.set(0,0,0);fall.position.set(0,0,0);pivot.updateMatrixWorld(true);
   hm.stopAllAction();const c=HC[hc];hm.clipAction(c).reset().play();hm.setTime(c.duration*(nm==='idle'?0.5*(1-Math.cos(Math.PI*f/4))*0.5:f/8)*0.9999);
   if(HB.root){} H.updateMatrixWorld(true);
-  riderPose(ac,ac?f/7:0);seat();if(sm==='thr')thrust(f);placeSpear(sm);
+  riderPose(ac,ac?f/7:0);seat();if(sm==='thr')thrust(f);if(UNIT==='ha'){sp.visible=false;bowPose(sm==='shoot'?f:(nm==='death'?null:0));}else placeSpear(sm);
   if(extra)extra(f);
   pivot.rotation.y=di*Math.PI/4+(+(P.get('yo')||0));pivot.updateMatrixWorld(true);fall.updateMatrixWorld(true);
-  const m=new T.Matrix4().compose(spG.position,spG.quaternion,V(1,1,1)).premultiply(fall.matrixWorld);m.decompose(spOut.position,spOut.quaternion,spOut.scale);
+  const m=new T.Matrix4().compose(spG.position,spG.quaternion,V(1,1,1)).premultiply(fall.matrixWorld);m.decompose(spOut.position,spOut.quaternion,spOut.scale);bwOut.matrixAutoUpdate=false;bwOut.matrix.copy(fall.matrixWorld);
   S.updateMatrixWorld(true);R.render(S,cam);return R.domElement.toDataURL('image/png');}
 const only=P.get('rows');for(const row of ROWS){if(only&&!only.split(',').includes(row[0]))continue;for(const di of DIR)for(let f=0;f<8;f++)window.shots.push([row[0],di,f,render(row,di,f)]);}
-if(!only||only.includes('death')){for(let f=0;f<8;f++){const e=0.5*(1-Math.cos(Math.PI*Math.min(1,f/6)));window.shots.push(['death',2,f,render(['death','horse_Idle',null,'up'],2,0,()=>{fall.rotation.z=-1.45*e;fall.position.y=0.28*e;fall.updateMatrixWorld(true);})]);}}
+if(!only||only.includes('death')){for(let f=0;f<8;f++){const e=0.5*(1-Math.cos(Math.PI*Math.min(1,f/6)));window.shots.push(['death',2,f,render(['death','horse_Idle',null,UNIT==='ha'?'bow':'up'],2,0,()=>{fall.rotation.z=-1.45*e;fall.position.y=0.28*e;fall.updateMatrixWorld(true);})]);}}
 window.done=true;
 </script>
