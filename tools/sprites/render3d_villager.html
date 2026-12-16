@@ -72,6 +72,12 @@ for(const k of ['pick','axe','hammer','sickle','sword']){const t=tool(k);t.posit
   const st=new T.Mesh(new T.CylinderGeometry(0.004,0.004,2*R*Math.sin(ARC/2),4),M(0xeeeeee));st.position.z=-R+R*Math.cos(ARC/2);bw.add(lg,st);
   bw.position.copy(gp);S.add(bw);bw.updateMatrixWorld(true);lh.attach(bw);bw.visible=false;TOOLS.bow=bw;bw.userData.q0=bw.quaternion.clone();
 }
+{ // 3.06: yürürken/dururken yay sağ elde, dünyaya göre dik ve çapraz (her yönden görünsün)
+  const bw=new T.Group();const R=0.5,ARC=2.0;const lim=new T.Mesh(new T.TorusGeometry(R,0.035,6,20,ARC),M(0x9a6a33));lim.rotation.z=-ARC/2;const lg=new T.Group();lg.add(withOL(lim));lg.rotation.y=-Math.PI/2;lg.position.z=-R;
+  const st=new T.Mesh(new T.CylinderGeometry(0.006,0.006,2*R*Math.sin(ARC/2),4),M(0xeeeeee));st.position.z=-R+R*Math.cos(ARC/2);bw.add(lg,st);
+  const gr=new T.Mesh(new T.CylinderGeometry(0.04,0.04,0.1,8),M(0x5a3518));bw.add(gr);
+  bw.position.copy(hp);S.add(bw);bw.updateMatrixWorld(true);hand.attach(bw);bw.visible=false;TOOLS.bowR=bw;bw.userData.q0=bw.quaternion.clone();bw.userData.up=true;bw.userData.wq=new T.Quaternion().setFromAxisAngle(V(0,1,0),+(P.get('byw')||0.6));
+}
 { // 2.99: imam asası (sağ elde, her karede dik tutulur; üstte altın hilal)
   const st=new T.Group();const gold=M(0xe2b23a,0.35,0.6);const sh=cyl(0.022,1.2,M(0x6b4220));sh.position.y=-0.03;st.add(sh);
   const kn=withOL(new T.Mesh(new T.SphereGeometry(0.04,12,8),gold));kn.position.y=0.6;st.add(kn);
@@ -125,8 +131,8 @@ const ROWS=P.get('unit')==='shaman'?[
  ['walk','Casual_Walk',{tool:'book',tool2:'tesbih',pose:hold}],
  ['heal',P.get('ac')||'mage_soell_cast',{tool:'book',tool2:'tesbih'}],
 ]:P.get('unit')==='archer'?[
- ['idle','Idle',{tool:'bow',win:[0,0.22],pp:1}],
- ['walk','Casual_Walk',{tool:'bow'}],
+ ['idle','Idle',{tool:'bowR',pose:hold,win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'bowR',pose:hold}],
  ['attack',P.get('ac')||'Archery_Shot_1',{tool:'bow',win:P.get('aw')?P.get('aw').split(',').map(Number):null,yaw:+(P.get('ay')||0)}],
 ]:P.get('unit')==='soldier'?[
  ['idle','Idle',{tool:'sword',win:[0,0.22],pp:1}],
@@ -156,7 +162,7 @@ function render(row,di,f){pivot.position.x=0;const [nm,cl,o]=row;const yw=o.yaw!
   if(cl==='Idle'){B.Neck.quaternion.copy(HQ.n);B.Head.quaternion.copy(HQ.h);m.updateMatrixWorld(true);}
   if(o.sw){const [u,fo]=o.sw[f];arm('R',sag(u,-0.22),sag(fo,-0.05));}
   if(o.sk){const [u,fo,x]=o.sk[f];arm('R',sag(u,x-0.2),sag(fo,x));}
-  for(const tk of [o.tool,o.tool2])if(tk&&TOOLS[tk].userData.up){m.updateMatrixWorld(true);const T0=TOOLS[tk];T0.quaternion.copy(T0.parent.getWorldQuaternion(new T.Quaternion()).invert());}
+  for(const tk of [o.tool,o.tool2])if(tk&&TOOLS[tk].userData.up){m.updateMatrixWorld(true);const T0=TOOLS[tk];T0.quaternion.copy(T0.parent.getWorldQuaternion(new T.Quaternion()).invert());if(T0.userData.wq)T0.quaternion.multiply(T0.userData.wq);}
   pivot.rotation.y=di*Math.PI/4-yw;S.updateMatrixWorld(true);R.render(S,cam);return R.domElement.toDataURL('image/png');}
 const only=P.get('rows');const sel=only?ROWS.filter(r=>only.split(',').includes(r[0])):ROWS;
 for(const row of sel){for(const di of DIR){for(let f=0;f<8;f++)window.shots.push([row[0],di,f,render(row,di,f)]);}}
