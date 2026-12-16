@@ -1,0 +1,72 @@
+<!doctype html><body style="margin:0;background:transparent">
+<canvas id=c width=600 height=560></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+// 3.03: atlı birim çizici — at (dört ayaklı rig) + binici (insan rig) ayrı GLB; binici eyere oturtulur
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const P=new URLSearchParams(location.search);
+const OUT=+(P.get('out')||0.026), EL=+(P.get('el')||22);
+const R=new T.WebGLRenderer({canvas:document.getElementById('c'),alpha:true,antialias:true,preserveDrawingBuffer:true});
+R.setClearColor(0,0);R.outputColorSpace=T.SRGBColorSpace;
+const S=new T.Scene();S.add(new T.HemisphereLight(0xfff4e6,0x7a6a58,1.7));const L=new T.DirectionalLight(0xfff0dd,2.4);L.position.set(-5,9,5);S.add(L);
+const V=(x,y,z)=>new T.Vector3(x,y,z), WP=o=>V(0,0,0).setFromMatrixPosition(o.matrixWorld);
+const OC=new T.Color(0x2a1a10);
+function olMat(t){const mt=new T.MeshBasicMaterial({color:OC,side:T.BackSide});mt.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed += normalize(normal)*'+t.toFixed(4)+';');};return mt;}
+function outline(m,sc){const sk=[];m.traverse(o=>{if(o.isSkinnedMesh)sk.push(o);});for(const o of sk){const ol=new T.SkinnedMesh(o.geometry,olMat(OUT/sc));ol.bind(o.skeleton,o.bindMatrix);ol.position.copy(o.position);ol.quaternion.copy(o.quaternion);ol.scale.copy(o.scale);o.parent.add(ol);}}
+const ld=new GLTFLoader();
+const gh=await ld.loadAsync('/w/'+(P.get('horse')||'sip_at')+'.glb'), gr=await ld.loadAsync('/w/'+(P.get('rider')||'sip_bin')+'.glb');
+const H=gh.scene, Rd=gr.scene; const HC={},RC={};gh.animations.forEach(a=>HC[a.name]=a);gr.animations.forEach(a=>RC[a.name]=a);
+const HB={},RB={};H.traverse(o=>{if(o.isBone)HB[o.name]=o;});Rd.traverse(o=>{if(o.isBone)RB[o.name]=o;});
+// ölçek: binici başı köylüyle aynı yükseklikte (hy), at yüksekliği hh
+let bb=new T.Box3().setFromObject(Rd);Rd.updateMatrixWorld(true);const rsc=+(P.get('hy')||1.1536)/(WP(RB.Head).y-bb.min.y);Rd.scale.setScalar(rsc);
+bb=new T.Box3().setFromObject(H);const hsc=+(P.get('hh')||1.3)/(bb.max.y-bb.min.y);H.scale.setScalar(hsc);
+bb.setFromObject(H);H.position.y-=bb.min.y;H.position.x-=(bb.max.x+bb.min.x)/2;H.position.z-=(bb.max.z+bb.min.z)/2;
+if(P.get('hflip'))H.rotation.y=Math.PI;   // at -Z'ye bakıyorsa
+outline(H,hsc);outline(Rd,rsc);
+const pivot=new T.Group(),fall=new T.Group();pivot.add(fall);fall.add(H);fall.add(Rd);S.add(pivot);
+const hm=new T.AnimationMixer(H), rm=new T.AnimationMixer(Rd);
+const cam=new T.OrthographicCamera(-2.25,2.25,2.1,-2.1,0.1,50);const el=EL*Math.PI/180;cam.position.set(0,Math.sin(el)*10+1.2,Math.cos(el)*10);cam.lookAt(0,1.2,0);
+// eyer noktası: kalça ile göğüs arası, sırt üstü (dinlenme pozunda ışınla bulunur)
+const sad=()=>{fall.updateMatrixWorld(true);const a=WP(HB.hips),b=WP(HB.chest||HB.spine_02);return a.lerp(b,+(P.get('sx')||0.45));};
+let SADY=0;{hm.clipAction(HC.horse_Idle).play();hm.setTime(0);fall.updateMatrixWorld(true);const p=sad();const rc=new T.Raycaster(V(p.x,5,p.z),V(0,-1,0));const hits=rc.intersectObject(H,true).filter(h=>h.object.isSkinnedMesh&&h.object.material.side!==T.BackSide);SADY=(hits.length?hits[0].point.y:p.y+0.2)-p.y;hm.stopAllAction();}
+window.SADY=SADY;
+const LEG=['LeftUpLeg','LeftLeg','LeftFoot','LeftToeBase','RightUpLeg','RightLeg','RightFoot','RightToeBase','Hips'];
+// binici pozu: oturma + (varsa) üst gövde saldırı klibi
+function riderPose(atk,t){rm.stopAllAction();rm.clipAction(RC.Chair_Sit_Idle_M).reset().play();rm.setTime(0.3);const keep={};for(const n of LEG)keep[n]=[RB[n].quaternion.clone(),RB[n].position.clone()];
+  if(atk){rm.stopAllAction();const c=RC[atk];rm.clipAction(c).reset().play();rm.setTime(c.duration*t*0.9999);for(const n of LEG){RB[n].quaternion.copy(keep[n][0]);RB[n].position.copy(keep[n][1]);}const ay=+(P.get('ay')||0);if(ay){Rd.updateMatrixWorld(true);const sp=RB.Spine,qw=sp.getWorldQuaternion(new T.Quaternion()),pw=sp.parent.getWorldQuaternion(new T.Quaternion());const q=new T.Quaternion().setFromAxisAngle(V(0,1,0),ay*Math.min(1,t*3));sp.quaternion.copy(pw.invert().multiply(q.multiply(qw)));}}
+  Rd.updateMatrixWorld(true);}
+function seat(){const p=sad();p.y+=SADY;Rd.position.set(0,0,0);Rd.updateMatrixWorld(true);const hp=WP(RB.Hips);const lp=WP(RB.LeftUpLeg).add(WP(RB.RightUpLeg)).multiplyScalar(0.5);
+  // kalça kemiği ile oturma yüzeyi arası: uyluk kemiği hizası biraz altı
+  const seatY=lp.y-+(P.get('sd')||0.06);Rd.position.set(p.x-hp.x,p.y-seatY,p.z-hp.z+ +(P.get('sz')||0));Rd.updateMatrixWorld(true);}
+function aim(b,c,dir){b.updateWorldMatrix(true,false);c.updateWorldMatrix(true,false);const bp=WP(b),cp=WP(c);const q=new T.Quaternion().setFromUnitVectors(cp.sub(bp).normalize(),dir.clone().normalize());const bw=b.getWorldQuaternion(new T.Quaternion()),pw=b.parent.getWorldQuaternion(new T.Quaternion());b.quaternion.copy(pw.invert().multiply(q.multiply(bw)));b.updateWorldMatrix(false,true);}
+// 3.03: elle mızrak saplama (geri çek, ileri sapla, dön); s<0 geri, s>0 ileri
+const THR=[0,-0.6,-1,0.5,1,1,0.5,0];
+let CF=0;function thrust(f){CF=f;const s=THR[f];const back=V(-0.35,-0.75,-0.45),rest=V(-0.3,-0.9,0.3),fw=V(-0.15,-0.15,1);
+  const up=s<0?rest.clone().lerp(back,-s):rest.clone().lerp(fw,s);aim(RB.RightArm,RB.RightForeArm,up);aim(RB.RightForeArm,RB.RightHand,V(0,-0.08,1));Rd.updateMatrixWorld(true);}
+// mızrak: sağ elde; dik (durma/yürüme) ya da ön kola hizalı (saldırı)
+const M=(c,r=0.7,mt=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:mt});
+function withOL(mesh){const o=new T.Mesh(mesh.geometry,olMat(OUT));o.position.copy(mesh.position);o.quaternion.copy(mesh.quaternion);o.scale.copy(mesh.scale);const g=new T.Group();g.add(mesh,o);return g;}
+const sp=new T.Group();{const sh=withOL(new T.Mesh(new T.CylinderGeometry(0.018,0.018,1.9,10),M(0x7a4d26)));sp.add(sh);const tip=withOL(new T.Mesh(new T.ConeGeometry(0.045,0.2,10),M(0xc8ced4,0.3,0.7)));tip.position.y=1.03;sp.add(tip);const rg=new T.Mesh(new T.CylinderGeometry(0.03,0.03,0.04,10),M(0xe2b23a,0.35,0.6));rg.position.y=0.92;sp.add(rg);}
+sp.position.y=0.35;const spG=new T.Group();spG.add(sp);S.add(spG);
+function placeSpear(mode){const h=RB.RightHand,f=RB.RightForeArm;Rd.updateMatrixWorld(true);const hp=WP(h),fp=WP(f);const dir=hp.clone().sub(fp).normalize();
+  spG.position.copy(hp.clone().add(dir.clone().multiplyScalar(0.04)));
+  if(mode==='up')spG.quaternion.identity();else if(mode==='thr'){const d=V(0,-0.12,1).normalize();spG.quaternion.setFromUnitVectors(V(0,1,0),d);spG.position.add(d.multiplyScalar(0.28*THR[CF]));}else{spG.quaternion.setFromUnitVectors(V(0,1,0),dir);sp.position.y=0.35;}
+  pivot.updateMatrixWorld(true);}
+// spG sahnede; pivot dönüşünü elle uygula
+function spearToPivot(){const m=new T.Matrix4().compose(spG.position,spG.quaternion,V(1,1,1));const pm=pivot.matrixWorld.clone().multiply(fall.matrix);return m.premultiply(pm);}
+const spOut=new T.Group();S.add(spOut);S.remove(spG);spOut.add(sp);
+const ROWS=[['idle','horse_Idle',null,'up'],['walk',P.get('hw')||'horse_Walk',null,'up'],['attack','horse_Idle',P.get('ac')||null,'thr']];
+const DIR=[4,3,2,1,0];window.shots=[];
+function render(row,di,f,extra){const [nm,hc,ac,sm]=row;pivot.rotation.y=0;fall.rotation.set(0,0,0);fall.position.set(0,0,0);pivot.updateMatrixWorld(true);
+  hm.stopAllAction();const c=HC[hc];hm.clipAction(c).reset().play();hm.setTime(c.duration*(nm==='idle'?0.5*(1-Math.cos(Math.PI*f/4))*0.5:f/8)*0.9999);
+  if(HB.root){} H.updateMatrixWorld(true);
+  riderPose(ac,ac?f/7:0);seat();if(sm==='thr')thrust(f);placeSpear(sm);
+  if(extra)extra(f);
+  pivot.rotation.y=di*Math.PI/4+(+(P.get('yo')||0));pivot.updateMatrixWorld(true);fall.updateMatrixWorld(true);
+  const m=new T.Matrix4().compose(spG.position,spG.quaternion,V(1,1,1)).premultiply(fall.matrixWorld);m.decompose(spOut.position,spOut.quaternion,spOut.scale);
+  S.updateMatrixWorld(true);R.render(S,cam);return R.domElement.toDataURL('image/png');}
+const only=P.get('rows');for(const row of ROWS){if(only&&!only.split(',').includes(row[0]))continue;for(const di of DIR)for(let f=0;f<8;f++)window.shots.push([row[0],di,f,render(row,di,f)]);}
+if(!only||only.includes('death')){for(let f=0;f<8;f++){const e=0.5*(1-Math.cos(Math.PI*Math.min(1,f/6)));window.shots.push(['death',2,f,render(['death','horse_Idle',null,'up'],2,0,()=>{fall.rotation.z=-1.45*e;fall.position.y=0.28*e;fall.updateMatrixWorld(true);})]);}}
+window.done=true;
+</script>
