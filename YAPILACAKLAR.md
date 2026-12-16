@@ -155,3 +155,4 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 
 ## 2.96 (16.12)
 - [x] Osmanlı köylüsü: Meshy API ile riglendi, kütüphaneden gerçek hareketler (Idle, Casual Walk, Heavy Hammer Swing → odun/taş/inşa, Male Bend Over Pick Up → ekin, Carry Heavy Object Walk → taşıma, Dying Backwards → ölüm). Kaynak: assets/unit_src/ottoman/3d/villager_anim.glb, araç: tools/sprites/render3d_villager.html (?glb=...). Meshy kredisi: rig 5 + animasyon 21
+- [x] 2.97: Osmanlı yeniçerisi 3B (ChatGPT A-poz → Meshy API: model 30 + rig 5 + hareket 18 kredi). Hareketler: Idle, Casual Walk, Right Hand Sword Slash, Dying Backwards; yatağan elde (araçta 'sword'). Ölçek baş kemiğine göre (?hy=1.1536) köylüyle aynı boy. Araç: tools/sprites/render3d_villager.html?glb=..&unit=soldier&hy=1.1536

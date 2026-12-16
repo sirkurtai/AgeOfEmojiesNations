@@ -546,7 +546,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 2.96</div>
+        <div class="hint" id="verTag">Sürüm 2.97</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2273,7 +2273,7 @@ const XANIM={ottoman:{catapult:{src:'assets/sprites/ottoman/extra/catapult.webp'
   priest:{src:'assets/sprites/ottoman/extra/imam.webp',fw:125,fh:104,h:3.73,n:8,sets:{walk:{r:0,fps:10},heal:{r:5,n:7,fps:8},idle:{r:10,fps:5}},death:{r:15,n:8},anims:{}},
   shaman:{src:'assets/sprites/ottoman/extra/shaman_anim.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,sets:{walk:{r:0,fps:10},idle:{r:5,fps:5},heal:{r:10,fps:7}},death:{r:15,n:8},anims:{}},   // güçsüzleştirme = 'heal' durumu
   villager:{src:'assets/sprites/ottoman/extra/villager3d.webp',fw:240,fh:240,h:4.3,yo:0.045,n:8,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},gw:{r:10,fps:10},gs:{r:15,fps:10},gf:{r:20,fps:10},build:{r:25,fps:10},cw:{r:30,fps:10},cs:{r:35,fps:10},cf:{r:40,fps:10}},death:{r:45,n:8},anims:{}},
-  soldier:{src:'assets/sprites/ottoman/extra/soldier.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,tint:true,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},attack:{r:10}},death:{r:15,n:8},anims:{}},   // 2.40: yeniçeri (B7b)
+  soldier:{src:'assets/sprites/ottoman/extra/soldier3d.webp',fw:240,fh:240,h:4.3,yo:0.045,n:8,tint:true,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},attack:{r:10}},death:{r:15,n:8},anims:{}},   // 2.40: yeniçeri (B7b)
   archer:{src:'assets/sprites/ottoman/extra/archer.webp',fw:100,fh:120,h:4.3,yo:0.045,n:8,tint:true,wu:0.55,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},attack:{r:10}},death:{r:15,n:8},anims:{}},   // 2.48: okçu (B7c); wu: ok 5. karede çıkar
   cavalry:{src:'assets/sprites/ottoman/extra/cavalry.webp',fw:220,fh:200,h:6.8,yo:0.039,n:8,tint:true,wu:0.45,sets:{idle:{r:0,fps:5},walk:{r:5,fps:10},attack:{r:10}},death:{r:15,n:8},anims:{}},   // 2.56: sipahi (B7d); kare 220x200, köylü ölçeğinde
   sahi:{src:'assets/sprites/ottoman/extra/sahi.webp',fw:222,fh:190,h:5,anims:{idle:{x0:0,n:2,fps:1},walk:{x0:0,n:1,fps:1},attack:{x0:2,n:5},death:{x0:7,n:1}},
@@ -2291,7 +2291,8 @@ for(const n of MAGEN) XANIM[n].shaman={src:`assets/sprites/${n}/extra/shaman.web
 // binici/topçu boyu ölçülüp (araç: /tmp/cal lineup) h millete göre ayarlandı. Çizim boyu = radiusOf*h, bu yüzden h yarıçapa göre bölünür.
 const HUMH={villager:4.85,shaman:4.85,soldier:4.09,archer:4.09,priest:4.16}, HSC={"cavalry":{"ottoman":6.78,"english":6.24,"french":7.37,"german":6.76,"spanish":6.17,"greek":5.8,"arab":6.62,"egypt":6.11},"horsearcher":{"ottoman":4.92,"english":5.82,"french":6.17,"german":6.17,"spanish":6.17,"greek":5.96,"arab":5.57,"egypt":5.29},"catapult":{"ottoman":9.17,"english":8.73,"french":9.19,"german":7.86,"spanish":8.39,"greek":9.49,"arab":8.88,"egypt":8.91},"sahi":{"default":8.5,"english":8.5,"german":8.5,"french":8.33,"spanish":8.65,"greek":8.76,"arab":8.39,"egypt":8.39}};
 for(const [nat,m] of Object.entries(XANIM)){for(const [k,v] of Object.entries(HUMH)) if(m[k]) m[k].h=v; for(const [k,t] of Object.entries(HSC)) if(m[k]&&t[nat]&&!(nat==='ottoman'&&k==='sahi')) m[k].h=t[nat];}
-for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].soldier=Object.assign({},XANIM.ottoman.soldier,{src:`assets/sprites/${n}/extra/soldier.webp`});
+XANIM.ottoman.soldier.h=HUMH.villager;   // 2.97: Osmanlı yeniçerisi 3B (köylüyle aynı kare düzeni)
+for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].soldier=Object.assign({},XANIM.ottoman.soldier,{src:`assets/sprites/${n}/extra/soldier.webp`,fw:100,fh:120});
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].archer=Object.assign({},XANIM.ottoman.archer,{src:`assets/sprites/${n}/extra/archer.webp`});
 XANIM.french.archer.wu=XANIM.spanish.archer.wu=XANIM.greek.archer.wu=XANIM.arab.archer.wu=0.5; XANIM.egypt.archer.wu=0.65;   // arbalet: ok 4-5. kare arasında çıkar   // millet okçuları (B7c)   // millet askerleri (B7b): yeniçeri ızgarası   // millet köylüleri (B7): Osmanlı ızgarası   // 2.31: bütün durumlar (toplama, inşaat, yük, ölüm) Osmanlı ızgarasında
 for(const n of ['english','french','german','spanish','greek','arab','egypt']) XANIM[n].cavalry=Object.assign({},XANIM.ottoman.cavalry,{src:`assets/sprites/${n}/extra/cavalry.webp`});   // millet atlıları (B7d)
