@@ -11,8 +11,8 @@ R.setClearColor(0,0);R.outputColorSpace=T.SRGBColorSpace;
 const S=new T.Scene();
 S.add(new T.HemisphereLight(0xfff4e6,0x7a6a58,1.7));
 const L=new T.DirectionalLight(0xfff0dd,2.4);S.add(L);
-const g=await new GLTFLoader().loadAsync('/w/anim.glb');
-const m=g.scene; const clips={};g.animations.forEach(a=>clips[a.name]=a);
+const g=await new GLTFLoader().loadAsync('/w/'+(P.get('glb')||'anim')+'.glb');
+const m=g.scene; const clips={};g.animations.forEach(a=>clips[a.name]=a);if(!clips.Walking&&clips.Casual_Walk) clips.Walking=clips.Casual_Walk;
 const mix=new T.AnimationMixer(m);
 const bb=new T.Box3().setFromObject(m);const sc=2/(bb.max.y-bb.min.y);m.scale.setScalar(sc);
 bb.setFromObject(m);m.position.y-=bb.min.y;m.position.x-=(bb.max.x+bb.min.x)/2;m.position.z-=(bb.max.z+bb.min.z)/2;
@@ -25,7 +25,7 @@ const OC=new T.Color(0x2a1a10);
 function olMat(t){const mt=new T.MeshBasicMaterial({color:OC,side:T.BackSide});mt.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed += normalize(normal)*'+t.toFixed(4)+';');};return mt;}
 const skm=[];m.traverse(o=>{if(o.isSkinnedMesh)skm.push(o);});
 for(const o of skm){const ol=new T.SkinnedMesh(o.geometry,olMat(OUT/sc));ol.bind(o.skeleton,o.bindMatrix);ol.position.copy(o.position);ol.quaternion.copy(o.quaternion);ol.scale.copy(o.scale);o.parent.add(ol);}
-const B={};m.traverse(o=>{if(o.isBone)B[o.name.replace(/^mixamorig:?/,'')]=o;});
+const B={};m.traverse(o=>{if(o.isBone)B[o.name.replace(/^mixamorig:?/,'')]=o;});if(!B.Neck&&B.neck)B.Neck=B.neck;if(!B.Spine2&&B.Spine02)B.Spine2=B.Spine02;
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 function aim(b,c,dir){b.updateWorldMatrix(true,false);c.updateWorldMatrix(true,false);
   const bp=V(0,0,0).setFromMatrixPosition(b.matrixWorld),cp=V(0,0,0).setFromMatrixPosition(c.matrixWorld);
@@ -54,10 +54,10 @@ function tool(kind){const t=new T.Group();const tt=new T.Group();tt.scale.setSca
   return t;}
 mix.clipAction(clips.Walking).play();mix.setTime(0);const HQ={n:B.Neck.quaternion.clone(),h:B.Head.quaternion.clone()};mix.stopAllAction();
 // başlangıç pozu: kol ileri yatay, alet önkol doğrultusunda
-mix.clipAction(clips.Idle).play();mix.setTime(0);m.updateMatrixWorld(true);
+mix.clipAction(clips.Idle).play();mix.setTime(0);m.updateMatrixWorld(true);const HIPS0=B.Hips.position.clone();
 arm('R',sag(90,-0.2),sag(90,0));
 const TOOLS={};const hand=B.RightHand;hand.updateWorldMatrix(true,false);
-const hp=V(0,0,0).setFromMatrixPosition(B.RightHandMiddle1.matrixWorld);
+let hp;if(B.RightHandMiddle1)hp=V(0,0,0).setFromMatrixPosition(B.RightHandMiddle1.matrixWorld);else{const h0=V(0,0,0).setFromMatrixPosition(B.RightHand.matrixWorld),f0=V(0,0,0).setFromMatrixPosition(B.RightForeArm.matrixWorld);hp=h0.clone().add(h0.clone().sub(f0).normalize().multiplyScalar(0.07));}
 for(const k of ['pick','axe','hammer','sickle']){const t=tool(k);t.position.copy(hp).sub(V(0,0,0.03));S.add(t);t.updateMatrixWorld(true);hand.attach(t);t.userData.q0=t.quaternion.clone();t.visible=false;TOOLS[k]=t;}
 // taşınan yükler: göğse bağlı
 const sp=B.Spine2;sp.updateWorldMatrix(true,false);const cp=V(0,0,0).setFromMatrixPosition(sp.matrixWorld);
@@ -71,21 +71,24 @@ const SW=[[50,100],[80,150],[100,190],[105,200],[90,140],[60,80],[40,45],[45,70]
 const SIK=[[45,70,-0.5],[55,80,-0.3],[60,90,0.0],[60,90,0.3],[50,70,0.45],[45,60,0.2],[45,60,-0.1],[45,65,-0.4]];
 function hold(){arm('R',sag(18,-0.3),sag(85,-0.15));HOLD=true;}let HOLD=false;
 function carry(){arm('R',sag(40,0.05),sag(90,0.55));arm('L',sag(40,-0.05),sag(90,-0.55));}
+if(P.get('prev')){window.shots=[];for(const nm of Object.keys(clips)){const c=clips[nm];for(let f=0;f<16;f++){mix.stopAllAction();const a=mix.clipAction(c);a.reset().play();mix.setTime(c.duration*f/16);for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;pivot.rotation.y=2*Math.PI/4;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push([nm,2,f,R.domElement.toDataURL('image/png')]);}}window.ref=window.shots[0][3];window.done=true;throw 'prev';}
 const ROWS=[
- ['idle','Idle',{tool:'pick',pose:hold}],
- ['walk','Walking',{tool:'pick',pose:hold}],
- ['gw','Idle',{tool:'axe',sw:SW}],
- ['gs','Idle',{tool:'pick',sw:SW}],
- ['gf','Idle',{tool:'sickle',sk:SIK}],
- ['build','Idle',{tool:'hammer',sw:SW}],
- ['cw','Walking',{load:'cw',pose:carry}],
- ['cs','Walking',{load:'cs',pose:carry}],
- ['cf','Walking',{load:'cf',pose:carry}],
+ ['idle','Idle',{tool:'pick',pose:hold,win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'pick',pose:hold}],
+ ['gw','Heavy_Hammer_Swing',{tool:'axe',yaw:-Math.PI/2}],
+ ['gs','Heavy_Hammer_Swing',{tool:'pick',yaw:-Math.PI/2}],
+ ['gf','Male_Bend_Over_Pick_Up',{tool:'sickle',win:[0.02,0.46]}],
+ ['build','Heavy_Hammer_Swing',{tool:'hammer',yaw:-Math.PI/2}],
+ ['cw','Carry_Heavy_Object_Walk',{load:'cw'}],
+ ['cs','Carry_Heavy_Object_Walk',{load:'cs'}],
+ ['cf','Carry_Heavy_Object_Walk',{load:'cf'}],
 ];
 const DIR=[4,3,2,1,0]; // K,KD,D,GD,G
 window.shots=[];window.ref=null;
-function render(row,di,f){pivot.position.x=0;const [nm,cl,o]=row;mix.stopAllAction();const a=mix.clipAction(clips[cl]);a.reset().play();
-  const c=clips[cl];mix.setTime(cl==='Idle'?0.6*(1-Math.cos(Math.PI*f/4))*0.5*2*0.6:(c.duration*f/8)%c.duration);
+let HF=null;m.traverse(o=>{if(o.name==='headfront')HF=o;});const hipAng=()=>{m.updateMatrixWorld(true);const l=V(0,0,0).setFromMatrixPosition(B.LeftShoulder.matrixWorld),r=V(0,0,0).setFromMatrixPosition(B.RightShoulder.matrixWorld),l2=V(0,0,0).setFromMatrixPosition(B.LeftUpLeg.matrixWorld),r2=V(0,0,0).setFromMatrixPosition(B.RightUpLeg.matrixWorld);return Math.atan2((r.z-l.z)+(r2.z-l2.z),(r.x-l.x)+(r2.x-l2.x));};
+const YAW={};window.YAW=YAW;function clipYaw(cl,o){const k=cl+(o.win||'');if(YAW[k]!=null)return YAW[k];const c=clips[cl],w=o.win||[0,1];mix.stopAllAction();mix.clipAction(clips.Idle).reset().play();mix.setTime(0);const a0=hipAng();let sx=0,sy=0;mix.stopAllAction();mix.clipAction(c).reset().play();for(let i=0;i<12;i++){mix.setTime(c.duration*(w[0]+(w[1]-w[0])*i/11)*0.9999);const d=hipAng()-a0;sx+=Math.cos(d);sy+=Math.sin(d);}return YAW[k]=Math.atan2(sy,sx);}
+function render(row,di,f){pivot.position.x=0;const [nm,cl,o]=row;const yw=o.yaw!=null?o.yaw:(+(P.get('yaw')||0)&&cl==='Heavy_Hammer_Swing'?+P.get('yaw'):0);mix.stopAllAction();const a=mix.clipAction(clips[cl]);a.reset().play();
+  const c=clips[cl],w=o.win||[0,1];let u=f/8;if(o.pp)u=0.5*(1-Math.cos(Math.PI*f/4));else if(o.win)u=f/7;mix.setTime(c.duration*(w[0]+(w[1]-w[0])*u)*0.9999);B.Hips.position.x=HIPS0.x;B.Hips.position.z=HIPS0.z;m.updateMatrixWorld(true);
   pivot.rotation.y=0;fall.rotation.x=0;m.updateMatrixWorld(true);
   for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;
   if(o.tool)TOOLS[o.tool].visible=true; if(o.load)LOAD[o.load].visible=true;
@@ -93,14 +96,14 @@ function render(row,di,f){pivot.position.x=0;const [nm,cl,o]=row;mix.stopAllActi
   if(cl==='Idle'){B.Neck.quaternion.copy(HQ.n);B.Head.quaternion.copy(HQ.h);m.updateMatrixWorld(true);}
   if(o.sw){const [u,fo]=o.sw[f];arm('R',sag(u,-0.22),sag(fo,-0.05));}
   if(o.sk){const [u,fo,x]=o.sk[f];arm('R',sag(u,x-0.2),sag(fo,x));}
-  pivot.rotation.y=di*Math.PI/4;S.updateMatrixWorld(true);R.render(S,cam);return R.domElement.toDataURL('image/png');}
+  pivot.rotation.y=di*Math.PI/4-yw;S.updateMatrixWorld(true);R.render(S,cam);return R.domElement.toDataURL('image/png');}
 const only=P.get('rows');const sel=only?ROWS.filter(r=>only.split(',').includes(r[0])):ROWS;
 for(const row of sel){for(const di of DIR){for(let f=0;f<8;f++)window.shots.push([row[0],di,f,render(row,di,f)]);}}
 // ölüm: doğuya bakar, öne düşer
-if(!only||only.includes('death')){const ang=[0,6,16,32,52,72,86,90];
- for(let f=0;f<8;f++){mix.stopAllAction();mix.clipAction(clips.Idle).reset().play();mix.setTime(0);pivot.rotation.y=0;fall.rotation.x=0;m.updateMatrixWorld(true);
-  for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;TOOLS.pick.visible=true;hold();TOOLS.pick.quaternion.copy(TOOLS.pick.userData.q0).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),-1.35));B.Neck.quaternion.copy(HQ.n);B.Head.quaternion.copy(HQ.h);
-  fall.rotation.x=ang[f]*D2R;pivot.rotation.y=2*Math.PI/4;pivot.position.x=-Math.sin(ang[f]*D2R)*0.95;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push(['death',2,f,R.domElement.toDataURL('image/png')]);}}
+if(!only||only.includes('death')){const c=clips.dying_backwards;
+ for(let f=0;f<8;f++){mix.stopAllAction();mix.clipAction(c).reset().play();mix.setTime(c.duration*0.74*f/7);pivot.rotation.y=0;fall.rotation.x=0;pivot.position.x=0;m.updateMatrixWorld(true);
+  for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;
+  pivot.rotation.y=2*Math.PI/4;pivot.position.x=0.75*f/7;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push(['death',2,f,R.domElement.toDataURL('image/png')]);}}
 // referans: aletsiz, Idle G kare 0
 {pivot.position.x=0;mix.stopAllAction();mix.clipAction(clips.Idle).reset().play();mix.setTime(0);fall.rotation.x=0;pivot.rotation.y=0;for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;S.updateMatrixWorld(true);R.render(S,cam);window.ref=R.domElement.toDataURL('image/png');}
 window.done=true;

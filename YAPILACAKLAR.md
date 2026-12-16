@@ -152,3 +152,6 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] Merkez yıkılınca oyun durmaz: kale paketi bir köylüde (📦). Köylüyü götürüp "Kaleyi buraya kur" ya da köşedeki 🏰 düğmesiyle yer seç; birim oraya gidip kurar. İlk yeniden kurma bedava, sonrakiler her kaynaktan 10 bin. Bütün birimler ölünce yenilir
 - [x] Nüfus: yaya 1, atlı 2, topçu/mancınık 3, özel top 4, kartal 0
 - [x] Çift dokunuş yine cinse göre; Varsayılan topçusunda takım renkli bayrak (mancınıktan ayırt)
+
+## 2.96 (16.12)
+- [x] Osmanlı köylüsü: Meshy API ile riglendi, kütüphaneden gerçek hareketler (Idle, Casual Walk, Heavy Hammer Swing → odun/taş/inşa, Male Bend Over Pick Up → ekin, Carry Heavy Object Walk → taşıma, Dying Backwards → ölüm). Kaynak: assets/unit_src/ottoman/3d/villager_anim.glb, araç: tools/sprites/render3d_villager.html (?glb=...). Meshy kredisi: rig 5 + animasyon 21
