@@ -2,6 +2,8 @@ import sys
 from PIL import Image,ImageEnhance
 src,out,rows=sys.argv[1],sys.argv[2],sys.argv[3].split(',')
 ref=(130,109,263,376);k=172/(ref[3]-ref[1]);X0=120;oy=64-ref[1]*k;CW=CH=240
+if len(sys.argv)>4:
+    SC=float(sys.argv[4]);base=oy+ref[3]*k;k*=SC;oy=base-ref[3]*k   # boy eşitleme: ayak çizgisi sabit
 DIR=[4,3,2,1,0]
 nr=len(rows)*5+1;S=Image.new('RGBA',(8*CW,nr*CH),(0,0,0,0))
 def cell(p):

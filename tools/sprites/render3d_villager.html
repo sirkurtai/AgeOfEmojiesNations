@@ -17,7 +17,7 @@ const m=g.scene; const clips={};g.animations.forEach(a=>clips[a.name]=a);if(!cli
 const mix=new T.AnimationMixer(m);
 const bb=new T.Box3().setFromObject(m);let sc=2/(bb.max.y-bb.min.y);
 {let HB=null;m.traverse(o=>{if(o.isBone&&o.name.replace(/^mixamorig:?/,'')==='Head')HB=o;});m.updateMatrixWorld(true);const hy=V0(HB);window.HEADY=(hy-bb.min.y)*sc;if(P.get('hy'))sc=+P.get('hy')/(hy-bb.min.y);}
-m.scale.setScalar(sc);
+m.scale.setScalar(sc);{const WX=+(P.get('wx')||1);m.scale.x*=WX;m.scale.z*=WX;}   // 3.02: tombullaştırma (yalnız en ve derinlik)
 bb.setFromObject(m);m.position.y-=bb.min.y;m.position.x-=(bb.max.x+bb.min.x)/2;m.position.z-=(bb.max.z+bb.min.z)/2;
 const fall=new T.Group();fall.add(m);const pivot=new T.Group();pivot.add(fall);S.add(pivot);
 const cam=new T.OrthographicCamera(-1.5,1.5,1.8,-1.8,0.1,50);
@@ -59,7 +59,7 @@ function tool(kind){const t=new T.Group();const tt=new T.Group();tt.scale.setSca
   return t;}
 mix.clipAction(clips.Walking).play();mix.setTime(0);const HQ={n:B.Neck.quaternion.clone(),h:B.Head.quaternion.clone()};mix.stopAllAction();
 // başlangıç pozu: kol ileri yatay, alet önkol doğrultusunda
-mix.clipAction(clips.Idle).play();mix.setTime(0);m.updateMatrixWorld(true);const HIPS0=B.Hips.position.clone();
+mix.clipAction(clips.Idle).play();mix.setTime(0);m.updateMatrixWorld(true);const HIPS0=B.Hips.position.clone();const HS=+(P.get('hs')||1);{const _st=mix.setTime.bind(mix);const HP=+(P.get('hp')||0),HPQ=new T.Quaternion().setFromAxisAngle(V(1,0,0),HP);mix.setTime=t=>{_st(t);if(HS!==1)B.Head.scale.setScalar(HS);if(HP){B.Head.quaternion.multiply(HPQ);}};}
 arm('R',sag(90,-0.2),sag(90,0));
 const TOOLS={};const hand=B.RightHand;hand.updateWorldMatrix(true,false);
 let hp;if(B.RightHandMiddle1)hp=V(0,0,0).setFromMatrixPosition(B.RightHandMiddle1.matrixWorld);else{const h0=V(0,0,0).setFromMatrixPosition(B.RightHand.matrixWorld),f0=V(0,0,0).setFromMatrixPosition(B.RightForeArm.matrixWorld);hp=h0.clone().add(h0.clone().sub(f0).normalize().multiplyScalar(0.07));}
