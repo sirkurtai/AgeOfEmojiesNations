@@ -1,6 +1,6 @@
 # Age of Emojies Nations — Yapılacaklar
 
-> Ana oyun: 2.88 (15.12.2026 aktarıldı, yedek: yedek-v2.77). Ana yapıt 256 dosya sınırında: yeni dosya eklerken eskisini (ör. ottoman/extra/villager.webp) kaldır.
+> Ana oyun: 2.95 (16.12.2026 aktarıldı, yedek: yedek-v2.88). Not: yapıtta 256 dosya sınırı yok (257 denendi), sınır tek yüklemede 256 dosya.
 
 Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
 "Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
@@ -152,3 +152,12 @@ Yeni çizimler önce yalnızca düz (kare) görünüm için.
 - [x] Merkez yıkılınca oyun durmaz: kale paketi bir köylüde (📦). Köylüyü götürüp "Kaleyi buraya kur" ya da köşedeki 🏰 düğmesiyle yer seç; birim oraya gidip kurar. İlk yeniden kurma bedava, sonrakiler her kaynaktan 10 bin. Bütün birimler ölünce yenilir
 - [x] Nüfus: yaya 1, atlı 2, topçu/mancınık 3, özel top 4, kartal 0
 - [x] Çift dokunuş yine cinse göre; Varsayılan topçusunda takım renkli bayrak (mancınıktan ayırt)
+
+## 2.96 (16.12)
+- [x] Osmanlı köylüsü: Meshy API ile riglendi, kütüphaneden gerçek hareketler (Idle, Casual Walk, Heavy Hammer Swing → odun/taş/inşa, Male Bend Over Pick Up → ekin, Carry Heavy Object Walk → taşıma, Dying Backwards → ölüm). Kaynak: assets/unit_src/ottoman/3d/villager_anim.glb, araç: tools/sprites/render3d_villager.html (?glb=...). Meshy kredisi: rig 5 + animasyon 21
+- [x] 2.97: Osmanlı yeniçerisi 3B (ChatGPT A-poz → Meshy API: model 30 + rig 5 + hareket 18 kredi). Hareketler: Idle, Casual Walk, Right Hand Sword Slash, Dying Backwards; yatağan elde (araçta 'sword'). Ölçek baş kemiğine göre (?hy=1.1536) köylüyle aynı boy. Araç: tools/sprites/render3d_villager.html?glb=..&unit=soldier&hy=1.1536
+- [x] 2.98: Osmanlı okçusu 3B (yeşil kaftan; model 30 + rig 5 + hareket 15 kredi). Hareketler: Idle, Casual Walk, Archery Shot 1 (?ay=1.5708), Dying Backwards; yay sol elde. Araç: render3d_villager.html?glb=okc5&unit=archer&hy=1.1536&ay=1.5708
+- [x] 2.99: Osmanlı imamı 3B (model 30 + rig 5 + hareket 27 kredi). Hareketler: Idle, Casual Walk, mage_soell_cast (şifa: asayı kaldırır), Dying Backwards; altın hilalli asa sağ elde, her karede dik. Araç: render3d_villager.html?glb=imam&unit=priest&hy=1.1536, sayfa: tools/sprites/sheet3d.py
+- [x] 3.00: Osmanlı şamanı 3B (eski 2D tasarıma göre; model 30 + rig 5 + hareket 18 kredi). Hareketler: Idle, Casual Walk, Charged_Spell_Cast (güçsüzleştirme), Dying Backwards; hilal-yıldızlı, boncuk ve tüylü asa sağ elde. Kaftan kraliyet mavisi → tint:true ile takım rengi (sayfada mavi ton 222°'ye çekildi). Araç: render3d_villager.html?glb=saman&unit=shaman&hy=1.1536
+- [x] 3.01: İmamda asa yerine eskisi gibi sağ elde kitap, sol elde tesbih (yeniden çizim, kredi yok). Boylar: diğer milletlerin asker/okçusu 2.97–2.98'den beri Osmanlı h'sini kopyalayıp %20 büyük çiziliyordu → HUMH.soldier/archer. Osmanlı 3B asker, okçu, imam, şaman başlık dahil köylü boyuna (172 px) ayarlandı.
+- [x] 3.02: Yeniçeri, okçu, imam, şaman OYUNDAKİ ESKİ RESİMLERİNDEN (yeni ChatGPT sohbeti, yalnız eski resim) A-pozda yeniden çizildi ve 3B yapıldı (~190 kredi). Kural: yeni birim tasarlanmaz, eski oyun resmi temel alınır; Meshy'den önce eskisiyle yan yana kontrol + kullanıcı onayı. Boy: sayfada başlık dahil 172 px (sheet3d.py 4. parametre ölçek), çizim ölçeği köylüyle aynı. Şamanda takım rengi yok (eskisi gibi).

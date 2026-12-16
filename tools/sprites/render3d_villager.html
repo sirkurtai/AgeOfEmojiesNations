@@ -4,6 +4,7 @@
 <script type=module>
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const V0=o=>new T.Vector3().setFromMatrixPosition(o.matrixWorld).y;
 const P=new URLSearchParams(location.search);
 const OUT=+(P.get('out')||0.026), EL=+(P.get('el')||22);
 const R=new T.WebGLRenderer({canvas:document.getElementById('c'),alpha:true,antialias:true,preserveDrawingBuffer:true});
@@ -11,10 +12,12 @@ R.setClearColor(0,0);R.outputColorSpace=T.SRGBColorSpace;
 const S=new T.Scene();
 S.add(new T.HemisphereLight(0xfff4e6,0x7a6a58,1.7));
 const L=new T.DirectionalLight(0xfff0dd,2.4);S.add(L);
-const g=await new GLTFLoader().loadAsync('/w/anim.glb');
-const m=g.scene; const clips={};g.animations.forEach(a=>clips[a.name]=a);
+const g=await new GLTFLoader().loadAsync('/w/'+(P.get('glb')||'anim')+'.glb');
+const m=g.scene; const clips={};g.animations.forEach(a=>clips[a.name]=a);if(!clips.Walking&&clips.Casual_Walk) clips.Walking=clips.Casual_Walk;
 const mix=new T.AnimationMixer(m);
-const bb=new T.Box3().setFromObject(m);const sc=2/(bb.max.y-bb.min.y);m.scale.setScalar(sc);
+const bb=new T.Box3().setFromObject(m);let sc=2/(bb.max.y-bb.min.y);
+{let HB=null;m.traverse(o=>{if(o.isBone&&o.name.replace(/^mixamorig:?/,'')==='Head')HB=o;});m.updateMatrixWorld(true);const hy=V0(HB);window.HEADY=(hy-bb.min.y)*sc;if(P.get('hy'))sc=+P.get('hy')/(hy-bb.min.y);}
+m.scale.setScalar(sc);{const WX=+(P.get('wx')||1);m.scale.x*=WX;m.scale.z*=WX;}   // 3.02: tombullaştırma (yalnız en ve derinlik)
 bb.setFromObject(m);m.position.y-=bb.min.y;m.position.x-=(bb.max.x+bb.min.x)/2;m.position.z-=(bb.max.z+bb.min.z)/2;
 const fall=new T.Group();fall.add(m);const pivot=new T.Group();pivot.add(fall);S.add(pivot);
 const cam=new T.OrthographicCamera(-1.5,1.5,1.8,-1.8,0.1,50);
@@ -25,7 +28,7 @@ const OC=new T.Color(0x2a1a10);
 function olMat(t){const mt=new T.MeshBasicMaterial({color:OC,side:T.BackSide});mt.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed += normalize(normal)*'+t.toFixed(4)+';');};return mt;}
 const skm=[];m.traverse(o=>{if(o.isSkinnedMesh)skm.push(o);});
 for(const o of skm){const ol=new T.SkinnedMesh(o.geometry,olMat(OUT/sc));ol.bind(o.skeleton,o.bindMatrix);ol.position.copy(o.position);ol.quaternion.copy(o.quaternion);ol.scale.copy(o.scale);o.parent.add(ol);}
-const B={};m.traverse(o=>{if(o.isBone)B[o.name.replace(/^mixamorig:?/,'')]=o;});
+const B={};m.traverse(o=>{if(o.isBone)B[o.name.replace(/^mixamorig:?/,'')]=o;});if(!B.Neck&&B.neck)B.Neck=B.neck;if(!B.Spine2&&B.Spine02)B.Spine2=B.Spine02;
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 function aim(b,c,dir){b.updateWorldMatrix(true,false);c.updateWorldMatrix(true,false);
   const bp=V(0,0,0).setFromMatrixPosition(b.matrixWorld),cp=V(0,0,0).setFromMatrixPosition(c.matrixWorld);
@@ -49,16 +52,57 @@ function tool(kind){const t=new T.Group();const tt=new T.Group();tt.scale.setSca
     const p1=box(0.045,0.26,0.05,iron);p1.position.set(0,-0.13,z+0.02);p1.rotation.x=-0.35;
     const p2=box(0.045,0.2,0.05,iron);p2.position.set(0,0.1,z+0.01);p2.rotation.x=0.3;tt.add(p1,p2);}
   if(kind==='axe'){const b=box(0.03,0.22,0.17,iron);b.position.set(0,-0.08,z);tt.add(b);}
+  if(kind==='sword'){h.scale.y=0.3;h.position.z=0.03;const gd=box(0.16,0.03,0.035,iron);gd.position.set(0,0,0.11);tt.add(gd);
+    const b1=box(0.025,0.07,0.3,M(0xd8dde2,0.3,0.7));b1.position.set(0,0.0,0.27);tt.add(b1);const b2=box(0.025,0.065,0.22,M(0xd8dde2,0.3,0.7));b2.position.set(0,0.035,0.5);b2.rotation.x=-0.35;tt.add(b2);}
   if(kind==='hammer'){const b=box(0.1,0.22,0.1,iron);b.position.set(0,0,z);tt.add(b);}
   if(kind==='sickle'){h.scale.y=0.55;h.position.z=0.14;const k=withOL(new T.Mesh(new T.TorusGeometry(0.13,0.018,6,16,Math.PI*1.15),iron));k.position.set(0,0.1,0.34);k.rotation.y=Math.PI/2;tt.add(k);}
   return t;}
 mix.clipAction(clips.Walking).play();mix.setTime(0);const HQ={n:B.Neck.quaternion.clone(),h:B.Head.quaternion.clone()};mix.stopAllAction();
 // başlangıç pozu: kol ileri yatay, alet önkol doğrultusunda
-mix.clipAction(clips.Idle).play();mix.setTime(0);m.updateMatrixWorld(true);
+mix.clipAction(clips.Idle).play();mix.setTime(0);m.updateMatrixWorld(true);const HIPS0=B.Hips.position.clone();const HS=+(P.get('hs')||1);{const _st=mix.setTime.bind(mix);const HP=+(P.get('hp')||0),HPQ=new T.Quaternion().setFromAxisAngle(V(1,0,0),HP);mix.setTime=t=>{_st(t);if(HS!==1)B.Head.scale.setScalar(HS);if(HP){B.Head.quaternion.multiply(HPQ);}};}
 arm('R',sag(90,-0.2),sag(90,0));
 const TOOLS={};const hand=B.RightHand;hand.updateWorldMatrix(true,false);
-const hp=V(0,0,0).setFromMatrixPosition(B.RightHandMiddle1.matrixWorld);
-for(const k of ['pick','axe','hammer','sickle']){const t=tool(k);t.position.copy(hp).sub(V(0,0,0.03));S.add(t);t.updateMatrixWorld(true);hand.attach(t);t.userData.q0=t.quaternion.clone();t.visible=false;TOOLS[k]=t;}
+let hp;if(B.RightHandMiddle1)hp=V(0,0,0).setFromMatrixPosition(B.RightHandMiddle1.matrixWorld);else{const h0=V(0,0,0).setFromMatrixPosition(B.RightHand.matrixWorld),f0=V(0,0,0).setFromMatrixPosition(B.RightForeArm.matrixWorld);hp=h0.clone().add(h0.clone().sub(f0).normalize().multiplyScalar(0.07));}
+for(const k of ['pick','axe','hammer','sickle','sword']){const t=tool(k);t.position.copy(hp).sub(V(0,0,0.03));S.add(t);t.updateMatrixWorld(true);hand.attach(t);t.userData.q0=t.quaternion.clone();t.visible=false;TOOLS[k]=t;}
+{ // 2.98: yay sol elde (kol ileri yatay pozda yerleştirilir)
+  arm('L',sag(90,0.2),sag(90,0));const lh=B.LeftHand;lh.updateWorldMatrix(true,false);
+  const g0=V(0,0,0).setFromMatrixPosition(lh.matrixWorld),f0=V(0,0,0).setFromMatrixPosition(B.LeftForeArm.matrixWorld);const gp=g0.clone().add(g0.clone().sub(f0).normalize().multiplyScalar(0.05));
+  const bw=new T.Group();const R=0.5,ARC=2.0;const tg=new T.TorusGeometry(R,0.03,6,20,ARC);const lim=new T.Mesh(tg,M(0x9a6a33));lim.rotation.z=-ARC/2;const lg=new T.Group();lg.add(lim);lg.rotation.y=-Math.PI/2;lg.position.z=-R;bw.add(withOL(new T.Mesh(new T.BoxGeometry(0.001,0.001,0.001),wood)));
+  const lw=withOL(lim);lg.add(lw);
+  const st=new T.Mesh(new T.CylinderGeometry(0.004,0.004,2*R*Math.sin(ARC/2),4),M(0xeeeeee));st.position.z=-R+R*Math.cos(ARC/2);bw.add(lg,st);
+  bw.position.copy(gp);S.add(bw);bw.updateMatrixWorld(true);lh.attach(bw);bw.visible=false;TOOLS.bow=bw;bw.userData.q0=bw.quaternion.clone();
+}
+{ // 2.99: imam asası (sağ elde, her karede dik tutulur; üstte altın hilal)
+  const st=new T.Group();const gold=M(0xe2b23a,0.35,0.6);const sh=cyl(0.022,1.2,M(0x6b4220));sh.position.y=-0.03;st.add(sh);
+  const kn=withOL(new T.Mesh(new T.SphereGeometry(0.04,12,8),gold));kn.position.y=0.6;st.add(kn);
+  const cr=withOL(new T.Mesh(new T.TorusGeometry(0.075,0.02,8,20,Math.PI*1.45),gold));cr.position.y=0.71;cr.rotation.z=-Math.PI/2-Math.PI*0.725+Math.PI;st.add(cr);
+  st.position.copy(hp);S.add(st);st.updateMatrixWorld(true);hand.attach(st);st.visible=false;TOOLS.staff=st;st.userData.q0=st.quaternion.clone();st.userData.up=true;}
+{ // 3.00: şaman asası (hilal içinde yıldız, kırmızı sargı, boncuk ve tüy)
+  const st=new T.Group();const gold=M(0xe2b23a,0.35,0.6),red=M(0xc0262a,0.6),crm=M(0xf3ead6,0.8);
+  const sh=cyl(0.024,1.2,M(0x5a3518));sh.position.y=-0.03;st.add(sh);
+  const wr=cyl(0.03,0.12,red);wr.position.y=0.42;st.add(wr);
+  const cp=cyl(0.032,0.05,gold);cp.position.y=0.56;st.add(cp);
+  const kn=withOL(new T.Mesh(new T.SphereGeometry(0.042,12,8),gold));kn.position.y=0.61;st.add(kn);
+  const cr=withOL(new T.Mesh(new T.TorusGeometry(0.09,0.028,8,24,Math.PI*1.3),gold));cr.position.y=0.74;cr.rotation.z=Math.PI*0.35;st.add(cr);
+  const sp=new T.Shape();for(let i=0;i<16;i++){const a=Math.PI/2+i*Math.PI/8,r=i%2?0.022:0.052;i?sp.lineTo(Math.cos(a)*r,Math.sin(a)*r):sp.moveTo(Math.cos(a)*r,Math.sin(a)*r);}
+  const sg=new T.ExtrudeGeometry(sp,{depth:0.014,bevelEnabled:false});sg.translate(0,0,-0.007);const sm=withOL(new T.Mesh(sg,gold));sm.position.set(0.03,0.74,0);st.add(sm);
+  [[0.05,[red,gold,red]],[0.075,[gold,red,gold]]].forEach(([x,ms],k)=>{ms.forEach((m,i)=>{const b=new T.Mesh(new T.SphereGeometry(0.014,8,6),m);b.position.set(x,0.6-i*0.03-k*0.015,0);st.add(b);});
+    const f=withOL(new T.Mesh(new T.ConeGeometry(0.02,0.1,8),crm));f.rotation.z=Math.PI;f.position.set(x,0.6-3*0.03-k*0.015-0.05,0);st.add(f);});
+  st.position.copy(hp);S.add(st);st.updateMatrixWorld(true);hand.attach(st);st.visible=false;TOOLS.sstaff=st;st.userData.q0=st.quaternion.clone();st.userData.up=true;}
+{ // 3.01: imam kitabı (sağ el) ve tesbihi (sol el); ikisi de her karede dünyaya göre dik
+  const gold=M(0xe2b23a,0.35,0.6);
+  const bk=new T.Group();const cov=withOL(new T.Mesh(new T.BoxGeometry(0.15,0.19,0.045),M(0x7a3e1c,0.7)));bk.add(cov);
+  const pg=new T.Mesh(new T.BoxGeometry(0.02,0.175,0.036),M(0xf2e8cf,0.9));pg.position.set(0.07,0,0);bk.add(pg);
+  const em=new T.Mesh(new T.CylinderGeometry(0.035,0.035,0.008,16),gold);em.rotation.x=Math.PI/2;em.position.set(-0.005,0,0.024);bk.add(em);
+  for(const [x,y] of [[-0.06,0.08],[0.06,0.08],[-0.06,-0.08],[0.06,-0.08]]){const c=new T.Mesh(new T.BoxGeometry(0.03,0.03,0.05),gold);c.position.set(x,y,0);bk.add(c);}
+  bk.children.forEach(c=>{c.position.y+=0.06;c.position.z+=0.035;});
+  bk.scale.setScalar(1.3);bk.position.copy(hp);S.add(bk);bk.updateMatrixWorld(true);hand.attach(bk);bk.visible=false;TOOLS.book=bk;bk.userData.q0=bk.quaternion.clone();bk.userData.up=true;
+  arm('L',sag(90,0.2),sag(90,0));const lh=B.LeftHand;lh.updateWorldMatrix(true,false);
+  const g0=V(0,0,0).setFromMatrixPosition(lh.matrixWorld),f0=V(0,0,0).setFromMatrixPosition(B.LeftForeArm.matrixWorld);const gp=g0.clone().add(g0.clone().sub(f0).normalize().multiplyScalar(0.05));
+  const ts=new T.Group();const bm=M(0x6b3a1a,0.5);
+  for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const b=new T.Mesh(new T.SphereGeometry(0.013,8,6),bm);b.position.set(Math.sin(a)*0.03,-0.085+Math.cos(a)*0.085,0);ts.add(b);}
+  const t1=new T.Mesh(new T.SphereGeometry(0.017,8,6),gold);t1.position.y=-0.18;ts.add(t1);const t2=withOL(new T.Mesh(new T.ConeGeometry(0.02,0.07,8),gold));t2.position.y=-0.22;ts.add(t2);
+  ts.scale.setScalar(1.4);ts.position.copy(gp);S.add(ts);ts.updateMatrixWorld(true);lh.attach(ts);ts.visible=false;TOOLS.tesbih=ts;ts.userData.q0=ts.quaternion.clone();ts.userData.up=true;}
 // taşınan yükler: göğse bağlı
 const sp=B.Spine2;sp.updateWorldMatrix(true,false);const cp=V(0,0,0).setFromMatrixPosition(sp.matrixWorld);
 const LOAD={};
@@ -71,36 +115,56 @@ const SW=[[50,100],[80,150],[100,190],[105,200],[90,140],[60,80],[40,45],[45,70]
 const SIK=[[45,70,-0.5],[55,80,-0.3],[60,90,0.0],[60,90,0.3],[50,70,0.45],[45,60,0.2],[45,60,-0.1],[45,65,-0.4]];
 function hold(){arm('R',sag(18,-0.3),sag(85,-0.15));HOLD=true;}let HOLD=false;
 function carry(){arm('R',sag(40,0.05),sag(90,0.55));arm('L',sag(40,-0.05),sag(90,-0.55));}
-const ROWS=[
- ['idle','Idle',{tool:'pick',pose:hold}],
- ['walk','Walking',{tool:'pick',pose:hold}],
- ['gw','Idle',{tool:'axe',sw:SW}],
- ['gs','Idle',{tool:'pick',sw:SW}],
- ['gf','Idle',{tool:'sickle',sk:SIK}],
- ['build','Idle',{tool:'hammer',sw:SW}],
- ['cw','Walking',{load:'cw',pose:carry}],
- ['cs','Walking',{load:'cs',pose:carry}],
- ['cf','Walking',{load:'cf',pose:carry}],
+if(P.get('prev')){window.shots=[];for(const nm of Object.keys(clips)){const c=clips[nm];for(let f=0;f<16;f++){mix.stopAllAction();const a=mix.clipAction(c);a.reset().play();mix.setTime(c.duration*f/16);for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;pivot.rotation.y=2*Math.PI/4;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push([nm,2,f,R.domElement.toDataURL('image/png')]);}}window.ref=window.shots[0][3];window.done=true;throw 'prev';}
+const ROWS=P.get('unit')==='shaman'?[
+ ['idle','Idle',{tool:'sstaff',pose:hold,win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'sstaff',pose:hold}],
+ ['heal',P.get('ac')||'Charged_Spell_Cast',{tool:'sstaff'}],
+]:P.get('unit')==='priest'?[
+ ['idle','Idle',{tool:'book',tool2:'tesbih',pose:hold,win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'book',tool2:'tesbih',pose:hold}],
+ ['heal',P.get('ac')||'mage_soell_cast',{tool:'book',tool2:'tesbih'}],
+]:P.get('unit')==='archer'?[
+ ['idle','Idle',{tool:'bow',win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'bow'}],
+ ['attack',P.get('ac')||'Archery_Shot_1',{tool:'bow',win:P.get('aw')?P.get('aw').split(',').map(Number):null,yaw:+(P.get('ay')||0)}],
+]:P.get('unit')==='soldier'?[
+ ['idle','Idle',{tool:'sword',win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'sword'}],
+ ['attack','Right_Hand_Sword_Slash',{tool:'sword',yaw:+(P.get('ay')||0)}],
+]:[
+ ['idle','Idle',{tool:'pick',pose:hold,win:[0,0.22],pp:1}],
+ ['walk','Casual_Walk',{tool:'pick',pose:hold}],
+ ['gw','Heavy_Hammer_Swing',{tool:'axe',yaw:-Math.PI/2}],
+ ['gs','Heavy_Hammer_Swing',{tool:'pick',yaw:-Math.PI/2}],
+ ['gf','Male_Bend_Over_Pick_Up',{tool:'sickle',win:[0.02,0.46]}],
+ ['build','Heavy_Hammer_Swing',{tool:'hammer',yaw:-Math.PI/2}],
+ ['cw','Carry_Heavy_Object_Walk',{load:'cw'}],
+ ['cs','Carry_Heavy_Object_Walk',{load:'cs'}],
+ ['cf','Carry_Heavy_Object_Walk',{load:'cf'}],
 ];
 const DIR=[4,3,2,1,0]; // K,KD,D,GD,G
 window.shots=[];window.ref=null;
-function render(row,di,f){pivot.position.x=0;const [nm,cl,o]=row;mix.stopAllAction();const a=mix.clipAction(clips[cl]);a.reset().play();
-  const c=clips[cl];mix.setTime(cl==='Idle'?0.6*(1-Math.cos(Math.PI*f/4))*0.5*2*0.6:(c.duration*f/8)%c.duration);
+let HF=null;m.traverse(o=>{if(o.name==='headfront')HF=o;});const hipAng=()=>{m.updateMatrixWorld(true);const l=V(0,0,0).setFromMatrixPosition(B.LeftShoulder.matrixWorld),r=V(0,0,0).setFromMatrixPosition(B.RightShoulder.matrixWorld),l2=V(0,0,0).setFromMatrixPosition(B.LeftUpLeg.matrixWorld),r2=V(0,0,0).setFromMatrixPosition(B.RightUpLeg.matrixWorld);return Math.atan2((r.z-l.z)+(r2.z-l2.z),(r.x-l.x)+(r2.x-l2.x));};
+const YAW={};window.YAW=YAW;function clipYaw(cl,o){const k=cl+(o.win||'');if(YAW[k]!=null)return YAW[k];const c=clips[cl],w=o.win||[0,1];mix.stopAllAction();mix.clipAction(clips.Idle).reset().play();mix.setTime(0);const a0=hipAng();let sx=0,sy=0;mix.stopAllAction();mix.clipAction(c).reset().play();for(let i=0;i<12;i++){mix.setTime(c.duration*(w[0]+(w[1]-w[0])*i/11)*0.9999);const d=hipAng()-a0;sx+=Math.cos(d);sy+=Math.sin(d);}return YAW[k]=Math.atan2(sy,sx);}
+function render(row,di,f){pivot.position.x=0;const [nm,cl,o]=row;const yw=o.yaw!=null?o.yaw:(+(P.get('yaw')||0)&&cl==='Heavy_Hammer_Swing'?+P.get('yaw'):0);mix.stopAllAction();const a=mix.clipAction(clips[cl]);a.reset().play();
+  const c=clips[cl],w=o.win||[0,1];let u=f/8;if(o.pp)u=0.5*(1-Math.cos(Math.PI*f/4));else if(o.win)u=f/7;mix.setTime(c.duration*(w[0]+(w[1]-w[0])*u)*0.9999);B.Hips.position.x=HIPS0.x;B.Hips.position.z=HIPS0.z;m.updateMatrixWorld(true);
   pivot.rotation.y=0;fall.rotation.x=0;m.updateMatrixWorld(true);
   for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;
-  if(o.tool)TOOLS[o.tool].visible=true; if(o.load)LOAD[o.load].visible=true;
-  HOLD=false;if(o.pose)o.pose();if(o.tool){const T0=TOOLS[o.tool];T0.quaternion.copy(T0.userData.q0);if(HOLD)T0.quaternion.multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),-1.35));}
+  if(o.tool)TOOLS[o.tool].visible=true; if(o.tool2)TOOLS[o.tool2].visible=true; if(o.load)LOAD[o.load].visible=true;
+  HOLD=false;if(o.pose)o.pose();if(o.tool){const T0=TOOLS[o.tool];T0.quaternion.copy(T0.userData.q0);if(HOLD&&!T0.userData.up)T0.quaternion.multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),-1.35));}
   if(cl==='Idle'){B.Neck.quaternion.copy(HQ.n);B.Head.quaternion.copy(HQ.h);m.updateMatrixWorld(true);}
   if(o.sw){const [u,fo]=o.sw[f];arm('R',sag(u,-0.22),sag(fo,-0.05));}
   if(o.sk){const [u,fo,x]=o.sk[f];arm('R',sag(u,x-0.2),sag(fo,x));}
-  pivot.rotation.y=di*Math.PI/4;S.updateMatrixWorld(true);R.render(S,cam);return R.domElement.toDataURL('image/png');}
+  for(const tk of [o.tool,o.tool2])if(tk&&TOOLS[tk].userData.up){m.updateMatrixWorld(true);const T0=TOOLS[tk];T0.quaternion.copy(T0.parent.getWorldQuaternion(new T.Quaternion()).invert());}
+  pivot.rotation.y=di*Math.PI/4-yw;S.updateMatrixWorld(true);R.render(S,cam);return R.domElement.toDataURL('image/png');}
 const only=P.get('rows');const sel=only?ROWS.filter(r=>only.split(',').includes(r[0])):ROWS;
 for(const row of sel){for(const di of DIR){for(let f=0;f<8;f++)window.shots.push([row[0],di,f,render(row,di,f)]);}}
 // ölüm: doğuya bakar, öne düşer
-if(!only||only.includes('death')){const ang=[0,6,16,32,52,72,86,90];
- for(let f=0;f<8;f++){mix.stopAllAction();mix.clipAction(clips.Idle).reset().play();mix.setTime(0);pivot.rotation.y=0;fall.rotation.x=0;m.updateMatrixWorld(true);
-  for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;TOOLS.pick.visible=true;hold();TOOLS.pick.quaternion.copy(TOOLS.pick.userData.q0).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),-1.35));B.Neck.quaternion.copy(HQ.n);B.Head.quaternion.copy(HQ.h);
-  fall.rotation.x=ang[f]*D2R;pivot.rotation.y=2*Math.PI/4;pivot.position.x=-Math.sin(ang[f]*D2R)*0.95;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push(['death',2,f,R.domElement.toDataURL('image/png')]);}}
+if(!only||only.includes('death')){const c=clips.dying_backwards;
+ for(let f=0;f<8;f++){mix.stopAllAction();mix.clipAction(c).reset().play();mix.setTime(c.duration*0.74*f/7);pivot.rotation.y=0;fall.rotation.x=0;pivot.position.x=0;m.updateMatrixWorld(true);
+  for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;
+  pivot.rotation.y=2*Math.PI/4;pivot.position.x=0.75*f/7;S.updateMatrixWorld(true);R.render(S,cam);window.shots.push(['death',2,f,R.domElement.toDataURL('image/png')]);}}
 // referans: aletsiz, Idle G kare 0
 {pivot.position.x=0;mix.stopAllAction();mix.clipAction(clips.Idle).reset().play();mix.setTime(0);fall.rotation.x=0;pivot.rotation.y=0;for(const t of Object.values(TOOLS))t.visible=false;for(const t of Object.values(LOAD))t.visible=false;S.updateMatrixWorld(true);R.render(S,cam);window.ref=R.domElement.toDataURL('image/png');}
 window.done=true;
