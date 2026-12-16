@@ -1,6 +1,6 @@
 # Age of Emojies Nations — Yapılacaklar
 
-> Ana oyun: 2.95 (16.12.2026 aktarıldı, yedek: yedek-v2.88). Not: yapıtta 256 dosya sınırı yok (257 denendi), sınır tek yüklemede 256 dosya.
+> Ana oyun: 3.02 (16.12.2026 aktarıldı, yedek: yedek-v2.95). Not: yapıtta 256 dosya sınırı yok (257 denendi), sınır tek yüklemede 256 dosya.
 
 Tek liste burası. Biten işe `[x]` konur, tarih ve sürüm yazılır.
 "Nerede kalmıştık?" sorusunun cevabı bu dosyadır.
