@@ -547,7 +547,7 @@ input:checked+.tg{background:#36b14a}input:checked+.tg:after{left:27px;content:'
         <select id="animQ" class="sel"><option value="high">Yüksek</option><option value="med">Orta (önerilen)</option><option value="low">Düşük (eski cihazlar)</option><option value="off">Kapalı</option></select>
         <button id="fsMenu">⛶ Tam ekran</button>
         <div id="fsHint" class="hint" style="display:none"></div>
-        <div class="hint" id="verTag">Sürüm 3.07</div>
+        <div class="hint" id="verTag">Sürüm 3.08</div>
       </div>
     </div>
     <div class="hint">2–8 oyuncu, takımlı ya da herkes tek. Bilgisayar oyuncuları eklenebilir. ⛰️ Dağlar geçilemez, tepeler yavaşlatır ama üstündeki okçu ve kuleler daha uzağa atar.</div>
@@ -2977,6 +2977,32 @@ const ghash=(x,y)=>(((x*73856093)^(y*19349663))>>>0)%1000/1000;
 const TEXV={1:['hill_0','hill_1'],2:['rock_0','rock_1'],3:['water_0','water_1'],4:['water_0','water_1'],5:['road_0','road_1']};
 function texDraw(t,x,y,sx,sy){const L=TEXV[t]; if(!L) return false; const u=SV(L[Math.floor(ghash((x>>2)+31*t,y>>2)*L.length)]); let im=SOUTHI[u]; if(!im){im=SOUTHI[u]=new Image(); im.src=u;}
   if(!(im.complete&&im.naturalWidth)) return false; const s=im.width/4; g.drawImage(im,(x&3)*s,(y&3)*s,s,s,sx,sy,TILE+1,TILE+1); return true;}
+// Osmanlı değirmeninin taş kaidesi ile tarla arasındaki 2×2 toprak.
+let millSoil;
+function millSoilTile(){
+  if(millSoil) return millSoil;
+  const c=document.createElement('canvas'), d=160;
+  c.width=c.height=d;
+  const ctx=c.getContext('2d'), img=ctx.createImageData(d,d);
+  const hash=(x,y)=>{let n=Math.imul(x+53,198491317)^Math.imul(y+97,6542989); n=Math.imul(n^(n>>>13),1274126177); return ((n^(n>>>16))>>>0)/4294967296;};
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const smooth=t=>t*t*(3-2*t);
+  const noise=(x,y,s)=>{
+    const i=Math.floor(x/s), j=Math.floor(y/s), u=smooth(x/s-i), v=smooth(y/s-j);
+    return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v);
+  };
+  for(let y=0;y<d;y++) for(let x=0;x<d;x++){
+    const k=4*(y*d+x), n=36*(noise(x,y,28)-0.5)+26*(noise(x+12,y+23,9)-0.5)+12*(hash(x,y)-0.5);
+    img.data[k]=156+n; img.data[k+1]=69+n*0.63; img.data[k+2]=25+n*0.37; img.data[k+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+  for(let i=0;i<22;i++){
+    const x=5+hash(i,37)*150, y=5+hash(i,53)*150, r=0.55+hash(i,71)*1.65;
+    ctx.fillStyle='rgba(90,32,9,.24)'; ctx.beginPath(); ctx.ellipse(x+0.5,y+0.65,r*1.28,r*0.80,0.4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(218,132,67,.43)'; ctx.beginPath(); ctx.ellipse(x,y,r,r*0.65,0.4,0,Math.PI*2); ctx.fill();
+  }
+  return (millSoil=c);
+}
 function drawTile(x,y){
   const sx=SX(x), sy=SY(y), t=TER[y*MW+x];
   if(SOUTH&&(t===1||t===2||t===5)&&texDraw(t,x,y,sx,sy)) return;
@@ -3022,6 +3048,11 @@ function drawWorld(){
   if(ISO) isoT();
   {const M=EDGE_M; g.fillStyle='#000'; g.fillRect(SX(-M),SY(-M),(MW+2*M)*TILE,(MH+2*M)*TILE);}   // harita dışı (oynanamaz) alan siyah
   for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(!ISO||inIso(x+.5,y+.5)) drawTile(x,y);
+  if(ISO&&SOUTH) for(const e of E){
+    if(e.kind!=='mill'||e.dead||!e.built||natOf(e.team)!=='ottoman'||!inIso(e.x,e.y)) continue;
+    if(isEnemy(ME,e.team)&&!vis[idxOf(e.x,e.y)]&&!expl[idxOf(e.x,e.y)]) continue;
+    g.drawImage(millSoilTile(),SX(e.tx),SY(e.ty),SWo(e)*TILE,SHo(e)*TILE);
+  }
   if(ISO) g.restore();
   if(!ISO) for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) if(TER[y*MW+x]===2){ if(!drawSpr('mountain',-1,x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE+2,46)) drawEmo('⛰️',x*TILE-cam.x+TILE/2,y*TILE-cam.y+TILE/2-4,38); mtnBar(y*MW+x,x*TILE-cam.x+TILE/2,y*TILE-cam.y);}
   // 2.13 düz görünüm: dağ resmi karosundan geniş; aynı sıradaki birim dağın önünde çizilsin diye dağın sırası karonun üst üçte birinde
